@@ -15,13 +15,20 @@ import '@fontsource/noto-sans-arabic/700.css'
 import '@fontsource/noto-sans-arabic/800.css'
 import './styles/theme.css'
 import './styles/global.css'
+import './styles/screens.css'
 
+import { I18nProvider } from './i18n/I18n'
+import { AppProvider } from './state/App'
 import App from './App'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <I18nProvider>
+        <AppProvider>
+          <App />
+        </AppProvider>
+      </I18nProvider>
     </BrowserRouter>
   </StrictMode>
 )

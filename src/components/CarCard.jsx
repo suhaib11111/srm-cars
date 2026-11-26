@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Clock, Heart } from 'lucide-react'
 import CarSilhouette from './CarSilhouette'
+import { useI18n } from '../i18n/I18n'
 import styles from './CarCard.module.css'
-
-const formatPrice = (n, currency) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(n)
-
-// "Mon 7 Dec, 10:00"
-const formatBack = (date) =>
-  new Date(date).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
 /**
  * A car in a list.
@@ -25,22 +19,23 @@ export default function CarCard({
   saved = false,
   onToggleSave,
   rentedUntil,
-  currency = 'USD',
   className = '',
 }) {
-  const sub = car.subtitle ?? [car.year, car.gearbox, car.seats && `${car.seats} seats`].filter(Boolean).join(' · ')
-  const price = formatPrice(car.pricePerDay, currency)
-  const photo = car.photo
-    ? <img src={car.photo} alt="" loading="lazy" />
+  const { t, money, dayTime } = useI18n()
+  const sub = car.subtitle ?? [car.year, car.gearbox && t(car.gearbox), car.seats && t('{n} seats', { n: car.seats })].filter(Boolean).join(' · ')
+  const price = money(car.pricePerDay)
+  const src = car.photo || car.photos?.[0]
+  const photo = src
+    ? <img src={src} alt="" loading="lazy" />
     : <CarSilhouette />
   const rented = rentedUntil && (
     <span className={styles.rented}>
       <Clock aria-hidden="true" />
-      Rented · back {formatBack(rentedUntil)}
+      {t('Rented · back {time}', { time: dayTime(rentedUntil) })}
     </span>
   )
   const cover = to && (
-    <Link to={to} className={styles.cover} aria-label={`${car.name}, ${price} per day`}>
+    <Link to={to} className={styles.cover} aria-label={t('{car}, {price} per day', { car: car.name, price })}>
       {variant === 'featured' && (
         <span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span>
       )}
@@ -55,7 +50,7 @@ export default function CarCard({
           <h3 className={styles.rowName}>{car.name}</h3>
           <p className={styles.sub}>{sub}</p>
           {rented}
-          <p className={styles.rowPrice}><bdi><b>{price}</b><span>/day</span></bdi></p>
+          <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
         </div>
         {cover}
       </article>
@@ -70,14 +65,14 @@ export default function CarCard({
         {rented}
       </div>
       <div className={styles.photo}>{photo}</div>
-      <p className={styles.price}><bdi><b>{price}</b><span>/day</span></bdi></p>
+      <p className={styles.price}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
       {cover}
       {onToggleSave && (
         <button
           type="button"
           className={`${styles.heart} ${saved ? styles.saved : ''}`}
           aria-pressed={saved}
-          aria-label={saved ? `Remove ${car.name} from saved` : `Save ${car.name}`}
+          aria-label={saved ? t('Remove {car} from saved', { car: car.name }) : t('Save {car}', { car: car.name })}
           onClick={onToggleSave}
         >
           <Heart aria-hidden="true" />

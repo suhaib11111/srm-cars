@@ -5,10 +5,10 @@ import imageCompression from 'browser-image-compression'
 // These two values come from Supabase → Project Settings → API.
 // The anon key is safe in the browser because the database rules (RLS) protect the data.
 // NEVER put the service_role key in this app.
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-)
+// Without a .env file the app runs in demo mode (fake data) and this stays null.
+export const supabase = import.meta.env.VITE_SUPABASE_URL
+  ? createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+  : null
 
 // ── Login ──────────────────────────────────────────────
 export const signInWithGoogle = () =>

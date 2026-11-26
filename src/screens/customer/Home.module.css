@@ -1,0 +1,33 @@
+.top { display: flex; align-items: center; gap: 10px; }
+.city {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--glass-border); background: var(--glass); font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+}
+[dir='rtl'] .city { letter-spacing: 0; }
+.city svg { width: 16px; height: 16px; color: var(--lime); }
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--ink);
+  display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none;
+}
+.search {
+  display: flex; align-items: center; gap: 10px; height: 56px; padding-inline: 20px 6px; border-radius: 28px;
+  border: 1px solid var(--glass-border); background: var(--glass);
+}
+.search > svg { width: 20px; height: 20px; flex: none; }
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font-size: 15px; font-weight: 500; }
+.search input::placeholder { color: var(--text-3); }
+.filterBtn { width: 44px; height: 44px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex: none; }
+.filterBtn svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.occ { display: flex; flex-direction: column; align-items: center; gap: 7px; color: rgba(255, 255, 255, 0.82); font-size: 12px; font-weight: 600; flex: none; width: 68px; text-align: center; }
+.occBox {
+  width: 62px; height: 62px; border-radius: 20px; display: grid; place-items: center; color: var(--lime);
+  background: var(--glass); border: 1px solid var(--glass-border); transition: background-color var(--fast), color var(--fast);
+}
+.occ:active .occBox, .occ:hover .occBox { background: var(--lime); color: var(--ink); }
+.returnBanner {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; color: var(--ink);
+  background: var(--lime); box-shadow: 0 10px 30px rgba(221, 244, 110, 0.25);
+}
+.returnBanner > svg { width: 22px; height: 22px; flex: none; }
+.returnBanner b { display: block; font-size: 14px; font-weight: 800; }
+.returnBanner small { display: block; font-size: 12px; font-weight: 600; opacity: 0.7; }

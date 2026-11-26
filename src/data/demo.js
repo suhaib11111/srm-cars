@@ -1,0 +1,313 @@
+// Demo backend: a small fake database kept in this browser (localStorage).
+// Used when there is no .env file, so every screen can be tried before Supabase is set up.
+// Same functions and shapes as ./real.js.
+import { DAY, priceBooking, rentalDays } from '../lib/pricing'
+
+const KEY = 'srm-demo-db-v1'
+const SESSION = 'srm-demo-session'
+const listeners = new Set()
+
+const at = (days, hour = 10, min = 0) => {
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + days); d.setHours(hour, min, 0, 0)
+  return d.toISOString()
+}
+
+// a few hours from now, on the hour
+const soon = (h) => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(0, 0, 0); return d.toISOString() }
+
+function seed() {
+  const car = (id, name, plate, type, gearbox, seats, fuel, price, occasions, status = 'available') =>
+    ({ id, name, plate, type, gearbox, seats, fuel, price_per_day: price, status, occasions, photos: [], created_at: at(-200) })
+  const cars = [
+    car(1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport', 'Business', 'Birthday']),
+    car(2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport', 'Business']),
+    car(3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Road trip', 'Airport', 'Self-drive']),
+    car(4, 'Kia Sportage 2022', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Road trip', 'Self-drive']),
+    car(5, 'Mercedes E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'Business', 'Birthday', 'With driver']),
+    car(6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver', 'Road trip']),
+    car(7, 'Kia Picanto 2022', '12-D 2208', 'Economy', 'Manual', 4, 'Petrol', 25, ['Self-drive', 'Business']),
+    car(8, 'Toyota Hiace 2021', '12-D 6610', 'Van', 'Manual', 12, 'Diesel', 80, ['With driver', 'Airport', 'Road trip']),
+    car(9, 'Mercedes S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver', 'Business'], 'maintenance'),
+  ]
+  const person = (id, full_name, phone, role = 'customer', email = '') =>
+    ({ id, full_name, phone, email, role, language: 'en', blocked: false, on_shift: role !== 'customer', created_at: at(-120) })
+  const profiles = [
+    person('demo-user', 'Ahmed Karim', '+964 750 123 4567', 'owner', 'ahmed@example.com'),
+    person('u-sara', 'Sara Mahmoud', '+964 751 220 8842'),
+    person('u-karwan', 'Karwan Aziz', '+964 750 902 3381'),
+    person('u-dilan', 'Dilan Hassan', '+964 750 448 2210'),
+    person('u-rebin', 'Rebin Salar', '+964 770 315 1093'),
+    person('u-lana', 'Lana Omar', '+964 751 774 6620'),
+    person('s-shilan', 'Shilan Ali', '+964 750 600 1001', 'manager', 'shilan@example.com'),
+    person('s-aram', 'Aram Bakr', '+964 750 600 1002', 'staff', 'aram@example.com'),
+    person('s-zana', 'Zana Fuad', '+964 750 600 1003', 'driver', 'zana@example.com'),
+  ]
+  let n = 2040
+  const bk = (customer_id, car_id, s, e, status, occasion = 'Self-drive', extra = {}) => {
+    const c = cars.find((x) => x.id === car_id)
+    const days = rentalDays(s, e)
+    return {
+      id: ++n, customer_id, car_id, starts_at: s, ends_at: e, occasion, pickup_place: 'Office', delivery: false, address: '',
+      extras: [], promo_code: null, discount: 0, free_day: false, details: {}, total: days * c.price_per_day, deposit: 200, status,
+      created_at: at(-3, 16, 20), confirmed_at: status !== 'pending' && status !== 'cancelled' ? at(-3, 16, 41) : null,
+      handed_over_at: ['active', 'completed'].includes(status) ? s : null, returned_at: status === 'completed' ? e : null,
+      fuel_out: null, km_out: null, fuel_in: null, km_in: null, damage_notes: '', extra_charges: 0, ...extra,
+    }
+  }
+  const bookings = [
+    bk('u-karwan', 4, at(-24, 10), at(-21, 10), 'completed', 'Road trip'),
+    bk('demo-user', 4, at(-24 + 40, 10), at(-24 + 43, 10), 'cancelled'),
+    bk('demo-user', 4, at(-21, 10), at(-18, 10), 'completed', 'Road trip', { km_out: 24310, km_in: 24690, fuel_out: 'Full', fuel_in: 'Full' }),
+    bk('u-lana', 6, at(-12, 12), at(-11, 12), 'completed', 'Birthday'),
+    bk('demo-user', 2, at(-2, 15), soon(5), 'active', 'Self-drive', { km_out: 31240, fuel_out: 'Full' }),
+    bk('demo-user', 1, at(8, 10), at(11, 10), 'pending', 'Wedding', { extras: ['deco'] }),
+    bk('u-sara', 3, at(9, 18), at(12, 18), 'pending', 'Airport', { pickup_place: 'Erbil Airport' }),
+    bk('demo-user', 3, at(21, 10), at(23, 10), 'confirmed', 'Self-drive', { delivery: true, address: 'Ankawa' }),
+    bk('u-dilan', 5, at(16, 18), at(17, 18), 'pending', 'Wedding', { delivery: true, address: 'Ankawa' }),
+    bk('u-karwan', 1, at(0, 10), at(3, 10), 'confirmed', 'Wedding'),
+    bk('u-lana', 6, at(-1, 12), at(2, 12), 'active', 'Wedding', { km_out: 18800, fuel_out: 'Full' }),
+  ]
+  bookings.forEach((b) => { b.total = priceBooking({ pricePerDay: cars.find((c) => c.id === b.car_id).price_per_day, days: rentalDays(b.starts_at, b.ends_at), extras: EXTRAS, chosen: b.extras, delivery: b.delivery }).total })
+  return {
+    cars, profiles, bookings,
+    documents: [
+      { customer_id: 'demo-user', kind: 'id_front', path: 'demo', verified: true, uploaded_at: at(-30) },
+      { customer_id: 'demo-user', kind: 'id_back', path: 'demo', verified: true, uploaded_at: at(-30) },
+      { customer_id: 'demo-user', kind: 'licence_front', path: 'demo', verified: true, uploaded_at: at(-30) },
+      { customer_id: 'demo-user', kind: 'licence_back', path: 'demo', verified: true, uploaded_at: at(-30) },
+      { customer_id: 'u-sara', kind: 'id_front', path: 'demo', verified: false, uploaded_at: at(-1) },
+    ],
+    saved: [{ customer_id: 'demo-user', car_id: 1 }, { customer_id: 'demo-user', car_id: 3 }, { customer_id: 'demo-user', car_id: 6 }],
+    extras: EXTRAS,
+    promos: [
+      { code: 'WEDDING10', title: '10% off wedding cars', description: 'Any car booked for a wedding, decoration included', kind: 'percent', value: 10, occasion: 'Wedding', min_days: null, first_only: false, valid_until: at(35), active: true },
+      { code: 'WEEKEND3', title: '3 days for the price of 2', description: 'Keep the car 3 days, pay for 2', kind: 'free_day', value: 1, occasion: null, min_days: 3, first_only: false, valid_until: null, active: true },
+      { code: 'FIRST15', title: '15% off your first rental', description: 'For new customers only', kind: 'percent', value: 15, occasion: null, min_days: null, first_only: true, valid_until: null, active: false },
+    ],
+    extensions: [
+      { id: 1, booking_id: 2051, days: 1, new_ends_at: at(3, 12), price: 120, status: 'pending', created_at: at(0, 9) },
+    ],
+    reviews: [
+      { id: 1, booking_id: 2041, customer_id: 'u-karwan', car_id: 4, rating: 5, tags: ['Clean car', 'Smooth ride'], comment: 'Great for the mountains. Very clean.', hidden: false, reply: '', created_at: at(-20) },
+      { id: 2, booking_id: 2044, customer_id: 'u-lana', car_id: 6, rating: 5, tags: ['Friendly staff', 'On time'], comment: 'The decoration was beautiful.', hidden: false, reply: 'Thank you Lana!', created_at: at(-10) },
+    ],
+    settings: { loyalty: true },
+    reminders: [],
+  }
+}
+
+const EXTRAS = [
+  { id: 'deco', name: 'Wedding decoration', note: 'Ribbons + fresh flowers, ready at pick-up', price: 25, per: 'once', active: true },
+  { id: 'seat', name: 'Child seat', note: 'For kids 1–4 years', price: 3, per: 'day', active: true },
+  { id: 'driver', name: 'Extra driver', note: 'Add one more licensed driver', price: 5, per: 'day', active: true },
+  { id: 'ins', name: 'Full insurance', note: 'Deposit drops from $200 to $50', price: 8, per: 'day', active: true },
+]
+
+let db
+function load() {
+  if (db) return db
+  try { db = JSON.parse(localStorage.getItem(KEY) || 'null') } catch { db = null }
+  if (!db) { db = seed(); save() }
+  return db
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* storage full or private mode */ } }
+const wait = (v) => new Promise((r) => setTimeout(() => r(v), 120))
+const clone = (v) => JSON.parse(JSON.stringify(v))
+
+// ── shape helpers (same output as real.js) ──
+export function carOut(c, bookings = load().bookings) {
+  const active = bookings.filter((b) => b.car_id === c.id && b.status === 'active').sort((a, b) => a.ends_at.localeCompare(b.ends_at))[0]
+  const reviews = load().reviews.filter((r) => r.car_id === c.id && !r.hidden)
+  const year = (c.name.match(/(19|20)\d{2}$/) || [])[0]
+  return {
+    id: c.id, name: c.name, model: year ? c.name.replace(/\s*(19|20)\d{2}$/, '') : c.name, year: year ? +year : null,
+    brand: c.name.split(' ')[0].toUpperCase(), plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
+    pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: c.photos || [],
+    back: active ? active.ends_at : null,
+    rating: reviews.length ? Math.round((reviews.reduce((t, r) => t + r.rating, 0) / reviews.length) * 10) / 10 : null,
+    reviewsCount: reviews.length,
+  }
+}
+function profileOut(p) {
+  return p && { id: p.id, fullName: p.full_name || '', phone: p.phone || '', email: p.email || '', language: p.language, role: p.role, blocked: p.blocked, onShift: !!p.on_shift, createdAt: p.created_at }
+}
+export function bookingOut(b) {
+  const d = load()
+  const c = d.cars.find((x) => x.id === b.car_id)
+  const p = d.profiles.find((x) => x.id === b.customer_id)
+  const ext = d.extensions.filter((e) => e.booking_id === b.id).sort((a, z) => z.created_at.localeCompare(a.created_at))[0]
+  const rev = d.reviews.find((r) => r.booking_id === b.id)
+  return {
+    id: b.id, customerId: b.customer_id, carId: b.car_id, car: c ? carOut(c, d.bookings) : null,
+    customer: p ? { id: p.id, name: p.full_name, phone: p.phone } : null,
+    startsAt: b.starts_at, endsAt: b.ends_at, occasion: b.occasion, pickupPlace: b.pickup_place, delivery: b.delivery, address: b.address,
+    extras: b.extras || [], promoCode: b.promo_code, discount: +b.discount || 0, freeDay: !!b.free_day, details: b.details || {},
+    total: +b.total, deposit: +b.deposit, status: b.status, createdAt: b.created_at, confirmedAt: b.confirmed_at,
+    handedOverAt: b.handed_over_at, returnedAt: b.returned_at, fuelOut: b.fuel_out, kmOut: b.km_out, fuelIn: b.fuel_in, kmIn: b.km_in,
+    damageNotes: b.damage_notes || '', extraCharges: +b.extra_charges || 0,
+    extension: ext ? { id: ext.id, days: ext.days, newEndsAt: ext.new_ends_at, price: +ext.price, status: ext.status, createdAt: ext.created_at } : null,
+    review: rev ? { rating: rev.rating, tags: rev.tags, comment: rev.comment } : null,
+  }
+}
+const promoOut = (p) => ({ code: p.code, title: p.title, description: p.description, kind: p.kind, value: +p.value, occasion: p.occasion, minDays: p.min_days, firstOnly: p.first_only, validUntil: p.valid_until, active: p.active })
+const me = () => getSessionSync()?.user?.id
+
+// ── Auth ──
+function getSessionSync() { try { return JSON.parse(localStorage.getItem(SESSION) || 'null') } catch { return null } }
+export const getSession = () => wait(getSessionSync())
+export function onAuthChange(cb) { listeners.add(cb); return () => listeners.delete(cb) }
+const emit = () => listeners.forEach((cb) => cb(getSessionSync()))
+export const sendEmailCode = (email) => wait({ email })
+export async function verifyEmailCode(email, code) {
+  if (!/^\d{6}$/.test(code)) throw new Error('Wrong code. Check the email and try again.')
+  const d = load()
+  // In demo mode every email signs in as the demo owner, so all screens (staff, admin) can be tried.
+  const p = d.profiles.find((x) => x.id === 'demo-user'); p.email = email; save()
+  localStorage.setItem(SESSION, JSON.stringify({ user: { id: 'demo-user', email } })); emit()
+  return wait(getSessionSync())
+}
+export async function signInWithGoogle() { return verifyEmailCode('demo@gmail.com', '000000') }
+export async function signOut() { localStorage.removeItem(SESSION); emit(); return wait(true) }
+export async function getProfile() { return wait(profileOut(load().profiles.find((p) => p.id === me()))) }
+export async function updateProfile(patch) {
+  const p = load().profiles.find((x) => x.id === me()); if (!p) return null
+  if ('fullName' in patch) p.full_name = patch.fullName
+  if ('phone' in patch) p.phone = patch.phone
+  if ('language' in patch) p.language = patch.language
+  if ('onShift' in patch) p.on_shift = patch.onShift
+  save(); return wait(profileOut(p))
+}
+
+// ── Cars ──
+export const listCars = () => wait(load().cars.filter((c) => c.status !== 'maintenance').map((c) => carOut(c)).sort((a, b) => a.pricePerDay - b.pricePerDay))
+export const getCar = (id) => wait(clone(carOut(load().cars.find((c) => c.id === +id) || null) || null))
+export async function carReviews(carId) {
+  const d = load()
+  return wait(d.reviews.filter((r) => r.car_id === +carId && !r.hidden).map((r) => ({ id: r.id, name: (d.profiles.find((p) => p.id === r.customer_id)?.full_name || '').split(' ')[0], rating: r.rating, tags: r.tags, comment: r.comment, reply: r.reply, createdAt: r.created_at })))
+}
+export const carBusy = (carId) => wait(load().bookings.filter((b) => b.car_id === +carId && ['pending', 'confirmed', 'active'].includes(b.status)).map((b) => ({ start: b.starts_at, end: b.ends_at })))
+export const listExtras = () => wait(load().extras.filter((e) => e.active).map(clone))
+export const listPromos = () => wait(load().promos.filter((p) => p.active).map(promoOut))
+export async function findPromo(code) { const p = load().promos.find((x) => x.code === code.trim().toUpperCase()); return wait(p ? promoOut(p) : null) }
+export const getSettings = () => wait(clone(load().settings))
+
+// ── Saved ──
+export const savedIds = () => wait(load().saved.filter((s) => s.customer_id === me()).map((s) => s.car_id))
+export async function setSaved(carId, on) {
+  const d = load(); d.saved = d.saved.filter((s) => !(s.customer_id === me() && s.car_id === carId))
+  if (on) d.saved.push({ customer_id: me(), car_id: carId })
+  save(); return wait(true)
+}
+
+// ── Bookings (customer) ──
+export const myBookings = () => wait(load().bookings.filter((b) => b.customer_id === me()).sort((a, b) => b.starts_at.localeCompare(a.starts_at)).map(bookingOut))
+export const getBooking = (id) => wait((() => { const b = load().bookings.find((x) => x.id === +id); return b ? bookingOut(b) : null })())
+export async function createBooking(draft) {
+  const d = load()
+  const car = d.cars.find((c) => c.id === +draft.carId)
+  const clash = d.bookings.some((b) => b.car_id === car.id && ['pending', 'confirmed', 'active'].includes(b.status) && b.starts_at < draft.endsAt && b.ends_at > draft.startsAt)
+  if (clash) throw new Error('This car is already booked for those dates.')
+  const promo = draft.promoCode ? d.promos.find((p) => p.code === draft.promoCode && p.active) : null
+  const price = priceBooking({ pricePerDay: car.price_per_day, days: rentalDays(draft.startsAt, draft.endsAt), extras: d.extras, chosen: draft.extras, delivery: draft.delivery, promo: promo && promoOut(promo), freeDay: draft.freeDay })
+  const b = {
+    id: Math.max(...d.bookings.map((x) => x.id)) + 1, customer_id: me(), car_id: car.id, starts_at: draft.startsAt, ends_at: draft.endsAt,
+    occasion: draft.occasion || 'Self-drive', pickup_place: draft.delivery ? 'Delivery' : 'Office', delivery: !!draft.delivery, address: draft.address || '',
+    extras: draft.extras || [], promo_code: promo ? promo.code : null, discount: price.discount, free_day: !!draft.freeDay, details: draft.details || {},
+    total: price.total, deposit: price.deposit, status: 'pending', created_at: new Date().toISOString(), confirmed_at: null, handed_over_at: null, returned_at: null,
+    fuel_out: null, km_out: null, fuel_in: null, km_in: null, damage_notes: '', extra_charges: 0,
+  }
+  d.bookings.push(b); save(); return wait(bookingOut(b))
+}
+export async function cancelBooking(id) { return setStatus(id, 'cancelled') }
+export async function requestExtension(bookingId, days) {
+  const d = load(); const b = d.bookings.find((x) => x.id === +bookingId); const c = d.cars.find((x) => x.id === b.car_id)
+  const newEnd = new Date(new Date(b.ends_at).getTime() + days * DAY).toISOString()
+  const clash = d.bookings.some((o) => o.id !== b.id && o.car_id === b.car_id && ['pending', 'confirmed', 'active'].includes(o.status) && o.starts_at < newEnd && o.ends_at > b.ends_at)
+  if (clash) throw new Error('The car is booked by someone else on those days.')
+  const extraPerDay = d.extras.filter((e) => b.extras.includes(e.id) && e.per === 'day').reduce((t, e) => t + e.price, 0)
+  const ext = { id: Date.now(), booking_id: b.id, days, new_ends_at: newEnd, price: days * (c.price_per_day + extraPerDay), status: 'pending', created_at: new Date().toISOString() }
+  d.extensions.push(ext); save(); return wait(bookingOut(b).extension)
+}
+export async function cancelExtension(id) { const d = load(); d.extensions = d.extensions.filter((e) => e.id !== id); save(); return wait(true) }
+export async function submitReview(bookingId, { rating, tags, comment }) {
+  const d = load(); const b = d.bookings.find((x) => x.id === +bookingId)
+  d.reviews = d.reviews.filter((r) => r.booking_id !== b.id)
+  d.reviews.push({ id: Date.now(), booking_id: b.id, customer_id: me(), car_id: b.car_id, rating, tags, comment, hidden: false, reply: '', created_at: new Date().toISOString() })
+  save(); return wait(true)
+}
+
+// ── Documents ──
+export async function myDocuments() {
+  const out = {}
+  load().documents.filter((x) => x.customer_id === me()).forEach((x) => { out[x.kind] = { verified: x.verified, uploadedAt: x.uploaded_at } })
+  return wait(out)
+}
+export async function uploadDocument(file, kind) {
+  const d = load(); d.documents = d.documents.filter((x) => !(x.customer_id === me() && x.kind === kind))
+  d.documents.push({ customer_id: me(), kind, path: 'demo/' + file.name, verified: false, uploaded_at: new Date().toISOString() })
+  save(); return wait(true)
+}
+export async function customerDocs(customerId) {
+  return wait(load().documents.filter((x) => x.customer_id === customerId).map((x) => ({ kind: x.kind, verified: x.verified, url: null })))
+}
+export async function verifyDocs(customerId) { load().documents.forEach((x) => { if (x.customer_id === customerId) x.verified = true }); save(); return wait(true) }
+
+// ── Staff ──
+export async function allBookings() { return wait(load().bookings.map(bookingOut).sort((a, b) => b.startsAt.localeCompare(a.startsAt))) }
+export async function setStatus(id, status, extra = {}) {
+  const b = load().bookings.find((x) => x.id === +id); if (!b) return null
+  const now = new Date().toISOString()
+  b.status = status
+  if (status === 'confirmed') b.confirmed_at = now
+  if (status === 'active') b.handed_over_at = now
+  if (status === 'completed') b.returned_at = now
+  Object.assign(b, extra)
+  const car = load().cars.find((c) => c.id === b.car_id)
+  if (status === 'active') car.status = 'rented'
+  if (status === 'completed' && car.status === 'rented') car.status = 'available'
+  save(); return wait(bookingOut(b))
+}
+export const handOver = (id, { fuelOut, kmOut, damageNotes }) => setStatus(id, 'active', { fuel_out: fuelOut, km_out: kmOut, damage_notes: damageNotes || '' })
+export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) => setStatus(id, 'completed', { fuel_in: fuelIn, km_in: kmIn, extra_charges: extraCharges, damage_notes: damageNotes || '' })
+
+// ── Admin ──
+export async function adminCars() { return wait(load().cars.map((c) => carOut(c)).sort((a, b) => a.name.localeCompare(b.name))) }
+export async function saveCar(car) {
+  const d = load()
+  const row = { name: car.name, plate: car.plate, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel, price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [] }
+  if (car.id) Object.assign(d.cars.find((c) => c.id === car.id), row)
+  else d.cars.push({ id: Math.max(...d.cars.map((c) => c.id)) + 1, photos: [], created_at: new Date().toISOString(), ...row })
+  save(); return wait(true)
+}
+export async function people() { return wait(load().profiles.map(profileOut)) }
+export async function setBlocked(id, blocked) { load().profiles.find((p) => p.id === id).blocked = blocked; save(); return wait(true) }
+export async function setRole(id, role) { load().profiles.find((p) => p.id === id).role = role; save(); return wait(true) }
+export async function findPerson(email) { return wait(profileOut(load().profiles.find((p) => p.email?.toLowerCase() === email.trim().toLowerCase())) || null) }
+export async function allDocuments() { return wait(load().documents.map((x) => ({ customerId: x.customer_id, kind: x.kind, verified: x.verified }))) }
+export async function extensions() {
+  const d = load()
+  return wait(d.extensions.map((e) => ({ id: e.id, days: e.days, newEndsAt: e.new_ends_at, price: +e.price, status: e.status, createdAt: e.created_at, booking: bookingOut(d.bookings.find((b) => b.id === e.booking_id)) })))
+}
+export async function decideExtension(id, approve) {
+  const d = load(); const e = d.extensions.find((x) => x.id === id); e.status = approve ? 'approved' : 'declined'
+  if (approve) { const b = d.bookings.find((x) => x.id === e.booking_id); b.ends_at = e.new_ends_at; b.total = +b.total + +e.price }
+  save(); return wait(true)
+}
+export async function allExtras() { return wait(load().extras.map(clone)) }
+export async function saveExtra(id, patch) { Object.assign(load().extras.find((e) => e.id === id), patch); save(); return wait(true) }
+export async function allPromos() { return wait(load().promos.map(promoOut)) }
+export async function savePromo(p) {
+  const d = load(); const row = { code: p.code.toUpperCase(), title: p.title, description: p.description || '', kind: p.kind, value: +p.value, occasion: p.occasion || null, min_days: p.minDays || null, first_only: !!p.firstOnly, valid_until: p.validUntil || null, active: p.active !== false }
+  const i = d.promos.findIndex((x) => x.code === row.code); if (i >= 0) d.promos[i] = row; else d.promos.push(row)
+  save(); return wait(true)
+}
+export async function setSetting(key, value) { load().settings[key] = value; save(); return wait(true) }
+export async function allReviews() {
+  const d = load()
+  return wait(d.reviews.map((r) => ({ id: r.id, rating: r.rating, tags: r.tags, comment: r.comment, hidden: r.hidden, reply: r.reply, createdAt: r.created_at, name: d.profiles.find((p) => p.id === r.customer_id)?.full_name || '', car: d.cars.find((c) => c.id === r.car_id)?.name || '' })))
+}
+export async function updateReview(id, patch) { Object.assign(load().reviews.find((r) => r.id === id), patch); save(); return wait(true) }
+export async function sentReminders() { return wait(load().reminders.map(clone)) }
+export async function logReminder(bookingId, kind) { const d = load(); if (!d.reminders.some((r) => r.booking_id === bookingId && r.kind === kind)) d.reminders.push({ booking_id: bookingId, kind, sent_at: new Date().toISOString() }); save(); return wait(true) }
+
+export function resetDemo() { localStorage.removeItem(KEY); db = null; load() }
