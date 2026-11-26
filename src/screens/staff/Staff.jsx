@@ -153,7 +153,7 @@ export function Handover() {
   if (q.loading && !b) return <Screen><TopBar title={t('Hand over car')} /><Loading /></Screen>
   if (!b) return <Screen><TopBar title={t('Hand over car')} back="/staff" /><ErrorNote error={q.error || new Error('Booking not found.')} /></Screen>
 
-  const SIDES = ['Front', 'Back', 'Left side', 'Right side']
+  const SIDES = ['Front', 'Rear', 'Left side', 'Right side']
   const damageMarked = sides.some(Boolean)
   const checks = [car, ids, photos.every(Boolean), !!fuel && /^\d+$/.test(km.replace(/\s/g, '')), damageMarked || noDamage, paid]
   const doneCount = checks.filter(Boolean).length
@@ -180,7 +180,7 @@ export function Handover() {
       </Check6>
       <Check6 n={3} title={t('Photos of the car')} sub={t('Take them with your phone, then tick each side')} done={photos.every(Boolean)}>
         <div className={s.four}>
-          {['Front', 'Back', 'Left', 'Right'].map((l, i) => (
+          {['Front', 'Rear', 'Left', 'Right'].map((l, i) => (
             <button key={l} type="button" aria-pressed={photos[i]} className={`seg-btn${photos[i] ? ' on' : ''}`} onClick={() => setPhotos(photos.map((v, k) => (k === i ? !v : v)))}>{t(l)}</button>
           ))}
         </div>

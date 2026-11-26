@@ -1,0 +1,125 @@
+This part is for the SRM CARS team	ئەم بەشە تەنها بۆ تیمی SRM CARSە	هذا القسم لفريق SRM CARS فقط	Bu bölüm SRM CARS ekibi içindir	این بخش فقط برای تیم SRM CARS است	Dieser Bereich ist für das SRM CARS Team	Cette partie est réservée à l'équipe SRM CARS
+Ask the owner to give your account access.	داوا لە خاوەنەکەی بکە دەستگەیشتن بە هەژمارەکەت بدات.	اطلب من المالك منح حسابك صلاحية الدخول.	Hesabına erişim vermesi için sahibine sor.	از مالک بخواهید به حساب شما دسترسی بدهد.	Bitte den Inhaber, deinem Konto Zugriff zu geben.	Demandez au propriétaire de donner l'accès à votre compte.
+Back to home	گەڕانەوە بۆ سەرەکی	العودة للرئيسية	Ana sayfaya dön	بازگشت به خانه	Zur Startseite	Retour à l'accueil
+Home	سەرەکی	الرئيسية	Ana sayfa	خانه	Start	Accueil
+Search	گەڕان	بحث	Ara	جستجو	Suche	Recherche
+Bookings	حیجزەکان	الحجوزات	Rezervasyonlar	رزروها	Buchungen	Réservations
+Profile	پرۆفایل	الملف الشخصي	Profil	پروفایل	Profil	Profil
+Main	سەرەکی	الرئيسية	Ana menü	اصلی	Hauptmenü	Menu principal
+{n} seats	{n} کورسی	{n} مقاعد	{n} koltuk	{n} صندلی	{n} Sitze	{n} places
+Rented · back {time}	بەکرێدراوە · دەگەڕێتەوە {time}	مؤجرة · تعود {time}	Kirada · dönüş {time}	اجاره داده شده · برمی‌گردد {time}	Vermietet · zurück {time}	Louée · retour {time}
+{car}, {price} per day	{car}، {price} بۆ هەر ڕۆژێک	{car}، {price} في اليوم	{car}, günlük {price}	{car}، روزانه {price}	{car}, {price} pro Tag	{car}, {price} par jour
+/day	/ڕۆژ	/يوم	/gün	/روز	/Tag	/jour
+Remove {car} from saved	{car} لە پاشەکەوتکراوەکان لابەرە	إزالة {car} من المحفوظات	{car} kaydedilenlerden çıkar	حذف {car} از ذخیره‌شده‌ها	{car} aus Gemerkt entfernen	Retirer {car} des favoris
+Save {car}	{car} پاشەکەوت بکە	حفظ {car}	{car} kaydet	ذخیره {car}	{car} merken	Enregistrer {car}
+Back	گەڕانەوە	رجوع	Geri	بازگشت	Zurück	Retour
+Less	کەمتر	أقل	Azalt	کمتر	Weniger	Moins
+More	زیاتر	أكثر	Artır	بیشتر	Mehr	Plus
+Try again	دووبارە هەوڵ بدەرەوە	حاول مجددًا	Tekrar dene	دوباره امتحان کنید	Erneut versuchen	Réessayer
+Language	زمان	اللغة	Dil	زبان	Sprache	Langue
+LANGUAGE	زمان	اللغة	DİL	زبان	SPRACHE	LANGUE
+Delivery · {a}	گەیاندن · {a}	توصيل · {a}	Teslimat · {a}	تحویل · {a}	Lieferung · {a}	Livraison · {a}
+SRM CARS office	نووسینگەی SRM CARS	مكتب SRM CARS	SRM CARS ofisi	دفتر SRM CARS	SRM CARS Büro	Agence SRM CARS
+My bookings	حیجزەکانم	حجوزاتي	Rezervasyonlarım	رزروهای من	Meine Buchungen	Mes réservations
+Upcoming	داهاتوو	القادمة	Yaklaşan	آینده	Anstehend	À venir
+Active	چالاک	نشطة	Aktif	فعال	Aktiv	En cours
+Past	ڕابردوو	السابقة	Geçmiş	گذشته	Vergangen	Passées
+No past trips yet	هێشتا هیچ گەشتێکی پێشووت نییە	لا توجد رحلات سابقة بعد	Henüz geçmiş yolculuk yok	هنوز سفری نداشته‌اید	Noch keine vergangenen Fahrten	Aucun trajet passé pour l'instant
+No car with you right now	ئێستا هیچ ئۆتۆمبێلێکت لا نییە	لا توجد سيارة معك الآن	Şu an sende araç yok	الان ماشینی دست شما نیست	Gerade hast du kein Auto	Aucune voiture avec vous en ce moment
+No upcoming bookings	هیچ حیجزێکی داهاتوو نییە	لا توجد حجوزات قادمة	Yaklaşan rezervasyon yok	رزرو آینده‌ای ندارید	Keine anstehenden Buchungen	Aucune réservation à venir
+Pick a car and your dates. It takes two minutes.	ئۆتۆمبێلێک و ڕێکەوتەکانت هەڵبژێرە. تەنها دوو خولەک دەخایەنێت.	اختر سيارة وتواريخك. يستغرق الأمر دقيقتين.	Bir araç ve tarihlerini seç. İki dakika sürer.	یک ماشین و تاریخ‌ها را انتخاب کنید. فقط دو دقیقه طول می‌کشد.	Wähle ein Auto und deine Daten. Dauert zwei Minuten.	Choisissez une voiture et vos dates. Deux minutes suffisent.
+Find a car	ئۆتۆمبێل بدۆزەرەوە	ابحث عن سيارة	Araç bul	پیدا کردن ماشین	Auto finden	Trouver une voiture
+Cancel this booking?	ئەم حیجزە هەڵدەوەشێنیتەوە؟	إلغاء هذا الحجز؟	Bu rezervasyon iptal edilsin mi?	این رزرو لغو شود؟	Diese Buchung stornieren?	Annuler cette réservation ?
+{n} days	{n} ڕۆژ	{n} أيام	{n} gün	{n} روز	{n} Tage	{n} jours
+Cancel	هەڵوەشاندنەوە	إلغاء	İptal	لغو	Stornieren	Annuler
+Get directions	ڕێنمایی ڕێگا	الاتجاهات	Yol tarifi al	مسیریابی	Route anzeigen	Itinéraire
+Extend	درێژکردنەوە	تمديد	Uzat	تمدید	Verlängern	Prolonger
+Rate trip	هەڵسەنگاندنی گەشت	قيّم الرحلة	Yolculuğu puanla	امتیاز به سفر	Fahrt bewerten	Noter le trajet
+View details	وردەکاری	التفاصيل	Detaylar	جزئیات	Details	Détails
+Booking requested	داواکاری حیجز نێردرا	تم طلب الحجز	Rezervasyon istendi	درخواست رزرو ثبت شد	Buchung angefragt	Réservation demandée
+Confirmed by office	نووسینگە پشتڕاستی کردەوە	أكّدها المكتب	Ofis onayladı	دفتر تأیید کرد	Vom Büro bestätigt	Confirmée par l'agence
+Car handed over	ئۆتۆمبێل ڕادەستکرا	تم تسليم السيارة	Araç teslim edildi	ماشین تحویل داده شد	Auto übergeben	Voiture remise
+Car returned	ئۆتۆمبێل گەڕێندرایەوە	تمت إعادة السيارة	Araç iade edildi	ماشین برگردانده شد	Auto zurückgegeben	Voiture rendue
+Booking {code}	حیجزی {code}	الحجز {code}	Rezervasyon {code}	رزرو {code}	Buchung {code}	Réservation {code}
+Message the office	نامە بۆ نووسینگە	راسل المكتب	Ofise yaz	پیام به دفتر	Büro anschreiben	Écrire à l'agence
+Hello, about my booking {code}	سڵاو، دەربارەی حیجزەکەم {code}	مرحبًا، بخصوص حجزي {code}	Merhaba, {code} rezervasyonum hakkında	سلام، درباره رزرو من {code}	Hallo, wegen meiner Buchung {code}	Bonjour, au sujet de ma réservation {code}
+pay at pick-up	لە کاتی وەرگرتن بدە	ادفع عند الاستلام	teslim alırken öde	پرداخت هنگام تحویل	bei Abholung zahlen	à payer au retrait
+Extension approved: new return {time}	درێژکردنەوە پەسەندکرا: گەڕاندنەوەی نوێ {time}	تمت الموافقة على التمديد: الإرجاع الجديد {time}	Uzatma onaylandı: yeni iade {time}	تمدید تأیید شد: بازگشت جدید {time}	Verlängerung bestätigt: neue Rückgabe {time}	Prolongation acceptée : nouveau retour {time}
+Extension requested: +{n} day(s) · {p}. Waiting for the office.	داوای درێژکردنەوە کرا: +{n} ڕۆژ · {p}. چاوەڕێی نووسینگەیە.	طُلب التمديد: +{n} يوم · {p}. بانتظار المكتب.	Uzatma istendi: +{n} gün · {p}. Ofis bekleniyor.	تمدید درخواست شد: +{n} روز · {p}. در انتظار دفتر.	Verlängerung angefragt: +{n} Tag(e) · {p}. Warten auf das Büro.	Prolongation demandée : +{n} jour(s) · {p}. En attente de l'agence.
+Trip status	دۆخی گەشت	حالة الرحلة	Yolculuk durumu	وضعیت سفر	Fahrtstatus	Statut du trajet
+Delivery to you	گەیاندن بۆ لای تۆ	التوصيل إليك	Sana teslimat	تحویل به شما	Lieferung zu dir	Livraison chez vous
+Directions	ڕێگا	الاتجاهات	Yol tarifi	مسیر	Route	Itinéraire
+Call office	پەیوەندی بە نووسینگە	اتصل بالمكتب	Ofisi ara	تماس با دفتر	Büro anrufen	Appeler l'agence
+WhatsApp	واتسئاپ	واتساب	WhatsApp	واتس‌اپ	WhatsApp	WhatsApp
+Need it longer?	ماوەیەکی زیاترت دەوێت؟	تحتاجها لمدة أطول؟	Daha uzun mu lazım?	بیشتر لازمش دارید؟	Länger nötig?	Besoin de plus de temps ?
+Rate your trip	گەشتەکەت هەڵبسەنگێنە	قيّم رحلتك	Yolculuğunu puanla	به سفرتان امتیاز دهید	Bewerte deine Fahrt	Notez votre trajet
+Cancel booking	هەڵوەشاندنەوەی حیجز	إلغاء الحجز	Rezervasyonu iptal et	لغو رزرو	Buchung stornieren	Annuler la réservation
+Free cancellation until {time}	هەڵوەشاندنەوەی بەخۆڕایی تا {time}	إلغاء مجاني حتى {time}	{time} tarihine kadar ücretsiz iptal	لغو رایگان تا {time}	Kostenlos stornieren bis {time}	Annulation gratuite jusqu'au {time}
+To cancel a confirmed booking, message the office on WhatsApp.	بۆ هەڵوەشاندنەوەی حیجزێکی پشتڕاستکراوە، لە واتسئاپ نامە بۆ نووسینگە بنێرە.	لإلغاء حجز مؤكد، راسل المكتب على واتساب.	Onaylı bir rezervasyonu iptal etmek için ofise WhatsApp'tan yaz.	برای لغو رزرو تأییدشده، در واتس‌اپ به دفتر پیام دهید.	Um eine bestätigte Buchung zu stornieren, schreib dem Büro auf WhatsApp.	Pour annuler une réservation confirmée, écrivez à l'agence sur WhatsApp.
+Booking cancelled. No charge was made.	حیجز هەڵوەشێندرایەوە. هیچ پارەیەک وەرنەگیرا.	تم إلغاء الحجز. لم يتم خصم أي مبلغ.	Rezervasyon iptal edildi. Ücret alınmadı.	رزرو لغو شد. هزینه‌ای گرفته نشد.	Buchung storniert. Es wurde nichts berechnet.	Réservation annulée. Aucun frais.
+Returned {time}	گەڕێندرایەوە {time}	أُعيدت {time}	İade edildi {time}	برگردانده شد {time}	Zurückgegeben {time}	Rendue le {time}
+See my rewards	خەڵاتەکانم ببینە	عرض مكافآتي	Ödüllerimi gör	دیدن جایزه‌هایم	Meine Prämien	Voir mes récompenses
+Saved cars	ئۆتۆمبێلە پاشەکەوتکراوەکان	السيارات المحفوظة	Kaydedilen araçlar	ماشین‌های ذخیره‌شده	Gemerkte Autos	Voitures enregistrées
+{n} cars saved	{n} ئۆتۆمبێل پاشەکەوتکراوە	{n} سيارات محفوظة	{n} araç kaydedildi	{n} ماشین ذخیره شده	{n} Autos gemerkt	{n} voitures enregistrées
+Rented	بەکرێدراوە	مؤجرة	Kirada	اجاره داده شده	Vermietet	Louée
+Book {car}	حیجزکردنی {car}	احجز {car}	{car} rezerve et	رزرو {car}	{car} buchen	Réserver {car}
+No saved cars yet	هێشتا هیچ ئۆتۆمبێلێکت پاشەکەوت نەکردووە	لا توجد سيارات محفوظة بعد	Henüz kaydedilen araç yok	هنوز ماشینی ذخیره نکرده‌اید	Noch keine Autos gemerkt	Aucune voiture enregistrée
+Tap the heart on any car to keep it here.	دڵەکە لەسەر هەر ئۆتۆمبێلێک دابگرە بۆ ئەوەی لێرە بمێنێتەوە.	اضغط على القلب في أي سيارة لحفظها هنا.	Burada tutmak için herhangi bir araçtaki kalbe dokun.	روی قلبِ هر ماشین بزنید تا اینجا بماند.	Tippe bei einem Auto auf das Herz, um es hier zu merken.	Touchez le cœur d'une voiture pour la garder ici.
+Browse cars	سەیری ئۆتۆمبێلەکان بکە	تصفح السيارات	Araçlara göz at	مشاهده ماشین‌ها	Autos ansehen	Voir les voitures
+Tap the heart on any car to save it here	دڵەکە لەسەر هەر ئۆتۆمبێلێک دابگرە بۆ پاشەکەوتکردنی لێرە	اضغط على القلب في أي سيارة لحفظها هنا	Buraya kaydetmek için herhangi bir araçtaki kalbe dokun	روی قلبِ هر ماشین بزنید تا اینجا ذخیره شود	Tippe auf das Herz, um ein Auto hier zu merken	Touchez le cœur pour enregistrer une voiture ici
+Booking request sent	داواکاری حیجز نێردرا	تم إرسال طلب الحجز	Rezervasyon talebi gönderildi	درخواست رزرو ارسال شد	Buchungsanfrage gesendet	Demande de réservation envoyée
+{code} · {car}. The office will confirm soon.	{code} · {car}. نووسینگە بەم زووانە پشتڕاستی دەکاتەوە.	{code} · {car}. سيؤكد المكتب قريبًا.	{code} · {car}. Ofis yakında onaylayacak.	{code} · {car}. دفتر به‌زودی تأیید می‌کند.	{code} · {car}. Das Büro bestätigt bald.	{code} · {car}. L'agence confirmera bientôt.
+Booking confirmed	حیجز پشتڕاستکرایەوە	تم تأكيد الحجز	Rezervasyon onaylandı	رزرو تأیید شد	Buchung bestätigt	Réservation confirmée
+{code} is confirmed. Pay {p} + {d} deposit at pick-up.	{code} پشتڕاستکرایەوە. لە کاتی وەرگرتن {p} + {d} بارمتە بدە.	تم تأكيد {code}. ادفع {p} + {d} تأمين عند الاستلام.	{code} onaylandı. Teslimde {p} + {d} depozito öde.	{code} تأیید شد. هنگام تحویل {p} + {d} ودیعه بپردازید.	{code} ist bestätigt. Zahle {p} + {d} Kaution bei Abholung.	{code} est confirmée. Payez {p} + {d} de caution au retrait.
+Pick-up tomorrow	وەرگرتن سبەینێ	الاستلام غدًا	Teslim alma yarın	تحویل فردا	Abholung morgen	Retrait demain
+Your car is ready {time}. Bring your ID and licence.	ئۆتۆمبێلەکەت ئامادەیە {time}. ناسنامە و مۆڵەتەکەت لەگەڵ خۆت بهێنە.	سيارتك جاهزة {time}. أحضر هويتك ورخصتك.	Aracın hazır: {time}. Kimliğini ve ehliyetini getir.	ماشین شما آماده است {time}. کارت شناسایی و گواهینامه را بیاورید.	Dein Auto ist bereit: {time}. Bring Ausweis und Führerschein mit.	Votre voiture est prête {time}. Apportez votre pièce d'identité et votre permis.
+Enjoy your trip. Fuel: {f}{km}.	گەشتێکی خۆش. سووتەمەنی: {f}{km}.	رحلة سعيدة. الوقود: {f}{km}.	İyi yolculuklar. Yakıt: {f}{km}.	سفر خوش. سوخت: {f}{km}.	Gute Fahrt. Tank: {f}{km}.	Bon trajet. Carburant : {f}{km}.
+Mileage {km} km	کیلۆمەتر {km}	المسافة {km} كم	Kilometre {km} km	کیلومتر {km}	Kilometerstand {km} km	Kilométrage {km} km
+Thanks for driving with us	سوپاس بۆ لێخوڕین لەگەڵمان	شكرًا لقيادتك معنا	Bizimle sürdüğün için teşekkürler	ممنون که با ما رانندگی کردید	Danke, dass du mit uns gefahren bist	Merci d'avoir roulé avec nous
+You rated this trip {n} stars.	ئەم گەشتەت بە {n} ئەستێرە هەڵسەنگاند.	قيّمت هذه الرحلة بـ {n} نجوم.	Bu yolculuğa {n} yıldız verdin.	به این سفر {n} ستاره دادید.	Du hast diese Fahrt mit {n} Sternen bewertet.	Vous avez noté ce trajet {n} étoiles.
+How was the {car}? Tap to rate your trip.	{car} چۆن بوو؟ دابگرە بۆ هەڵسەنگاندنی گەشتەکەت.	كيف كانت {car}؟ اضغط لتقييم رحلتك.	{car} nasıldı? Puanlamak için dokun.	{car} چطور بود؟ برای امتیاز دادن بزنید.	Wie war der {car}? Tippe, um zu bewerten.	Comment était la {car} ? Touchez pour noter.
+Booking cancelled	حیجز هەڵوەشێندرایەوە	تم إلغاء الحجز	Rezervasyon iptal edildi	رزرو لغو شد	Buchung storniert	Réservation annulée
+{code} was cancelled. No charge was made.	{code} هەڵوەشێندرایەوە. هیچ پارەیەک وەرنەگیرا.	تم إلغاء {code}. لم يتم خصم أي مبلغ.	{code} iptal edildi. Ücret alınmadı.	{code} لغو شد. هزینه‌ای گرفته نشد.	{code} wurde storniert. Es wurde nichts berechnet.	{code} a été annulée. Aucun frais.
+Extension approved	درێژکردنەوە پەسەندکرا	تمت الموافقة على التمديد	Uzatma onaylandı	تمدید تأیید شد	Verlängerung bestätigt	Prolongation acceptée
+New return time: {time}.	کاتی نوێی گەڕاندنەوە: {time}.	وقت الإرجاع الجديد: {time}.	Yeni iade zamanı: {time}.	زمان جدید بازگشت: {time}.	Neue Rückgabezeit: {time}.	Nouvelle heure de retour : {time}.
+Extension not possible	درێژکردنەوە ناکرێت	التمديد غير ممكن	Uzatma mümkün değil	تمدید ممکن نیست	Verlängerung nicht möglich	Prolongation impossible
+Please return the car at the usual time.	تکایە ئۆتۆمبێلەکە لە کاتی خۆیدا بگەڕێنەوە.	يرجى إعادة السيارة في الوقت المعتاد.	Lütfen aracı normal saatinde iade et.	لطفاً ماشین را سر وقت برگردانید.	Bitte bring das Auto zur üblichen Zeit zurück.	Merci de rendre la voiture à l'heure prévue.
+Notifications	ئاگادارکردنەوەکان	الإشعارات	Bildirimler	اعلان‌ها	Benachrichtigungen	Notifications
+RETURN TIME HAS PASSED	کاتی گەڕاندنەوە تێپەڕیوە	انتهى وقت الإرجاع	İADE SAATİ GEÇTİ	زمان بازگشت گذشته است	RÜCKGABEZEIT VORBEI	L'HEURE DE RETOUR EST PASSÉE
+RETURN TIME IS CLOSE	کاتی گەڕاندنەوە نزیکە	وقت الإرجاع قريب	İADE SAATİ YAKLAŞTI	زمان بازگشت نزدیک است	RÜCKGABE BALD	L'HEURE DE RETOUR APPROCHE
+return by	گەڕاندنەوە تا	الإرجاع قبل	iade zamanı	بازگشت تا	Rückgabe bis	retour avant
+Time left	کاتی ماوە	الوقت المتبقي	Kalan süre	زمان باقی‌مانده	Verbleibende Zeit	Temps restant
+HOURS	کاتژمێر	ساعات	SAAT	ساعت	STUNDEN	HEURES
+MINUTES	خولەک	دقائق	DAKİKA	دقیقه	MINUTEN	MINUTES
+More than 1 hour late means a {f} fee from the deposit.	زیاتر لە ١ کاتژمێر دواکەوتن واتە {f} لە بارمتەکە دەبڕدرێت.	التأخير أكثر من ساعة يعني خصم {f} من التأمين.	1 saatten fazla gecikme depozitodan {f} kesilmesi demek.	بیش از ۱ ساعت تأخیر یعنی کسر {f} از ودیعه.	Mehr als 1 Stunde zu spät kostet {f} von der Kaution.	Plus d'une heure de retard = {f} retenus sur la caution.
+Drop-off	شوێنی گەڕاندنەوە	مكان الإرجاع	Bırakma yeri	محل تحویل	Rückgabeort	Lieu de retour
+Extension sent	داوای درێژکردنەوە نێردرا	تم إرسال طلب التمديد	Uzatma gönderildi	درخواست تمدید ارسال شد	Verlängerung gesendet	Prolongation envoyée
+EARLIER	پێشتر	سابقًا	ÖNCEKİLER	قبلی‌ها	FRÜHER	PLUS TÔT
+No messages yet	هێشتا هیچ نامەیەک نییە	لا توجد رسائل بعد	Henüz mesaj yok	هنوز پیامی نیست	Noch keine Nachrichten	Aucun message pour l'instant
+Booking updates and return reminders show up here.	نوێکارییەکانی حیجز و بیرخستنەوەی گەڕاندنەوە لێرە دەردەکەون.	تظهر هنا تحديثات الحجز وتذكيرات الإرجاع.	Rezervasyon güncellemeleri ve iade hatırlatmaları burada görünür.	به‌روزرسانی رزرو و یادآوری بازگشت اینجا نمایش داده می‌شود.	Buchungs-Updates und Rückgabe-Erinnerungen erscheinen hier.	Les mises à jour et rappels de retour apparaissent ici.
+If the car is more than 1 hour late, a {f} fee is taken from the deposit.	ئەگەر ئۆتۆمبێلەکە زیاتر لە ١ کاتژمێر دوابکەوێت، {f} لە بارمتەکە دەبڕدرێت.	إذا تأخرت السيارة أكثر من ساعة، يُخصم {f} من التأمين.	Araç 1 saatten fazla gecikirse depozitodan {f} kesilir.	اگر ماشین بیش از ۱ ساعت دیر شود، {f} از ودیعه کسر می‌شود.	Ist das Auto über 1 Stunde zu spät, werden {f} von der Kaution abgezogen.	Si la voiture a plus d'une heure de retard, {f} sont retenus sur la caution.
+Return now: {time}	گەڕاندنەوەی ئێستا: {time}	الإرجاع الحالي: {time}	Şu anki iade: {time}	بازگشت فعلی: {time}	Rückgabe jetzt: {time}	Retour actuel : {time}
+Request sent	داواکاری نێردرا	تم إرسال الطلب	Talep gönderildi	درخواست ارسال شد	Anfrage gesendet	Demande envoyée
++{n} day(s) · new return {time} · {p}	+{n} ڕۆژ · گەڕاندنەوەی نوێ {time} · {p}	+{n} يوم · إرجاع جديد {time} · {p}	+{n} gün · yeni iade {time} · {p}	+{n} روز · بازگشت جدید {time} · {p}	+{n} Tag(e) · neue Rückgabe {time} · {p}	+{n} jour(s) · nouveau retour {time} · {p}
+Waiting for approval · usually under 30 min. You'll get a WhatsApp message. Keep the car until then; your return time stays the same until it's approved.	چاوەڕێی پەسەندکردن · زۆرجار کەمتر لە ٣٠ خولەک. نامەیەکی واتسئاپت بۆ دێت. تا ئەو کاتە ئۆتۆمبێلەکە لای خۆت بهێڵەوە؛ کاتی گەڕاندنەوەت وەک خۆی دەمێنێتەوە تا پەسەند دەکرێت.	بانتظار الموافقة · عادةً أقل من 30 دقيقة. ستصلك رسالة واتساب. احتفظ بالسيارة حتى ذلك الحين؛ يبقى وقت الإرجاع كما هو حتى الموافقة.	Onay bekleniyor · genelde 30 dakikadan kısa. WhatsApp mesajı alacaksın. O zamana kadar aracı tut; onaylanana kadar iade saatin aynı kalır.	در انتظار تأیید · معمولاً کمتر از ۳۰ دقیقه. پیام واتس‌اپ دریافت می‌کنید. تا آن زمان ماشین را نگه دارید؛ زمان بازگشت تا تأیید تغییر نمی‌کند.	Warten auf Bestätigung · meist unter 30 Min. Du bekommst eine WhatsApp-Nachricht. Behalte das Auto bis dahin; deine Rückgabezeit bleibt bis zur Bestätigung gleich.	En attente de validation · souvent moins de 30 min. Vous recevrez un message WhatsApp. Gardez la voiture d'ici là ; l'heure de retour reste la même jusqu'à validation.
+Cancel request	هەڵوەشاندنەوەی داواکاری	إلغاء الطلب	Talebi iptal et	لغو درخواست	Anfrage zurückziehen	Annuler la demande
+How many more days?	چەند ڕۆژی تر؟	كم يومًا إضافيًا؟	Kaç gün daha?	چند روز دیگر؟	Wie viele Tage mehr?	Combien de jours en plus ?
+Extra days	ڕۆژی زیادە	أيام إضافية	Ek günler	روزهای اضافه	Zusätzliche Tage	Jours en plus
+day	ڕۆژ	يوم	gün	روز	Tag	jour
+days	ڕۆژ	أيام	gün	روز	Tage	jours
+not free	بەردەست نییە	غير متاح	müsait değil	آزاد نیست	nicht frei	pas libre
+This car is free until {date}. After that it's booked by someone else.	ئەم ئۆتۆمبێلە تا {date} بەردەستە. دواتر کەسێکی تر حیجزی کردووە.	هذه السيارة متاحة حتى {date}. بعدها محجوزة لشخص آخر.	Bu araç {date} tarihine kadar müsait. Sonrasında başkası rezerve etti.	این ماشین تا {date} آزاد است. بعد از آن کس دیگری رزرو کرده است.	Dieses Auto ist bis {date} frei. Danach ist es gebucht.	Cette voiture est libre jusqu'au {date}. Ensuite elle est réservée.
+New return time	کاتی نوێی گەڕاندنەوە	وقت الإرجاع الجديد	Yeni iade zamanı	زمان جدید بازگشت	Neue Rückgabezeit	Nouvelle heure de retour
+{n} extra day(s) × {p}	{n} ڕۆژی زیادە × {p}	{n} يوم إضافي × {p}	{n} ek gün × {p}	{n} روز اضافه × {p}	{n} Zusatztag(e) × {p}	{n} jour(s) en plus × {p}
+Your extras × {n}	زیادەکانت × {n}	إضافاتك × {n}	Ekstraların × {n}	اضافه‌های شما × {n}	Deine Extras × {n}	Vos options × {n}
+Extra to pay at return	بڕی زیادە لە کاتی گەڕاندنەوە	مبلغ إضافي عند الإرجاع	İadede ödenecek ek tutar	مبلغ اضافه هنگام بازگشت	Aufpreis bei Rückgabe	Supplément à payer au retour
+Ask to extend · +{p}	داوای درێژکردنەوە · +{p}	اطلب التمديد · +{p}	Uzatma iste · +{p}	درخواست تمدید · +{p}	Verlängerung anfragen · +{p}	Demander à prolonger · +{p}
+Rewards	خەڵاتەکان	المكافآت	Ödüller	جایزه‌ها	Prämien	Récompenses
+LOYALTY	دڵسۆزی	الولاء	SADAKAT	وفاداری	TREUE	FIDÉLITÉ
+Every {n}th day is free	هەر ڕۆژی {n}ەم بەخۆڕاییە	كل يوم {n} مجاني	Her {n}. gün ücretsiz	هر روز {n}ام رایگان است	Jeder {n}. Tag ist gratis	Chaque {n}e jour est gratuit
+{n} more rental day(s) to your next free day	{n} ڕۆژی کرێی تر تا ڕۆژی بەخۆڕایی داهاتووت	{n} يوم إيجار إضافي حتى يومك المجاني التالي	Sonraki ücretsiz güne {n} kiralama günü kaldı	{n} روز اجاره دیگر تا روز رایگان بعدی	Noch {n} Miettag(e) bis zum nächsten Gratistag	Encore {n} jour(s) avant votre prochain jour gratuit
+{a} of {b} days collected	{a} لە {b} ڕۆژ کۆکراوەتەوە	تم جمع {a} من {b} أيام	{b} günden {a} toplandı	{a} از {b} روز جمع شده	{a} von {b} Tagen gesammelt	{a} jours sur {b} cumulés
+FREE	بەخۆڕایی	مجانًا	ÜCRETSİZ	رایگان	GRATIS	GRATUIT
+{n} free day(s) ready to use	{n} ڕۆژی بەخۆڕایی ئامادەیە	{n} يوم مجاني جاهز للاستخدام	Kullanıma hazır {n} ücretsiz gün	{n} روز رایگان آماده استفاده	{n} Gratistag(e) bereit	{n} jour(s) gratuit(s) disponible(s)
+No free day yet	هێشتا ڕۆژی بەخۆڕایی نییە	لا يوجد يوم مجاني بعد	Henüz ücretsiz gün yok	هنوز روز رایگانی ندارید	Noch kein Gratistag	Pas encore de jour gratuit
+{n} days rented	{n} ڕۆژ بەکرێگیراوە	{n} أيام مستأجرة	{n} gün kiralandı	{n} روز اجاره شده	{n} Tage gemietet	{n} jours loués

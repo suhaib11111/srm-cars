@@ -10,8 +10,8 @@ import { StepBar, useBooking } from './shared'
 import s from './Booking.module.css'
 
 const GROUPS = [
-  { title: 'National ID', note: 'Kurdistan or Iraqi ID card', icon: IdCard, kinds: [['id_front', 'Front'], ['id_back', 'Back']] },
-  { title: 'Driving licence', note: 'Must be valid for the rental dates', icon: CreditCard, kinds: [['licence_front', 'Front'], ['licence_back', 'Back']] },
+  { title: 'National ID', note: 'Kurdistan or Iraqi ID card', icon: IdCard, kinds: [['id_front', 'Front side'], ['id_back', 'Back side']] },
+  { title: 'Driving licence', note: 'Must be valid for the rental dates', icon: CreditCard, kinds: [['licence_front', 'Front side'], ['licence_back', 'Back side']] },
 ]
 const ALL = ['id_front', 'id_back', 'licence_front', 'licence_back']
 
