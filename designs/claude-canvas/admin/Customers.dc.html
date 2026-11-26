@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo Admin – Customers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height:100vh;background:radial-gradient(600px 300px at 90% -5%, rgba(221,244,110,.14), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;display:flex;flex-wrap:wrap">
+  <aside style="flex:1 1 220px;max-width:248px;padding:28px 18px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 22px"><span style="width:14px;height:14px;border-radius:7px;background:#DDF46E"></span><span style="font-size:22px;font-weight:800">drivo</span><span style="font-size:11px;font-weight:700;color:#0B0C08;background:#DDF46E;border-radius:6px;padding:2px 6px;margin-left:4px">ADMIN</span></div>
+    <a href="Dashboard.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Dashboard</a>
+    <a href="Bookings.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Bookings</a>
+    <a href="Calendar.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Calendar</a>
+    <a href="Sales.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Monthly sales</a>
+    <a href="Customers.dc.html" style="padding:12px 14px;border-radius:14px;background:#DDF46E;color:#0B0C08;font-weight:700;font-size:14px">Customers</a>
+    <a href="Cars.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Cars</a>
+    <a href="Staff.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Staff &amp; roles</a>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <div style="flex:1 1 200px"><h1 style="margin:0;font-size:30px;font-weight:800">Customers</h1><div style="font-size:14px;font-weight:500;color:rgba(255,255,255,.55);margin-top:2px">{{countLabel}}</div></div>
+        <label for="cs" style="position:absolute;left:-9999px">Search customers</label>
+        <input id="cs" value="{{q}}" onChange="{{setQ}}" placeholder="Search name or phone…" style="flex:0 1 300px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;padding:0 18px;font:500 14px Urbanist,sans-serif;outline:0">
+      </header>
+      <div style="overflow-x:auto;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">
+        <table style="width:100%;min-width:680px;border-collapse:collapse;font-size:13px">
+          <thead><tr style="text-align:left;color:rgba(255,255,255,.5);font-size:12px;font-weight:700"><th style="padding:14px 18px">Customer</th><th style="padding:14px 8px">Phone</th><th style="padding:14px 8px">Trips</th><th style="padding:14px 8px">Spent</th><th style="padding:14px 8px">Documents</th><th style="padding:14px 18px">Last trip</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+              <tr onClick="{{r.open}}" style="{{r.rowStyle}}">
+                <td style="padding:12px 18px"><button onClick="{{r.open}}" style="display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:0;font-size:13px;font-weight:700"><span style="width:34px;height:34px;border-radius:17px;background:rgba(221,244,110,.16);color:#DDF46E;display:flex;align-items:center;justify-content:center;font-weight:800">{{r.initial}}</span>{{r.name}}</button></td>
+                <td style="padding:12px 8px;font-weight:600;color:rgba(255,255,255,.7)">{{r.phone}}</td>
+                <td style="padding:12px 8px;font-weight:700">{{r.trips}}</td>
+                <td style="padding:12px 8px;font-weight:800">{{r.spent}}</td>
+                <td style="padding:12px 8px"><span style="{{r.docPill}}">{{r.docs}}</span></td>
+                <td style="padding:12px 18px;font-weight:600;color:rgba(255,255,255,.7)">{{r.last}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <aside aria-label="Customer profile" style="flex:1 1 320px;max-width:400px;padding:22px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0">
+        <span style="width:72px;height:72px;border-radius:36px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">{{cur.initial}}</span>
+        <span style="font-size:20px;font-weight:800">{{cur.name}}</span>
+        <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,.55)">{{cur.phone}}</span>
+        <sc-if value="{{cur.blocked}}" hint-placeholder-val="{{ false }}"><span style="padding:5px 10px;border-radius:999px;background:rgba(255,115,115,.15);color:#ff9a9a;font-size:11px;font-weight:700">BLOCKED</span></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+        <div style="padding:12px;border-radius:16px;background:rgba(255,255,255,.05);text-align:center"><div style="font-size:20px;font-weight:800">{{cur.trips}}</div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">Trips</div></div>
+        <div style="padding:12px;border-radius:16px;background:rgba(255,255,255,.05);text-align:center"><div style="font-size:20px;font-weight:800">{{cur.spent}}</div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">Spent</div></div>
+        <div style="padding:12px;border-radius:16px;background:rgba(255,255,255,.05);text-align:center"><div style="font-size:20px;font-weight:800">{{cur.late}}</div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">Late returns</div></div>
+      </div>
+      <div style="font-size:14px;font-weight:700">Recent trips</div>
+      <sc-for list="{{cur.history}}" as="h" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)"><span style="flex:1;font-weight:700">{{h.car}}</span><span style="color:rgba(255,255,255,.6);font-weight:600">{{h.when}}</span><span style="font-weight:800">{{h.price}}</span></div>
+      </sc-for>
+      <div style="display:flex;gap:10px">
+        <a href="https://wa.me/" style="flex:1;height:48px;border-radius:24px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">WhatsApp</a>
+        <button onClick="{{toggleBlock}}" style="{{blockStyle}}">{{blockLabel}}</button>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q:'', sel:'Ahmed Karim', blocked:[] }; }
+  renderVals() {
+    const s = this.state;
+    const C = [
+      ['Ahmed Karim','+964 750 123 4567',3,'$520','Verified','4 Dec 2026',0],
+      ['Sara Mahmoud','+964 751 220 8842',4,'$860','Verified','5 Dec 2026',0],
+      ['Karwan Aziz','+964 750 902 3381',7,'$1,340','Verified','23 Nov 2026',1],
+      ['Dilan Hassan','+964 750 448 2210',0,'$0','Needs review','—',0],
+      ['Rebin Salar','+964 770 315 1093',2,'$210','Verified','1 Dec 2026',0],
+      ['Lana Omar','+964 751 774 6620',1,'$240','Verified','14 Nov 2026',0],
+      ['Hemin Jalal','+964 770 661 5512',2,'$180','Expired licence','10 Nov 2026',2],
+      ['Shno Kamal','+964 750 530 7714',5,'$910','Verified','27 Nov 2026',0]
+    ];
+    const list = C.map(([name,phone,trips,spent,docs,last,late]) => ({ name, phone, trips, spent, docs, last, late, initial: name[0] }));
+    const q = s.q.trim().toLowerCase();
+    const shown = list.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.replace(/ /g,'').includes(q.replace(/ /g,'')));
+    const docPill = d => 'padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;' + (d==='Verified' ? 'background:rgba(221,244,110,.16);color:#DDF46E' : d==='Needs review' ? 'border:1px solid rgba(221,244,110,.7);color:#DDF46E' : 'background:rgba(255,115,115,.15);color:#ff9a9a');
+    const rows = shown.map(c => ({ ...c, docPill: docPill(c.docs), open: () => this.setState({ sel: c.name }),
+      rowStyle: 'cursor:pointer;border-top:1px solid rgba(255,255,255,.07);' + (c.name===s.sel ? 'background:rgba(221,244,110,.08)' : '') }));
+    const c = list.find(x => x.name===s.sel) || list[0];
+    const blocked = s.blocked.includes(c.name);
+    const history = c.trips ? [{car:'Toyota Camry 2024',when:'Dec',price:'$180'},{car:'Kia Sportage 2022',when:'Oct',price:'$165'},{car:'Toyota Corolla 2023',when:'Aug',price:'$105'}].slice(0, Math.min(3, c.trips)) : [{car:'No trips yet',when:'',price:''}];
+    return { q: s.q, rows, countLabel: shown.length + ' of ' + list.length + ' customers',
+      cur: { ...c, blocked, history },
+      setQ: e => this.setState({ q: e.target.value }),
+      toggleBlock: () => this.setState({ blocked: blocked ? s.blocked.filter(n => n!==c.name) : [...s.blocked, c.name] }),
+      blockLabel: blocked ? 'Unblock' : 'Block',
+      blockStyle: 'flex:1;height:48px;border-radius:24px;background:none;font-size:14px;font-weight:700;' + (blocked ? 'border:1px solid rgba(255,255,255,.3);color:#fff' : 'border:1px solid rgba(255,115,115,.5);color:#ff8a8a') };
+  }
+}
+</script>
+</body>
+</html>

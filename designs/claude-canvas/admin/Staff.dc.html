@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo Admin – Staff and roles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height:100vh;background:radial-gradient(600px 300px at 90% -5%, rgba(221,244,110,.14), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;display:flex;flex-wrap:wrap">
+  <aside style="flex:1 1 220px;max-width:248px;padding:28px 18px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 22px"><span style="width:14px;height:14px;border-radius:7px;background:#DDF46E"></span><span style="font-size:22px;font-weight:800">drivo</span><span style="font-size:11px;font-weight:700;color:#0B0C08;background:#DDF46E;border-radius:6px;padding:2px 6px;margin-left:4px">ADMIN</span></div>
+    <a href="Dashboard.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Dashboard</a>
+    <a href="Bookings.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Bookings</a>
+    <a href="Calendar.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Calendar</a>
+    <a href="Sales.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Monthly sales</a>
+    <a href="Customers.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Customers</a>
+    <a href="Cars.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Cars</a>
+    <a href="Staff.dc.html" style="padding:12px 14px;border-radius:14px;background:#DDF46E;color:#0B0C08;font-weight:700;font-size:14px">Staff &amp; roles</a>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <div style="flex:1 1 220px"><h1 style="margin:0;font-size:30px;font-weight:800">Staff &amp; roles</h1><div style="font-size:14px;font-weight:500;color:rgba(255,255,255,.55);margin-top:2px">Who can log in, and what each person is allowed to do</div></div>
+        <button style="height:46px;padding:0 20px;border-radius:23px;border:0;background:#DDF46E;color:#0B0C08;font-size:14px;font-weight:700">+ Invite staff</button>
+      </header>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:12px">
+        <sc-for list="{{people}}" as="p" hint-placeholder-count="5">
+          <button onClick="{{p.open}}" style="{{p.cardStyle}}">
+            <span style="display:flex;align-items:center;gap:12px">
+              <span style="width:46px;height:46px;border-radius:23px;background:rgba(221,244,110,.16);color:#DDF46E;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:none">{{p.initial}}</span>
+              <span style="flex:1;text-align:left"><span style="display:block;font-size:15px;font-weight:700;color:#fff">{{p.name}}</span><span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.55)">{{p.phone}}</span></span>
+              <span style="{{p.dot}}" aria-label="{{p.onlineLabel}}"></span>
+            </span>
+            <span style="display:flex;align-items:center;gap:8px;margin-top:14px"><span style="{{p.rolePill}}">{{p.role}}</span><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.55)">{{p.today}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <section aria-label="Activity" style="padding:22px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)">
+        <h2 style="margin:0 0 12px;font-size:18px;font-weight:700">Today's activity</h2>
+        <sc-for list="{{log}}" as="l" hint-placeholder-count="6">
+          <div style="display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px"><span style="width:48px;font-weight:800">{{l.t}}</span><span style="width:110px;font-weight:700;color:#DDF46E">{{l.who}}</span><span style="flex:1;font-weight:600;color:rgba(255,255,255,.8)">{{l.what}}</span></div>
+        </sc-for>
+      </section>
+    </div>
+    <aside aria-label="Permissions" style="flex:1 1 320px;max-width:400px;padding:22px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:56px;height:56px;border-radius:28px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">{{cur.initial}}</span><span><span style="display:block;font-size:18px;font-weight:800">{{cur.name}}</span><span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.55)">{{cur.phone}}</span></span></div>
+      <div style="font-size:13px;font-weight:700">Role</div>
+      <div role="radiogroup" aria-label="Role" style="display:flex;padding:4px;border-radius:22px;border:1px solid rgba(255,255,255,.14)">
+        <sc-for list="{{roles}}" as="r" hint-placeholder-count="3"><button role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for>
+      </div>
+      <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.55)">{{roleHint}}</div>
+      <div style="font-size:13px;font-weight:700;margin-top:4px">Permissions</div>
+      <sc-for list="{{perms}}" as="pm" hint-placeholder-count="7">
+        <button role="switch" aria-checked="{{pm.on}}" onClick="{{pm.toggle}}" style="display:flex;align-items:center;gap:12px;padding:10px 0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;text-align:left">
+          <span style="flex:1;font-size:13px;font-weight:600">{{pm.label}}</span>
+          <span style="{{pm.track}}"><span style="{{pm.knob}}"></span></span>
+        </button>
+      </sc-for>
+      <button style="height:46px;border-radius:23px;border:1px solid rgba(255,115,115,.5);background:none;color:#ff8a8a;font-size:13px;font-weight:700;margin-top:4px">Remove access</button>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { sel:'Aram Bakr', roles:{ 'Hiwa Rashid':'Owner','Aram Bakr':'Staff','Shilan Ali':'Manager','Bawan Omar':'Staff','Zana Fuad':'Driver' }, extra:{} };
+  }
+  renderVals() {
+    const s = this.state;
+    const P = [['Hiwa Rashid','+964 750 ••• 1001',true,'Owner · full access'],['Shilan Ali','+964 751 ••• 2290',true,'Approved 4 bookings'],['Aram Bakr','+964 770 ••• 3381',true,'2 handovers left today'],['Bawan Omar','+964 750 ••• 7710',false,'Day off'],['Zana Fuad','+964 751 ••• 4402',true,'Wedding drive at 18:00']];
+    const rolePill = r => 'padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;' + (r==='Owner' ? 'background:#DDF46E;color:#0B0C08' : r==='Manager' ? 'background:rgba(221,244,110,.18);color:#DDF46E' : 'border:1px solid rgba(255,255,255,.25);color:#fff');
+    const people = P.map(([name,phone,on,today]) => { const role = s.roles[name];
+      return { name, phone, today, role, initial: name[0], rolePill: rolePill(role), onlineLabel: on ? 'On shift' : 'Off shift',
+        dot: 'width:10px;height:10px;border-radius:5px;flex:none;background:' + (on ? '#DDF46E;box-shadow:0 0 10px rgba(221,244,110,.7)' : 'rgba(255,255,255,.25)'),
+        open: () => this.setState({ sel: name }),
+        cardStyle: 'display:block;width:100%;padding:16px;border-radius:22px;text-align:left;' + (s.sel===name ? 'background:rgba(221,244,110,.08);border:1px solid rgba(221,244,110,.5)' : 'background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)') }; });
+    const cur = people.find(p => p.name===s.sel);
+    const role = s.roles[s.sel];
+    const DEF = { Owner:[1,1,1,1,1,1,1], Manager:[1,1,1,1,1,1,0], Staff:[1,1,1,0,0,0,0], Driver:[1,0,1,0,0,0,0] };
+    const L = ['See bookings and calendar','Approve or reject bookings','Hand over and check returned cars','Change car prices','Add or remove cars','See sales and reports','Manage staff accounts'];
+    const ex = s.extra[s.sel] || {};
+    const perms = L.map((label,i) => { const on = ex[i]!==undefined ? ex[i] : !!DEF[role][i];
+      return { label, on, toggle: () => this.setState({ extra: { ...s.extra, [s.sel]: { ...ex, [i]: !on } } }),
+        track: 'width:44px;height:26px;border-radius:13px;flex:none;position:relative;background:' + (on ? '#DDF46E' : 'rgba(255,255,255,.15)'),
+        knob: 'position:absolute;top:3px;left:' + (on ? '21px' : '3px') + ';width:20px;height:20px;border-radius:10px;background:' + (on ? '#0B0C08' : '#fff') }; });
+    const roles = ['Manager','Staff','Driver'].map(label => ({ label, on: role===label, pick: () => this.setState({ roles: { ...s.roles, [s.sel]: label }, extra: { ...s.extra, [s.sel]: {} } }),
+      style: 'flex:1;height:36px;border-radius:18px;border:0;font-size:13px;' + (role===label ? 'background:#DDF46E;color:#0B0C08;font-weight:700' : 'background:none;color:rgba(255,255,255,.65);font-weight:600') }));
+    const hints = { Owner:'Owner has every permission and cannot be limited.', Manager:'Runs the office: bookings, prices, cars and reports.', Staff:'Works at the office: hands over and checks cars.', Driver:'Drives customers for “With driver” and wedding bookings.' };
+    const log = [['08:42','Shilan','Approved booking #DRV-2050 (Sara M.)'],['09:05','Aram','Checked in Kia Sportage · fuel full · no new damage'],['09:40','Shilan','Raised Land Cruiser price to $120/day'],['10:12','Aram','Handed over Toyota Camry to Ahmed K.'],['11:30','Hiwa','Added Toyota Hiace 2021 to fleet'],['12:35','Zana','Picked up Sara M. at Erbil Airport']].map(([t,who,what]) => ({ t, who, what }));
+    return { people, cur, roles, perms, log, roleHint: hints[role] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+// src/lib/supabase.js – one place for every call the app makes to Supabase
+import { createClient } from '@supabase/supabase-js'
+import imageCompression from 'browser-image-compression'
+
+// These two values come from Supabase → Project Settings → API.
+// The anon key is safe in the browser because the database rules (RLS) protect the data.
+// NEVER put the service_role key in this app.
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+)
+
+// ── Login ──────────────────────────────────────────────
+export const signInWithGoogle = () =>
+  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } })
+
+export const sendEmailCode = (email) => supabase.auth.signInWithOtp({ email })
+export const verifyEmailCode = (email, token) => supabase.auth.verifyOtp({ email, token, type: 'email' })
+export const signOut = () => supabase.auth.signOut()
+
+// ── Cars: budget range + filters (Budget & filters screen) ──
+export async function getCars({ min = 0, max = 10000, occasion, gearbox, type } = {}) {
+  let q = supabase.from('cars').select('*')
+    .gte('price_per_day', min).lte('price_per_day', max)
+    .neq('status', 'maintenance')
+    .order('price_per_day')
+  if (occasion && occasion !== 'Any') q = q.contains('occasions', [occasion])
+  if (gearbox && gearbox !== 'Any') q = q.eq('gearbox', gearbox)
+  if (type) q = q.eq('type', type)
+  const { data, error } = await q
+  if (error) throw error
+  return data
+}
+
+// When a rented car comes back (the "Rented · back Mon 7 Dec, 10:00" label)
+export async function getCarReturnTime(carId) {
+  const { data } = await supabase.from('bookings')
+    .select('ends_at').eq('car_id', carId).eq('status', 'active')
+    .order('ends_at').limit(1).maybeSingle()
+  return data?.ends_at ?? null
+}
+
+// ── Bookings ───────────────────────────────────────────
+export async function createBooking({ carId, startsAt, endsAt, occasion, pickupPlace, delivery, pricePerDay }) {
+  const { data: { user } } = await supabase.auth.getUser()
+  const days = Math.ceil((new Date(endsAt) - new Date(startsAt)) / 86400000)
+  const total = days * pricePerDay + (delivery ? 10 : 0)
+  const { data, error } = await supabase.from('bookings').insert({
+    customer_id: user.id, car_id: carId, starts_at: startsAt, ends_at: endsAt,
+    occasion, pickup_place: pickupPlace, delivery, total
+  }).select().single()
+  // Error code 23P01 = the car is already booked for those dates
+  if (error?.code === '23P01') throw new Error('This car is already booked for those dates.')
+  if (error) throw error
+  return data
+}
+
+export const myBookings = () =>
+  supabase.from('bookings').select('*, cars(name, plate, photos)').order('starts_at', { ascending: false })
+
+// Admin / staff: change status (approve, hand over, return, reject)
+export const setBookingStatus = (id, status, extra = {}) =>
+  supabase.from('bookings').update({ status, ...extra }).eq('id', id)
+
+// ── Documents: compress to ~200 KB, then upload ──────────
+export async function uploadDocument(file, kind) {   // kind: id_front | id_back | licence_front | licence_back
+  const { data: { user } } = await supabase.auth.getUser()
+  const small = await imageCompression(file, { maxSizeMB: 0.2, maxWidthOrHeight: 1600, useWebWorker: true })
+  const path = `${user.id}/${kind}.jpg`
+  const { error } = await supabase.storage.from('documents').upload(path, small, { upsert: true, contentType: 'image/jpeg' })
+  if (error) throw error
+  await supabase.from('documents').upsert({ customer_id: user.id, kind, path }, { onConflict: 'customer_id,kind' })
+  return path
+}
+
+// Staff: view a private document for 5 minutes
+export const documentUrl = async (path) =>
+  (await supabase.storage.from('documents').createSignedUrl(path, 300)).data?.signedUrl
+
+// ── Admin: monthly sales ───────────────────────────────
+export const monthlySales = () => supabase.from('monthly_sales').select('*')
+
+export const rentalsInMonth = (year, month) => {   // month: 1–12
+  const from = new Date(Date.UTC(year, month - 1, 1)).toISOString()
+  const to = new Date(Date.UTC(year, month, 1)).toISOString()
+  return supabase.from('bookings')
+    .select('id, starts_at, ends_at, total, occasion, status, cars(name, plate, price_per_day), profiles(full_name)')
+    .gte('starts_at', from).lt('starts_at', to)
+    .in('status', ['active', 'completed'])
+    .order('starts_at')
+}

@@ -1,0 +1,41 @@
+# Daily database backup + keep-alive ping for the Supabase free plan.
+# GitHub repo → Settings → Secrets and variables → Actions → add:
+#   SUPABASE_DB_URL   (Supabase → Connect → Session pooler connection string, with your DB password)
+#   SUPABASE_URL      (https://xxxx.supabase.co)
+#   SUPABASE_ANON_KEY
+# Keep the repo PRIVATE – backups contain customer data.
+
+name: Daily backup
+
+on:
+  schedule:
+    - cron: '17 0 * * *'   # every day at 03:17 Erbil time
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Dump database
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir backup
+          supabase db dump --db-url "$DB" -f backup/schema.sql
+          supabase db dump --db-url "$DB" -f backup/data.sql --data-only
+
+      - name: Save backup (kept 30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: drivo-backup-${{ github.run_id }}
+          path: backup/
+          retention-days: 30
+
+      - name: Keep project active
+        run: |
+          curl -fsS "${{ secrets.SUPABASE_URL }}/rest/v1/cars?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" > /dev/null

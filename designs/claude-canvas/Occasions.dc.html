@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Special occasions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(300px 220px at 320px -20px, rgba(221,244,110,.32), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+
+  <sc-if value="{{isHub}}" hint-placeholder-val="{{ true }}">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Main.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1"><div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#DDF46E">SPECIAL OCCASIONS</div><div style="font-size:22px;font-weight:800">What's the plan?</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.open}}" style="{{c.card}}">
+          <span aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:64%;overflow:hidden">
+            <svg width="100%" height="100%" viewBox="0 0 220 176" preserveAspectRatio="xMidYMid slice" style="display:block">
+              <rect width="220" height="176" fill="#15180e"/>
+              <ellipse cx="130" cy="160" rx="120" ry="42" fill="#DDF46E" opacity=".35"/>
+              <g style="{{c.sWed}}"><circle cx="175" cy="38" r="9" fill="#f4f6f9"/><circle cx="190" cy="54" r="7" fill="#f4a7c3"/><circle cx="160" cy="58" r="6" fill="#fff"/><circle cx="150" cy="30" r="5" fill="#f4a7c3"/><path d="M120 22c10 10 30 12 46 2" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></g>
+              <g style="{{c.sDrv}}"><circle cx="176" cy="44" r="14" fill="#2a2e22"/><path d="M150 92a26 26 0 0 1 52 0z" fill="#2a2e22"/><path d="M160 36h32l-4-8h-24z" fill="#DDF46E"/></g>
+              <g style="{{c.sAir}}"><path d="M110 46l90-26-8-8-30 8-20-22h-12l12 26-18 6-8-8h-6l4 16z" fill="#e9ecf1"/><path d="M20 70h60M40 58h40" stroke="#fff" stroke-width="2" opacity=".25"/></g>
+              <g style="{{c.sBday}}"><ellipse cx="150" cy="36" rx="13" ry="16" fill="#DDF46E"/><ellipse cx="175" cy="28" rx="13" ry="16" fill="#f4a7c3"/><ellipse cx="198" cy="42" rx="12" ry="15" fill="#e9ecf1"/><path d="M150 52v30M175 44v38M198 57v26" stroke="#fff" stroke-width="1" opacity=".6"/></g>
+              <g style="{{c.sBiz}}"><rect x="96" y="40" width="22" height="62" fill="#262a20"/><rect x="122" y="22" width="26" height="80" fill="#2e3326"/><rect x="152" y="48" width="20" height="54" fill="#262a20"/><rect x="176" y="30" width="28" height="72" fill="#2e3326"/><path d="M128 32h14M128 44h14M128 56h14M182 40h16M182 52h16" stroke="#DDF46E" stroke-width="3" opacity=".6"/></g>
+              <g style="{{c.sTrip}}"><path d="M60 110l50-70 34 44 26-30 50 56z" fill="#2a2e22"/><path d="M102 52l8-12 8 10z" fill="#f4f6f9"/><path d="M150 176l20-66h8l-6 66z" fill="#1d2118"/></g>
+              <g transform="translate(58 96) scale(.5)"><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="#b6bcc5"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="84" cy="92" r="9" fill="#9aa1ab"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="9" fill="#9aa1ab"/><g style="{{c.sWed}}"><path d="M240 58c10-14 26-14 30 0-12-2-20 4-30 0zM240 58c-6 14 4 26 16 22-8-6-10-14-16-22z" fill="#f4f6f9"/><circle cx="242" cy="58" r="5" fill="#f4a7c3"/></g></g>
+            </svg>
+            <span style="position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.75) 28%,rgba(0,0,0,0) 62%)"></span>
+          </span>
+          <span style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:100%;width:60%;text-align:left">
+            <span style="display:flex;align-items:center;gap:8px">
+              <span style="{{c.icoBox}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg></span>
+              <sc-if value="{{c.top}}" hint-placeholder-val="{{ false }}"><span style="padding:3px 8px;border-radius:999px;background:#DDF46E;color:#0B0C08;font-size:10px;font-weight:700;letter-spacing:.08em">MOST BOOKED</span></sc-if>
+            </span>
+            <span>
+              <span style="display:block;font-size:20px;font-weight:800;line-height:1.15">{{c.name}}</span>
+              <span style="display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.7);margin-top:4px">{{c.line}}</span>
+              <span style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:800;color:#DDF46E">from {{c.from}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <a href="https://wa.me/" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;border:1px dashed rgba(221,244,110,.5);color:#fff"><span style="flex:1"><span style="display:block;font-size:14px;font-weight:700">Something else?</span><span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.6)">Graduation, tours, VIP guests: tell us on WhatsApp</span></span><span style="font-size:13px;font-weight:700;color:#DDF46E">Ask</span></a>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 130px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button onClick="{{back}}" aria-label="Back to occasions" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <div style="flex:1"><div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#DDF46E">SPECIAL OCCASIONS</div><div style="font-size:22px;font-weight:800">{{cur.name}}</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:500;color:rgba(255,255,255,.7);line-height:19px">{{cur.intro}}</div>
+
+    <div style="font-size:14px;font-weight:700">Choose a package</div>
+    <sc-for list="{{pkgs}}" as="p" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" style="{{p.card}}">
+        <span style="display:flex;align-items:baseline;gap:8px;width:100%"><span style="flex:1;font-size:15px;font-weight:800;text-align:left">{{p.name}}</span><span style="font-size:18px;font-weight:800;color:#DDF46E">{{p.price}}</span></span>
+        <span style="display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.65);text-align:left;margin-top:4px">{{p.desc}}</span>
+      </button>
+    </sc-for>
+
+    <sc-if value="{{isAirport}}" hint-placeholder-val="{{ false }}">
+      <div role="radiogroup" aria-label="Direction" style="display:flex;padding:4px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)">
+        <sc-for list="{{dirs}}" as="d" hint-placeholder-count="2"><button role="radio" aria-checked="{{d.on}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Flight number<input placeholder="e.g. TK 1218" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font-size:15px;font-weight:700;letter-spacing:.06em"></label>
+      <div style="display:flex;gap:10px">
+        <sc-for list="{{counters}}" as="k" hint-placeholder-count="2">
+          <div style="flex:1;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)">
+            <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.6)">{{k.label}}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><button aria-label="Less" onClick="{{k.down}}" style="width:36px;height:36px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:16px;font-weight:700">−</button><span style="font-size:18px;font-weight:800">{{k.n}}</span><button aria-label="More" onClick="{{k.up}}" style="width:36px;height:36px;border-radius:18px;border:0;background:#DDF46E;color:#0B0C08;font-size:16px;font-weight:700">+</button></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding:10px 12px;border-radius:14px;background:rgba(221,244,110,.08);font-size:12px;font-weight:600">Your driver tracks the flight and waits 60 minutes free if it lands late.</div>
+    </sc-if>
+
+    <sc-if value="{{isDriver}}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:14px;font-weight:700">Driver speaks</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{langs}}" as="l" hint-placeholder-count="4"><button aria-pressed="{{l.on}}" onClick="{{l.toggle}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+      </div>
+      <div style="padding:10px 12px;border-radius:14px;background:rgba(221,244,110,.08);font-size:12px;font-weight:600">Fuel and the driver's time are included. Waiting time between stops is free.</div>
+    </sc-if>
+
+    <sc-if value="{{isWedding}}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:14px;font-weight:700">Decoration colour</div>
+      <div style="display:flex;gap:10px">
+        <sc-for list="{{colors}}" as="co" hint-placeholder-count="4"><button aria-pressed="{{co.on}}" aria-label="{{co.label}}" onClick="{{co.pick}}" style="{{co.style}}"><span style="{{co.dot}}"></span>{{co.label}}</button></sc-for>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Wedding hall or address<input placeholder="e.g. Rotana Hall, Erbil" style="height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font-size:14px;font-weight:600"></label>
+    </sc-if>
+
+    <div style="font-size:14px;font-weight:700">Included</div>
+    <sc-for list="{{cur.includes}}" as="inc" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600"><span style="width:20px;height:20px;border-radius:6px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none">✓</span>{{inc}}</div></sc-for>
+  </div>
+  <a href="Extras.dc.html" style="position:absolute;left:24px;bottom:28px;width:342px;height:58px;border-radius:29px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.5)">CHOOSE DATE · {{price}}</a>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { view:'hub', pkg:0, dir:0, pax:2, bags:2, langs:['Kurdish','Arabic'], color:'White' }; }
+  renderVals() {
+    const s = this.state;
+    const O = {
+      wedding: { name:'Wedding cars', intro:'Arrive in style. Every wedding car is washed, polished and decorated before it reaches you.', from:'$70',
+        pkgs:[['Classic','$70 / day','Clean sedan with ribbons and flowers. You drive.'],['Luxury with driver','$180 / day','Mercedes E-Class or Land Cruiser, fresh flowers, driver for 6 hours.'],['VIP convoy','$450 / day','Bride car + 3 matching cars, all decorated, 4 drivers in suits.']],
+        includes:['Full wash and polish the same day','Decoration put on and taken off by us','Free delivery to the hall or your home'] },
+      driver: { name:'Rent with a driver', intro:'A friendly, licensed driver who knows Erbil and the region. You just sit back.', from:'$40', d:'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8', line:'By the hour or full day',
+        pkgs:[['4 hours','$40 + car','Shopping, meetings, a few stops in the city.'],['8 hours','$70 + car','A full working day or a trip to another city.'],['Full day · 12 hours','$95 + car','Tours, events or VIP guests.']],
+        includes:['Driver, fuel and parking included','Waiting between stops is free','Clean car, water bottles inside'] },
+      airport: { name:'Airport transfer', intro:'Fixed price between Erbil International Airport and anywhere in the city. No surprises.', from:'$25', d:'M2 16l20-7-2-2-7 2-5-5H6l3 6-4 1-2-2H2l1 4z', line:'To or from Erbil Airport',
+        pkgs:[['Sedan','$25','Up to 3 people and 2 large bags.'],['SUV','$35','Up to 5 people and 4 large bags.'],['Van','$45','Up to 10 people, families and groups.']],
+        includes:['Driver waits at arrivals with your name','Flight tracking, free waiting if late','Help with luggage'] },
+      birthday: { name:'Birthday surprise', intro:'Surprise someone with a decorated car. We can deliver it to their door.', from:'$60', d:'M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M7 11V8M12 11V8M17 11V8', line:'Balloons and a surprise',
+        pkgs:[['Surprise car','$60 / day','Car with balloons and a "Happy Birthday" banner.'],['Surprise + driver','$110','Driver brings the car and drives the birthday person for 3 hours.']],
+        includes:['Balloons and banner in your colours','Delivered at the time you choose','Photo spot setup on request'] },
+      business: { name:'Business & monthly', intro:'For companies and long stays. Lower daily price the longer you keep the car.', from:'$30', d:'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18', line:'Monthly price, invoices',
+        pkgs:[['1 week','$38 / day','Save 15% compared to the daily price.'],['1 month','$30 / day','Save 30%, monthly invoice for your company.']],
+        includes:['Official invoice with company name','Free car swap for service','Maintenance included'] },
+      roadtrip: { name:'Road trip', intro:'Duhok, Sulaymaniyah, the mountains: take the car anywhere in the Kurdistan Region.', from:'$55', d:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', line:'Unlimited kilometres',
+        pkgs:[['3 days','$55 / day','SUV with unlimited kilometres.'],['5+ days','$48 / day','Longer trip, lower price.']],
+        includes:['Unlimited kilometres','24/7 phone help on the road','Free roadside help'] }
+    };
+    O.wedding.d = 'M9 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10 6l2-3 2 3';
+    O.wedding.line = 'Decorated cars, drivers and convoys';
+    const keys = ['wedding','driver','airport','birthday','business','roadtrip'];
+    const cards = keys.map((k,i) => { const top = i===0;
+      return { name:O[k].name, line:O[k].line, from:O[k].from, d:O[k].d, top, open: () => this.setState({ view:k, pkg:0 }),
+        sWed:k==='wedding'?'':'display:none', sDrv:k==='driver'?'':'display:none', sAir:k==='airport'?'':'display:none', sBday:k==='birthday'?'':'display:none', sBiz:k==='business'?'':'display:none', sTrip:k==='roadtrip'?'':'display:none',
+        card:'position:relative;overflow:hidden;width:100%;height:176px;flex:none;padding:18px;box-sizing:border-box;border-radius:26px;color:#fff;background:#000;' + (top ? 'border:1.5px solid rgba(221,244,110,.55)' : 'border:1px solid rgba(255,255,255,.14)'),
+        icoBox:'width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;' + (top ? 'background:#DDF46E;color:#0B0C08' : 'background:rgba(221,244,110,.14);color:#DDF46E') }; });
+    const cur = O[s.view] || O.wedding;
+    const pkgs = cur.pkgs.map(([name,price,desc],i) => ({ name, price, desc, on: s.pkg===i, pick: () => this.setState({ pkg:i }),
+      card:'display:block;width:100%;padding:14px 16px;border-radius:20px;color:#fff;' + (s.pkg===i ? 'background:rgba(221,244,110,.08);border:1.5px solid #DDF46E' : 'background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)') }));
+    const seg = on => 'flex:1;height:38px;border-radius:19px;border:0;font-size:13px;' + (on ? 'background:#DDF46E;color:#0B0C08;font-weight:700' : 'background:none;color:rgba(255,255,255,.65);font-weight:600');
+    const dirs = ['To the airport','From the airport'].map((label,i) => ({ label, on: s.dir===i, pick: () => this.setState({ dir:i }), style: seg(s.dir===i) }));
+    const counters = [['Passengers','pax'],['Large bags','bags']].map(([label,k]) => ({ label, n: s[k], up: () => this.setState({ [k]: Math.min(12, s[k]+1) }), down: () => this.setState({ [k]: Math.max(0, s[k]-1) }) }));
+    const chip = on => 'padding:9px 14px;border-radius:999px;font-size:13px;' + (on ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);font-weight:600');
+    const langs = ['Kurdish','Arabic','English','Turkish'].map(label => { const on = s.langs.includes(label); return { label, on, style: chip(on), toggle: () => this.setState({ langs: on ? s.langs.filter(x => x!==label) : [...s.langs, label] }) }; });
+    const colors = [['White','#ffffff'],['Red','#e5484d'],['Gold','#d4af37'],['Pink','#f4a7c3']].map(([label,hex]) => { const on = s.color===label;
+      return { label, on, pick: () => this.setState({ color: label }), dot:'width:14px;height:14px;border-radius:7px;background:' + hex + ';border:1px solid rgba(255,255,255,.4)',
+        style:'flex:1;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:#fff;' + (on ? 'background:rgba(221,244,110,.1);border:1.5px solid #DDF46E' : 'background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)') }; });
+    return { isHub: s.view==='hub', isDetail: s.view!=='hub', isAirport: s.view==='airport', isDriver: s.view==='driver', isWedding: s.view==='wedding',
+      cards, cur, pkgs, dirs, counters, langs, colors, price: (cur.pkgs[s.pkg] || cur.pkgs[0])[1],
+      openWedding: () => this.setState({ view:'wedding', pkg:0 }), back: () => this.setState({ view:'hub' }) };
+  }
+}
+</script>
+</body>
+</html>

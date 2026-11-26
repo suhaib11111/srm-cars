@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rewards and promo codes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Main.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1;font-size:20px;font-weight:800">Rewards</div>
+    </div>
+
+    <div style="padding:20px;border-radius:28px;background:radial-gradient(340px 150px at 50% 125%, #DDF46E 0%, rgba(221,244,110,.45) 45%, transparent 78%), #0d0f08;border:1px solid rgba(221,244,110,.3)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.7)">LOYALTY</div>
+      <div style="font-size:22px;font-weight:800;margin-top:4px">Every 5th day is free</div>
+      <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.7);margin-top:2px">{{left}} more rental day(s) to your next free day</div>
+      <div aria-label="{{stampsLabel}}" style="display:flex;gap:8px;margin-top:16px">
+        <sc-for list="{{stamps}}" as="st" hint-placeholder-count="5"><span style="{{st.style}}">{{st.txt}}</span></sc-for>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <span style="padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:12px;font-weight:700">1 free day ready to use</span>
+        <span style="padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:12px;font-weight:700">9 days rented</span>
+      </div>
+    </div>
+
+    <div style="font-size:16px;font-weight:700;margin-top:4px">Promo codes</div>
+    <sc-for list="{{codes}}" as="c" hint-placeholder-count="3">
+      <div style="padding:14px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="flex:1"><span style="display:block;font-size:15px;font-weight:800">{{c.title}}</span><span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.6)">{{c.desc}}</span></span>
+          <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);flex:none">{{c.until}}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="flex:1;height:44px;border-radius:14px;border:1.5px dashed rgba(221,244,110,.6);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:.12em;color:#DDF46E">{{c.code}}</span>
+          <button onClick="{{c.copy}}" style="{{c.btn}}">{{c.btnLabel}}</button>
+        </div>
+      </div>
+    </sc-for>
+
+    <div style="padding:16px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;gap:12px;align-items:center">
+      <span style="width:44px;height:44px;border-radius:14px;background:rgba(221,244,110,.14);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M19 8v6M16 11h6"/></svg></span>
+      <span style="flex:1"><span style="display:block;font-size:14px;font-weight:700">Invite a friend, both get $10</span><span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.6)">When they finish their first rental</span></span>
+      <a href="https://wa.me/" style="height:44px;padding:0 14px;border-radius:22px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;font-size:12px;font-weight:700;flex:none">Share</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { copied:null }; }
+  renderVals() {
+    const s = this.state, have = 4;
+    const stamps = [1,2,3,4,5].map(i => ({ txt: i===5 ? 'FREE' : (i<=have ? '✓' : String(i)),
+      style: 'flex:1;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:' + (i===5 ? '11px' : '15px') + ';font-weight:800;' + (i<=have ? 'background:#DDF46E;color:#0B0C08' : i===5 ? 'background:rgba(0,0,0,.55);color:#DDF46E;border:1.5px dashed #DDF46E' : 'background:rgba(0,0,0,.55);color:rgba(255,255,255,.5)') }));
+    const C = [['WEDDING10','10% off wedding cars','Any car booked for a wedding, decoration included','Until 31 Dec'],
+      ['WEEKEND3','3 days for the price of 2','Pick up Thursday or Friday, keep it 3 days','Every weekend'],
+      ['FIRST15','15% off your first rental','For new customers only','No end date']];
+    const codes = C.map(([code,title,desc,until]) => { const done = s.copied===code;
+      return { code, title, desc, until, btnLabel: done ? 'Copied ✓' : 'Copy', copy: () => this.setState({ copied: code }),
+        btn: 'height:44px;padding:0 16px;border-radius:22px;font-size:12px;font-weight:700;flex:none;' + (done ? 'background:rgba(221,244,110,.14);border:1px solid #DDF46E;color:#DDF46E' : 'background:#DDF46E;border:0;color:#0B0C08') }; });
+    return { stamps, codes, left: 5 - have, stampsLabel: have + ' of 5 days collected' };
+  }
+}
+</script>
+</body>
+</html>

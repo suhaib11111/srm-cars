@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo – Booking details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(280px 220px at 320px 0px, rgba(221,244,110,.3), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="CarDetails.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1;text-align:center;font-size:17px;font-weight:700">Booking #DRV-2048</div>
+      <div style="width:46px"></div>
+    </div>
+
+    <div style="position:relative;height:132px;border-radius:26px;overflow:hidden;background:radial-gradient(200px 70px at 75% 105%, rgba(221,244,110,.6), transparent 75%), #14170c;border:1px solid rgba(255,255,255,.1)">
+      <svg viewBox="0 0 320 120" width="200" style="position:absolute;right:-14px;top:30px" aria-hidden="true"><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="#a3aab4"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/></svg>
+      <div style="position:absolute;left:18px;top:16px;display:flex;flex-direction:column;gap:4px">
+        <span style="{{statusStyle}}">{{statusLabel}}</span>
+        <span style="font-size:18px;font-weight:800;margin-top:4px">Toyota Camry 2024</span>
+        <span style="font-size:12px;font-weight:500;color:rgba(255,255,255,.6)">Fri 4 Dec → Mon 7 Dec · 4 days</span>
+        <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6)"><span style="font-size:20px;font-weight:800;color:#DDF46E">$180</span> pay at pick-up · Wedding</span>
+      </div>
+    </div>
+
+    <div style="padding:16px 18px;border-radius:26px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px">Trip status</div>
+      <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px">
+          <div style="display:flex;flex-direction:column;align-items:center;width:22px;flex:none">
+            <span style="{{st.dotStyle}}"><sc-if value="{{st.done}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B0C08" stroke-width="3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if></span>
+            <span style="{{st.lineStyle}}"></span>
+          </div>
+          <div style="padding-bottom:12px"><div style="{{st.titleStyle}}">{{st.title}}</div><div style="{{st.dateStyle}}">{{st.date}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="position:relative;height:150px;border-radius:26px;overflow:hidden;background:#0f100c;border:1px solid rgba(255,255,255,.12)">
+      <svg width="342" height="150" viewBox="0 0 342 150" style="position:absolute;inset:0" aria-hidden="true"><g stroke="#fff" stroke-opacity=".09" fill="none"><path d="M-10 40C80 60 160 20 360 70" stroke-width="10"/><path d="M60-10C70 60 110 110 90 170" stroke-width="7"/><path d="M200-10 250 170" stroke-width="6"/><path d="M-10 110 360 120" stroke-width="5"/></g><circle cx="180" cy="58" r="30" fill="#DDF46E" fill-opacity=".15"/><path d="M180 82s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z" fill="#DDF46E"/><circle cx="180" cy="63" r="4" fill="#0B0C08"/></svg>
+      <div style="position:absolute;left:8px;right:8px;bottom:8px;height:52px;border-radius:18px;padding:0 6px 0 14px;display:flex;align-items:center;gap:10px;background:rgba(26,28,20,.92)">
+        <div style="flex:1"><div style="font-size:13px;font-weight:700">Drivo office</div><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.55)">[Office address], Erbil</div></div>
+        <a href="https://maps.google.com" style="padding:10px 14px;border-radius:14px;background:#DDF46E;color:#0B0C08;font-size:12px;font-weight:700">Directions</a>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <a href="tel:+9640000000000" style="flex:1;height:54px;border-radius:27px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:14px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call office</a>
+      <a href="https://wa.me/" style="flex:1;height:54px;border-radius:27px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:14px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg>WhatsApp</a>
+    </div>
+
+    <sc-if value="{{canCancel}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{cancel}}" style="height:50px;border-radius:25px;border:1px solid rgba(255,115,115,.5);background:none;color:#ff8a8a;font-size:14px;font-weight:700">Cancel booking</button>
+      <div style="text-align:center;font-size:11px;font-weight:500;color:rgba(255,255,255,.5)">Free cancellation until Thu 3 Dec, 10:00</div>
+    </sc-if>
+    <sc-if value="{{cancelled}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:16px;border-radius:20px;background:rgba(255,115,115,.1);border:1px solid rgba(255,115,115,.35);font-size:13px;font-weight:600;color:#ffb3b3;text-align:center">Booking cancelled. No charge was made. <button onClick="{{undo}}" style="background:none;border:0;color:#DDF46E;font-weight:700;font-size:13px">Undo</button></div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { cancelled:false }; }
+  renderVals() {
+    const c = this.state.cancelled;
+    const raw = [['Booking requested','Thu 26 Nov · 16:20','done'],['Confirmed by office','Thu 26 Nov · 16:41','done'],['Car handed over','Fri 4 Dec · 10:00','next'],['Car returned','Mon 7 Dec · 10:00','later']];
+    const steps = raw.map(([title,date,st],i) => ({ title, date, done: st==='done',
+      dotStyle: 'width:22px;height:22px;border-radius:11px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;' + (st==='done' ? 'background:#DDF46E' : st==='next' ? 'background:rgba(221,244,110,.15);border:2px solid #DDF46E' : 'border:1.5px solid rgba(255,255,255,.25)'),
+      lineStyle: i===raw.length-1 ? 'display:none' : 'flex:1;width:2px;min-height:18px;background:' + (st==='done' ? 'rgba(221,244,110,.7)' : 'rgba(255,255,255,.15)'),
+      titleStyle: 'font-size:14px;font-weight:' + (st==='later' ? '600;color:rgba(255,255,255,.55)' : '700'),
+      dateStyle: 'font-size:11px;font-weight:500;color:' + (st==='next' ? '#DDF46E' : 'rgba(255,255,255,.5)') }));
+    return {
+      steps, cancelled: c, canCancel: !c,
+      statusLabel: c ? 'CANCELLED' : 'CONFIRMED',
+      statusStyle: 'align-self:flex-start;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;' + (c ? 'background:rgba(255,115,115,.18);color:#ff9a9a' : 'background:#DDF46E;color:#0B0C08'),
+      cancel: () => this.setState({ cancelled:true }), undo: () => this.setState({ cancelled:false })
+    };
+  }
+}
+</script>
+</body>
+</html>

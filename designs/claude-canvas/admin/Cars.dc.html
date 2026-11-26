@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo Admin – Cars</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh;background:radial-gradient(600px 300px at 90% -5%, rgba(221,244,110,.14), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;display:flex;flex-wrap:wrap">
+  <aside style="flex:1 1 220px;max-width:248px;padding:28px 18px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 22px"><span style="width:14px;height:14px;border-radius:7px;background:#DDF46E"></span><span style="font-size:22px;font-weight:800">drivo</span><span style="font-size:11px;font-weight:700;color:#0B0C08;background:#DDF46E;border-radius:6px;padding:2px 6px;margin-left:4px">ADMIN</span></div>
+    <a href="Dashboard.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Dashboard</a>
+    <a href="Bookings.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Bookings</a>
+    <a href="Calendar.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Calendar</a>
+    <a href="Sales.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Monthly sales</a>
+    <a href="Customers.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Customers</a>
+    <a href="Cars.dc.html" style="padding:12px 14px;border-radius:14px;background:#DDF46E;color:#0B0C08;font-weight:700;font-size:14px">Cars</a>
+    <a href="Staff.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Staff &amp; roles</a>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+    <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <div style="flex:1 1 200px"><h1 style="margin:0;font-size:30px;font-weight:800">Cars</h1><div style="font-size:14px;font-weight:500;color:rgba(255,255,255,.55);margin-top:2px">Change prices and status. The app updates right away.</div></div>
+      </header>
+      <div role="tablist" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}} <span style="opacity:.6">{{f.n}}</span></button></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:14px">
+        <sc-for list="{{cars}}" as="c" hint-placeholder-count="6">
+          <div style="border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)">
+            <div style="position:relative;height:120px;background:radial-gradient(220px 50px at 50% 110%, rgba(221,244,110,.55), transparent 75%), #0d0f08;display:flex;align-items:flex-end;justify-content:center">
+              <svg viewBox="0 0 320 120" width="190" style="margin-bottom:6px" aria-hidden="true"><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="#a3aab4"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/></svg>
+              <button onClick="{{c.cycle}}" aria-label="Change status of {{c.name}}" style="{{c.pill}}">{{c.status}} ▾</button>
+            </div>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+              <div><div style="font-size:15px;font-weight:700">{{c.name}}</div><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.55)">{{c.plate}} · {{c.spec}}</div></div>
+              <sc-if value="{{c.isRented}}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(221,244,110,.1);font-size:12px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span style="flex:1">Back {{c.back}}</span><span style="color:#DDF46E">{{c.left}}</span></div>
+              </sc-if>
+              <sc-if value="{{c.isFix}}" hint-placeholder-val="{{ false }}">
+                <div style="padding:8px 10px;border-radius:12px;background:rgba(255,115,115,.12);font-size:12px;font-weight:700;color:#ffb0b0">In the garage · ready {{c.ready}}</div>
+              </sc-if>
+              <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{c.tags}}" as="t" hint-placeholder-count="2"><span style="padding:3px 8px;border-radius:999px;background:rgba(221,244,110,.12);color:#DDF46E;font-size:10px;font-weight:700">{{t}}</span></sc-for></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                <span style="flex:1;font-size:12px;font-weight:600;color:rgba(255,255,255,.55)">Price / day</span>
+                <button aria-label="Lower price" onClick="{{c.down}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:18px;font-weight:700">−</button>
+                <span style="min-width:54px;text-align:center;font-size:18px;font-weight:800;color:#DDF46E">${{c.price}}</span>
+                <button aria-label="Raise price" onClick="{{c.up}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:18px;font-weight:700">+</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <form aria-label="Add a car" style="flex:1 1 300px;max-width:380px;padding:22px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+      <h2 style="margin:0;font-size:18px;font-weight:700">Add a car</h2>
+      <div style="height:110px;border-radius:18px;border:1.5px dashed rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:rgba(255,255,255,.7)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload photos (side, front, interior)</div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Car name<input placeholder="e.g. Toyota Camry 2024" style="height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font-size:14px"></label>
+      <div style="display:flex;gap:10px">
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Plate<input placeholder="12-A 0000" style="height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font-size:14px;width:100%;box-sizing:border-box"></label>
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Price / day<input placeholder="$" style="height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font-size:14px;width:100%;box-sizing:border-box"></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Type<select style="height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#111;color:#fff;padding:0 12px;font-size:14px"><option>Sedan</option><option>SUV</option><option>Luxury</option><option>Van</option><option>Economy</option></select></label>
+      <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Good for</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{occ}}" as="o" hint-placeholder-count="7"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+      </div>
+      <button type="button" style="height:50px;border-radius:25px;border:0;background:#DDF46E;color:#0B0C08;font-size:14px;font-weight:700;margin-top:4px">Add car to fleet</button>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { filter:'All', occ:['Wedding'], cars: [
+      { id:1, name:'Toyota Camry 2024', plate:'12-A 4401', spec:'Sedan · Auto · 5 seats', price:45, status:'Rented', tags:['Self-drive','Airport','Business'] },
+      { id:2, name:'Toyota Corolla 2023', plate:'12-A 7720', spec:'Sedan · Auto · 5 seats', price:35, status:'Available', tags:['Self-drive','Airport'] },
+      { id:3, name:'Hyundai Tucson 2023', plate:'12-B 1180', spec:'SUV · Auto · 5 seats', price:60, status:'Rented', tags:['Road trip','Airport'] },
+      { id:4, name:'Kia Sportage 2022', plate:'12-B 3307', spec:'SUV · Auto · 5 seats', price:55, status:'Available', tags:['Road trip'] },
+      { id:5, name:'Mercedes E-Class 2022', plate:'12-C 0909', spec:'Luxury · Auto · 5 seats', price:95, status:'Available', tags:['Wedding','Business','With driver'] },
+      { id:6, name:'Land Cruiser 2023', plate:'12-C 5151', spec:'Luxury SUV · Auto · 7 seats', price:120, status:'Maintenance', tags:['Wedding','Road trip'] }
+    ] };
+  }
+  renderVals() {
+    const s = this.state;
+    const order = ['Available','Rented','Maintenance'];
+    const upd = (id, fn) => this.setState({ cars: s.cars.map(c => c.id===id ? fn(c) : c) });
+    const pill = st => 'position:absolute;right:12px;top:12px;height:30px;padding:0 12px;border-radius:15px;border:0;font-size:11px;font-weight:700;' + ({ Available:'background:#DDF46E;color:#0B0C08', Rented:'background:#8fa04a;color:#0B0C08', Maintenance:'background:rgba(255,115,115,.85);color:#fff' }[st]);
+    const filters = ['All', ...order].map(label => ({ label, on: s.filter===label, n: label==='All' ? s.cars.length : s.cars.filter(c => c.status===label).length,
+      pick: () => this.setState({ filter: label }),
+      style: 'padding:9px 16px;border-radius:999px;font-size:13px;' + (s.filter===label ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);font-weight:600') }));
+    const BACK = { 1:['Mon 7 Dec, 10:00','in 11 days'], 2:['Thu 3 Dec, 15:00','in 7 days'], 3:['Tue 1 Dec, 18:00','in 5 days'], 4:['Sat 28 Nov, 12:00','in 2 days'], 5:['Sun 29 Nov, 20:00','in 3 days'], 6:['Sun 29 Nov, 20:00','in 3 days'] };
+    const cars = s.cars.filter(c => s.filter==='All' || c.status===s.filter).map(c => ({ ...c, pill: pill(c.status),
+      isRented: c.status==='Rented', isFix: c.status==='Maintenance', back: BACK[c.id][0], left: BACK[c.id][1], ready: BACK[c.id][0],
+      cycle: () => upd(c.id, x => ({ ...x, status: order[(order.indexOf(x.status)+1)%3] })),
+      up: () => upd(c.id, x => ({ ...x, price: x.price + 5 })),
+      down: () => upd(c.id, x => ({ ...x, price: Math.max(5, x.price - 5) })) }));
+    const occ = ['Wedding','Self-drive','With driver','Airport','Birthday','Business','Road trip'].map(label => { const on = s.occ.includes(label);
+      return { label, on, pick: () => this.setState({ occ: on ? s.occ.filter(o => o!==label) : [...s.occ, label] }),
+        style: 'padding:7px 12px;border-radius:999px;font-size:12px;' + (on ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);font-weight:600') }; });
+    return { filters, cars, occ };
+  }
+}
+</script>
+</body>
+</html>

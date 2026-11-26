@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo – Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Noto+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+.scroll::-webkit-scrollbar{display:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(260px 220px at 330px 30px, rgba(221,244,110,.38), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:56px 24px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button aria-label="Change city" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 10c0 5.5-7 11-7 11s-7-5.5-7-11a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2.5"/></svg>ERBIL
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div style="flex:1"></div>
+      <button aria-label="Language" aria-expanded="{{langOpen}}" onClick="{{toggleLang}}" style="{{globeStyle}}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>{{langCode}}
+      </button>
+      <a href="Saved.dc.html" aria-label="Profile" style="width:46px;height:46px;border-radius:23px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">A</a>
+    </div>
+    <div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.02em">Hi Ahmed,</div>
+      <div style="font-size:16px;font-weight:500;color:rgba(255,255,255,.62);margin-top:4px">Where are you driving today?</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;height:56px;border-radius:28px;padding:0 6px 0 20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" style="position:absolute;left:-9999px">Search cars</label>
+      <input id="q" placeholder="Search cars or brands…" style="flex:1;background:none;border:0;outline:0;color:#fff;font:500 15px Urbanist,sans-serif">
+      <a href="Filters.dc.html" aria-label="Filters and budget" style="width:44px;height:44px;border-radius:22px;background:#DDF46E;display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0C08" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </a>
+    </div>
+    <div style="font-size:19px;font-weight:700">Rent for</div>
+    <div class="scroll" style="display:flex;gap:12px;overflow-x:auto;margin:0 -24px;padding:0 24px">
+      <sc-for list="{{occasions}}" as="o" hint-placeholder-count="7">
+        <button onClick="{{o.pick}}" style="display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:rgba(255,255,255,.82);font-size:12px;font-weight:600;padding:0;flex:none">
+          <span style="{{o.boxStyle}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"/></svg></span>{{o.label}}
+        </button>
+      </sc-for>
+    </div>
+    <div class="scroll" style="display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px">
+      <sc-for list="{{brands}}" as="b" hint-placeholder-count="6">
+        <button onClick="{{b.pick}}" style="{{b.style}}">{{b.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:19px;font-weight:700">Featured cars</div>
+      <a href="Filters.dc.html" style="font-size:14px;font-weight:600">See all</a>
+    </div>
+    <sc-for list="{{featured}}" as="c" hint-placeholder-count="2">
+      <a href="CarDetails.dc.html" style="display:block;position:relative;height:262px;border-radius:30px;overflow:hidden;background:radial-gradient(420px 150px at 50% 112%, #DDF46E 0%, rgba(221,244,110,.55) 45%, transparent 75%), #0d0f08;border:1px solid rgba(255,255,255,.08);color:#fff;flex:none">
+        <div style="position:absolute;left:20px;top:18px">
+          <div style="font-size:24px;font-weight:600">{{c.name}}</div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.55);margin-top:4px">{{c.sub}}</div>
+        </div>
+        <span aria-hidden="true" style="position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></svg></span>
+        <svg viewBox="0 0 320 120" style="position:absolute;left:14px;top:78px;width:312px" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8ee"/><stop offset=".55" stop-color="#8b929c"/><stop offset="1" stop-color="#30353d"/></linearGradient></defs><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="url(#cb)"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="84" cy="92" r="9" fill="#9aa1ab"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="9" fill="#9aa1ab"/><rect x="286" y="72" width="16" height="5" rx="2" fill="#f5f5f0"/><rect x="20" y="74" width="12" height="5" rx="2" fill="#e5484d"/></svg>
+        <div style="position:absolute;left:20px;bottom:18px;display:flex;align-items:baseline;gap:4px;color:#0B0C08"><span style="font-size:26px;font-weight:800">{{c.price}}</span><span style="font-size:14px;font-weight:600;opacity:.7">/day</span></div>
+        <span aria-hidden="true" style="position:absolute;right:16px;bottom:14px;width:44px;height:44px;border-radius:22px;background:#0B0C08;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+    <button aria-label="Close language menu" onClick="{{toggleLang}}" style="position:absolute;inset:0;background:rgba(0,0,0,.55);border:0"></button>
+    <div role="listbox" aria-label="Language" style="position:absolute;right:24px;top:110px;width:250px;padding:8px;border-radius:24px;background:rgba(23,26,18,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.5);box-sizing:border-box">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.45);padding:8px 12px 6px">LANGUAGE</div>
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="7">
+        <button role="option" aria-selected="{{l.on}}" onClick="{{l.pick}}" style="{{l.rowStyle}}">
+          <span style="{{l.badgeStyle}}">{{l.code}}</span>
+          <span style="flex:1;text-align:left;display:flex;flex-direction:column"><span style="{{l.nameStyle}}">{{l.native}}</span><span style="font-size:11px;font-weight:500;color:rgba(255,255,255,.5)">{{l.en}}</span></span>
+          <sc-if value="{{l.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <nav aria-label="Main" style="position:absolute;left:40px;bottom:32px;width:310px;height:68px;border-radius:34px;padding:0 10px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;background:rgba(31,33,26,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(30px);box-shadow:0 12px 30px rgba(0,0,0,.4)">
+    <a href="Main.dc.html" style="display:flex;align-items:center;gap:8px;padding:14px 18px 14px 16px;border-radius:26px;background:#DDF46E;color:#0B0C08;font-weight:700;font-size:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0C08" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="Filters.dc.html" aria-label="Search" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.75"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <a href="BookingDetails.dc.html" aria-label="Bookings" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.75"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></a>
+    <a href="Saved.dc.html" aria-label="Saved cars" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.75"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { langOpen:false, lang:'EN', occ:'Wedding', brand:'ALL' }; }
+  renderVals() {
+    const s = this.state;
+    const OCC = [
+      ['Wedding','M9 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10 6l2-3 2 3'],
+      ['Self-drive','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21'],
+      ['With driver','M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8'],
+      ['Airport','M2 16l20-7-2-2-7 2-5-5H6l3 6-4 1-2-2H2l1 4z'],
+      ['Birthday','M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M7 11V8M12 11V8M17 11V8'],
+      ['Business','M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18'],
+      ['Road trip','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14']
+    ];
+    const occasions = OCC.map(([label,d]) => {
+      const on = s.occ === label;
+      return { label, d, pick: () => this.setState({ occ: label }),
+        boxStyle: 'width:62px;height:62px;border-radius:20px;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#DDF46E;color:#0B0C08' : 'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#DDF46E;box-sizing:border-box') };
+    });
+    const brands = ['ALL','TOYOTA','HYUNDAI','KIA','NISSAN','MERCEDES'].map(label => {
+      const on = s.brand === label;
+      return { label, pick: () => this.setState({ brand: label }),
+        style: 'flex:none;padding:8px 15px;border-radius:999px;font-size:12px;letter-spacing:.06em;' + (on ? 'background:#fff;color:#0B0C08;border:1px solid #fff;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.22);font-weight:500') };
+    });
+    const all = [
+      { name:'TOYOTA CAMRY', sub:'2024 · AUTOMATIC · 5 SEATS', price:'$45', brand:'TOYOTA' },
+      { name:'HYUNDAI TUCSON', sub:'2023 · AUTOMATIC · 5 SEATS', price:'$60', brand:'HYUNDAI' },
+      { name:'KIA SPORTAGE', sub:'2022 · AUTOMATIC · 5 SEATS', price:'$55', brand:'KIA' },
+      { name:'MERCEDES E-CLASS', sub:'2022 · WEDDING FAVOURITE', price:'$95', brand:'MERCEDES' }
+    ];
+    const featured = s.brand === 'ALL' ? all : all.filter(c => c.brand === s.brand);
+    const L = [['EN','English','English',false],['KU','کوردی','Kurdish',true],['AR','العربية','Arabic',true],['TR','Türkçe','Turkish',false],['FA','فارسی','Persian',true],['DE','Deutsch','German',false],['FR','Français','French',false]];
+    const langs = L.map(([code,native,en,rtl]) => {
+      const on = s.lang === code;
+      return { code, native, en, on, pick: () => this.setState({ lang: code, langOpen:false }),
+        rowStyle: 'width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px 9px 10px;border-radius:16px;border:0;color:#fff;' + (on ? 'background:rgba(221,244,110,.13)' : 'background:none'),
+        badgeStyle: 'width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;' + (on ? 'background:#DDF46E;color:#0B0C08' : 'background:rgba(255,255,255,.08);color:#fff'),
+        nameStyle: 'font-size:15px;' + (rtl ? "font-family:'Noto Sans Arabic',sans-serif;font-weight:600" : 'font-weight:700') };
+    });
+    return {
+      langOpen: s.langOpen, langCode: s.lang, occasions, brands, featured, langs,
+      toggleLang: () => this.setState({ langOpen: !s.langOpen }),
+      globeStyle: 'display:flex;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:23px;font-size:12px;font-weight:700;letter-spacing:.06em;' + (s.langOpen ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E' : 'background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14)')
+    };
+  }
+}
+</script>
+</body>
+</html>

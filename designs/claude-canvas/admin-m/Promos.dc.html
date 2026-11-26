@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin phone – Extras, promos and reviews</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(280px 200px at 330px 0px, rgba(221,244,110,.28), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Dashboard.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1"><div style="font-size:22px;font-weight:800">Extras &amp; promos</div><div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.55)">Extras earned this month: <span style="color:#DDF46E;font-weight:800">$1,840</span></div></div>
+    </div>
+    <div class="scroll" role="tablist" style="display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+    </div>
+
+    <sc-if value="{{isExt}}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{exts}}" as="x" hint-placeholder-count="3">
+        <div style="padding:14px;border-radius:20px;border:1px solid rgba(221,244,110,.35);background:rgba(221,244,110,.05)">
+          <div style="display:flex;gap:8px"><span style="flex:1;font-size:14px;font-weight:700">{{x.who}} · {{x.car}}</span><span style="font-size:14px;font-weight:800;color:#DDF46E">+{{x.price}}</span></div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:3px">+{{x.days}} · new return {{x.until}}</div>
+          <div style="font-size:11px;font-weight:700;color:{{x.freeColor}};margin-top:3px">{{x.free}}</div>
+          <sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:8px;margin-top:10px"><button onClick="{{x.no}}" style="flex:1;height:44px;border-radius:22px;border:1px solid rgba(255,115,115,.5);background:none;color:#ff8a8a;font-size:13px;font-weight:700">Decline</button><button onClick="{{x.yes}}" style="flex:2;height:44px;border-radius:22px;border:0;background:#DDF46E;color:#0B0C08;font-size:13px;font-weight:700">Approve</button></div></sc-if>
+          <sc-if value="{{x.closed}}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:12px;font-weight:700;color:#DDF46E">{{x.result}}</div></sc-if>
+        </div>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{addons}}" as="a" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{a.name}}</span><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">{{a.per}} · picked {{a.used}}× this month</span></span>
+          <button aria-label="Lower price" onClick="{{a.down}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:18px;font-weight:700">−</button>
+          <span style="min-width:40px;text-align:center;font-size:17px;font-weight:800;color:#DDF46E">${{a.price}}</span>
+          <button aria-label="Raise price" onClick="{{a.up}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:18px;font-weight:700">+</button>
+        </div>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{isCodes}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:12px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;align-items:center;gap:10px">
+        <span style="flex:1"><span style="display:block;font-size:14px;font-weight:700">Loyalty: every 5th day free</span><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">41 customers collecting · 12 free days used</span></span>
+        <button role="switch" aria-checked="{{loyal}}" aria-label="Loyalty on or off" onClick="{{toggleLoyal}}" style="{{loyalTrack}}"><span style="{{loyalKnob}}"></span></button>
+      </div>
+      <sc-for list="{{codes}}" as="c" hint-placeholder-count="3">
+        <div style="padding:12px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;align-items:center;gap:10px">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:800;letter-spacing:.08em;color:{{c.color}}">{{c.code}}</span><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">{{c.desc}} · used {{c.used}}×</span></span>
+          <button role="switch" aria-checked="{{c.on}}" aria-label="Turn {{c.code}} on or off" onClick="{{c.toggle}}" style="{{c.track}}"><span style="{{c.knob}}"></span></button>
+        </div>
+      </sc-for>
+      <button style="height:50px;border-radius:25px;border:1.5px dashed rgba(221,244,110,.6);background:none;color:#DDF46E;font-size:14px;font-weight:700">+ New promo code</button>
+    </sc-if>
+
+    <sc-if value="{{isRev}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px;border-radius:20px;background:#14170c;border:1px solid rgba(221,244,110,.3);display:flex;align-items:center;gap:12px"><span style="font-size:32px;font-weight:800;color:#DDF46E">4.8</span><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.65)">average from 63 real trips<br>this month: 14 new reviews</span></div>
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+        <div style="{{r.card}}">
+          <div style="display:flex;gap:8px;align-items:center"><span style="flex:1;font-size:14px;font-weight:700">{{r.who}} · {{r.car}}</span><span style="font-size:13px;font-weight:800;color:#DDF46E">{{r.stars}}</span></div>
+          <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.7);margin-top:4px">{{r.text}}</div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button onClick="{{r.hide}}" style="height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:12px;font-weight:700">{{r.hideLabel}}</button><button style="height:44px;padding:0 14px;border-radius:22px;border:0;background:rgba(221,244,110,.14);color:#DDF46E;font-size:12px;font-weight:700">Reply</button></div>
+        </div>
+      </sc-for>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'Extensions', ext:{}, prices:{ deco:25, seat:3, driver:5, ins:8, del:10 }, codes:{ WEDDING10:true, WEEKEND3:true, FIRST15:false }, loyal:true, hidden:[] }; }
+  renderVals() {
+    const s = this.state;
+    const sw = on => ({ track:'width:44px;height:26px;border-radius:13px;flex:none;position:relative;border:0;padding:0;background:' + (on ? '#DDF46E' : 'rgba(255,255,255,.15)'), knob:'position:absolute;top:3px;left:' + (on ? '21px' : '3px') + ';width:20px;height:20px;border-radius:10px;background:' + (on ? '#0B0C08' : '#fff') });
+    const tabs = ['Extensions','Add-ons','Promo codes','Reviews'].map(label => ({ label, on: s.tab===label, pick: () => this.setState({ tab:label }),
+      style:'flex:none;padding:9px 14px;border-radius:999px;font-size:13px;' + (s.tab===label ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);font-weight:600') }));
+    const exts = [['Ahmed K.','Toyota Camry','1 day','Tue 8 Dec, 10:00','$48',true],['Sara M.','Hyundai Tucson','2 days','Thu 10 Dec, 18:00','$120',false],['Karwan A.','Kia Sportage','1 day','Sun 29 Nov, 12:00','$55',true]].map(([who,car,days,until,price,free]) => { const d = s.ext[who];
+      return { who, car, days, until, price, free: free ? '✓ Car is free on those days' : '⚠ Clashes with another booking on 9 Dec', freeColor: free ? '#DDF46E' : '#ff9a9a',
+        open: !d, closed: !!d, result: d==='yes' ? '✓ Approved · new return time sent on WhatsApp' : '✕ Declined · customer told to return on time',
+        yes: () => this.setState({ ext:{ ...s.ext, [who]:'yes' } }), no: () => this.setState({ ext:{ ...s.ext, [who]:'no' } }) }; });
+    const AD = [['deco','Wedding decoration','one time',22],['seat','Child seat','per day',31],['driver','Extra driver','per day',18],['ins','Full insurance','per day',40],['del','Delivery','one time',27]];
+    const addons = AD.map(([id,name,per,used]) => ({ name, per, used, price: s.prices[id],
+      up: () => this.setState({ prices:{ ...s.prices, [id]: s.prices[id] + 1 } }), down: () => this.setState({ prices:{ ...s.prices, [id]: Math.max(1, s.prices[id] - 1) } }) }));
+    const CD = [['WEDDING10','10% off wedding cars',18],['WEEKEND3','3 days for 2',9],['FIRST15','15% off first rental',0]];
+    const codes = CD.map(([code,desc,used]) => { const on = s.codes[code], t = sw(on);
+      return { code, desc, used, on, color: on ? '#DDF46E' : 'rgba(255,255,255,.4)', track: t.track, knob: t.knob, toggle: () => this.setState({ codes:{ ...s.codes, [code]: !on } }) }; });
+    const lt = sw(s.loyal);
+    const reviews = [['Ahmed K.','Camry','★★★★★','Very clean car and the wedding ribbons looked amazing.'],['Lana O.','Land Cruiser','★★★★☆','Great car, pick-up took 15 minutes longer than planned.'],['Hemin J.','Camry','★★☆☆☆','Fuel was not full when I picked it up.']].map(([who,car,stars,text]) => { const h = s.hidden.includes(who);
+      return { who, car, stars, text, hideLabel: h ? 'Show' : 'Hide', hide: () => this.setState({ hidden: h ? s.hidden.filter(x => x!==who) : [...s.hidden, who] }),
+        card:'padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);' + (h ? 'opacity:.45' : '') }; });
+    return { tabs, exts, addons, codes, reviews, loyal: s.loyal, loyalTrack: lt.track, loyalKnob: lt.knob, toggleLoyal: () => this.setState({ loyal: !s.loyal }),
+      isExt: s.tab==='Extensions', isAdd: s.tab==='Add-ons', isCodes: s.tab==='Promo codes', isRev: s.tab==='Reviews' };
+  }
+}
+</script>
+</body>
+</html>

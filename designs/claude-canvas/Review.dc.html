@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rate your trip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button,textarea{font-family:inherit}
+button{cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(320px 230px at 50% -30px, rgba(221,244,110,.3), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Main.dc.html" aria-label="Close" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <div style="flex:1;font-size:20px;font-weight:800">Rate your trip</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0">
+      <svg viewBox="0 0 320 120" width="220" aria-hidden="true"><ellipse cx="160" cy="112" rx="140" ry="8" fill="#DDF46E" opacity=".35"/><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="#a3aab4"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/></svg>
+      <div style="font-size:17px;font-weight:800;margin-top:6px">Toyota Camry 2024</div>
+      <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.55)">Returned Mon 7 Dec · 4 days · Wedding</div>
+    </div>
+    <div role="radiogroup" aria-label="Stars" style="display:flex;justify-content:center;gap:10px">
+      <sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><button role="radio" aria-checked="{{st.on}}" aria-label="{{st.aria}}" onClick="{{st.pick}}" style="width:48px;height:48px;border:0;background:none;padding:0"><svg width="44" height="44" viewBox="0 0 24 24" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button></sc-for>
+    </div>
+    <div style="text-align:center;font-size:14px;font-weight:700;color:#DDF46E;min-height:18px">{{starLabel}}</div>
+    <div style="font-size:14px;font-weight:700">What was good?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{tags}}" as="t" hint-placeholder-count="6"><button aria-pressed="{{t.on}}" onClick="{{t.toggle}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+    </div>
+    <label for="cm" style="font-size:14px;font-weight:700">Anything to add? <span style="font-weight:500;color:rgba(255,255,255,.5)">(optional)</span></label>
+    <textarea id="cm" placeholder="Tell other customers about the car and the service…" style="height:96px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:12px 14px;font-size:14px;font-weight:500;resize:none;outline:0"></textarea>
+    <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.5)">Your first name and rating show on the car page. Only customers who rented the car can review it.</div>
+  </div>
+  <button onClick="{{submit}}" disabled="{{noStars}}" style="{{submitStyle}}">{{submitLabel}}</button>
+  </sc-if>
+
+  <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;padding:0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+      <div style="width:96px;height:96px;border-radius:48px;background:#DDF46E;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(221,244,110,.55)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B0C08" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div style="font-size:26px;font-weight:800;margin-top:10px">Thanks, Ahmed!</div>
+      <div style="font-size:14px;font-weight:500;color:rgba(255,255,255,.65)">Your {{rating}}-star review is now on the Toyota Camry page.</div>
+      <div style="margin-top:8px;padding:12px 16px;border-radius:18px;background:rgba(221,244,110,.1);border:1px solid rgba(221,244,110,.4);font-size:13px;font-weight:700">+4 loyalty days added · 1 free day ready</div>
+      <a href="Rewards.dc.html" style="margin-top:14px;width:100%;height:56px;border-radius:28px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.04em">SEE MY REWARDS</a>
+      <button onClick="{{edit}}" style="background:none;border:0;color:rgba(255,255,255,.7);font-size:13px;font-weight:700;padding:10px">Edit my review</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { r:0, tags:['Clean car'], done:false }; }
+  renderVals() {
+    const s = this.state;
+    const L = ['', 'Bad', 'Not great', 'OK', 'Good', 'Excellent!'];
+    const stars = [1,2,3,4,5].map(i => ({ on: s.r===i, aria: i + ' star' + (i>1 ? 's' : ''), pick: () => this.setState({ r:i }),
+      fill: i<=s.r ? '#DDF46E' : 'none', stroke: i<=s.r ? '#DDF46E' : 'rgba(255,255,255,.35)' }));
+    const tags = ['Clean car','On time','Friendly staff','Good price','Smooth ride','Easy pick-up'].map(label => { const on = s.tags.includes(label);
+      return { label, on, toggle: () => this.setState({ tags: on ? s.tags.filter(t => t!==label) : [...s.tags, label] }),
+        style: 'padding:9px 14px;border-radius:999px;font-size:13px;' + (on ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);font-weight:600') }; });
+    const ready = s.r > 0;
+    return { stars, tags, starLabel: L[s.r], rating: s.r, editing: !s.done, done: s.done, noStars: !ready,
+      submit: () => ready && this.setState({ done:true }), edit: () => this.setState({ done:false }),
+      submitLabel: ready ? 'POST REVIEW' : 'Tap the stars first',
+      submitStyle: 'position:absolute;left:24px;bottom:28px;width:342px;height:58px;border-radius:29px;border:0;font-size:14px;font-weight:700;letter-spacing:.04em;' + (ready ? 'background:#DDF46E;color:#0B0C08;box-shadow:0 10px 30px rgba(0,0,0,.5)' : 'background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);cursor:not-allowed') };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo Admin phone – Customers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(280px 200px at 60px 0px, rgba(221,244,110,.28), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="Dashboard.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1"><div style="font-size:22px;font-weight:800">Customers</div><div style="font-size:12px;font-weight:500;color:rgba(255,255,255,.55)">{{countLabel}}</div></div>
+    </div>
+    <label for="mq" style="position:absolute;left:-9999px">Search customers</label>
+    <input id="mq" value="{{q}}" onChange="{{setQ}}" placeholder="Search name or phone…" style="height:50px;border-radius:25px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;padding:0 18px;font-size:15px;font-weight:500;outline:0">
+    <sc-for list="{{rows}}" as="c" hint-placeholder-count="7">
+      <div style="{{c.card}}">
+        <button onClick="{{c.toggle}}" aria-expanded="{{c.open}}" style="width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;padding:0;text-align:left">
+          <span style="width:42px;height:42px;border-radius:21px;background:rgba(221,244,110,.16);color:#DDF46E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:none">{{c.initial}}</span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{c.name}}</span><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55)">{{c.trips}} trips · {{c.spent}}</span></span>
+          <span style="{{c.docPill}}">{{c.docs}}</span>
+        </button>
+        <sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600">
+            <div style="display:flex"><span style="flex:1;color:rgba(255,255,255,.55)">Phone</span><span>{{c.phone}}</span></div>
+            <div style="display:flex"><span style="flex:1;color:rgba(255,255,255,.55)">Last trip</span><span>{{c.last}}</span></div>
+            <div style="display:flex"><span style="flex:1;color:rgba(255,255,255,.55)">Late returns</span><span>{{c.late}}</span></div>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <a href="https://wa.me/" style="flex:1;height:44px;border-radius:22px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">WhatsApp</a>
+              <button onClick="{{c.block}}" style="{{c.blockStyle}}">{{c.blockLabel}}</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q:'', open:'Ahmed Karim', blocked:[] }; }
+  renderVals() {
+    const s = this.state;
+    const C = [['Ahmed Karim','+964 750 123 4567',3,'$520','Verified','4 Dec 2026',0],['Sara Mahmoud','+964 751 220 8842',4,'$860','Verified','5 Dec 2026',0],['Karwan Aziz','+964 750 902 3381',7,'$1,340','Verified','23 Nov 2026',1],['Dilan Hassan','+964 750 448 2210',0,'$0','Review','—',0],['Rebin Salar','+964 770 315 1093',2,'$210','Verified','1 Dec 2026',0],['Lana Omar','+964 751 774 6620',1,'$240','Verified','14 Nov 2026',0],['Hemin Jalal','+964 770 661 5512',2,'$180','Expired','10 Nov 2026',2],['Shno Kamal','+964 750 530 7714',5,'$910','Verified','27 Nov 2026',0]];
+    const q = s.q.trim().toLowerCase();
+    const all = C.map(([name,phone,trips,spent,docs,last,late]) => ({ name,phone,trips,spent,docs,last,late,initial:name[0] }));
+    const shown = all.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.replace(/ /g,'').includes(q.replace(/ /g,'')));
+    const rows = shown.map(c => { const open = s.open===c.name, bl = s.blocked.includes(c.name);
+      return { ...c, open, toggle:() => this.setState({ open: open ? null : c.name }),
+        docs: bl ? 'Blocked' : c.docs,
+        docPill:'padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700;flex:none;' + (bl || c.docs==='Expired' ? 'background:rgba(255,115,115,.15);color:#ff9a9a' : c.docs==='Review' ? 'border:1px solid rgba(221,244,110,.7);color:#DDF46E' : 'background:rgba(221,244,110,.16);color:#DDF46E'),
+        card:'padding:12px 14px;border-radius:20px;' + (open ? 'background:rgba(221,244,110,.06);border:1px solid rgba(221,244,110,.4)' : 'background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)'),
+        block:() => this.setState({ blocked: bl ? s.blocked.filter(n => n!==c.name) : [...s.blocked, c.name] }), blockLabel: bl ? 'Unblock' : 'Block',
+        blockStyle:'flex:1;height:44px;border-radius:22px;background:none;font-size:13px;font-weight:700;' + (bl ? 'border:1px solid rgba(255,255,255,.3);color:#fff' : 'border:1px solid rgba(255,115,115,.5);color:#ff8a8a') }; });
+    return { q:s.q, setQ:e => this.setState({ q:e.target.value }), rows, countLabel: shown.length + ' of ' + all.length + ' customers' };
+  }
+}
+</script>
+</body>
+</html>

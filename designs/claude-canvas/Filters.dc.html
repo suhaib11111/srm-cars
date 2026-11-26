@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo – Budget & filters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+.scroll::-webkit-scrollbar{display:none}
+.rng{-webkit-appearance:none;appearance:none;position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:none;pointer-events:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #DDF46E;box-shadow:0 0 14px rgba(221,244,110,.55);cursor:grab}
+.rng::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid #DDF46E;box-shadow:0 0 14px rgba(221,244,110,.55);cursor:grab}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(300px 200px at 300px 0px, rgba(221,244,110,.3), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;border-radius:36px">
+  <div class="scroll" style="position:absolute;inset:0;overflow-y:auto;padding:52px 24px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="Main.dc.html" aria-label="Back" style="width:46px;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div style="flex:1;font-size:22px;font-weight:800">Filters</div>
+      <button onClick="{{reset}}" style="background:none;border:0;color:#DDF46E;font-size:14px;font-weight:700;padding:12px 0">Reset</button>
+    </div>
+
+    <div style="font-size:14px;font-weight:700;margin-top:4px">Rent for</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{occasions}}" as="o" hint-placeholder-count="7">
+        <button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px">
+      <div style="font-size:14px;font-weight:700">Budget per day</div>
+      <div style="font-size:18px;font-weight:800;color:#DDF46E">${{min}} – ${{max}}</div>
+    </div>
+    <div aria-hidden="true" style="display:flex;align-items:flex-end;gap:3px;height:58px">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="19">
+        <div style="{{b.style}}"></div>
+      </sc-for>
+    </div>
+    <div style="position:relative;height:28px;margin-top:-8px">
+      <div style="position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.15)"></div>
+      <div style="{{selStyle}}"></div>
+      <label for="minR" style="position:absolute;left:-9999px">Minimum price per day</label>
+      <input id="minR" class="rng" type="range" min="10" max="200" step="5" value="{{min}}" onChange="{{setMin}}">
+      <label for="maxR" style="position:absolute;left:-9999px">Maximum price per day</label>
+      <input id="maxR" class="rng" type="range" min="10" max="200" step="5" value="{{max}}" onChange="{{setMax}}">
+    </div>
+    <div style="display:flex;gap:10px">
+      <div style="flex:1;padding:10px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.55)">Minimum</div><div style="font-size:17px;font-weight:700">${{min}}</div></div>
+      <div style="flex:1;padding:10px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.55)">Maximum</div><div style="font-size:17px;font-weight:700">${{max}}</div></div>
+    </div>
+
+    <div style="font-size:14px;font-weight:700;margin-top:6px">Gearbox</div>
+    <div style="display:flex;padding:4px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)">
+      <sc-for list="{{gears}}" as="g" hint-placeholder-count="3">
+        <button onClick="{{g.pick}}" style="{{g.style}}">{{g.label}}</button>
+      </sc-for>
+    </div>
+
+    <div id="results" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px">
+      <div style="font-size:19px;font-weight:800">{{count}} cars in your budget</div>
+      <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.5)">Lowest price first</div>
+    </div>
+    <sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:22px;border-radius:24px;border:1px dashed rgba(255,255,255,.25);text-align:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.7)">No cars between ${{min}} and ${{max}}. Try widening your budget.</div>
+    </sc-if>
+    <sc-for list="{{results}}" as="c" hint-placeholder-count="4">
+      <a href="CarDetails.dc.html" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff">
+        <span style="width:116px;height:84px;border-radius:18px;background:radial-gradient(120px 40px at 50% 110%, rgba(221,244,110,.55), transparent 70%), #0d0f08;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg viewBox="0 0 320 120" width="104" aria-hidden="true"><path d="M18 88c0-12 6-20 22-23l52-8 34-24c8-6 18-9 30-9h54c14 0 24 4 33 12l26 22 30 6c12 3 19 10 19 22v6H18z" fill="#9aa1ab"/><path d="M104 56l26-19c6-4 12-6 20-6h22v25zM180 31h30c10 0 17 3 23 9l17 16h-70z" fill="#161a20"/><circle cx="84" cy="92" r="19" fill="#0b0c08"/><circle cx="244" cy="92" r="19" fill="#0b0c08"/></svg>
+        </span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font-size:15px;font-weight:700">{{c.name}}</span>
+          <span style="font-size:11px;font-weight:500;color:rgba(255,255,255,.55)">{{c.spec}}</span>
+          <sc-if value="{{c.rented}}" hint-placeholder-val="{{ false }}">
+            <span style="display:flex;align-items:center;gap:5px;margin-top:5px;align-self:flex-start;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);font-size:11px;font-weight:700;color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DDF46E" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Rented · back {{c.back}}</span>
+          </sc-if>
+          <span style="display:flex;align-items:baseline;gap:3px;margin-top:6px"><span style="font-size:19px;font-weight:800;color:#DDF46E">${{c.price}}</span><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.5)">/day</span></span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+  <a href="#results" style="position:absolute;left:24px;bottom:32px;width:342px;height:58px;border-radius:29px;background:#DDF46E;color:#0B0C08;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.06em;box-shadow:0 10px 30px rgba(0,0,0,.5)">SHOW {{count}} CARS</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { min:40, max:120, occ:'Any', gear:'Any' }; }
+  renderVals() {
+    const s = this.state;
+    const CARS = [
+      { name:'Kia Picanto 2022', spec:'Economy · Manual · 4 seats', price:25, gear:'Manual', occ:['Self-drive','Business'] },
+      { name:'Toyota Corolla 2023', spec:'Sedan · Auto · 5 seats', price:35, gear:'Automatic', occ:['Self-drive','Airport','Business'] },
+      { name:'Toyota Camry 2024', spec:'Sedan · Auto · 5 seats', price:45, gear:'Automatic', occ:['Self-drive','Airport','Business','Birthday'] },
+      { name:'Kia Sportage 2022', spec:'SUV · Auto · 5 seats', price:55, gear:'Automatic', occ:['Road trip','Self-drive'] },
+      { name:'Hyundai Tucson 2023', spec:'SUV · Auto · 5 seats', price:60, gear:'Automatic', occ:['Road trip','Airport'] },
+      { name:'Toyota Hiace 2021', spec:'Van · Manual · 12 seats', price:80, gear:'Manual', occ:['With driver','Airport','Road trip'] },
+      { name:'Mercedes E-Class 2022', spec:'Luxury · Auto · 5 seats', price:95, gear:'Automatic', occ:['Wedding','Business','Birthday','With driver'] },
+      { name:'Toyota Land Cruiser 2023', spec:'Luxury SUV · Auto · 7 seats', price:120, gear:'Automatic', occ:['Wedding','With driver','Road trip'] },
+      { name:'Mercedes S-Class 2023', spec:'Luxury · Auto · 5 seats', price:180, gear:'Automatic', occ:['Wedding','With driver','Business'] }
+    ];
+    const BACK = { 'Toyota Camry 2024':'Mon 7 Dec, 10:00', 'Hyundai Tucson 2023':'Tue 1 Dec, 18:00', 'Toyota Land Cruiser 2023':'Sat 28 Nov, 12:00' };
+    CARS.forEach(c => { c.back = BACK[c.name] || ''; c.rented = !!c.back; });
+    const results = CARS.filter(c => c.price >= s.min && c.price <= s.max && (s.gear==='Any' || c.gear===s.gear) && (s.occ==='Any' || c.occ.includes(s.occ)));
+    const chip = (on) => 'padding:9px 14px;border-radius:999px;font-size:13px;' + (on ? 'background:#DDF46E;color:#0B0C08;border:1px solid #DDF46E;font-weight:700' : 'background:none;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);font-weight:600');
+    const occasions = ['Any','Wedding','Self-drive','With driver','Airport','Birthday','Business','Road trip'].map(label => ({ label, style: chip(s.occ===label), pick: () => this.setState({ occ: label }) }));
+    const gears = ['Any','Automatic','Manual'].map(label => ({ label, pick: () => this.setState({ gear: label }),
+      style: 'flex:1;height:38px;border-radius:19px;border:0;font-size:13px;' + (s.gear===label ? 'background:#DDF46E;color:#0B0C08;font-weight:700' : 'background:none;color:rgba(255,255,255,.65);font-weight:600') }));
+    const H = [2,4,6,9,12,16,20,24,28,30,26,22,18,15,12,9,7,5,3];
+    const bars = H.map((h,i) => { const lo = 10 + i*10, hi = lo + 10; const inR = hi > s.min && lo < s.max;
+      return { style: 'flex:1;border-radius:3px;height:' + (h*1.9) + 'px;background:' + (inR ? 'rgba(221,244,110,.85)' : 'rgba(255,255,255,.14)') }; });
+    const pct = v => ((v-10)/190)*100;
+    return {
+      min: s.min, max: s.max, occasions, gears, bars, results, count: results.length, none: results.length === 0,
+      selStyle: 'position:absolute;top:12px;height:4px;border-radius:2px;background:#DDF46E;left:' + pct(s.min) + '%;width:' + (pct(s.max)-pct(s.min)) + '%',
+      setMin: e => this.setState({ min: Math.min(+e.target.value, s.max - 5) }),
+      setMax: e => this.setState({ max: Math.max(+e.target.value, s.min + 5) }),
+      reset: () => this.setState({ min:40, max:120, occ:'Any', gear:'Any' })
+    };
+  }
+}
+</script>
+</body>
+</html>

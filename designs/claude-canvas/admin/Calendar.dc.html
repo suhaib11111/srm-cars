@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drivo Admin – Calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#DDF46E;text-decoration:none}a:hover{color:#eaff8f}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height:100vh;background:radial-gradient(600px 300px at 90% -5%, rgba(221,244,110,.14), transparent 70%), #000;font-family:Urbanist, sans-serif;color:#fff;display:flex;flex-wrap:wrap">
+  <aside style="flex:1 1 220px;max-width:248px;padding:28px 18px;box-sizing:border-box;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 22px"><span style="width:14px;height:14px;border-radius:7px;background:#DDF46E"></span><span style="font-size:22px;font-weight:800">drivo</span><span style="font-size:11px;font-weight:700;color:#0B0C08;background:#DDF46E;border-radius:6px;padding:2px 6px;margin-left:4px">ADMIN</span></div>
+    <a href="Dashboard.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Dashboard</a>
+    <a href="Bookings.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Bookings</a>
+    <a href="Calendar.dc.html" style="padding:12px 14px;border-radius:14px;background:#DDF46E;color:#0B0C08;font-weight:700;font-size:14px">Calendar</a>
+    <a href="Sales.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Monthly sales</a>
+    <a href="Customers.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Customers</a>
+    <a href="Cars.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Cars</a>
+    <a href="Staff.dc.html" style="padding:12px 14px;border-radius:14px;color:rgba(255,255,255,.75);font-weight:600;font-size:14px">Staff &amp; roles</a>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <div style="flex:1 1 260px"><h1 style="margin:0;font-size:30px;font-weight:800">Fleet calendar</h1><div style="font-size:14px;font-weight:500;color:rgba(255,255,255,.55);margin-top:2px">{{rangeLabel}}</div></div>
+      <button aria-label="Previous week" onClick="{{prev}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:18px;font-weight:700">‹</button>
+      <button onClick="{{today}}" style="height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:700">Today</button>
+      <button aria-label="Next week" onClick="{{next}}" style="width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:18px;font-weight:700">›</button>
+    </header>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:12px;font-weight:600;color:rgba(255,255,255,.7)">
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:#DDF46E"></span>Confirmed</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:#8fa04a"></span>On the road</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:20px;height:8px;border-radius:5px;border:1px dashed #DDF46E"></span>Waiting approval</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:10px;border-radius:5px;background:rgba(255,115,115,.5)"></span>Maintenance</span>
+    </div>
+    <div style="padding:14px 18px;border-radius:18px;background:rgba(221,244,110,.08);border:1px solid rgba(221,244,110,.25);font-size:13px;font-weight:600">{{selText}}</div>
+    <div style="overflow-x:auto;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">
+      <div style="display:grid;grid-template-columns:190px repeat(14, minmax(46px, 1fr));min-width:900px;position:relative">
+        <div style="padding:12px 16px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.08)">Car</div>
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+          <div style="{{d.style}}"><div style="font-size:10px;font-weight:700;letter-spacing:.06em">{{d.wd}}</div><div style="font-size:15px;font-weight:800">{{d.n}}</div></div>
+        </sc-for>
+        <sc-for list="{{cars}}" as="c" hint-placeholder-count="8">
+          <div style="{{c.nameStyle}}"><div style="font-size:13px;font-weight:700">{{c.name}}</div><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.5)">{{c.plate}}</div></div>
+        </sc-for>
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="10">
+          <button onClick="{{b.pick}}" aria-label="{{b.aria}}" style="{{b.style}}">{{b.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { off:0, sel:null }; }
+  renderVals() {
+    const s = this.state;
+    const base = new Date(2026, 10, 23); // Mon 23 Nov 2026
+    const WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dayAt = i => { const d = new Date(base); d.setDate(d.getDate() + i); return d; };
+    const TODAY = 3; // Thu 26 Nov
+    const days = Array.from({length:14}, (_,k) => { const i = s.off + k, d = dayAt(i), t = i===TODAY;
+      return { wd: WD[d.getDay()], n: d.getDate(), style: 'padding:10px 0;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);border-left:1px solid rgba(255,255,255,.05);' + (t ? 'background:#DDF46E;color:#0B0C08' : 'color:rgba(255,255,255,.75)') }; });
+    const CARS = [['Toyota Camry 2024','12-A 4401'],['Toyota Corolla 2023','12-A 7720'],['Hyundai Tucson 2023','12-B 1180'],['Kia Sportage 2022','12-B 3307'],['Mercedes E-Class 2022','12-C 0909'],['Land Cruiser 2023','12-C 5151'],['Kia Picanto 2022','12-D 2264'],['Toyota Hiace 2021','12-D 8810']];
+    const cars = CARS.map(([name,plate],r) => ({ name, plate, nameStyle: 'grid-column:1;grid-row:' + (r+2) + ';padding:14px 16px;height:58px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06)' }));
+    // [carRow, startIdx, endIdx(inclusive), who, type]
+    const BK = [[0,0,2,'Karwan A.','road'],[0,11,14,'Ahmed K. · Wedding','ok'],[1,6,8,'Rebin S.','wait'],[2,3,5,'Sara M. · Airport','road'],[2,12,15,'Sara M.','wait'],[3,0,3,'Karwan A.','road'],[3,8,10,'Lana O.','ok'],[4,19,20,'Dilan H. · Wedding','wait'],[4,5,6,'Hemin J.','ok'],[5,1,4,'Service','fix'],[5,9,12,'Aram B.','ok'],[6,4,9,'Shno K.','ok'],[7,2,3,'Tour group','road'],[7,15,18,'Hotel transfer','ok']];
+    const bars = BK.map(([r,a,b,who,type],idx) => {
+      const s0 = Math.max(a, s.off), e0 = Math.min(b, s.off+13);
+      if (e0 < s0) return null;
+      const st = { ok:'background:#DDF46E;color:#0B0C08;border:0', road:'background:#8fa04a;color:#0B0C08;border:0', wait:'background:rgba(221,244,110,.08);color:#DDF46E;border:1px dashed #DDF46E', fix:'background:rgba(255,115,115,.45);color:#fff;border:0' }[type];
+      const name = CARS[r][0], d1 = dayAt(a), d2 = dayAt(b);
+      const text = name + ' · ' + who + ' · ' + d1.getDate() + ' ' + MN[d1.getMonth()] + ' → ' + d2.getDate() + ' ' + MN[d2.getMonth()];
+      return { label: who, aria: text, pick: () => this.setState({ sel: text }),
+        style: 'grid-row:' + (r+2) + ';grid-column:' + (s0-s.off+2) + ' / ' + (e0-s.off+3) + ';align-self:center;margin:0 3px;height:34px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + st + (s.sel===text ? ';box-shadow:0 0 0 2px #fff' : '') };
+    }).filter(Boolean);
+    const a = dayAt(s.off), z = dayAt(s.off+13);
+    return { days, cars, bars,
+      rangeLabel: a.getDate() + ' ' + MN[a.getMonth()] + ' – ' + z.getDate() + ' ' + MN[z.getMonth()] + ' 2026 · 8 cars',
+      selText: s.sel || 'Click a booking bar to see who has the car and when.',
+      prev: () => this.setState({ off: Math.max(0, s.off-7) }), next: () => this.setState({ off: Math.min(14, s.off+7) }), today: () => this.setState({ off:0 }) };
+  }
+}
+</script>
+</body>
+</html>
