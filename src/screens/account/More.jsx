@@ -214,7 +214,7 @@ export function Rewards() {
   return (
     <Screen glow="top">
       <TopBar title={t('Rewards')} back="/profile" />
-      {on && (
+      {list.loading && !list.data ? <Loading rows={1} height={190} /> : on && (
         <section className={`card ${s.loyal}`}>
           <p className="eyebrow">{t('LOYALTY')}</p>
           <h2 className="title-md">{t('Every {n}th day is free', { n: LOYALTY_EVERY })}</h2>

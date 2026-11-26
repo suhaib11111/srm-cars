@@ -84,7 +84,7 @@ export default function App() {
           <Route path="/" element={<Welcome />} />
           <Route path="/login" element={<Login />} />
           <Route path="/verify" element={<Verify />} />
-          <Route path="/dev/components" element={<ComponentsPreview />} />
+          {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
 
           <Route path="/cars/:id" element={<CarDetails />} />
           <Route path="/occasions" element={<OccasionsHub />} />

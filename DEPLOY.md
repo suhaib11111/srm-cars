@@ -1,0 +1,96 @@
+# Put SRM CARS online
+
+Three parts, in this order: **database (Supabase) → website (Cloudflare Pages) → your domain**.
+Each part takes about 10 minutes.
+
+---
+
+## 1. Database: Supabase
+
+1. In your Supabase project, open **SQL Editor → New query**.
+   - Paste all of `supabase/schema.sql`, then click **Run**.
+   - Do the same with `supabase/schema-2.sql`.
+   - Order matters: run `schema.sql` first, then `schema-2.sql`.
+2. Go to **Project Settings → API** and copy two things:
+   - the **Project URL**
+   - the **anon / publishable key** (never the `service_role` key)
+3. Put them in a file called `.env` in this folder. Copy `.env.example` to start:
+   ```
+   VITE_SUPABASE_URL=https://xxxx.supabase.co
+   VITE_SUPABASE_ANON_KEY=sb_publishable_…
+   ```
+   With `.env` present, the app uses the real database. Without it, it runs on demo data.
+4. **Email code** (so the email shows a 6-digit code, not only a link):
+   - Go to **Authentication → Emails → Magic Link**.
+   - Make sure the message contains `{{ .Token }}`, for example: `Your SRM CARS code is {{ .Token }}`.
+5. **Become the owner.**
+   - Open the app and sign in once with your email.
+   - Then run this in the SQL Editor, using your own email:
+   ```sql
+   update public.profiles set role = 'owner'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+   - From then on, add your staff from **Admin → Staff**. They sign in once first.
+6. **Add your cars** in **Admin → Cars → Add a car**, with photos.
+7. **Office details**: edit the phone, WhatsApp number and address in `src/lib/config.js`.
+
+### Google sign-in (optional)
+
+1. In Google Cloud Console, open **APIs & Services → Credentials → Create OAuth client ID** and choose **Web application**.
+2. Under **Authorised redirect URI**, enter `https://xxxx.supabase.co/auth/v1/callback`.
+3. In Supabase, go to **Authentication → Providers → Google**, turn it on, and paste the Client ID and Secret.
+
+---
+
+## 2. Website: Cloudflare Pages
+
+1. Put this folder on GitHub as a **private** repository. Customer data in the backups must stay private.
+   ```bash
+   git remote add origin https://github.com/<you>/srm-cars.git
+   git push -u origin main
+   ```
+2. Go to Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, then pick the repo.
+3. Build settings:
+
+   | Setting | Value |
+   |---|---|
+   | Framework preset | Vite |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Environment variables | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (same values as `.env`) and `NODE_VERSION` = `22` |
+
+4. Click **Save and Deploy**. You get an address like `srm-cars.pages.dev`.
+   - Every push to `main` updates the site by itself.
+   - `public/_redirects` makes links like `/bookings/12` work after a refresh.
+   - `public/_headers` handles caching and basic security.
+
+---
+
+## 3. Your domain
+
+1. In the Pages project, go to **Custom domains → Set up a custom domain**.
+   - Enter `srmcars.com` or `app.srmcars.com`.
+2. If the domain's DNS is already on Cloudflare, it connects by itself in a few minutes.
+3. If it's elsewhere:
+   - **For a subdomain** like `app.srmcars.com`: add a CNAME record pointing to `srm-cars.pages.dev`.
+   - **For the main domain**: move the domain's nameservers to Cloudflare. This is easiest and also gives free SSL.
+4. Back in Supabase, go to **Authentication → URL Configuration**:
+   - Set **Site URL** to `https://your-domain`.
+   - Under **Redirect URLs**, add both `https://your-domain/**` and `https://srm-cars.pages.dev/**`.
+
+---
+
+## Daily backup (GitHub Actions)
+
+`.github/workflows/backup.yml` saves the database every night and keeps Supabase from pausing. To turn it on:
+1. In the GitHub repo, go to **Settings → Secrets and variables → Actions**.
+2. Add `SUPABASE_DB_URL` (Supabase → Connect → Session pooler string with your DB password).
+3. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+
+## Before you open to customers
+
+- [ ] Office phone, WhatsApp and address set in `src/lib/config.js`
+- [ ] Real cars with photos added in Admin → Cars
+- [ ] Email template shows the code (step 1.4)
+- [ ] You are owner; staff accounts added
+- [ ] Test one booking end to end with a friend's account: book → approve → hand over → return
