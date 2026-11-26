@@ -1,0 +1,16 @@
+.avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.job { display: flex; flex-direction: column; gap: 12px; }
+.done { opacity: 0.6; }
+.time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kind { height: 24px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.12); }
+.pick { background: var(--lime); color: var(--ink); }
+[dir='rtl'] .kind { letter-spacing: 0; }
+.call { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-strong); color: var(--lime); }
+.call svg { width: 18px; height: 18px; }
+.car { font-size: 16px; }
+.plate { display: inline-block; margin-inline-start: 6px; padding: 2px 8px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 800; direction: ltr; }
+.step { display: flex; flex-direction: column; gap: 12px; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.four :global(.seg-btn) { border: 1px solid var(--glass-border); }
+.doc { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+.docEmpty { aspect-ratio: 3 / 2; border-radius: 12px; display: grid; place-items: center; font-size: 12px; color: var(--text-3); background: var(--glass); }

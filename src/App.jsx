@@ -21,6 +21,12 @@ import Sent from './screens/booking/Sent'
 import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
 import Profile from './screens/account/Profile'
+import { Handover, ReturnCheck, StaffToday } from './screens/staff/Staff'
+import { AdminBookings, AdminCalendar, AdminLayout, AdminSales, Dashboard } from './screens/admin/Admin'
+import { Cars, Customers, Promos, Staff } from './screens/admin/Manage'
+import { Button } from './components'
+import { Screen } from './components/ui'
+import { MANAGER_ROLES, STAFF_ROLES } from './state/App'
 
 const ComponentsPreview = lazy(() => import('./dev/ComponentsPreview'))
 
@@ -30,6 +36,25 @@ function RequireAuth() {
   const loc = useLocation()
   if (session === undefined) return <div className="screen"><Loading /></div>
   if (!session) return <Navigate to="/login" replace state={{ from: loc.pathname + loc.search }} />
+  return <Outlet />
+}
+
+/** Staff app and admin: only for the right roles */
+function RequireRole({ roles }) {
+  const { session, profile } = useApp()
+  const { t } = useI18n()
+  const loc = useLocation()
+  if (session === undefined || (session && !profile)) return <div className="screen"><Loading /></div>
+  if (!session) return <Navigate to="/login" replace state={{ from: loc.pathname }} />
+  if (!roles.includes(profile.role)) {
+    return (
+      <Screen glow="top" className="center">
+        <h1 className="title-md" style={{ marginTop: 80 }}>{t('This part is for the SRM CARS team')}</h1>
+        <p className="muted">{t('Ask the owner to give your account access.')}</p>
+        <Button to="/home">{t('Back to home')}</Button>
+      </Screen>
+    )
+  }
   return <Outlet />
 }
 
@@ -51,8 +76,9 @@ function TabsLayout() {
 }
 
 export default function App() {
+  const wide = useLocation().pathname.startsWith('/admin')
   return (
-    <div className="app-shell">
+    <div className={`app-shell${wide ? ' wide' : ''}`}>
       <Suspense fallback={<div className="screen"><Loading /></div>}>
         <Routes>
           <Route path="/" element={<Welcome />} />
@@ -86,6 +112,25 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/rewards" element={<Rewards />} />
             <Route path="/documents" element={<MyDocuments />} />
+          </Route>
+
+          <Route element={<RequireRole roles={STAFF_ROLES} />}>
+            <Route path="/staff" element={<StaffToday />} />
+            <Route path="/staff/handover/:id" element={<Handover />} />
+            <Route path="/staff/return/:id" element={<ReturnCheck />} />
+          </Route>
+
+          <Route element={<RequireRole roles={MANAGER_ROLES} />}>
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<Dashboard />} />
+              <Route path="/admin/bookings" element={<AdminBookings />} />
+              <Route path="/admin/calendar" element={<AdminCalendar />} />
+              <Route path="/admin/sales" element={<AdminSales />} />
+              <Route path="/admin/customers" element={<Customers />} />
+              <Route path="/admin/cars" element={<Cars />} />
+              <Route path="/admin/staff" element={<Staff />} />
+              <Route path="/admin/promos" element={<Promos />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/home" replace />} />

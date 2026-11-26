@@ -61,6 +61,9 @@ svg {
   margin: 0 auto;
   overflow-x: clip;
 }
+.app-shell.wide {
+  max-width: none;
+}
 
 /* Icons that point a direction (arrows, chevrons) turn around in Kurdish, Arabic and Persian */
 [dir='rtl'] .flip-rtl {
