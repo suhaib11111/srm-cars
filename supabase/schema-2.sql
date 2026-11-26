@@ -319,3 +319,17 @@ create policy "edit own review"      on public.reviews for update using (custome
 create policy "managers moderate"    on public.reviews for update using (public.is_manager());
 
 create policy "staff log reminders" on public.reminders for insert with check (public.is_staff());
+
+-- ───────────── HARDENING (from Supabase's security check) ─────────────
+alter function public.is_staff() set search_path = public;
+alter function public.is_manager() set search_path = public;
+alter function public.days_between(timestamptz, timestamptz) set search_path = public;
+-- trigger functions are never called directly
+revoke execute on function public.booking_status_change(), public.documents_reset(), public.handle_new_user(),
+  public.price_booking(), public.price_extension(), public.review_author(), public.review_guard()
+  from public, anon, authenticated;
+-- staff/admin actions: signed-in only (they also check the role inside)
+revoke execute on function public.set_role(uuid, text), public.set_blocked(uuid, boolean),
+  public.decide_extension(bigint, boolean), public.verify_documents(uuid) from public, anon;
+grant execute on function public.set_role(uuid, text), public.set_blocked(uuid, boolean),
+  public.decide_extension(bigint, boolean), public.verify_documents(uuid) to authenticated;
