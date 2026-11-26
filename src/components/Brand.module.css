@@ -1,0 +1,31 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-latin);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px rgba(221, 244, 110, 0.7);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(221, 244, 110, var(--strength)),
+    rgba(221, 244, 110, calc(var(--strength) * 0.35)) 55%,
+    transparent
+  );
+  filter: blur(24px);
+  pointer-events: none;
+}

@@ -1,0 +1,111 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out),
+    transform var(--fast) var(--ease-out),
+    opacity var(--fast);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.lg {
+  height: 56px;
+  padding-inline: 28px;
+}
+.md {
+  height: 46px;
+  padding-inline: 20px;
+  font-size: 13px;
+}
+.full {
+  width: 100%;
+}
+
+/* Looks */
+.primary {
+  background: var(--lime);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--lime-hover);
+  }
+  .glass:hover:not(:disabled) {
+    background: var(--glass-strong);
+  }
+}
+.dark {
+  background: var(--ink);
+  color: var(--text);
+}
+.glass {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  color: var(--text);
+}
+
+/* GET STARTED: label at the start, white circle with the arrow at the end */
+.withEnd {
+  justify-content: space-between;
+  padding-inline: 26px 6px;
+}
+.lg.withEnd .endCircle {
+  width: 44px;
+  height: 44px;
+}
+.endCircle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  flex: none;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+.icon svg,
+.endCircle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

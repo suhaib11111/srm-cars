@@ -1,0 +1,55 @@
+/* SRM CARS – colours, fonts and shared sizes (from designs/DESIGN.md).
+   Use these variables everywhere instead of typing colours again. */
+:root {
+  /* Brand */
+  --black: #000000;          /* app background */
+  --lime: #ddf46e;           /* buttons, active tab, prices, glows */
+  --lime-hover: #e8fb8c;
+  --ink: #0b0c08;            /* text and icons on lime */
+
+  /* Text on black */
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.62);
+  --text-3: rgba(255, 255, 255, 0.45);
+
+  /* Glass (cards, inputs, small buttons) */
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.22);
+  --nav-bg: rgba(31, 33, 26, 0.78);
+  --menu-bg: rgba(23, 26, 18, 0.97);
+
+  /* Status */
+  --danger: #ff6b6b;
+
+  /* Shape */
+  --r-sm: 16px;
+  --r-md: 20px;
+  --r-lg: 30px;
+  --r-pill: 999px;
+
+  /* Type */
+  --font-latin: 'Urbanist', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Urbanist', system-ui, sans-serif;
+  --font: var(--font-latin);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
+  --medium: 280ms;
+
+  /* Room the floating navbar needs at the bottom of each screen */
+  --nav-space: calc(120px + env(safe-area-inset-bottom));
+
+  color-scheme: dark;
+}
+
+/* Kurdish, Arabic and Persian: Arabic-script font, no letter spacing (it breaks joined letters) */
+[dir='rtl'] {
+  --font: var(--font-arabic);
+  --tracking: 0;
+}
+[dir='ltr'] {
+  --tracking: 0.08em;
+}

@@ -1,0 +1,26 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.md {
+  border-radius: var(--r-md);
+}
+.lg {
+  border-radius: var(--r-lg);
+}
+
+/* Sits behind the card's content */
+.glow {
+  position: absolute;
+  z-index: -1;
+  inset-inline: -10%;
+  bottom: -55%;
+  height: 90%;
+  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.5), rgba(221, 244, 110, 0.12) 65%, transparent);
+  pointer-events: none;
+}

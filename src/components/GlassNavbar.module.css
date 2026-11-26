@@ -1,0 +1,79 @@
+.nav {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(310px, calc(100% - 32px));
+  height: 68px;
+  padding-inline: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 34px;
+  background: var(--nav-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 48px;
+  padding-inline: 12px;
+  border-radius: 26px;
+  color: var(--text);
+  opacity: 0.75;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color var(--medium) var(--ease-out),
+    color var(--medium) var(--ease-out),
+    opacity var(--fast),
+    padding var(--medium) var(--ease-out);
+}
+@media (hover: hover) {
+  .tab:not(.active):hover {
+    opacity: 1;
+  }
+}
+.tab svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+/* Hidden name on the other tabs (still read by screen readers) */
+.label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width var(--medium) var(--ease-out),
+    opacity var(--fast),
+    margin var(--medium) var(--ease-out);
+}
+
+.active {
+  background: var(--lime);
+  color: var(--ink);
+  opacity: 1;
+  padding-inline: 16px 18px;
+}
+.active svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+.active .label {
+  max-width: 120px;
+  opacity: 1;
+  margin-inline-start: 8px;
+}
