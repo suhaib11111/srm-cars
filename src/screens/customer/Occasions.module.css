@@ -1,0 +1,26 @@
+.h { font-size: 17px; font-weight: 700; }
+.card {
+  display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; color: var(--text);
+  background: var(--glass); border: 1px solid var(--glass-border);
+}
+.card > svg:last-child { width: 18px; height: 18px; color: var(--text-3); flex: none; }
+.top { background: rgba(221, 244, 110, 0.08); border-color: rgba(221, 244, 110, 0.5); }
+.ico { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; background: rgba(221, 244, 110, 0.12); color: var(--lime); flex: none; }
+.top .ico { background: var(--lime); color: var(--ink); }
+.card b { display: block; font-size: 16px; font-weight: 700; }
+.card small { display: block; font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--lime); margin-bottom: 3px; }
+[dir='rtl'] .badge { letter-spacing: 0; }
+.from { font-size: 13px; font-weight: 800; color: var(--lime); white-space: nowrap; }
+.ask { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; border: 1px dashed rgba(255, 255, 255, 0.25); color: var(--text); }
+.ask > svg { width: 22px; height: 22px; color: var(--lime); flex: none; }
+.ask b { display: block; font-size: 15px; }
+.ask small { display: block; font-size: 12px; color: var(--text-2); }
+.askBtn { height: 36px; padding: 0 16px; border-radius: var(--r-pill); background: var(--lime); color: var(--ink); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.colour { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 8px; border-radius: var(--r-pill); border: 1px solid var(--glass-border); background: var(--glass); color: #fff; font-weight: 600; font-size: 13px; }
+[dir='rtl'] .colour { padding: 0 8px 0 14px; }
+.colour i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.3); }
+.colourOn { border-color: var(--lime); background: rgba(221, 244, 110, 0.1); }
+.inc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 600; }
+.inc li { display: flex; gap: 10px; align-items: center; }
+.inc svg { width: 16px; height: 16px; color: var(--lime); stroke-width: 3; flex: none; }

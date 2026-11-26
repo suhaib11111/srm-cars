@@ -62,7 +62,7 @@ export default function Home() {
         <Link to="/search" className={s.filterBtn} aria-label={t('Filters and budget')}><SlidersHorizontal /></Link>
       </form>
 
-      <SectionHead title={t('Rent for')} />
+      <SectionHead title={t('Rent for')} action={<Link to="/occasions">{t('See all')}</Link>} />
       <div className="hscroll" style={{ marginTop: -6 }}>
         {OCCASIONS.map((o) => (
           <Link key={o.key} className={s.occ} to={o.packages ? `/occasions/${o.key}` : `/search?occasion=${encodeURIComponent(o.tag)}`}>

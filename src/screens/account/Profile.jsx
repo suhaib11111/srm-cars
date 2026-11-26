@@ -1,0 +1,89 @@
+import { Link, useNavigate } from 'react-router-dom'
+import { Bell, ChevronRight, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { LanguageMenu, Loading, Screen } from '../../components/ui'
+import api, { isDemo } from '../../data/api'
+import { LANGUAGES, useI18n } from '../../i18n/I18n'
+import { waLink } from '../../lib/config'
+import { rentalDays } from '../../lib/pricing'
+import { useApp, useLoad } from '../../state/App'
+import s from './Account.module.css'
+
+export default function Profile() {
+  const { t, lang } = useI18n()
+  const nav = useNavigate()
+  const { profile, isStaff, isManager } = useApp()
+  const list = useLoad(() => api.myBookings(), [])
+  const docs = useLoad(() => api.myDocuments(), [])
+  if (!profile) return <Screen nav><Loading rows={3} /></Screen>
+
+  const done = (list.data || []).filter((b) => b.status === 'completed')
+  const days = done.reduce((x, b) => x + rentalDays(b.startsAt, b.endsAt), 0)
+  const late = done.filter((b) => b.returnedAt && new Date(b.returnedAt) - new Date(b.endsAt) > 3600e3).length
+  const d = docs.data || {}
+  const kinds = ['id_front', 'id_back', 'licence_front', 'licence_back']
+  const allVerified = kinds.every((k) => d[k]?.verified)
+  const uploaded = kinds.filter((k) => d[k]).length
+
+  async function logout() { await api.signOut(); nav('/', { replace: true }) }
+
+  const Row = ({ to, href, onClick, icon: Icon, label, value, danger }) => {
+    const inner = (<>
+      <span className="ico" style={danger ? { background: 'rgba(255,115,115,.14)', color: '#ff9a9a' } : undefined}><Icon /></span>
+      <b className="grow" style={danger ? { color: '#ff9a9a' } : undefined}>{label}</b>
+      {value && <span className={s.rowValue}>{value}</span>}
+      {!danger && <ChevronRight className="chev flip-rtl" aria-hidden="true" />}
+    </>)
+    if (to) return <Link to={to} className="list-row">{inner}</Link>
+    if (href) return <a href={href} target="_blank" rel="noreferrer" className="list-row">{inner}</a>
+    return <button type="button" className="list-row" onClick={onClick}>{inner}</button>
+  }
+
+  return (
+    <Screen nav glow="top">
+      <div className="center stack" style={{ gap: 6 }}>
+        <div className={s.avatarBig}>{(profile.fullName || '?')[0].toUpperCase()}</div>
+        <h1 className="title-md" style={{ marginTop: 8 }}>{profile.fullName || t('Your name')}</h1>
+        <p className="muted small" dir="ltr">{profile.phone || profile.email}</p>
+        <div>
+          {allVerified
+            ? <span className={s.verified}><ShieldCheck />{t('Documents verified')}</span>
+            : <Link to="/documents" className={s.verified}><FileText />{uploaded === 4 ? t('Documents being checked') : t('Add your ID and licence')}</Link>}
+        </div>
+      </div>
+
+      <div className="tiles">
+        <div className="tile"><b>{done.length}</b><small>{t('Trips')}</small></div>
+        <div className="tile"><b>{days}</b><small>{t('Days rented')}</small></div>
+        <div className="tile"><b>{late}</b><small>{t('Late returns')}</small></div>
+      </div>
+
+      <nav className="list" aria-label={t('Account')}>
+        <Row to="/documents" icon={FileText} label={t('My documents')} value={t('ID · Licence')} />
+        <Row to="/saved" icon={Heart} label={t('Saved cars')} />
+        <Row to="/rewards" icon={Gift} label={t('Rewards')} />
+        <Row to="/notifications" icon={Bell} label={t('Notifications')} value={t('WhatsApp & app')} />
+        <div className="list-row"><span className="ico"><CreditCard /></span><b className="grow">{t('Payment')}</b><span className={s.rowValue}>{t('Cash at pick-up')}</span></div>
+        <Row to="/about-you" icon={UserPen} label={t('Name and phone')} />
+        <div className="list-row" style={{ cursor: 'default' }}>
+          <span className="ico"><Globe /></span>
+          <b className="grow">{t('Language')}</b>
+          <span className={s.rowValue}>{LANGUAGES.find((l) => l.code === lang)?.native}</span>
+          <LanguageMenu />
+        </div>
+        <Row href={waLink(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
+      </nav>
+
+      {(isStaff || isManager) && (
+        <nav className="list" aria-label={t('Work')}>
+          {isStaff && <Row to="/staff" icon={Truck} label={t("Staff · Today's jobs")} />}
+          {isManager && <Row to="/admin" icon={LayoutDashboard} label={t('Admin panel')} />}
+        </nav>
+      )}
+
+      <nav className="list">
+        <Row icon={LogOut} label={t('Log out')} onClick={logout} danger />
+      </nav>
+      {isDemo && <p className="tiny faint center">{t('Demo mode: data is saved only in this browser.')}</p>}
+    </Screen>
+  )
+}

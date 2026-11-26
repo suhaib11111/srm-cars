@@ -1,0 +1,52 @@
+.h { font-size: 17px; font-weight: 700; }
+.monthNav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.monthNav b { font-size: 16px; font-weight: 700; }
+.monthNav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); color: #fff; display: grid; place-items: center; }
+.monthNav button:disabled { opacity: 0.3; }
+.monthNav svg { width: 18px; height: 18px; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; }
+.wd { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-3); padding-bottom: 6px; }
+.day {
+  position: relative; height: 40px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 600;
+  font-variant-numeric: tabular-nums; border-radius: 12px;
+}
+.day:disabled { color: rgba(255, 255, 255, 0.22); }
+.today { color: var(--lime); font-weight: 800; }
+.inside { background: rgba(221, 244, 110, 0.16); border-radius: 0; }
+.edge { background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 50%; }
+.taken { text-decoration: line-through; color: rgba(255, 255, 255, 0.25); }
+.place { flex-direction: column; align-items: flex-start; }
+
+/* Upload boxes */
+.docGroup { display: flex; flex-direction: column; gap: 12px; }
+.docHead { display: flex; align-items: center; gap: 12px; }
+.docHead .ico { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: rgba(221, 244, 110, 0.12); color: var(--lime); flex: none; }
+.docHead .ico svg { width: 20px; height: 20px; }
+.docHead b { display: block; font-size: 15px; }
+.docHead small { display: block; font-size: 12px; color: var(--text-2); }
+.box {
+  position: relative; height: 104px; border-radius: 18px; border: 1.5px dashed rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.03);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-2);
+  cursor: pointer; overflow: hidden; text-align: center;
+}
+.box svg { width: 20px; height: 20px; }
+.box input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+.box span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.box.done { border: 1.5px solid rgba(221, 244, 110, 0.7); background: rgba(221, 244, 110, 0.08); color: var(--lime); }
+.box.done .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+.box:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+/* Booking sent */
+.sent { align-items: center; text-align: center; }
+.rings { position: relative; width: 190px; height: 190px; display: grid; place-items: center; margin-top: 20px; }
+.rings::before, .rings::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(221, 244, 110, 0.3); }
+.rings::before { inset: 0; }
+.rings::after { inset: 22px; border-color: rgba(221, 244, 110, 0.5); }
+.rings span { width: 104px; height: 104px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 60px rgba(221, 244, 110, 0.5); animation: popIn 500ms var(--ease-out) both; }
+.rings svg { width: 44px; height: 44px; stroke-width: 2.6; }
+@keyframes popIn { from { transform: scale(0.6); opacity: 0; } }
+.ticket { width: 100%; text-align: start; }
+.ticketHead { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed rgba(255, 255, 255, 0.18); }
+.ticketHead small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-3); }
+.ticketHead b { font-size: 22px; font-weight: 800; }
