@@ -534,5 +534,6 @@ export default {
  "System": "Sistem",
  "Dark mode": "Koyu mod",
  "Light mode": "Açık mod",
- "Hello SRM CARS, I would like to rent the {car}.": "Merhaba SRM CARS, {car} kiralamak istiyorum."
+ "Hello SRM CARS, I would like to rent the {car}.": "Merhaba SRM CARS, {car} kiralamak istiyorum.",
+ "Pick a car and drive it yourself": "Bir araç seç, kendin sür"
 }

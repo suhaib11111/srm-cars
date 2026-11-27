@@ -124,12 +124,14 @@ export default function Home() {
       )}
 
       <SectionHead title={t('Rent for')} action={<Link to="/occasions">{t('See all')}</Link>} />
-      <div className="hscroll" style={{ marginTop: -6 }}>
+      <div className={`hscroll ${s.occRow}`} style={{ marginTop: -6 }}>
         {OCCASIONS.map((o) => (
           <Link key={o.key} className={`${s.occ} dark-zone`} to={o.packages ? `/occasions/${o.key}` : `/search?occasion=${encodeURIComponent(o.tag)}`}>
             <img src={o.img} alt="" loading="lazy" />
-            <span className={s.occIco}><PathIcon d={o.d} size={18} /></span>
-            <span className={s.occText}><b>{t(o.label)}</b>{o.from ? <small>{t('from {p}', { p: '$' + o.from })}</small> : null}</span>
+            <span className={s.occIco}><PathIcon d={o.d} size={20} /></span>
+            {o.from ? <span className={s.occFrom}>{t('from {p}', { p: '$' + o.from })}</span> : null}
+            <span className={s.occText}><b>{t(o.label)}</b>{o.line ? <small>{t(o.line)}</small> : null}</span>
+            <span className={s.occGo} aria-hidden="true"><ArrowRight className="flip-rtl" /></span>
           </Link>
         ))}
       </div>

@@ -534,5 +534,6 @@ export default {
  "System": "سیستەم",
  "Dark mode": "دۆخی تاریک",
  "Light mode": "دۆخی ڕووناک",
- "Hello SRM CARS, I would like to rent the {car}.": "سڵاو SRM CARS، دەمەوێت {car} بە کرێ بگرم."
+ "Hello SRM CARS, I would like to rent the {car}.": "سڵاو SRM CARS، دەمەوێت {car} بە کرێ بگرم.",
+ "Pick a car and drive it yourself": "ئۆتۆمبێلێک هەڵبژێرە و خۆت لێی بخوڕە"
 }
