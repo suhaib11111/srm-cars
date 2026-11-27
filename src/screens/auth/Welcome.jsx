@@ -11,9 +11,7 @@ import s from './Auth.module.css'
 // side views run off the right edge; front views sit in the middle
 const CARS = [
   { src: '/hero/g-class.webp', name: 'Mercedes-AMG G 63', side: false },
-  { src: '/hero/range-rover-sport.webp', name: 'Range Rover Sport', side: true },
   { src: '/hero/land-cruiser.webp', name: 'Toyota Land Cruiser', side: false },
-  { src: '/hero/cullinan.webp', name: 'Rolls-Royce Cullinan', side: true },
 ]
 
 export default function Welcome() {
