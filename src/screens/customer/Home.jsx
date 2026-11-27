@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Bell, CalendarDays, ChevronRight, Clock, Flame, LocateFixed, MapPin, Moon, Sun } from 'lucide-react'
 import { resolved, setTheme } from '../../lib/theme'
-import { CarCard, Chip, IconButton } from '../../components'
+import { BrandLogo, CarCard, Chip, IconButton } from '../../components'
 import { Empty, ErrorNote, Loading, Screen, SectionHead } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
@@ -14,6 +14,7 @@ import HomeMap from './HomeMap'
 import s from './Home.module.css'
 
 const TYPES = ['SUV', 'Sedan', 'Luxury', 'Van']
+const MARQUEE = ['BMW', 'MERCEDES', 'TOYOTA', 'NISSAN', 'RANGE ROVER', 'BYD'] // sliding logos under "Available cars"
 const tomorrowAt10 = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); return d }
 
 export default function Home() {
@@ -134,6 +135,13 @@ export default function Home() {
       </div>
 
       <SectionHead title={t('Available cars')} action={<Link to="/search">{t('See all')}</Link>} />
+      <div className={s.logos} role="img" aria-label={MARQUEE.join(', ')}>
+        <div className={s.logosTrack}>
+          {[...MARQUEE, ...MARQUEE].map((b, i) => (
+            <span key={i} className={s.logoTile}><BrandLogo brand={b} size={30} /></span>
+          ))}
+        </div>
+      </div>
       <div className="row" role="group" aria-label={t('Sort')} style={{ marginTop: -6, flexWrap: 'wrap' }}>
         <Chip tone="lime" selected={sort === 'rec'} icon={<Flame />} onClick={() => setSort('rec')}>{t('Recommended')}</Chip>
         <Chip tone="lime" selected={sort === 'low'} onClick={() => setSort('low')}>{t('Price: low to high')}</Chip>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Cog, Flame, Fuel, Heart, MessageCircle, ShieldCheck, Users, Zap } from 'lucide-react'
 import CarSilhouette from './CarSilhouette'
+import BrandLogo from './BrandLogo'
 import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
 import { waLink } from '../lib/config'
@@ -97,6 +98,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
         {rentedUntil
           ? <span className={styles.badge}><Clock aria-hidden="true" />{t('Rented · back {time}', { time: dayTime(rentedUntil) })}</span>
           : car.type ? <span className={styles.badge}><ShieldCheck aria-hidden="true" />{t(car.type)}</span> : null}
+        <span className={styles.logo}><BrandLogo brand={brand} color size={26} /></span>
         {heart}
       </div>
       <div className={styles.body}>

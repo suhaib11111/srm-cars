@@ -6,7 +6,8 @@
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.photo { position: relative; aspect-ratio: 16 / 10; background: var(--photo-bg); display: grid; place-items: center; }
+/* tall photo: one card fills most of the phone screen, the next car needs a scroll */
+.photo { position: relative; height: clamp(260px, calc(100svh - 370px), 560px); background: var(--photo-bg); display: grid; place-items: center; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .photo svg { width: 86%; height: auto; }
 .photoLink { position: absolute; inset: 0; }
@@ -18,6 +19,13 @@
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
 }
 .badge svg { flex: none; width: 15px; height: 15px; color: var(--lime); stroke-width: 2.2; }
+/* brand logo top corner, heart moves to the bottom corner of the photo */
+.logo {
+  position: absolute; top: 12px; inset-inline-end: 12px; min-width: 48px; height: 48px; padding: 0 10px;
+  display: grid; place-items: center; border-radius: var(--r-pill); background: #fff; color: #12140c;
+  box-shadow: 0 4px 14px rgba(18, 20, 12, 0.18); pointer-events: none;
+}
+.offer .heart { top: auto; bottom: 12px; }
 
 .body { padding: 16px; }
 .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }

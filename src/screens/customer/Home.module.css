@@ -82,3 +82,18 @@
 
 [data-theme='dark'] .typeOn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 [data-theme='dark'] .typeOn small { color: rgba(11, 12, 8, 0.6); }
+
+/* ---------- Brand logos sliding right → left under "Available cars" ---------- */
+.logos {
+  margin: -4px -24px 14px; overflow: hidden; direction: ltr;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.logosTrack { display: flex; gap: 12px; width: max-content; padding: 4px 0; animation: logosSlide 22s linear infinite; }
+.logoTile {
+  flex: none; min-width: 76px; height: 56px; padding: 0 14px; display: grid; place-items: center;
+  border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--glass-border); color: var(--text);
+}
+/* the track holds the list twice; moving it by half (plus half a gap) loops without a jump */
+@keyframes logosSlide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) { .logosTrack { animation: none; } }
