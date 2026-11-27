@@ -7,12 +7,12 @@
   padding: calc(18px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, #000 0%, #000 50%, #2b3112 64%, #9fb04a 82%, var(--lime) 100%);
+  background: linear-gradient(180deg, #121110 0%, #121110 50%, #2e271c 64%, #8a7350 82%, var(--lime) 100%);
 }
 .welcomeTop { display: flex; align-items: center; justify-content: space-between; }
 .slider { position: relative; flex: 1; min-height: 230px; margin-inline: -24px; direction: ltr; touch-action: pan-y; }
 .halo { position: absolute; right: -10%; left: 10%; bottom: 8%; height: 75%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.2), rgba(221, 244, 110, 0.05) 60%, transparent); }
+  background: radial-gradient(closest-side, rgba(var(--lime-rgb), 0.2), rgba(var(--lime-rgb), 0.05) 60%, transparent); }
 .slide { /* every car the same height; side views run off the right edge of the screen */
   position: absolute; bottom: 16%; height: 62%; width: auto; max-width: none;
   opacity: 0; transform: translateX(28%); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
@@ -40,7 +40,7 @@
 .or { display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(var(--fg-rgb), 0.14); }
 .terms { margin-top: auto; text-align: center; color: var(--text-3); font-size: 12px; line-height: 1.5; padding-top: 24px; }
-.error { color: #ffb0b0; font-size: 13px; font-weight: 600; }
+.error { color: #d9a296; font-size: 13px; font-weight: 600; }
 
 .codeBoxes { display: flex; justify-content: center; gap: 10px; direction: ltr; margin-top: 8px; }
 .codeBox {
@@ -48,7 +48,7 @@
   color: var(--text); text-align: center; font-size: 22px; font-weight: 800; outline: none; caret-color: var(--accent);
   transition: border-color var(--fast), box-shadow var(--fast);
 }
-.codeBox:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(221, 244, 110, 0.2); }
+.codeBox:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--lime-rgb), 0.2); }
 .resend { font-size: 13px; color: var(--text-2); }
 .resend b { color: var(--accent); }
 .verifyBottom { margin-top: auto; }

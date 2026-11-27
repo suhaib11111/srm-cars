@@ -1,7 +1,7 @@
 .overlay {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; gap: 16px;
   padding: calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-  background: radial-gradient(120% 70% at 50% 62%, #262b16 0%, #0b0c08 55%, #000 100%);
+  background: radial-gradient(120% 70% at 50% 62%, #2a251d 0%, #1e1a14 55%, #121110 100%);
   animation: fadeIn 260ms var(--ease-out);
 }
 @keyframes fadeIn { from { opacity: 0; } }

@@ -5,7 +5,7 @@
 .bName { display: block; font-size: 16px; font-weight: 700; margin: 6px 0 2px; }
 .bTop small { font-size: 12px; }
 
-.hero { display: flex; align-items: center; gap: 10px; overflow: hidden; background: radial-gradient(240px 120px at 90% 100%, rgba(221, 244, 110, 0.35), transparent 70%), var(--glass); }
+.hero { display: flex; align-items: center; gap: 10px; overflow: hidden; background: radial-gradient(240px 120px at 90% 100%, rgba(var(--lime-rgb), 0.35), transparent 70%), var(--glass); }
 .hero small { display: block; font-size: 12px; }
 .heroImg { width: 132px; height: 92px; flex: none; border-radius: 18px; }
 .heroPrice { margin-top: 8px; font-size: 13px; color: var(--text-2); }
@@ -16,11 +16,11 @@
 .timeline li:last-child { padding-bottom: 0; }
 .timeline li::before { content: ''; position: absolute; inset-inline-start: 10px; top: 24px; bottom: 2px; width: 2px; background: rgba(var(--fg-rgb), 0.12); }
 .timeline li:last-child::before { display: none; }
-.timeline li.done::before { background: rgba(221, 244, 110, 0.7); }
+.timeline li.done::before { background: rgba(var(--lime-rgb), 0.7); }
 .dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(var(--fg-rgb), 0.25); flex: none; display: grid; place-items: center; }
 .done .dot { background: var(--lime); border-color: var(--accent); color: var(--ink); }
 .dot svg { width: 13px; height: 13px; stroke-width: 3; }
-.next .dot { border: 2px solid var(--lime); background: rgba(221, 244, 110, 0.15); }
+.next .dot { border: 2px solid var(--lime); background: rgba(var(--lime-rgb), 0.15); }
 .timeline b { display: block; font-size: 14px; font-weight: 600; }
 .done b, .next b { color: var(--text); font-weight: 700; }
 .next small { color: var(--accent); }
@@ -36,13 +36,13 @@
 }
 .map b { font-size: 15px; }
 .map small { font-size: 12px; }
-.pin { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 30px rgba(221, 244, 110, 0.6); }
+.pin { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 30px rgba(var(--lime-rgb), 0.6); }
 .pin svg { width: 22px; height: 22px; }
-.cancel { height: 52px; width: 100%; border-radius: var(--r-pill); border: 1px solid rgba(255, 115, 115, 0.6); background: none; color: #ff9a9a; font-weight: 700; font-size: 14px; }
+.cancel { height: 52px; width: 100%; border-radius: var(--r-pill); border: 1px solid rgba(201, 139, 126, 0.6); background: none; color: #c98b7e; font-weight: 700; font-size: 14px; }
 
 /* Saved grid */
 .savedGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.scard { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(var(--fg-rgb), 0.1); background: radial-gradient(160px 60px at 50% 70%, rgba(221, 244, 110, 0.35), transparent 70%), var(--photo-bg); padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 196px; }
+.scard { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(var(--fg-rgb), 0.1); background: radial-gradient(160px 60px at 50% 70%, rgba(var(--lime-rgb), 0.35), transparent 70%), var(--photo-bg); padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 196px; }
 .scard .simg { height: 92px; margin: -12px -12px 8px; border-radius: 0; }
 .scard b { font-size: 14px; font-weight: 700; }
 .scard small { font-size: 11px; color: var(--text-2); }
@@ -57,15 +57,15 @@
 .cover { position: absolute; inset: 0; z-index: 0; }
 
 /* Notifications */
-.returnCard { text-align: center; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(260px 160px at 50% 0%, rgba(221, 244, 110, 0.25), transparent 70%), var(--glass); border-color: rgba(221, 244, 110, 0.4); }
+.returnCard { text-align: center; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(260px 160px at 50% 0%, rgba(var(--lime-rgb), 0.25), transparent 70%), var(--glass); border-color: rgba(var(--lime-rgb), 0.4); }
 .clock { display: flex; justify-content: center; gap: 10px; direction: ltr; }
 .clock div { width: 92px; padding: 10px 0; border-radius: 18px; background: rgba(0, 0, 0, 0.4); }
 .clock b { display: block; font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.1; }
 .clock small { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-3); }
 .note { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(var(--fg-rgb), 0.07); }
 .note:first-child { border-top: 0; padding-top: 0; }
-.nIco { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(221, 244, 110, 0.14); color: var(--accent); }
-.nIco.warn { background: rgba(255, 115, 115, 0.16); color: #ff9a9a; }
+.nIco { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(var(--lime-rgb), 0.14); color: var(--accent); }
+.nIco.warn { background: rgba(201, 139, 126, 0.16); color: #c98b7e; }
 .nIco svg { width: 18px; height: 18px; }
 .note b { font-size: 14px; }
 .note p { font-size: 13px; color: var(--text-2); line-height: 1.45; margin-top: 3px; }
@@ -76,7 +76,7 @@
 .opt b { font-size: 22px; font-weight: 800; }
 .opt small { font-size: 11px; color: var(--text-3); }
 .opt.on { background: var(--lime); border-color: var(--accent); color: var(--ink); }
-.opt.on small { color: rgba(11, 12, 8, 0.6); }
+.opt.on small { color: rgba(30, 26, 20, 0.6); }
 .opt:disabled { opacity: 0.35; text-decoration: line-through; }
 
 /* Rewards */
@@ -84,8 +84,8 @@
 .stamp { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: rgba(0, 0, 0, 0.55); color: rgba(var(--fg-rgb), 0.5); border: 1px dashed rgba(var(--fg-rgb), 0.25); }
 .stamp.got { background: var(--lime); color: var(--ink); border: 0; }
 .stamp.free { background: none; color: var(--accent); border: 1.5px dashed var(--lime); font-size: 11px; }
-.loyal { background: radial-gradient(300px 160px at 100% 0%, rgba(221, 244, 110, 0.3), transparent 70%), var(--glass); display: flex; flex-direction: column; gap: 14px; }
-.code { font-family: ui-monospace, Menlo, monospace; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); border: 1px dashed rgba(221, 244, 110, 0.6); padding: 6px 10px; border-radius: 10px; font-size: 13px; }
+.loyal { background: radial-gradient(300px 160px at 100% 0%, rgba(var(--lime-rgb), 0.3), transparent 70%), var(--glass); display: flex; flex-direction: column; gap: 14px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); border: 1px dashed rgba(var(--lime-rgb), 0.6); padding: 6px 10px; border-radius: 10px; font-size: 13px; }
 
 /* Review */
 .starsPick { display: flex; justify-content: center; gap: 8px; direction: ltr; }
@@ -94,7 +94,7 @@
 .starsPick svg { width: 40px; height: 40px; }
 
 /* Profile */
-.avatarBig { width: 86px; height: 86px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 36px; font-weight: 800; margin: 8px auto 0; box-shadow: 0 0 50px rgba(221, 244, 110, 0.35); }
-.verified { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: rgba(221, 244, 110, 0.12); color: var(--accent); font-size: 12px; font-weight: 700; }
+.avatarBig { width: 86px; height: 86px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 36px; font-weight: 800; margin: 8px auto 0; box-shadow: 0 0 50px rgba(var(--lime-rgb), 0.35); }
+.verified { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: rgba(var(--lime-rgb), 0.12); color: var(--accent); font-size: 12px; font-weight: 700; }
 .verified svg { width: 14px; height: 14px; }
 .rowValue { font-size: 12px; color: var(--text-2); white-space: nowrap; }

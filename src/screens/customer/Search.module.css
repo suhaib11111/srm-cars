@@ -1,7 +1,7 @@
 .h { font-size: 17px; font-weight: 700; }
 .bars { display: flex; align-items: flex-end; gap: 3px; height: 48px; margin-top: 16px; direction: ltr; }
 .bars span { flex: 1; border-radius: 3px 3px 0 0; background: rgba(var(--fg-rgb), 0.14); transition: background-color var(--fast); }
-.bars span.on { background: rgba(221, 244, 110, 0.85); }
+.bars span.on { background: rgba(var(--lime-rgb), 0.85); }
 
 /* Two sliders on one track (min and max) */
 .range { position: relative; height: 30px; direction: ltr; }

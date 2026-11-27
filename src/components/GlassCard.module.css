@@ -21,6 +21,6 @@
   inset-inline: -10%;
   bottom: -55%;
   height: 90%;
-  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.5), rgba(221, 244, 110, 0.12) 65%, transparent);
+  background: radial-gradient(closest-side, rgba(var(--lime-rgb), 0.5), rgba(var(--lime-rgb), 0.12) 65%, transparent);
   pointer-events: none;
 }

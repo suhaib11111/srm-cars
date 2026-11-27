@@ -14,7 +14,7 @@
   height: 10px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 12px rgba(221, 244, 110, 0.7);
+  box-shadow: 0 0 12px rgba(var(--lime-rgb), 0.7);
 }
 
 .glow {
@@ -22,8 +22,8 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(221, 244, 110, var(--strength)),
-    rgba(221, 244, 110, calc(var(--strength) * 0.35)) 55%,
+    rgba(var(--lime-rgb), var(--strength)),
+    rgba(var(--lime-rgb), calc(var(--strength) * 0.35)) 55%,
     transparent
   );
   filter: blur(24px);

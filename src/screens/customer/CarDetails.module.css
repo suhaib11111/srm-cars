@@ -7,7 +7,7 @@
 .mainPhoto { width: 100%; height: 100%; object-fit: cover; }
 .placeholder { width: 88%; height: 100%; }
 .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--lime); color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.spinBtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid rgba(221, 244, 110, 0.5); background: rgba(221, 244, 110, 0.1); color: var(--accent); font-weight: 800; font-size: 13px; }
+.spinBtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid rgba(var(--lime-rgb), 0.5); background: rgba(var(--lime-rgb), 0.1); color: var(--accent); font-weight: 800; font-size: 13px; }
 .spinBtn svg { width: 16px; height: 16px; }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .thumb { position: relative; height: 62px; border-radius: 16px; border: 1px solid var(--glass-border); overflow: hidden; padding: 0; background: var(--glass); }
@@ -33,5 +33,5 @@
 .rules li { display: flex; align-items: center; gap: 10px; }
 .rules svg { width: 16px; height: 16px; color: var(--accent); stroke-width: 3; }
 .galleryImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
-.reply { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(221, 244, 110, 0.08); font-size: 13px; color: var(--text-2); }
+.reply { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(var(--lime-rgb), 0.08); font-size: 13px; color: var(--text-2); }
 .reply b { color: var(--accent); }
