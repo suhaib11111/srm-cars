@@ -73,7 +73,7 @@ export default function Home() {
       <SectionHead title={t('Rent for')} action={<Link to="/occasions">{t('See all')}</Link>} />
       <div className="hscroll" style={{ marginTop: -6 }}>
         {OCCASIONS.map((o) => (
-          <Link key={o.key} className={s.occ} to={o.packages ? `/occasions/${o.key}` : `/search?occasion=${encodeURIComponent(o.tag)}`}>
+          <Link key={o.key} className={`${s.occ} dark-zone`} to={o.packages ? `/occasions/${o.key}` : `/search?occasion=${encodeURIComponent(o.tag)}`}>
             <img src={o.img} alt="" loading="lazy" />
             <span className={s.occIco}><PathIcon d={o.d} size={18} /></span>
             <span className={s.occText}><b>{t(o.label)}</b>{o.from ? <small>{t('from {p}', { p: '$' + o.from })}</small> : null}</span>
@@ -101,7 +101,7 @@ export default function Home() {
       </div>
 
       {offer && offerCar && (
-        <Link to={`/cars/${offerCar.id}`} className={s.offer}>
+        <Link to={`/cars/${offerCar.id}`} className={`${s.offer} dark-zone`}>
           <img src={offerCar.photos[0]} alt="" loading="lazy" />
           <span className={s.offerTag}>{t('SPECIAL OFFER')}</span>
           <b>{t(offer.title)}</b>

@@ -49,6 +49,7 @@
 
 .glass {
   background: var(--glass);
+  box-shadow: var(--shadow);
   border-color: var(--glass-border);
   color: var(--text);
   backdrop-filter: blur(16px);
@@ -61,12 +62,12 @@
 }
 .lime {
   background: var(--lime);
-  border-color: var(--lime);
+  border-color: var(--accent);
   color: var(--ink);
 }
 .dark {
   background: var(--ink);
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .icon {

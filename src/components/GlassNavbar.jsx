@@ -16,7 +16,7 @@ export const DEFAULT_TABS = [
  */
 export default function GlassNavbar({ tabs = DEFAULT_TABS, label = 'Main' }) {
   return (
-    <nav aria-label={label} className={styles.nav}>
+    <nav aria-label={label} className={`${styles.nav} dark-zone`}>
       {tabs.map(({ to, label: name, icon: Icon, end }) => (
         <NavLink
           key={to}

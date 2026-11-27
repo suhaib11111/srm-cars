@@ -30,7 +30,7 @@ export default function Welcome() {
   const go = (d) => setI((x) => (x + d + CARS.length) % CARS.length)
 
   return (
-    <main className={s.welcome}>
+    <main className={`${s.welcome} dark-zone`}>
       <div className={s.welcomeTop}>
         <BrandMark />
         <LanguageMenu />

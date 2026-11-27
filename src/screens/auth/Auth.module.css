@@ -23,9 +23,9 @@
 .shadow { position: absolute; left: 6%; right: -4%; bottom: 15%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
 @media (prefers-reduced-motion: reduce) { .slide, .slide.prev { transform: none; transition: opacity 300ms; } }
 .carName { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -6px 0 18px; }
-.carName b { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.85); letter-spacing: 0.02em; }
+.carName b { font-size: 13px; font-weight: 700; color: rgba(var(--fg-rgb), 0.85); letter-spacing: 0.02em; }
 .dots { display: flex; gap: 6px; }
-.dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.3); transition: width var(--medium) var(--ease-out), background-color var(--fast); }
+.dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(var(--fg-rgb), 0.3); transition: width var(--medium) var(--ease-out), background-color var(--fast); }
 .dots .dotOn { width: 22px; background: var(--lime); }
 .welcomeText { text-align: center; color: var(--ink); display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
 .welcomeText h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
@@ -36,17 +36,17 @@
 .auth h1 { font-size: 26px; font-weight: 800; margin-top: 18px; }
 .auth > p { color: var(--text-2); font-size: 14px; line-height: 1.5; margin-top: -8px; }
 .or { display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
-.or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.14); }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(var(--fg-rgb), 0.14); }
 .terms { margin-top: auto; text-align: center; color: var(--text-3); font-size: 12px; line-height: 1.5; padding-top: 24px; }
 .error { color: #ffb0b0; font-size: 13px; font-weight: 600; }
 
 .codeBoxes { display: flex; justify-content: center; gap: 10px; direction: ltr; margin-top: 8px; }
 .codeBox {
   width: 46px; height: 56px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass);
-  color: #fff; text-align: center; font-size: 22px; font-weight: 800; outline: none; caret-color: var(--lime);
+  color: var(--text); text-align: center; font-size: 22px; font-weight: 800; outline: none; caret-color: var(--accent);
   transition: border-color var(--fast), box-shadow var(--fast);
 }
-.codeBox:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(221, 244, 110, 0.2); }
+.codeBox:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(221, 244, 110, 0.2); }
 .resend { font-size: 13px; color: var(--text-2); }
-.resend b { color: var(--lime); }
+.resend b { color: var(--accent); }
 .verifyBottom { margin-top: auto; }

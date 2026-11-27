@@ -34,7 +34,7 @@ export function Customers() {
     <Page title={t('Customers')} sub={t('{n} customers', { n: customers.length })}>
       <label className="row card" style={{ padding: '0 16px', height: 52 }}>
         <Search size={18} aria-hidden="true" /><span className="sr-only">{t('Search customers')}</span>
-        <input className="grow" style={{ background: 'none', border: 0, outline: 0, color: '#fff', fontSize: 15 }} placeholder={t('Search name or phone…')} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="grow" style={{ background: 'none', border: 0, outline: 0, color: 'var(--text)', fontSize: 15 }} placeholder={t('Search name or phone…')} value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
       <ErrorNote error={peopleQ.error} onRetry={peopleQ.reload} />
       {peopleQ.loading && !peopleQ.data ? <Loading rows={4} height={70} /> : customers.length ? (

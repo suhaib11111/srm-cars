@@ -175,7 +175,7 @@ export function AdminBookings() {
       </div>
       <label className="row card" style={{ padding: '0 16px', height: 52 }}>
         <Search size={18} aria-hidden="true" /><span className="sr-only">{t('Search bookings')}</span>
-        <input className="grow" style={{ background: 'none', border: 0, outline: 0, color: '#fff', fontSize: 15 }} placeholder={t('Search name, phone, car or #SRM…')} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="grow" style={{ background: 'none', border: 0, outline: 0, color: 'var(--text)', fontSize: 15 }} placeholder={t('Search name, phone, car or #SRM…')} value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
       <ErrorNote error={bookings.error} onRetry={reload} />
       {bookings.loading && !bookings.data ? <Loading rows={4} /> : rows.length ? (

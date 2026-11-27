@@ -9,7 +9,7 @@
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
   background: none;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--fg-rgb), 0.85);
   font-family: var(--font);
   font-size: 12px;
   font-weight: 500;
@@ -28,19 +28,19 @@
 }
 @media (hover: hover) {
   .chip:not(.white):not(.lime):hover {
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(var(--fg-rgb), 0.4);
   }
 }
 
 .white {
-  background: #fff;
-  border-color: #fff;
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
   font-weight: 700;
 }
 .lime {
   background: var(--lime);
-  border-color: var(--lime);
+  border-color: var(--accent);
   color: var(--ink);
   font-weight: 700;
 }

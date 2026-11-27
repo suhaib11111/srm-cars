@@ -58,7 +58,7 @@
 }
 .dark {
   background: var(--ink);
-  color: var(--text);
+  color: #ffffff;
 }
 .glass {
   background: var(--glass);

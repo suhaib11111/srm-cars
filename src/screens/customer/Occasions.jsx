@@ -23,7 +23,7 @@ export function OccasionsHub() {
       </div>
       <div className="stack">
         {LIST.map((o) => (
-          <Link key={o.key} to={`/occasions/${o.key}`} className={`${s.card}${o.top ? ' ' + s.top : ''}`}>
+          <Link key={o.key} to={`/occasions/${o.key}`} className={`${s.card}${o.top ? ' ' + s.top : ''} dark-zone`}>
             <img className={s.bg} src={o.img} alt="" loading="lazy" />
             <span className={s.ico}><PathIcon d={o.d} /></span>
             <span className="grow">
@@ -79,7 +79,7 @@ export function OccasionDetail() {
   return (
     <Screen bar glow="top">
       <TopBar back="/occasions" />
-      <div className={s.hero}>
+      <div className={`${s.hero} dark-zone`}>
         <img src={o.img} alt="" />
         <div><p className="eyebrow">{t('SPECIAL OCCASIONS')}</p><h1 className="title-md" style={{ marginTop: 4 }}>{t(o.name)}</h1></div>
       </div>

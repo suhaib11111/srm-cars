@@ -2,10 +2,10 @@
 .job { display: flex; flex-direction: column; gap: 12px; }
 .done { opacity: 0.6; }
 .time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.kind { height: 24px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: rgba(255, 255, 255, 0.12); }
+.kind { height: 24px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; background: rgba(var(--fg-rgb), 0.12); }
 .pick { background: var(--lime); color: var(--ink); }
 [dir='rtl'] .kind { letter-spacing: 0; }
-.call { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-strong); color: var(--lime); }
+.call { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-strong); color: var(--accent); }
 .call svg { width: 18px; height: 18px; }
 .car { font-size: 16px; }
 .plate { display: inline-block; margin-inline-start: 6px; padding: 2px 8px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 800; direction: ltr; }

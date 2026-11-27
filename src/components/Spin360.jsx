@@ -71,7 +71,7 @@ export default function Spin360({ frames, title, onClose }) {
   const a = Math.floor(pos) % n, b = (a + 1) % n, mix = pos - Math.floor(pos)
 
   return (
-    <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={t('360° view of {car}', { car: title })}>
+    <div className={`${styles.overlay} dark-zone`} role="dialog" aria-modal="true" aria-label={t('360° view of {car}', { car: title })}>
       <header className={styles.head}>
         <span className={styles.badge}><Rotate3d aria-hidden="true" />360°</span>
         <b>{title}</b>
