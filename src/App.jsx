@@ -69,7 +69,7 @@ function TabsLayout() {
 }
 
 export default function App() {
-  const wide = false
+  const wide = useLocation().pathname === '/' // the Welcome screen fills iPads and laptops
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
       <ProfileGate />

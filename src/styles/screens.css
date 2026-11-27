@@ -205,3 +205,22 @@ select.input { appearance: none; }
 .car-strip b { font-size: 15px; font-weight: 700; }
 .car-strip small { display: block; font-size: 12px; color: var(--text-2); }
 .car-strip .price { color: var(--accent); font-weight: 800; font-size: 17px; white-space: nowrap; }
+
+/* ---------- iPads, laptops, monitors ---------- */
+@media (min-width: 700px) {
+  .screen { padding-inline: 32px; }
+  .screen:not(.screen-wide) { width: 100%; max-width: 640px; margin-inline: auto; }
+  .screen-wide { padding-inline: 36px; }
+  .grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .hscroll { margin-inline: -32px; padding-inline: 32px; }
+  .screen-wide .hscroll { margin-inline: -36px; padding-inline: 36px; }
+}
+@media (min-width: 1100px) {
+  .grid-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .screen-wide { padding-inline: 44px; }
+  .screen-wide .hscroll { margin-inline: -44px; padding-inline: 44px; }
+}
+/* phones sideways: less height, so smaller top spacing */
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen { padding-top: calc(10px + env(safe-area-inset-top)); gap: 14px; }
+}

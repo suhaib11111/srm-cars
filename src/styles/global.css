@@ -53,7 +53,12 @@ svg {
   outline-offset: 3px;
 }
 
-/* The app is a phone-sized column, centred on bigger screens */
+/* Screen sizes
+   phone            < 700px   one column (the design)
+   tablet           700–1023  iPad mini/Air/Pro portrait, big phones sideways → app up to 760px
+   tablet landscape 1024–1279 iPad sideways, small laptops                   → app up to 1040px
+   desktop          ≥ 1280    laptops and monitors                            → app up to 1180px
+   Lists (cars, search, bookings) get 2–3 columns; forms and detail screens stay a centred column. */
 .app-shell {
   position: relative;
   max-width: 480px;
@@ -61,6 +66,9 @@ svg {
   margin: 0 auto;
   overflow-x: clip;
 }
+@media (min-width: 700px) { .app-shell { max-width: 760px; } }
+@media (min-width: 1024px) { .app-shell { max-width: 1040px; } }
+@media (min-width: 1280px) { .app-shell { max-width: 1180px; } }
 .app-shell.wide {
   max-width: none;
 }

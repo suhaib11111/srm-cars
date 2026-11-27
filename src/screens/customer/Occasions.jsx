@@ -15,7 +15,7 @@ const LIST = OCCASIONS.filter((o) => o.packages)
 export function OccasionsHub() {
   const { t } = useI18n()
   return (
-    <Screen glow="top">
+    <Screen wide glow="top">
       <TopBar back="/home" />
       <div>
         <p className="eyebrow">{t('SPECIAL OCCASIONS')}</p>

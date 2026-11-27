@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { syncPush } from '../lib/push'
 import api from '../data/api'
 import { useI18n } from '../i18n/I18n'
 
@@ -34,7 +35,7 @@ export function AppProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    if (session?.user) loadProfile()
+    if (session?.user) { loadProfile(); syncPush() }
     else if (session === null) { setProfile(null); setSavedIds([]) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user?.id])

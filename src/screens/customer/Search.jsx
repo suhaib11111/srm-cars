@@ -50,7 +50,7 @@ export default function Search() {
   const pct = (v) => (v / top) * 100
 
   return (
-    <Screen nav glow="top">
+    <Screen nav wide glow="top">
       <header className="between">
         <h1 className="title-md">{t('Find a car')}</h1>
         <button type="button" className="link" onClick={() => setParams({}, { replace: true })}>{t('Reset')}</button>
@@ -104,7 +104,7 @@ export default function Search() {
       </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={4} height={100} /> : (
-        <div className="stack">
+        <div className="stack grid-cards">
           {results.map((c) => (
             <CarCard key={c.id} variant="row" car={{ ...c, subtitle: `${t(c.type || '')} · ${carSub(c, t)}` }} to={`/cars/${c.id}`} rentedUntil={c.back} />
           ))}

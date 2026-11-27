@@ -157,3 +157,9 @@
 }
 [dir='rtl'] .sticker { letter-spacing: 0; }
 .isRented .price b { color: var(--text-3); }
+
+/* iPads and laptops: cards sit in 2–3 columns, so the photo keeps a fixed shape */
+@media (min-width: 700px) {
+  .photo { height: auto; aspect-ratio: 4 / 3; }
+  .thumb { width: 140px; height: 104px; }
+}

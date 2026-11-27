@@ -77,3 +77,5 @@
   opacity: 1;
   margin-inline-start: 8px;
 }
+
+@media (min-width: 700px) { .nav { width: min(100%, 560px); } }

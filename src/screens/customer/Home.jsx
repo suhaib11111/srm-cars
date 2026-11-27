@@ -14,6 +14,7 @@ import HomeMap from './HomeMap'
 import s from './Home.module.css'
 import { asset } from '../../lib/asset'
 import { unseenReminder } from '../../lib/reminders'
+import PushCard from '../../components/PushCard'
 
 const TYPES = ['SUV', 'Sedan', 'Luxury', 'Van']
 const MARQUEE = ['BMW', 'MERCEDES', 'TOYOTA', 'NISSAN', 'RANGE ROVER', 'BYD'] // sliding logos under "Available cars"
@@ -60,7 +61,7 @@ export default function Home() {
   }
 
   return (
-    <Screen nav glow="none" className={s.home}>
+    <Screen nav wide glow="none" className={s.home}>
       <HomeMap available={cars.data ? all.filter((c) => !c.back).length : null} />
 
       <header className={s.top}>
@@ -130,6 +131,8 @@ export default function Home() {
         </Link>
       )}
 
+      {(mine.data || []).some((b) => ['active', 'confirmed', 'pending'].includes(b.status)) && <PushCard compact />}
+
       <SectionHead title={t('Rent for')} action={<Link to="/occasions">{t('See all')}</Link>} />
       <div className={`hscroll ${s.occRow}`} style={{ marginTop: -6 }}>
         {OCCASIONS.map((o) => (
@@ -160,7 +163,7 @@ export default function Home() {
       </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={1} height={280} /> : list.length ? (
-        <div className="stack" style={{ gap: 16 }}>
+        <div className="stack grid-cards" style={{ gap: 16 }}>
           {list.map((c) => (
             <CarCard
               key={c.id}

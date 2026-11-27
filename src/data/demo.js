@@ -344,8 +344,9 @@ export const quickReturn = (id) => setStatus(id, 'completed')
 const notices = () => { const d = load(); d.notices ||= []; return d.notices }
 export async function sendNotice({ customerId, bookingId = null, kind = 'message', data = {}, title = null, body = null }) {
   const list = notices()
-  list.push({ id: list.length + 1, customer_id: customerId, booking_id: bookingId, kind, data, title, body, created_at: new Date().toISOString(), read_at: null })
-  save(); return wait(true)
+  const id = list.length + 1
+  list.push({ id, customer_id: customerId, booking_id: bookingId, kind, data, title, body, created_at: new Date().toISOString(), read_at: null })
+  save(); return wait(id)
 }
 export async function myNotices() { return wait(notices().filter((n) => n.customer_id === me()).sort((a, z) => z.created_at.localeCompare(a.created_at)).map(clone)) }
 export async function markNoticesRead() { notices().forEach((n) => { if (n.customer_id === me() && !n.read_at) n.read_at = new Date().toISOString() }); save(); return wait(true) }
@@ -425,3 +426,9 @@ export async function ownerUnlock(password) {
 }
 export async function ownerLock() { const d = load(); if (d.settings.ownerUnlocks) delete d.settings.ownerUnlocks[me()]; save(); return wait(true) }
 export async function setOwnerPassword(next) { if ((next || '').length < 6) throw new Error('Use at least 6 characters.'); load().settings.ownerPw = next; save(); return wait(true) }
+
+// ── Phone notifications: the demo has no server, so a test is shown by the phone itself ──
+export const savePush = () => wait(true)
+export const deletePush = () => wait(true)
+export const pushTest = () => wait({ sent: 1 })
+export const pushNotice = () => wait(true)

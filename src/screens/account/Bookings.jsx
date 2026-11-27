@@ -29,7 +29,7 @@ export default function MyBookings() {
   const current = tab || (groups.active.length ? 'active' : 'upcoming')
 
   return (
-    <Screen nav glow="top">
+    <Screen nav wide glow="top">
       <h1 className="title">{t('My bookings')}</h1>
       <Segmented
         label={t('Bookings')}
@@ -43,7 +43,7 @@ export default function MyBookings() {
       />
       <ErrorNote error={list.error} onRetry={list.reload} />
       {list.loading && !list.data ? <Loading rows={3} height={170} /> : (
-        <div className="stack" style={{ gap: 14 }}>
+        <div className="stack grid-cards" style={{ gap: 14 }}>
           {groups[current].map((b) => <BookingCard key={b.id} b={b} onChange={list.reload} />)}
           {!groups[current].length && (
             <Empty

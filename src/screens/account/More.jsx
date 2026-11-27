@@ -12,6 +12,7 @@ import { placeLabel } from './Bookings'
 import s from './Account.module.css'
 import { appUrl } from '../../lib/asset'
 import { lastReminderSlot, NOTES_SEEN } from '../../lib/reminders'
+import PushCard from '../../components/PushCard'
 
 /* ───────── Saved cars ───────── */
 export function Saved() {
@@ -20,7 +21,7 @@ export function Saved() {
   const cars = useLoad(() => api.listCars(), [])
   const list = (cars.data || []).filter((c) => saved.includes(c.id))
   return (
-    <Screen glow="top">
+    <Screen wide glow="top">
       <TopBar title={t('Saved cars')} back="/profile" />
       <p className="muted small">{t('{n} cars saved', { n: list.length })}</p>
       {cars.loading && !cars.data ? <Loading rows={2} height={196} /> : list.length ? (
@@ -101,6 +102,7 @@ export function Notifications() {
   return (
     <Screen glow="top">
       <TopBar title={t('Notifications')} />
+      <PushCard />
       <ErrorNote error={list.error} onRetry={list.reload} />
       {list.loading && !list.data ? <Loading rows={3} /> : (
         <>

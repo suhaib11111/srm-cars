@@ -8,9 +8,10 @@ import { LANGUAGES, useI18n } from '../i18n/I18n'
 import { imgProps } from '../lib/brands'
 
 /** Page wrapper. glow: 'top' | 'bottom' | 'none'. nav: leave room for the floating navbar. */
-export function Screen({ glow = 'top', nav = false, bar = false, className = '', children }) {
+/** wide: a list screen that may use the full width on iPads and laptops (others stay a centred column) */
+export function Screen({ glow = 'top', nav = false, bar = false, wide = false, className = '', children }) {
   return (
-    <main className={`screen${nav ? ' screen-nav' : ''}${bar ? ' screen-bar' : ''} ${className}`}>
+    <main className={`screen${nav ? ' screen-nav' : ''}${bar ? ' screen-bar' : ''}${wide ? ' screen-wide' : ''} ${className}`}>
       {glow !== 'none' && <span className={`screen-glow glow-${glow}`} aria-hidden="true" />}
       {children}
     </main>

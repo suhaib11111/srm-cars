@@ -199,7 +199,7 @@ export const quickReturn = (id) => setStatus(id, 'completed')
 
 // ── In-app messages from the office (schema-5.sql) ──
 export async function sendNotice({ customerId, bookingId = null, kind = 'message', data = {}, title = null, body = null }) {
-  must(await sb.from('notices').insert({ customer_id: customerId, booking_id: bookingId, kind, data, title, body })); return true
+  return must(await sb.from('notices').insert({ customer_id: customerId, booking_id: bookingId, kind, data, title, body }).select('id').single()).id
 }
 export async function myNotices() {
   const { data, error } = await sb.from('notices').select('*').eq('customer_id', await uid()).order('created_at', { ascending: false }).limit(50)
@@ -300,3 +300,17 @@ export async function ownerUnlock(password) {
 }
 export async function ownerLock() { must(await sb.rpc('owner_lock')); return true }
 export async function setOwnerPassword(next, old) { must(await sb.rpc('set_owner_password', { p_new: next, p_old: old || null })); return true }
+
+// ── Phone notifications (schema-7.sql + the "push" edge function) ──
+export async function savePush(sub) {
+  must(await sb.rpc('save_push_subscription', { p_endpoint: sub.endpoint, p_p256dh: sub.keys.p256dh, p_auth: sub.keys.auth, p_ua: navigator.userAgent.slice(0, 200) }))
+  return true
+}
+export async function deletePush(endpoint) { must(await sb.from('push_subscriptions').delete().eq('endpoint', endpoint)); return true }
+export async function pushTest() {
+  const { data, error } = await sb.functions.invoke('push', { body: { type: 'test' } })
+  if (error) throw new Error('Phone notifications are not set up on the server yet.')
+  return data
+}
+/** Staff sent an in-app message: put it on the customer's phone too (best effort) */
+export async function pushNotice(id) { if (id) await sb.functions.invoke('push', { body: { type: 'notice', id } }).catch(() => {}) }

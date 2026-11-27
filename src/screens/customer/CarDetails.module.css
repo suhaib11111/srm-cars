@@ -35,3 +35,5 @@
 .galleryImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
 .reply { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(var(--lime-rgb), 0.08); font-size: 13px; color: var(--text-2); }
 .reply b { color: var(--accent); }
+
+@media (min-width: 700px) { .stage { height: 320px; } }

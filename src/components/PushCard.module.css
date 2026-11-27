@@ -1,0 +1,22 @@
+.card {
+  position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 22px;
+  background: radial-gradient(260px 140px at 100% 0%, rgba(var(--lime-rgb), 0.16), transparent 70%), var(--surface);
+  border: 1px solid rgba(var(--lime-rgb), 0.28); box-shadow: var(--shadow);
+}
+.onCard { background: var(--surface); border-color: var(--glass-border); }
+.ico { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); }
+.ico svg { width: 21px; height: 21px; }
+.icoOn { background: rgba(76, 195, 138, 0.16); color: var(--success); }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.text b { font-size: 16px; font-weight: 800; padding-inline-end: 28px; }
+.text p { font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.link { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 8px 4px; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.link svg { width: 16px; height: 16px; }
+.msg { font-weight: 600; color: var(--text) !important; }
+.close { position: absolute; top: 10px; inset-inline-end: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--glass-strong); color: var(--text-2); cursor: pointer; }
+.close svg { width: 16px; height: 16px; }
+.steps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: step; }
+.steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+.steps li svg { flex: none; width: 30px; height: 30px; padding: 6px; border-radius: 10px; background: var(--lime-soft); color: var(--accent); }
+.small { font-size: 13px; color: var(--text-3); }

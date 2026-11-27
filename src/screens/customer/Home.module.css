@@ -113,3 +113,12 @@
 /* new return reminder waiting */
 .bellWrap { position: relative; display: inline-flex; }
 .bellDot { position: absolute; top: 6px; inset-inline-end: 6px; width: 11px; height: 11px; border-radius: 50%; background: #e5767a; border: 2px solid var(--bg); pointer-events: none; }
+
+/* iPads and laptops */
+@media (min-width: 700px) {
+  .occ { width: 340px; height: 220px; }
+  .type { width: 132px; }
+}
+@media (min-width: 1100px) {
+  .occ { width: 360px; height: 230px; }
+}

@@ -130,3 +130,13 @@ Each part takes about 10 minutes.
   typing it on a staff account opens the owner tools for 4 hours (`is_manager()` is true while unlocked) or until Lock.
 - Setup: make yourself owner once (`update public.profiles set role = 'owner' where email = 'you@…';`), open the staff page,
   Settings → set the owner password. Give the office email the staff role (Owner tools → Staff & roles), sign in with it on the iPad.
+
+## Phone notifications (Web Push)
+
+- Client: `public/sw.js` (shows notifications, opens the right screen), `src/lib/push.js`, `src/components/PushCard.jsx`
+  (Notifications screen + a small card on Home). iPhone/iPad: only after "Add to Home Screen" (Apple's rule).
+- Server: edge function `push` (`supabase/functions/push`, or the one-file copy `supabase/functions/push-single-file.ts`
+  for the dashboard editor). Verify JWT must be OFF (the function checks sign-ins itself). Secret: `VAPID_PRIVATE_KEY`
+  (kept outside the repo in `SRM cars/push-keys.json`). The public key is in `src/lib/push.js` and the function.
+- `supabase/schema-7.sql`: phones table + a timer (pg_cron, every 30 min) that sends return reminders every 3 hours in the
+  last week before the return; quiet 23:00–08:00 Erbil time. Staff "Send to their app now" also pushes.

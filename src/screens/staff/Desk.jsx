@@ -204,14 +204,15 @@ function RemindButtons({ b, reload }) {
   async function inApp() {
     setErr('')
     try {
-      await api.sendNotice({ customerId: b.customer?.id || b.customerId, bookingId: b.id, kind: 'return_reminder', data: { car: b.car?.model || b.car?.name, endsAt: b.endsAt } })
+      const id = await api.sendNotice({ customerId: b.customer?.id || b.customerId, bookingId: b.id, kind: 'return_reminder', data: { car: b.car?.model || b.car?.name, endsAt: b.endsAt } })
+      api.pushNotice(id) // also on their phone if they turned notifications on
       try { await api.markReminded(b.id) } catch { /* fine */ }
       setSent(true); reload()
     } catch (e) { setErr(e.message) }
   }
   return (
     <div className={s.remindPair}>
-      <Button size="md" full variant="glass" icon={sent ? <Check /> : <Bell />} onClick={inApp} disabled={sent}>{sent ? t('Sent in the app') : t('Send in the app now')}</Button>
+      <Button size="md" full variant="glass" icon={sent ? <Check /> : <Bell />} onClick={inApp} disabled={sent}>{sent ? t('Sent to their app') : t('Send to their app now')}</Button>
       <WaButton b={b} reload={reload} optional />
       {err && <p className={s.err} role="alert">{err}</p>}
     </div>
