@@ -19,6 +19,7 @@
   pointer-events: none; user-select: none;
 }
 .side { right: -16%; }
+.edge { right: 0; bottom: 0; height: 96%; } /* close-ups cut at the right: that edge sits on the screen edge */
 .front { left: 4%; width: 92%; height: 96%; bottom: 0; object-fit: contain; object-position: center bottom; }
 .slide.on { opacity: 1; transform: none; }
 .slide.prev { opacity: 0; transform: translateX(-22%); }

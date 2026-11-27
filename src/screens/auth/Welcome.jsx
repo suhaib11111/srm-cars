@@ -11,7 +11,7 @@ import s from './Auth.module.css'
 // Client photos, background removed. The front of each car runs off the right edge of the screen.
 // side views run off the right edge; front views sit in the middle
 const CARS = [
-  { src: asset('/hero/g-class.webp'), name: 'Mercedes-AMG G 63', side: false },
+  { src: asset('/hero/bmw-m4.webp'), name: 'BMW M4', edge: true }, // front close-up, already cut at the right: fills the height, cut edge on the screen edge
   { src: asset('/hero/land-cruiser.webp'), name: 'Toyota Land Cruiser', side: false },
 ]
 
@@ -45,7 +45,7 @@ export default function Welcome() {
         <span className={s.halo} aria-hidden="true" />
         {CARS.map((c, k) => (
           <img key={c.src} src={c.src} alt={k === i ? c.name : ''} aria-hidden={k !== i} draggable="false"
-            className={`${s.slide}${c.side ? ' ' + s.side : ' ' + s.front}${k === i ? ' ' + s.on : ''}${k === (i - 1 + CARS.length) % CARS.length ? ' ' + s.prev : ''}`} />
+            className={`${s.slide}${c.edge ? ' ' + s.edge : c.side ? ' ' + s.side : ' ' + s.front}${k === i ? ' ' + s.on : ''}${k === (i - 1 + CARS.length) % CARS.length ? ' ' + s.prev : ''}`} />
         ))}
         <span className={s.shadow} aria-hidden="true" />
       </div>
