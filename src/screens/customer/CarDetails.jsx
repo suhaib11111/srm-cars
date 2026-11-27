@@ -9,6 +9,7 @@ import { useI18n } from '../../i18n/I18n'
 import { DEPOSIT, DEPOSIT_INSURED } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './CarDetails.module.css'
+import { asset } from '../../lib/asset'
 
 const ABOUT = {
   Sedan: 'Comfortable, fuel-saving sedan, great for city trips and airport pick-ups. Cleaned and checked before every rental.',
@@ -80,7 +81,7 @@ export default function CarDetails() {
       </div>
 
       <div className={s.stage}>
-        {photos.length ? <img src={photos[shot]} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
+        {photos.length ? <img src={asset(photos[shot])} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
       </div>
 
       <div className="between">
@@ -94,7 +95,7 @@ export default function CarDetails() {
         <div className={s.thumbs}>
           {photos.slice(0, 4).map((p, i) => (
             <button key={p} type="button" className={`${s.thumb}${shot === i ? ' ' + s.thumbOn : ''}`} aria-label={t('Photo {n}', { n: i + 1 })} onClick={() => setShot(i)}>
-              <img src={p} alt="" />
+              <img src={asset(p)} alt="" />
               {i === 3 && photos.length > 4 && <span className={s.more}>+{photos.length - 4}</span>}
             </button>
           ))}
@@ -132,7 +133,7 @@ export default function CarDetails() {
       )}
 
       {tab === 'gallery' && (photos.length
-        ? <div className="grid-2">{photos.map((p) => <img key={p} src={p} alt="" className={s.galleryImg} loading="lazy" />)}</div>
+        ? <div className="grid-2">{photos.map((p) => <img key={p} src={asset(p)} alt="" className={s.galleryImg} loading="lazy" />)}</div>
         : <Empty title={t('Photos coming soon')} text={t('The office is adding real photos of this car.')} />)}
 
       {tab === 'reviews' && (

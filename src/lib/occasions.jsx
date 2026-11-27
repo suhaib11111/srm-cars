@@ -1,7 +1,8 @@
+import { asset } from './asset'
 // "Rent for" occasions (Home row + Special occasions screens). `tag` matches cars.occasions in the database.
 export const OCCASIONS = [
   {
-    key: 'wedding', img: '/occasions/wedding.webp', tag: 'Wedding', label: 'Wedding', name: 'Wedding cars', line: 'Decorated cars, drivers and convoys', from: 70, top: true,
+    key: 'wedding', img: asset('/occasions/wedding.webp'), tag: 'Wedding', label: 'Wedding', name: 'Wedding cars', line: 'Decorated cars, drivers and convoys', from: 70, top: true,
     d: 'M9 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10 6l2-3 2 3',
     intro: 'Arrive in style. Every wedding car is washed, polished and decorated before it reaches you.',
     packages: [
@@ -11,9 +12,9 @@ export const OCCASIONS = [
     ],
     includes: ['Full wash and polish the same day', 'Decoration put on and taken off by us', 'Free delivery to the hall or your home'],
   },
-  { key: 'selfdrive', img: '/occasions/selfdrive.webp', tag: 'Self-drive', label: 'Self-drive', line: 'Pick a car and drive it yourself', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
+  { key: 'selfdrive', img: asset('/occasions/selfdrive.webp'), tag: 'Self-drive', label: 'Self-drive', line: 'Pick a car and drive it yourself', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
   {
-    key: 'driver', img: '/occasions/driver.webp', tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
+    key: 'driver', img: asset('/occasions/driver.webp'), tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
     d: 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8',
     intro: 'A friendly, licensed driver who knows Erbil and the region. You just sit back.',
     packages: [
@@ -24,7 +25,7 @@ export const OCCASIONS = [
     includes: ['Driver, fuel and parking included', 'Waiting between stops is free', 'Clean car, water bottles inside'],
   },
   {
-    key: 'airport', img: '/occasions/airport.webp', tag: 'Airport', label: 'Airport', name: 'Airport transfer', line: 'To or from Erbil Airport', from: 25,
+    key: 'airport', img: asset('/occasions/airport.webp'), tag: 'Airport', label: 'Airport', name: 'Airport transfer', line: 'To or from Erbil Airport', from: 25,
     d: 'M2 16l20-7-2-2-7 2-5-5H6l3 6-4 1-2-2H2l1 4z',
     intro: 'Fixed price between Erbil International Airport and anywhere in the city. No surprises.',
     packages: [

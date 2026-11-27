@@ -10,6 +10,7 @@ import { bookingCode, DAY, LATE_FEE, LOYALTY_EVERY, loyalty } from '../../lib/pr
 import { useApp, useLoad } from '../../state/App'
 import { placeLabel } from './Bookings'
 import s from './Account.module.css'
+import { appUrl } from '../../lib/asset'
 
 /* ───────── Saved cars ───────── */
 export function Saved() {
@@ -249,7 +250,7 @@ export function Rewards() {
         </div>
       ) : <Empty title={t('No promo codes right now')} text={t('New offers show up here.')} />}
 
-      <a className="card between" href={waLink(t('Rent a car in Erbil with SRM CARS: {url}', { url: window.location.origin }), '')} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+      <a className="card between" href={waLink(t('Rent a car in Erbil with SRM CARS: {url}', { url: appUrl() }), '')} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
         <span><b>{t('Invite a friend, you both get $10')}</b><small className="muted" style={{ display: 'block', fontSize: 12 }}>{t('When they finish their first rental')}</small></span>
         <span className="row lime-text small" style={{ fontWeight: 700 }}><MessageCircle size={18} />{t('Share')}</span>
       </a>

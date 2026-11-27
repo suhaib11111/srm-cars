@@ -10,6 +10,7 @@ import { waLink } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
+import { asset } from '../../lib/asset'
 
 export default function Profile() {
   const { t, lang } = useI18n()
@@ -111,7 +112,7 @@ export function Credits() {
       <div className="list">
         {CREDITS.map((c) => (
           <a key={c.file} href={c.source} target="_blank" rel="noreferrer" className="list-row">
-            <img src={c.file} alt="" style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 10, flex: 'none' }} loading="lazy" />
+            <img src={asset(c.file)} alt="" style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 10, flex: 'none' }} loading="lazy" />
             <span className="grow" style={{ minWidth: 0 }}><b style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title.replace(/\.[a-z]+$/i, '')}</b><small>{c.artist} · {c.license}</small></span>
           </a>
         ))}

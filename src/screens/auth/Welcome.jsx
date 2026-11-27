@@ -1,3 +1,4 @@
+import { asset } from '../../lib/asset'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
@@ -10,8 +11,8 @@ import s from './Auth.module.css'
 // Client photos, background removed. The front of each car runs off the right edge of the screen.
 // side views run off the right edge; front views sit in the middle
 const CARS = [
-  { src: '/hero/g-class.webp', name: 'Mercedes-AMG G 63', side: false },
-  { src: '/hero/land-cruiser.webp', name: 'Toyota Land Cruiser', side: false },
+  { src: asset('/hero/g-class.webp'), name: 'Mercedes-AMG G 63', side: false },
+  { src: asset('/hero/land-cruiser.webp'), name: 'Toyota Land Cruiser', side: false },
 ]
 
 export default function Welcome() {

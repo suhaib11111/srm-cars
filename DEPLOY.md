@@ -98,3 +98,12 @@ Each part takes about 10 minutes.
 - [ ] Email template shows the code (step 1.4)
 - [ ] You are owner; staff accounts added
 - [ ] Test one booking end to end with a friend's account: book → approve → hand over → return
+
+## GitHub Pages (current home of the app)
+
+- Live app: https://suhaib11111.github.io/srm-cars/ · Demo (fake data): https://suhaib11111.github.io/srm-cars/demo/
+- `.github/workflows/pages.yml` builds and publishes both on every push to `main` (about 2 minutes).
+- Repo secrets: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key only).
+- Supabase → Authentication → URL Configuration → Redirect URLs must include `https://suhaib11111.github.io/srm-cars/**` (Google sign-in).
+- The repo is PUBLIC, so `backup.yml` skips itself (its dumps hold customer data). Run backups from a private repo instead.
+- Pictures and links go through `src/lib/asset.js` so the app works inside the `/srm-cars/` folder.

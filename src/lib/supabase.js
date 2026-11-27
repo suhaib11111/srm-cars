@@ -1,6 +1,7 @@
 // src/lib/supabase.js – one place for every call the app makes to Supabase
 import { createClient } from '@supabase/supabase-js'
 import imageCompression from 'browser-image-compression'
+import { appUrl } from './asset'
 
 // These two values come from Supabase → Project Settings → API.
 // The anon key is safe in the browser because the database rules (RLS) protect the data.
@@ -12,11 +13,11 @@ export const supabase = import.meta.env.VITE_SUPABASE_URL
 
 // ── Login ──────────────────────────────────────────────
 export const signInWithGoogle = () =>
-  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + '/home', queryParams: { prompt: 'select_account' } } })
+  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: appUrl('/home'), queryParams: { prompt: 'select_account' } } })
 
 // The email has a 6-digit code (needs {{ .Token }} in the Supabase email template) and a link back to this app.
 export const sendEmailCode = (email) =>
-  supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + '/home' } })
+  supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: appUrl('/home') } })
 export const verifyEmailCode = (email, token) => supabase.auth.verifyOtp({ email, token, type: 'email' })
 export const signOut = () => supabase.auth.signOut()
 

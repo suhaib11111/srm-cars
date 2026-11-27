@@ -1,3 +1,4 @@
+import { asset } from './asset'
 // Brand and model from a car name like "Mercedes-Benz S-Class 2023" or "Range Rover Sport 2023".
 const MULTI = ['Range Rover', 'Land Rover', 'Mercedes-Benz', 'Alfa Romeo', 'Aston Martin', 'Rolls-Royce']
 
@@ -19,8 +20,8 @@ export function splitName(name = '') {
 export function imgProps(url, sizes = '(max-width: 480px) 62vw, 300px') {
   if (!url) return null
   if (url.startsWith('/cars/') && url.endsWith('.webp')) {
-    const sm = url.replace(/\.webp$/, '-sm.webp')
-    return { src: sm, srcSet: `${sm} 640w, ${url} 1200w`, sizes }
+    const big = asset(url), sm = big.replace(/\.webp$/, '-sm.webp')
+    return { src: sm, srcSet: `${sm} 640w, ${big} 1200w`, sizes }
   }
-  return { src: url }
+  return { src: asset(url) }
 }

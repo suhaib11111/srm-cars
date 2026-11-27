@@ -12,6 +12,7 @@ import { useApp, useLoad } from '../../state/App'
 import { ymd } from '../booking/shared'
 import HomeMap from './HomeMap'
 import s from './Home.module.css'
+import { asset } from '../../lib/asset'
 
 const TYPES = ['SUV', 'Sedan', 'Luxury', 'Van']
 const MARQUEE = ['BMW', 'MERCEDES', 'TOYOTA', 'NISSAN', 'RANGE ROVER', 'BYD'] // sliding logos under "Available cars"
@@ -104,7 +105,7 @@ export default function Home() {
           const pic = x === 'All' ? null : all.find((c) => c.type === x && c.photos?.length)?.photos[0]
           return (
             <button key={x} type="button" aria-pressed={type === x} className={`${s.type}${type === x ? ' ' + s.typeOn : ''}`} onClick={() => setType(x)}>
-              {pic ? <img src={pic.replace(/\.webp$/, '-sm.webp')} alt="" loading="lazy" /> : <span className={s.typeAll}>▦</span>}
+              {pic ? <img src={asset(pic.replace(/\.webp$/, '-sm.webp'))} alt="" loading="lazy" /> : <span className={s.typeAll}>▦</span>}
               <b>{t(x === 'All' ? 'All cars' : x)}</b>
               <small>{t('{n} cars', { n: x === 'All' ? all.length : all.filter((c) => c.type === x).length })}</small>
             </button>
@@ -114,7 +115,7 @@ export default function Home() {
 
       {offer && offerCar && (
         <Link to={`/cars/${offerCar.id}`} className={`${s.offer} dark-zone`}>
-          <img src={offerCar.photos[0]} alt="" loading="lazy" />
+          <img src={asset('/occasions/offer.webp')} alt="" loading="lazy" />
           <span className={s.offerTag}>{t('SPECIAL OFFER')}</span>
           <span className={s.limited}>{t('Limited time')}</span>
           <b>{t('Drive more for less')}</b>

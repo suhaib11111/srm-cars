@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Rotate3d, X } from 'lucide-react'
 import { useI18n } from '../i18n/I18n'
 import styles from './Spin360.module.css'
+import { asset } from '../lib/asset'
 
 /**
  * 360° view from photos taken walking around the car (in order).
@@ -85,8 +86,8 @@ export default function Spin360({ frames, title, onClose }) {
         <span className={styles.floor} aria-hidden="true" />
         {ready ? (
           <>
-            <img src={frames[a]} alt={title} draggable="false" />
-            <img src={frames[b]} alt="" draggable="false" style={{ opacity: mix }} aria-hidden="true" />
+            <img src={asset(frames[a])} alt={title} draggable="false" />
+            <img src={asset(frames[b])} alt="" draggable="false" style={{ opacity: mix }} aria-hidden="true" />
           </>
         ) : (
           <div className={styles.loading}><span style={{ width: `${(loaded / n) * 100}%` }} />{t('Loading 360° view… {a}/{b}', { a: loaded, b: n })}</div>

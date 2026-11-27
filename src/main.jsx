@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { BASE } from './lib/asset'
 
 // Fonts are bundled with the app (no Google request): Urbanist for Latin text,
 // Noto Sans Arabic for Kurdish, Arabic and Persian. Only the weights the design uses;
@@ -35,7 +36,7 @@ requestAnimationFrame(() => requestAnimationFrame(hideSplash))
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={BASE || undefined}>
       <I18nProvider>
         <AppProvider>
           <App />
