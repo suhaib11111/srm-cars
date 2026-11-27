@@ -533,5 +533,6 @@ export default {
  "Dark": "تیره",
  "System": "سیستم",
  "Dark mode": "حالت تیره",
- "Light mode": "حالت روشن"
+ "Light mode": "حالت روشن",
+ "Hello SRM CARS, I would like to rent the {car}.": "سلام SRM CARS، می‌خواهم {car} را اجاره کنم."
 }

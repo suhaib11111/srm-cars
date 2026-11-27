@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, Flame, Heart, Star } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Cog, Flame, Fuel, Heart, MessageCircle, ShieldCheck, Users, Zap } from 'lucide-react'
 import CarSilhouette from './CarSilhouette'
 import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
+import { waLink } from '../lib/config'
 import styles from './CarCard.module.css'
 
 /**
  * A car in a list.
  *   car:     { name, brand?, modelOnly?, year, gearbox, seats, pricePerDay, photos?, rating? }
- *   variant: 'featured' (offer card: big price + brand on the left, photo on the right) | 'row' (compact)
+ *   variant: 'featured' (offer card: photo on top, specs, View details + WhatsApp) | 'row' (compact)
  *   to:      screen to open when tapped (Car details)
- *   saved / onToggleSave: the heart (featured only)
+ *   saved / onToggleSave: the heart (featured and tile)
  *   rentedUntil: date the car comes back → "Rented · back Mon 7 Dec, 10:00"
  */
 export default function CarCard({ car, variant = 'featured', to, saved = false, onToggleSave, rentedUntil, popular = false, className = '' }) {
@@ -79,34 +80,43 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     )
   }
 
+  // Offer card (Home): photo on top, name + price, four specs, View details + WhatsApp
+  const full = n.full || car.name
+  const power = car.specs?.power
+  const facts = [
+    { icon: Users, v: t('{n} seats', { n: car.seats }) },
+    { icon: Fuel, v: t(car.fuel || 'Petrol') },
+    { icon: Cog, v: t(car.gearbox || 'Automatic') },
+    power ? { icon: Zap, v: `${power} hp` } : { icon: CalendarDays, v: car.year || n.year },
+  ].filter((f) => f.v)
   return (
     <article className={`${styles.offer} ${className}`}>
       <div className={styles.photo}>
-        {src ? <img {...imgProps(src)} alt="" loading="lazy" /> : <CarSilhouette />}
+        {src ? <img {...imgProps(src, '(max-width: 480px) 92vw, 440px')} alt="" loading="lazy" /> : <CarSilhouette />}
+        {to && <Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
+        {rentedUntil
+          ? <span className={styles.badge}><Clock aria-hidden="true" />{t('Rented · back {time}', { time: dayTime(rentedUntil) })}</span>
+          : car.type ? <span className={styles.badge}><ShieldCheck aria-hidden="true" />{t(car.type)}</span> : null}
+        {heart}
       </div>
-      <div className={styles.text}>
-        <p className={styles.price}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
-        <h3 className={styles.brand}>{brand}</h3>
-        <p className={styles.model}>{model}</p>
-        <p className={styles.specs}>{specs}</p>
-        {rented || (car.rating ? <span className={styles.rating}><Star aria-hidden="true" />{car.rating}</span> : null)}
+      <div className={styles.body}>
+        <div className={styles.head}>
+          <div className={styles.title}>
+            <h3>{full}</h3>
+            <p>{[car.year || n.year, car.rating && `★ ${car.rating}`].filter(Boolean).join(' · ')}</p>
+          </div>
+          <p className={styles.price}><bdi><b>{price}</b></bdi><span>{t('/day')}</span></p>
+        </div>
+        <ul className={styles.facts}>
+          {facts.map(({ icon: Icon, v }, i) => <li key={i}><Icon aria-hidden="true" /><bdi>{v}</bdi></li>)}
+        </ul>
+        <div className={styles.actions}>
+          {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
+          <a className={styles.wa} href={waLink(t('Hello SRM CARS, I would like to rent the {car}.', { car: full }))} target="_blank" rel="noreferrer">
+            <MessageCircle aria-hidden="true" />{t('WhatsApp')}
+          </a>
+        </div>
       </div>
-      {to && (
-        <Link to={to} className={styles.cover} aria-label={label}>
-          <span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span>
-        </Link>
-      )}
-      {onToggleSave && (
-        <button
-          type="button"
-          className={`${styles.heart} ${saved ? styles.saved : ''}`}
-          aria-pressed={saved}
-          aria-label={saved ? t('Remove {car} from saved', { car: car.name }) : t('Save {car}', { car: car.name })}
-          onClick={onToggleSave}
-        >
-          <Heart aria-hidden="true" />
-        </button>
-      )}
     </article>
   )
 }

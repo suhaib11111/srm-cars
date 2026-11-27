@@ -533,5 +533,6 @@ export default {
  "Dark": "داكن",
  "System": "النظام",
  "Dark mode": "الوضع الداكن",
- "Light mode": "الوضع الفاتح"
+ "Light mode": "الوضع الفاتح",
+ "Hello SRM CARS, I would like to rent the {car}.": "مرحباً SRM CARS، أريد استئجار {car}."
 }

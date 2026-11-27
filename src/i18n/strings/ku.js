@@ -533,5 +533,6 @@ export default {
  "Dark": "تاریک",
  "System": "سیستەم",
  "Dark mode": "دۆخی تاریک",
- "Light mode": "دۆخی ڕووناک"
+ "Light mode": "دۆخی ڕووناک",
+ "Hello SRM CARS, I would like to rent the {car}.": "سڵاو SRM CARS، دەمەوێت {car} بە کرێ بگرم."
 }

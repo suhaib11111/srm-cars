@@ -533,5 +533,6 @@ export default {
  "Dark": "Sombre",
  "System": "Système",
  "Dark mode": "Mode sombre",
- "Light mode": "Mode clair"
+ "Light mode": "Mode clair",
+ "Hello SRM CARS, I would like to rent the {car}.": "Bonjour SRM CARS, je souhaite louer : {car}."
 }

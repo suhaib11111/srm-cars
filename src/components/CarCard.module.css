@@ -1,73 +1,56 @@
-/* ---------- Offer card (Home): text on the left, photo on the right ---------- */
+/* ---------- Offer card (Home): photo on top, name + price, specs, two buttons ---------- */
 .offer {
-  position: relative;
-  height: 178px;
   border-radius: 26px;
   overflow: hidden;
-  isolation: isolate;
   border: 1px solid var(--glass-border);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform var(--fast) var(--ease-out), border-color var(--fast);
 }
-.offer:has(.cover:active) { transform: scale(0.985); }
-@media (hover: hover) { .offer:hover { border-color: rgba(221, 244, 110, 0.35); } }
+.photo { position: relative; aspect-ratio: 16 / 10; background: var(--photo-bg); display: grid; place-items: center; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.photo svg { width: 86%; height: auto; }
+.photoLink { position: absolute; inset: 0; }
+.badge {
+  position: absolute; top: 12px; inset-inline-start: 12px; max-width: calc(100% - 84px);
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: var(--r-pill); background: rgba(11, 12, 8, 0.78); color: #fff;
+  font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+}
+.badge svg { flex: none; width: 15px; height: 15px; color: var(--lime); stroke-width: 2.2; }
 
-.photo {
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: 64%;
-  display: grid;
-  place-items: center;
-  /* the photo fades into the card on the text side */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-}
-[dir='rtl'] .photo {
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 34%);
-  mask-image: linear-gradient(to left, transparent 0%, #000 34%);
-}
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
-.photo svg { width: 92%; height: auto; }
-.offer::after { /* soft lime light along the bottom */
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-inline: 0;
-  bottom: -40px;
-  height: 90px;
-  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.22), transparent);
-  pointer-events: none;
-}
+.body { padding: 16px; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.title { min-width: 0; }
+.title h3 { font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.title p { margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.price { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.price b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+.price span { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-3); }
 
-.text {
-  position: relative;
-  height: 100%;
-  width: 52%;
-  padding: 18px 0 16px;
-  padding-inline-start: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  pointer-events: none;
+.facts {
+  list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--glass-border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px;
 }
-.price b { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
-.price span { font-size: 13px; font-weight: 600; color: var(--text-3); margin-inline-start: 3px; }
-.brand {
-  margin-top: 10px;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  line-height: 1.1;
+.facts li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.facts svg { flex: none; width: 17px; height: 17px; color: var(--accent); stroke-width: 2; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.details, .wa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 12px;
+  border-radius: var(--r-sm); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: transform var(--fast) var(--ease-out), background-color var(--fast);
 }
-[dir='rtl'] .brand { letter-spacing: 0; }
-.model { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.specs { margin-top: auto; font-size: 11px; font-weight: 600; color: var(--text-2); }
-.rating { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 700; }
-.rating svg { width: 12px; height: 12px; color: var(--accent); fill: currentColor; }
+.details:active, .wa:active { transform: scale(0.97); }
+.details { background: rgba(var(--fg-rgb), 0.06); border: 1px solid var(--glass-border); color: var(--text); }
+.details svg { width: 17px; height: 17px; stroke-width: 2.2; }
+.wa { background: #25d366; color: #fff; }
+.wa svg { width: 18px; height: 18px; stroke-width: 2.2; }
+@media (hover: hover) {
+  .details:hover { background: rgba(var(--fg-rgb), 0.1); }
+  .wa:hover { background: #20bd5a; }
+}
+.details:focus-visible, .wa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .cover { position: absolute; inset: 0; border-radius: inherit; }
 .go {
@@ -90,8 +73,8 @@
   z-index: 2;
   inset-inline-end: 12px;
   top: 12px;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -104,7 +87,7 @@
   transition: background-color var(--fast), color var(--fast), transform var(--fast) var(--ease-out);
 }
 .heart:active { transform: scale(0.88); }
-.heart svg { width: 23px; height: 23px; stroke-width: 2.2; }
+.heart svg { width: 21px; height: 21px; stroke-width: 2.2; }
 .saved { background: var(--lime); border-color: var(--accent); color: var(--ink); }
 .saved svg { fill: currentColor; }
 
