@@ -8,11 +8,12 @@ import { useApp } from '../../state/App'
 import s from './Auth.module.css'
 
 // Client photos, background removed. The front of each car runs off the right edge of the screen.
+// side views run off the right edge; front views sit in the middle
 const CARS = [
-  { src: '/hero/range-rover.webp', name: 'Range Rover' },
-  { src: '/hero/maybach-s-class.webp', name: 'Mercedes-Maybach S-Class' },
-  { src: '/hero/range-rover-sport.webp', name: 'Range Rover Sport' },
-  { src: '/hero/maybach-gls.webp', name: 'Mercedes-Maybach GLS' },
+  { src: '/hero/g-class.webp', name: 'Mercedes-AMG G 63', side: false },
+  { src: '/hero/range-rover-sport.webp', name: 'Range Rover Sport', side: true },
+  { src: '/hero/land-cruiser.webp', name: 'Toyota Land Cruiser', side: false },
+  { src: '/hero/cullinan.webp', name: 'Rolls-Royce Cullinan', side: true },
 ]
 
 export default function Welcome() {
@@ -45,7 +46,7 @@ export default function Welcome() {
         <span className={s.halo} aria-hidden="true" />
         {CARS.map((c, k) => (
           <img key={c.src} src={c.src} alt={k === i ? c.name : ''} aria-hidden={k !== i} draggable="false"
-            className={`${s.slide}${k === i ? ' ' + s.on : ''}${k === (i - 1 + CARS.length) % CARS.length ? ' ' + s.prev : ''}`} />
+            className={`${s.slide}${c.side ? ' ' + s.side : ' ' + s.front}${k === i ? ' ' + s.on : ''}${k === (i - 1 + CARS.length) % CARS.length ? ' ' + s.prev : ''}`} />
         ))}
         <span className={s.shadow} aria-hidden="true" />
       </div>

@@ -527,5 +527,11 @@ export default {
  "60m Street": "شارع 60 متري",
  "Limited time": "لفترة محدودة",
  "Drive more for less": "قُد أكثر وادفع أقل",
- "Popular": "الأكثر طلبًا"
+ "Popular": "الأكثر طلبًا",
+ "Appearance": "المظهر",
+ "Light": "فاتح",
+ "Dark": "داكن",
+ "System": "النظام",
+ "Dark mode": "الوضع الداكن",
+ "Light mode": "الوضع الفاتح"
 }

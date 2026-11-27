@@ -527,5 +527,11 @@ export default {
  "60m Street": "60m Caddesi",
  "Limited time": "Sınırlı süre",
  "Drive more for less": "Daha az öde, daha çok sür",
- "Popular": "Popüler"
+ "Popular": "Popüler",
+ "Appearance": "Görünüm",
+ "Light": "Açık",
+ "Dark": "Koyu",
+ "System": "Sistem",
+ "Dark mode": "Koyu mod",
+ "Light mode": "Açık mod"
 }

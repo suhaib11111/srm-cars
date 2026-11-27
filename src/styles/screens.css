@@ -143,7 +143,7 @@ select.input { appearance: none; }
   position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
   bottom: calc(20px + env(safe-area-inset-bottom)); width: min(448px, calc(100% - 32px));
   display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border-radius: 34px;
-  background: rgba(255, 255, 255, 0.94); border: 1px solid var(--glass-border);
+  background: var(--bar-bg); border: 1px solid var(--glass-border);
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 12px 32px rgba(18, 20, 12, 0.14);
 }
 [dir='rtl'] .bottom-bar { padding: 8px 22px 8px 8px; }

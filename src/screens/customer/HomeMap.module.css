@@ -2,19 +2,19 @@
 @keyframes mapIn { from { opacity: 0; } }
 .wrap { position: absolute; inset: 0; will-change: transform; }
 .svg { width: 100%; height: 100%; display: block; }
-.fade { position: absolute; inset-inline: 0; bottom: 0; height: 55%; background: linear-gradient(180deg, rgba(242, 243, 238, 0), var(--bg) 88%); }
+.fade { position: absolute; inset-inline: 0; bottom: 0; height: 55%; background: linear-gradient(180deg, transparent, var(--bg) 88%); }
 
-.ground { fill: #f8f9f4; }
-.block { fill: #e6e9de; }
-.park { fill: #e1ecc4; }
-.road { stroke: #ffffff; stroke-width: 7; stroke-linecap: round; }
-.ring { fill: none; stroke: #ffffff; stroke-width: 9; }
-.ringBig { fill: none; stroke: #ffffff; stroke-width: 13; }
-.lane { fill: none; stroke: #dbe8a6; stroke-width: 1.6; stroke-dasharray: 6 7; }
-.citadel { fill: #d9cdb2; stroke: #c9bb9b; stroke-width: 1.5; }
-.label { font: 700 7.5px var(--font-latin); fill: rgba(18, 20, 12, 0.5); text-anchor: middle; letter-spacing: 0.03em; }
+.ground { fill: var(--map-ground); }
+.block { fill: var(--map-block); }
+.park { fill: var(--map-park); }
+.road { stroke: var(--map-road); stroke-width: 7; stroke-linecap: round; }
+.ring { fill: none; stroke: var(--map-road); stroke-width: 9; }
+.ringBig { fill: none; stroke: var(--map-road); stroke-width: 13; }
+.lane { fill: none; stroke: var(--map-lane); stroke-width: 1.6; stroke-dasharray: 6 7; }
+.citadel { fill: var(--map-citadel); stroke: #c9bb9b; stroke-width: 1.5; }
+.label { font: 700 7.5px var(--font-latin); fill: var(--map-label); text-anchor: middle; letter-spacing: 0.03em; }
 
-.car rect:first-child { fill: #1b1d14; }
+.car rect:first-child { fill: var(--map-car); }
 .carLime rect:first-child { fill: #b7cf2f; }
 .glass { fill: rgba(255, 255, 255, 0.55); }
 
@@ -28,7 +28,7 @@
 @keyframes drive { to { transform: translate(360px, -33px); } }
 
 /* office pin */
-.pin { fill: var(--ink); }
+.pin { fill: var(--text); }
 .pinDot { fill: var(--lime); }
 .pulse { fill: rgba(221, 244, 110, 0.55); stroke: #b7cf2f; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
 .pulse2 { animation-delay: 1s; }

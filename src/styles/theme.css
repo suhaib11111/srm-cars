@@ -25,6 +25,11 @@
   --line: rgba(18, 20, 12, 0.16);
   --nav-bg: rgba(24, 26, 18, 0.94);
   --menu-bg: #ffffff;
+  --bar-bg: rgba(255, 255, 255, 0.94);
+
+  /* decorative map on Home */
+  --map-ground: #f8f9f4; --map-block: #e6e9de; --map-park: #e1ecc4; --map-road: #ffffff;
+  --map-lane: #dbe8a6; --map-citadel: #d9cdb2; --map-label: rgba(18, 20, 12, 0.5); --map-car: #1b1d14;
 
   /* Status */
   --danger: #ff6b6b;
@@ -50,6 +55,32 @@
 
   color-scheme: light;
 }
+
+/* Dark mode (Profile → Appearance, or the moon on Home) */
+:root[data-theme='dark'] {
+  --bg: #050604;
+  --surface: #13150d;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.64);
+  --text-3: rgba(255, 255, 255, 0.45);
+  --fg-rgb: 255, 255, 255;
+  --accent: #ddf46e;
+  --lime-soft: rgba(221, 244, 110, 0.12);
+  --photo-bg: #0d0f08;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --line: rgba(255, 255, 255, 0.22);
+  --menu-bg: rgba(23, 26, 18, 0.98);
+  --bar-bg: rgba(26, 28, 21, 0.92);
+  --map-ground: #0a0b07; --map-block: #15180f; --map-park: #1b2210; --map-road: #23271a;
+  --map-lane: rgba(221, 244, 110, 0.35); --map-citadel: #3a3424; --map-label: rgba(255, 255, 255, 0.45); --map-car: #e9ecdf;
+  color-scheme: dark;
+}
+/* things that are dark-on-light in the light look */
+[data-theme='dark'] .status-active, [data-theme='dark'] .status-rented { background: #ffffff; color: var(--ink); }
+[data-theme='dark'] .status-cancelled, [data-theme='dark'] .status-declined, [data-theme='dark'] .notice.danger { background: rgba(255, 115, 115, 0.16); color: #ffb0b0; }
 
 /* Dark surfaces inside the light app: welcome screen, navbar, text over photos, 360° viewer */
 .dark-zone {

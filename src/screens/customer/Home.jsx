@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Bell, CalendarDays, ChevronRight, Clock, Flame, LocateFixed, MapPin } from 'lucide-react'
+import { ArrowRight, Bell, CalendarDays, ChevronRight, Clock, Flame, LocateFixed, MapPin, Moon, Sun } from 'lucide-react'
+import { resolved, setTheme } from '../../lib/theme'
 import { CarCard, Chip, IconButton } from '../../components'
 import { Empty, ErrorNote, Loading, Screen, SectionHead } from '../../components/ui'
 import api from '../../data/api'
@@ -22,6 +23,7 @@ export default function Home() {
   const [type, setType] = useState('All')
   const [sort, setSort] = useState('rec')
   const [fuel, setFuel] = useState('All')
+  const [dark, setDark] = useState(resolved() === 'dark')
   const cars = useLoad(() => api.listCars(), [])
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
   const promos = useLoad(() => api.listPromos(), [])
@@ -61,6 +63,7 @@ export default function Home() {
           <p className={s.hello}>{first ? t(hello, { name: first }) : t(hello, { name: '' }).replace(/[,،]\s*$/, '')}</p>
           <h1 className={s.title}>{t('Find your next drive')}</h1>
         </div>
+        <IconButton label={dark ? t('Light mode') : t('Dark mode')} icon={dark ? <Sun /> : <Moon />} onClick={() => { setTheme(dark ? 'light' : 'dark'); setDark(!dark) }} />
         <IconButton label={t('Notifications')} icon={<Bell />} to={user ? '/notifications' : '/login'} />
         <Link to={user ? '/profile' : '/login'} className={s.avatar} aria-label={user ? t('Profile') : t('Sign in')}>{(first || '?')[0].toUpperCase()}</Link>
       </header>

@@ -98,7 +98,7 @@
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 4px 14px rgba(18, 20, 12, 0.15);
   border: 0;
-  color: var(--text);
+  color: var(--ink);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: background-color var(--fast), color var(--fast), transform var(--fast) var(--ease-out);

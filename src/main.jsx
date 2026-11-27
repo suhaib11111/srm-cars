@@ -20,6 +20,9 @@ import './styles/screens.css'
 import { I18nProvider } from './i18n/I18n'
 import { AppProvider } from './state/App'
 import App from './App'
+import { applyTheme } from './lib/theme'
+
+applyTheme()
 
 // Hide the logo loading screen once the app is on screen (shown at least ~0.9 s so it doesn't flash)
 function hideSplash() {

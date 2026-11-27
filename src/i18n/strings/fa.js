@@ -527,5 +527,11 @@ export default {
  "60m Street": "خیابان ۶۰ متری",
  "Limited time": "زمان محدود",
  "Drive more for less": "بیشتر برانید، کمتر بپردازید",
- "Popular": "محبوب"
+ "Popular": "محبوب",
+ "Appearance": "ظاهر",
+ "Light": "روشن",
+ "Dark": "تیره",
+ "System": "سیستم",
+ "Dark mode": "حالت تیره",
+ "Light mode": "حالت روشن"
 }

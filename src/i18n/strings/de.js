@@ -527,5 +527,11 @@ export default {
  "60m Street": "60m-Straße",
  "Limited time": "Nur kurz",
  "Drive more for less": "Mehr fahren, weniger zahlen",
- "Popular": "Beliebt"
+ "Popular": "Beliebt",
+ "Appearance": "Darstellung",
+ "Light": "Hell",
+ "Dark": "Dunkel",
+ "System": "System",
+ "Dark mode": "Dunkler Modus",
+ "Light mode": "Heller Modus"
 }

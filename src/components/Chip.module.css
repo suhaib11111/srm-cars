@@ -38,6 +38,7 @@
   color: #ffffff;
   font-weight: 700;
 }
+[data-theme='dark'] .white { background: #ffffff; border-color: #ffffff; color: var(--ink); }
 .lime {
   background: var(--lime);
   border-color: var(--accent);

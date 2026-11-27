@@ -1,6 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, Camera, ChevronRight, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
-import { LanguageMenu, Loading, Screen, TopBar } from '../../components/ui'
+import { Bell, Camera, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { LanguageMenu, Loading, Screen, Segmented, TopBar } from '../../components/ui'
+import { useState } from 'react'
+import { getTheme, setTheme } from '../../lib/theme'
 import CREDITS from '../../lib/photoCredits.json'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
@@ -15,6 +17,7 @@ export default function Profile() {
   const { profile, isStaff, isManager } = useApp()
   const list = useLoad(() => api.myBookings(), [])
   const docs = useLoad(() => api.myDocuments(), [])
+  const [theme, setThemeState] = useState(getTheme())
   if (!profile) return <Screen nav><Loading rows={3} /></Screen>
 
   const done = (list.data || []).filter((b) => b.status === 'completed')
@@ -70,6 +73,14 @@ export default function Profile() {
           <b className="grow">{t('Language')}</b>
           <span className={s.rowValue}>{LANGUAGES.find((l) => l.code === lang)?.native}</span>
           <LanguageMenu />
+        </div>
+        <div className="list-row" style={{ flexWrap: 'wrap' }}>
+          <span className="ico"><Palette /></span>
+          <b className="grow">{t('Appearance')}</b>
+          <div style={{ width: 210 }}>
+            <Segmented label={t('Appearance')} value={theme} onChange={(v) => { setTheme(v); setThemeState(v) }}
+              options={[{ value: 'light', label: t('Light') }, { value: 'dark', label: t('Dark') }, { value: 'auto', label: t('System') }]} />
+          </div>
         </div>
         <Row href={waLink(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
         <Row to="/credits" icon={Camera} label={t('Photo credits')} />

@@ -79,3 +79,6 @@
 
 /* Available cars: big cards scrolling sideways */
 .cars { gap: 14px; padding-bottom: 10px; }
+
+[data-theme='dark'] .typeOn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+[data-theme='dark'] .typeOn small { color: rgba(11, 12, 8, 0.6); }

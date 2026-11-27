@@ -527,5 +527,11 @@ export default {
  "60m Street": "Rue 60 m",
  "Limited time": "Durée limitée",
  "Drive more for less": "Roulez plus, payez moins",
- "Popular": "Populaire"
+ "Popular": "Populaire",
+ "Appearance": "Apparence",
+ "Light": "Clair",
+ "Dark": "Sombre",
+ "System": "Système",
+ "Dark mode": "Mode sombre",
+ "Light mode": "Mode clair"
 }

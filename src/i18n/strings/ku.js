@@ -527,5 +527,11 @@ export default {
  "60m Street": "شەقامی ٦٠ مەتری",
  "Limited time": "بۆ ماوەیەکی کەم",
  "Drive more for less": "زیاتر لێبخوڕە، کەمتر بدە",
- "Popular": "بەناوبانگ"
+ "Popular": "بەناوبانگ",
+ "Appearance": "ڕووکار",
+ "Light": "ڕووناک",
+ "Dark": "تاریک",
+ "System": "سیستەم",
+ "Dark mode": "دۆخی تاریک",
+ "Light mode": "دۆخی ڕووناک"
 }
