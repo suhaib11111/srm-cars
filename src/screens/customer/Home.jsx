@@ -140,13 +140,11 @@ export default function Home() {
       </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={1} height={280} /> : list.length ? (
-        <div className={`${s.cars} hscroll`}>
+        <div className="stack" style={{ gap: 16 }}>
           {list.map((c) => (
             <CarCard
               key={c.id}
-              variant="tile"
               car={c}
-              popular={popular.has(c.id)}
               to={`/cars/${c.id}`}
               saved={saved.includes(c.id)}
               onToggleSave={user ? () => toggleSaved(c.id) : () => nav('/login')}
