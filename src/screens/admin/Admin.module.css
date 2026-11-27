@@ -10,7 +10,7 @@
   }
   .side a { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-radius: 16px; color: var(--text-2); font-weight: 600; font-size: 14px; }
   .side a svg { width: 19px; height: 19px; }
-  .side a[aria-current='page'] { background: var(--lime); color: var(--ink); font-weight: 800; }
+  .side a[aria-current='page'] { background: var(--lime); color: var(--on-accent); font-weight: 800; }
   .side a:not([aria-current='page']):hover { background: var(--glass); color: var(--text); }
   .brand { padding: 0 14px 22px; }
   .sideFoot { margin-top: auto; }
@@ -23,7 +23,7 @@
 .head h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
 .head p { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .bell { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); }
-.bell b { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--lime); color: var(--ink); font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+.bell b { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--lime); color: var(--on-accent); font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
 
 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (min-width: 900px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
@@ -34,7 +34,7 @@
 .kpi.hero { background: radial-gradient(240px 120px at 100% 0%, rgba(var(--lime-rgb), 0.3), transparent 70%), var(--glass); border-color: rgba(var(--lime-rgb), 0.35); }
 .kpi.hero b { color: var(--accent); }
 .up { color: var(--accent) !important; }
-.down { color: #c98b7e !important; }
+.down { color: #e5767a !important; }
 
 .cols { display: grid; gap: 18px; }
 @media (min-width: 1100px) { .cols { grid-template-columns: 1.3fr 1fr; align-items: start; } }
@@ -64,8 +64,8 @@
 .days button { flex: none; width: 58px; height: 70px; border-radius: 18px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .days button small { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; }
 .days button b { font-size: 20px; font-weight: 800; }
-.days button.on { background: var(--lime); border-color: var(--accent); color: var(--ink); }
-.days button.on small { color: rgba(30, 26, 20, 0.6); }
+.days button.on { background: var(--lime); border-color: var(--accent); color: var(--on-accent); }
+.days button.on small { color: rgba(10, 13, 20, 0.6); }
 .carRow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(var(--fg-rgb), 0.07); }
 .carRow:first-child { border-top: 0; }
 .bar { height: 8px; border-radius: 4px; background: rgba(var(--fg-rgb), 0.08); overflow: hidden; }

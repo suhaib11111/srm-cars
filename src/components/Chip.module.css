@@ -42,7 +42,7 @@
 .lime {
   background: var(--lime);
   border-color: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 700;
 }
 

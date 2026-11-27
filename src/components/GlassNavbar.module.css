@@ -13,7 +13,7 @@
   justify-content: space-around;
   border-radius: 26px 26px 0 0;
   background: var(--nav-bg);
-  border: 1px solid rgba(232, 222, 204, 0.1);
+  border: 1px solid rgba(200, 215, 240, 0.1);
   border-bottom: 0;
   box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.22);
 }
@@ -63,7 +63,7 @@
 
 .active {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
   opacity: 1;
   padding-inline: 16px 18px;
 }

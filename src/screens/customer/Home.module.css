@@ -5,7 +5,7 @@
 .hello { font-size: 14px; font-weight: 600; color: var(--text-2); }
 .title { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-top: 4px; max-width: 220px; }
 .avatar {
-  width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--ink);
+  width: 46px; height: 46px; border-radius: 50%; background: var(--lime); color: var(--on-accent);
   display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; box-shadow: var(--shadow);
 }
 .locate { align-self: flex-end; margin-top: 54px; }
@@ -13,7 +13,7 @@
 /* Pick-up card, overlapping the bottom of the map */
 .pickup {
   position: relative; margin-top: 6px; padding: 6px 70px 6px 16px; border-radius: 24px;
-  background: var(--surface); border: 1px solid var(--glass-border); box-shadow: 0 14px 34px rgba(30, 26, 20, 0.12);
+  background: var(--surface); border: 1px solid var(--glass-border); box-shadow: 0 14px 34px rgba(10, 13, 20, 0.12);
 }
 [dir='rtl'] .pickup { padding: 6px 16px 6px 70px; }
 .prow { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; }
@@ -25,7 +25,7 @@
 .sep { height: 1px; border: 0; margin: 0; margin-inline-start: 48px; background: var(--glass-border); }
 .pgo {
   position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; border-radius: 50%;
-  background: var(--lime); color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(156, 129, 82, 0.45);
+  background: var(--lime); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(36, 75, 176, 0.45);
   transition: transform var(--fast) var(--ease-out);
 }
 .pgo:active { transform: translateY(-50%) scale(0.92); }
@@ -42,25 +42,25 @@
 .occ:active { transform: scale(0.98); }
 .occ img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--medium) var(--ease-out); }
 @media (hover: hover) { .occ:hover img { transform: scale(1.05); } }
-.occ::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18, 17, 16, 0) 35%, rgba(18, 17, 16, 0.55) 62%, rgba(18, 17, 16, 0.92) 100%); }
-.occIco { position: absolute; top: 12px; inset-inline-start: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.occ::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 13, 20, 0) 35%, rgba(10, 13, 20, 0.55) 62%, rgba(10, 13, 20, 0.92) 100%); }
+.occIco { position: absolute; top: 12px; inset-inline-start: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
 .occFrom {
   position: absolute; top: 14px; inset-inline-end: 12px; height: 32px; padding: 0 12px; display: inline-flex; align-items: center;
-  border-radius: var(--r-pill); background: rgba(18, 17, 16, 0.62); color: var(--lime); font-size: 12px; font-weight: 800;
+  border-radius: var(--r-pill); background: rgba(10, 13, 20, 0.62); color: #7fa2f0; font-size: 12px; font-weight: 800;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .occText { position: absolute; inset-inline: 16px 68px; bottom: 16px; display: flex; flex-direction: column; gap: 3px; }
 .occText b { font-size: 21px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
-.occText small { font-size: 12.5px; font-weight: 600; color: rgba(233, 225, 211, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.occText small { font-size: 12.5px; font-weight: 600; color: rgba(232, 237, 246, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .occGo {
   position: absolute; inset-inline-end: 14px; bottom: 16px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--lime); color: var(--ink);
+  background: var(--lime); color: var(--on-accent);
 }
 .occGo svg { width: 19px; height: 19px; stroke-width: 2.4; }
 
 .returnBanner {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; color: var(--ink);
-  background: var(--lime); box-shadow: 0 10px 30px rgba(156, 129, 82, 0.35);
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; color: var(--on-accent);
+  background: var(--lime); box-shadow: 0 10px 30px rgba(36, 75, 176, 0.35);
 }
 .returnBanner > svg { width: 22px; height: 22px; flex: none; }
 .returnBanner b { display: block; font-size: 14px; font-weight: 800; }
@@ -78,22 +78,22 @@
 .typeOn .typeAll { background: rgba(255, 255, 255, 0.12); }
 
 /* Special offer (dark banner) */
-.offer { position: relative; isolation: isolate; overflow: hidden; height: 176px; border-radius: 26px; padding: 18px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; background: #1e1a14; }
+.offer { position: relative; isolation: isolate; overflow: hidden; height: 176px; border-radius: 26px; padding: 18px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; background: #0a0d14; }
 .offer img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .offer::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 75%); }
 [dir='rtl'] .offer::after { background: linear-gradient(-100deg, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 75%); }
-.offerTag { position: absolute; top: 16px; inset-inline-start: 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--lime); }
+.offerTag { position: absolute; top: 16px; inset-inline-start: 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: #7fa2f0; }
 .limited { position: absolute; top: 12px; inset-inline-end: 14px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
 .offer b { font-size: 28px; font-weight: 800; line-height: 1.02; max-width: 62%; letter-spacing: -0.01em; }
 .offer small { font-size: 12px; color: rgba(255, 255, 255, 0.75); max-width: 75%; }
-.offerGo { position: absolute; inset-inline-end: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+.offerGo { position: absolute; inset-inline-end: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--on-accent); display: grid; place-items: center; }
 .offerGo svg { width: 18px; height: 18px; }
 
 /* Available cars: big cards scrolling sideways */
 .cars { gap: 14px; padding-bottom: 10px; }
 
-[data-theme='dark'] .typeOn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
-[data-theme='dark'] .typeOn small { color: rgba(30, 26, 20, 0.6); }
+[data-theme='dark'] .typeOn { background: var(--lime); border-color: var(--lime); color: var(--on-accent); }
+[data-theme='dark'] .typeOn small { color: rgba(10, 13, 20, 0.6); }
 
 /* ---------- Brand logos sliding right → left under "Available cars" ---------- */
 .logos {

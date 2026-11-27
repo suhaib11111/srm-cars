@@ -46,7 +46,7 @@
 /* Looks */
 .primary {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 @media (hover: hover) {
   .primary:hover:not(:disabled) {

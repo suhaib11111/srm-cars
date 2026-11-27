@@ -11,11 +11,11 @@
 .ring { fill: none; stroke: var(--map-road); stroke-width: 9; }
 .ringBig { fill: none; stroke: var(--map-road); stroke-width: 13; }
 .lane { fill: none; stroke: var(--map-lane); stroke-width: 1.6; stroke-dasharray: 6 7; }
-.citadel { fill: var(--map-citadel); stroke: #c9bb9b; stroke-width: 1.5; }
+.citadel { fill: var(--map-citadel); stroke: #c3cad6; stroke-width: 1.5; }
 .label { font: 700 7.5px var(--font-latin); fill: var(--map-label); text-anchor: middle; letter-spacing: 0.03em; }
 
 .car rect:first-child { fill: var(--map-car); }
-.carLime rect:first-child { fill: #9c8152; }
+.carLime rect:first-child { fill: #244bb0; }
 .glass { fill: rgba(255, 255, 255, 0.55); }
 
 /* cars: rotate round the ring centre, or drive along the long road */
@@ -30,13 +30,13 @@
 /* office pin */
 .pin { fill: var(--text); }
 .pinDot { fill: var(--lime); }
-.pulse { fill: rgba(var(--lime-rgb), 0.55); stroke: #9c8152; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+.pulse { fill: rgba(var(--lime-rgb), 0.55); stroke: #244bb0; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
 .pulse2 { animation-delay: 1s; }
 @keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.5); opacity: 0; } }
 .pillIn { animation: mapIn 300ms ease-out both; }
-.pill { fill: #ffffff; filter: drop-shadow(0 2px 4px rgba(30, 26, 20, 0.18)); }
+.pill { fill: #ffffff; filter: drop-shadow(0 2px 4px rgba(10, 13, 20, 0.18)); }
 .pillText { font: 700 8px var(--font-latin); fill: var(--ink); text-anchor: middle; }
-.blink { fill: #3aa655; animation: blink 1.4s ease-in-out infinite; }
+.blink { fill: #4cc38a; animation: blink 1.4s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: 0.2; } }
 
 @media (prefers-reduced-motion: reduce) {

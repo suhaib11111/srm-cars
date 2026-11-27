@@ -49,8 +49,8 @@ export default function ComponentsPreview() {
         <p className={styles.arabic} lang="ckb" dir="rtl">ئۆتۆمبێل بە کرێ بگرە لە چەند خولەکێکدا</p>
         <div className={styles.swatches}>
           <Swatch name="Black" hex="#000000" />
-          <Swatch name="Gold" hex="#B89B6A" />
-          <Swatch name="Ink" hex="#1E1A14" />
+          <Swatch name="Sapphire" hex="#2F5FD0" />
+          <Swatch name="Ink" hex="#0a0d14" />
         </div>
       </Section>
 

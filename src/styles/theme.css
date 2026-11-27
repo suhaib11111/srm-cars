@@ -1,42 +1,44 @@
 /* SRM CARS – colours, fonts and shared sizes (from designs/DESIGN.md).
    Use these variables everywhere instead of typing colours again. */
 :root {
-  /* Brand: muted gold on warm black (the names say "lime" from the first design; the colour is gold now) */
-  --black: #121110;          /* app background in dark places */
-  --lime: #b89b6a;           /* buttons, active tab, prices, glows */
-  --lime-rgb: 184, 155, 106; /* the same gold for see-through glows: rgba(var(--lime-rgb), 0.2) */
-  --lime-hover: #c6ab7c;
-  --ink: #1e1a14;            /* text and icons on gold */
+  /* Brand: sapphire blue on midnight navy (the names say "lime" from the first design; the colour is sapphire now) */
+  --black: #0a0d14;          /* app background in dark places */
+  --lime: #2f5fd0;           /* buttons, active tab, selected things */
+  --lime-rgb: 47, 95, 208;   /* the same sapphire for see-through glows: rgba(var(--lime-rgb), 0.2) */
+  --lime-hover: #244bb0;     /* hover / pressed */
+  --on-accent: #ffffff;      /* text and icons ON sapphire */
+  --ink: #0a0d14;            /* deep navy-black: dark buttons, dark text on white */
+  --silver: #c3cad6;
 
-  /* Light look: warm off-white page, white cards, soft shadows */
-  --bg: #f4f1ec;
+  /* Light look: cool off-white page, white cards, soft shadows */
+  --bg: #f3f5f9;
   --surface: #ffffff;
-  --text: #1e1a14;
-  --text-2: rgba(30, 26, 20, 0.64);
-  --text-3: rgba(30, 26, 20, 0.46);
-  --fg-rgb: 30, 26, 20;            /* for see-through lines and tints: rgba(var(--fg-rgb), 0.1) */
-  --accent: #8a6d3b;               /* gold is too pale for text on white, so text uses this deeper gold */
-  --lime-soft: #f3ecdf;
-  --photo-bg: #eae5dc;
+  --text: #0e1422;
+  --text-2: rgba(14, 20, 34, 0.64);
+  --text-3: rgba(14, 20, 34, 0.46);
+  --fg-rgb: 14, 20, 34;            /* for see-through lines and tints: rgba(var(--fg-rgb), 0.1) */
+  --accent: #2f5fd0;               /* text, prices and icons in the accent colour */
+  --lime-soft: #e7eefc;
+  --photo-bg: #e8ecf3;
   /* light studio behind the cut-out car photos (like a showroom shot) */
-  --studio: radial-gradient(120% 95% at 50% 42%, #ffffff 0%, #f2eee7 55%, #e4ddd2 100%);
-  --shadow: 0 8px 24px rgba(30, 26, 20, 0.07), 0 1px 2px rgba(30, 26, 20, 0.05);
+  --studio: radial-gradient(120% 95% at 50% 42%, #ffffff 0%, #eef1f6 55%, #dde3ec 100%);
+  --shadow: 0 8px 24px rgba(14, 20, 34, 0.07), 0 1px 2px rgba(14, 20, 34, 0.05);
 
   --glass: #ffffff;
-  --glass-strong: #eee9e1;
-  --glass-border: rgba(30, 26, 20, 0.08);
-  --line: rgba(30, 26, 20, 0.16);
-  --nav-bg: #1c1a17;
+  --glass-strong: #eceff5;
+  --glass-border: rgba(14, 20, 34, 0.08);
+  --line: rgba(14, 20, 34, 0.16);
+  --nav-bg: #121826;
   --menu-bg: #ffffff;
   --bar-bg: rgba(255, 255, 255, 0.94);
 
   /* decorative map on Home */
-  --map-ground: #f9f7f3; --map-block: #ebe5da; --map-park: #e6e0cf; --map-road: #ffffff;
-  --map-lane: #e3d3b2; --map-citadel: #d9cdb2; --map-label: rgba(30, 26, 20, 0.5); --map-car: #1e1a14;
+  --map-ground: #f7f9fc; --map-block: #e6eaf1; --map-park: #dfe6f2; --map-road: #ffffff;
+  --map-lane: #bfd0f5; --map-citadel: #d3d9e3; --map-label: rgba(14, 20, 34, 0.5); --map-car: #0e1422;
 
   /* Status */
-  --danger: #c98b7e;   /* clay */
-  --success: #8fb394;  /* sage */
+  --danger: #e5767a;
+  --success: #4cc38a;
 
   /* Shape */
   --r-sm: 16px;
@@ -62,44 +64,44 @@
 
 /* Dark mode (Profile → Appearance, or the moon on Home) */
 :root[data-theme='dark'] {
-  --bg: #121110;                          /* soft warm black */
-  --surface: #1c1a17;                     /* warm charcoal cards */
-  --text: #e9e1d3;                        /* warm beige */
-  --text-2: #a39a8b;                      /* soft taupe */
-  --text-3: rgba(163, 154, 139, 0.72);
-  --fg-rgb: 233, 225, 211;
-  --accent: #b89b6a;                      /* muted gold */
-  --lime-soft: rgba(184, 155, 106, 0.14); /* pale gold tints, selected backgrounds */
-  --photo-bg: #171513;
-  --studio: radial-gradient(120% 95% at 50% 42%, #f1ece4 0%, #e1dacd 55%, #c9c0b0 100%);
+  --bg: #0a0d14;                          /* midnight navy-black */
+  --surface: #121826;                     /* deep navy cards */
+  --text: #e8edf6;                        /* cool white */
+  --text-2: #8f9bb3;                      /* steel grey */
+  --text-3: rgba(143, 155, 179, 0.75);
+  --fg-rgb: 232, 237, 246;
+  --accent: #7fa2f0;                      /* soft blue: accent text and prices */
+  --lime-soft: rgba(47, 95, 208, 0.16);   /* selected item tint */
+  --photo-bg: #0e1320;
+  --studio: radial-gradient(120% 95% at 50% 42%, #edf0f5 0%, #d6dce6 55%, #c3cad6 100%); /* silver studio */
   --shadow: none;
-  --glass: rgba(232, 222, 204, 0.05);
-  --glass-strong: rgba(232, 222, 204, 0.09);
-  --glass-border: rgba(232, 222, 204, 0.08); /* faint sand */
-  --line: rgba(232, 222, 204, 0.16);
-  --nav-bg: #1c1a17;
-  --menu-bg: rgba(28, 26, 23, 0.98);
-  --bar-bg: rgba(28, 26, 23, 0.92);
-  --map-ground: #121110; --map-block: #1c1a17; --map-park: #1f1d17; --map-road: #26231f;
-  --map-lane: rgba(184, 155, 106, 0.35); --map-citadel: #3a3226; --map-label: rgba(233, 225, 211, 0.45); --map-car: #e9e1d3;
+  --glass: rgba(200, 215, 240, 0.05);
+  --glass-strong: rgba(200, 215, 240, 0.09);
+  --glass-border: rgba(200, 215, 240, 0.09); /* faint steel */
+  --line: rgba(200, 215, 240, 0.16);
+  --nav-bg: #121826;
+  --menu-bg: rgba(18, 24, 38, 0.98);
+  --bar-bg: rgba(18, 24, 38, 0.92);
+  --map-ground: #0a0d14; --map-block: #121826; --map-park: #131c30; --map-road: #1a2236;
+  --map-lane: rgba(47, 95, 208, 0.45); --map-citadel: #26324d; --map-label: rgba(232, 237, 246, 0.45); --map-car: #e8edf6;
   color-scheme: dark;
 }
 /* things that are dark-on-light in the light look */
-[data-theme='dark'] .status-active, [data-theme='dark'] .status-rented { background: #e9e1d3; color: var(--ink); }
-[data-theme='dark'] .status-cancelled, [data-theme='dark'] .status-declined, [data-theme='dark'] .notice.danger { background: rgba(201, 139, 126, 0.16); color: #c98b7e; }
+[data-theme='dark'] .status-active, [data-theme='dark'] .status-rented { background: #e8edf6; color: var(--ink); }
+[data-theme='dark'] .status-cancelled, [data-theme='dark'] .status-declined, [data-theme='dark'] .notice.danger { background: rgba(229, 118, 122, 0.16); color: #e5767a; }
 
 /* Dark surfaces inside the light app: welcome screen, navbar, text over photos, 360° viewer */
 .dark-zone {
-  --text: #e9e1d3;
-  --text-2: rgba(233, 225, 211, 0.74);
-  --text-3: rgba(233, 225, 211, 0.52);
-  --fg-rgb: 233, 225, 211;
-  --accent: #b89b6a;
-  --glass: rgba(232, 222, 204, 0.08);
-  --glass-strong: rgba(232, 222, 204, 0.14);
-  --glass-border: rgba(232, 222, 204, 0.14);
-  --line: rgba(232, 222, 204, 0.22);
-  --photo-bg: #171513;
+  --text: #e8edf6;
+  --text-2: rgba(232, 237, 246, 0.74);
+  --text-3: rgba(232, 237, 246, 0.52);
+  --fg-rgb: 232, 237, 246;
+  --accent: #7fa2f0;
+  --glass: rgba(200, 215, 240, 0.08);
+  --glass-strong: rgba(200, 215, 240, 0.14);
+  --glass-border: rgba(200, 215, 240, 0.14);
+  --line: rgba(200, 215, 240, 0.22);
+  --photo-bg: #0e1320;
   --shadow: none;
   color: var(--text);
   color-scheme: dark;

@@ -63,7 +63,7 @@
 .lime {
   background: var(--lime);
   border-color: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .dark {
   background: var(--ink);

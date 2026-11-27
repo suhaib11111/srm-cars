@@ -45,7 +45,7 @@ export function OccasionsHub() {
   )
 }
 
-const COLOURS = [['White', '#f6f3ee'], ['Red', '#c98b7e'], ['Gold', '#d6b25e'], ['Pink', '#f2a7c3']]
+const COLOURS = [['White', '#f3f5f9'], ['Red', '#e5767a'], ['Gold', '#d6b25e'], ['Pink', '#f2a7c3']]
 const LANGS = ['Kurdish', 'Arabic', 'English', 'Turkish', 'Persian']
 
 /** One occasion: packages and the details we need for it */

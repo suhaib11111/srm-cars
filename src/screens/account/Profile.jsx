@@ -33,8 +33,8 @@ export default function Profile() {
 
   const Row = ({ to, href, onClick, icon: Icon, label, value, danger }) => {
     const inner = (<>
-      <span className="ico" style={danger ? { background: 'rgba(201, 139, 126, .14)', color: '#c98b7e' } : undefined}><Icon /></span>
-      <b className="grow" style={danger ? { color: '#c98b7e' } : undefined}>{label}</b>
+      <span className="ico" style={danger ? { background: 'rgba(229, 118, 122, .14)', color: '#e5767a' } : undefined}><Icon /></span>
+      <b className="grow" style={danger ? { color: '#e5767a' } : undefined}>{label}</b>
       {value && <span className={s.rowValue}>{value}</span>}
       {!danger && <ChevronRight className="chev flip-rtl" aria-hidden="true" />}
     </>)

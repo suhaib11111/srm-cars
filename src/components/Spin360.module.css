@@ -1,13 +1,13 @@
 .overlay {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; gap: 16px;
   padding: calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-  background: radial-gradient(120% 70% at 50% 62%, #2a251d 0%, #1e1a14 55%, #121110 100%);
+  background: radial-gradient(120% 70% at 50% 62%, #172033 0%, #0a0d14 55%, #0a0d14 100%);
   animation: fadeIn 260ms var(--ease-out);
 }
 @keyframes fadeIn { from { opacity: 0; } }
 .head { display: flex; align-items: center; gap: 10px; }
 .head b { flex: 1; font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.badge { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 13px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--lime); color: var(--on-accent); font-weight: 800; font-size: 13px; }
 .badge svg { width: 16px; height: 16px; }
 .close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); color: #fff; display: grid; place-items: center; }
 .close svg { width: 20px; height: 20px; }

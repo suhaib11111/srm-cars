@@ -7,7 +7,7 @@
   padding: calc(18px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, #121110 0%, #121110 50%, #2e271c 64%, #8a7350 82%, var(--lime) 100%);
+  background: linear-gradient(180deg, #0a0d14 0%, #0a0d14 50%, #101a35 64%, #1f3c8f 82%, var(--lime) 100%);
 }
 .welcomeTop { display: flex; align-items: center; justify-content: space-between; }
 .slider { position: relative; flex: 1; min-height: 230px; margin-inline: -24px; direction: ltr; touch-action: pan-y; }
@@ -30,7 +30,7 @@
 .dots { display: flex; gap: 6px; }
 .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(var(--fg-rgb), 0.3); transition: width var(--medium) var(--ease-out), background-color var(--fast); }
 .dots .dotOn { width: 22px; background: var(--lime); }
-.welcomeText { text-align: center; color: var(--ink); display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+.welcomeText { text-align: center; color: var(--on-accent); display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
 .welcomeText h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 .welcomeText p { font-size: 15px; font-weight: 600; opacity: 0.75; line-height: 1.4; max-width: 280px; margin-inline: auto; }
 
@@ -41,7 +41,7 @@
 .or { display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(var(--fg-rgb), 0.14); }
 .terms { margin-top: auto; text-align: center; color: var(--text-3); font-size: 12px; line-height: 1.5; padding-top: 24px; }
-.error { color: #d9a296; font-size: 13px; font-weight: 600; }
+.error { color: #f0a3a6; font-size: 13px; font-weight: 600; }
 
 .codeBoxes { display: flex; justify-content: center; gap: 10px; direction: ltr; margin-top: 8px; }
 .codeBox {

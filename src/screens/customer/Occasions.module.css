@@ -12,19 +12,19 @@
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.85)); }
 .card > svg:last-child { width: 18px; height: 18px; color: var(--text-3); flex: none; }
 .top { border-color: rgba(var(--lime-rgb), 0.6); }
-.ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); flex: none; }
-.top .ico { background: var(--lime); color: var(--ink); }
+.ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); flex: none; }
+.top .ico { background: var(--lime); color: var(--on-accent); }
 .card b { display: block; font-size: 16px; font-weight: 700; }
 .card b { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
 .card small { display: block; font-size: 12px; color: rgba(var(--fg-rgb), .8); margin-top: 2px; }
 .badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 3px; }
 [dir='rtl'] .badge { letter-spacing: 0; }
-.from { font-size: 12px; font-weight: 800; color: var(--ink); background: var(--lime); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.from { font-size: 12px; font-weight: 800; color: var(--on-accent); background: var(--lime); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
 .ask { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; border: 1px dashed rgba(var(--fg-rgb), 0.25); color: var(--text); }
 .ask > svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
 .ask b { display: block; font-size: 15px; }
 .ask small { display: block; font-size: 12px; color: var(--text-2); }
-.askBtn { height: 36px; padding: 0 16px; border-radius: var(--r-pill); background: var(--lime); color: var(--ink); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.askBtn { height: 36px; padding: 0 16px; border-radius: var(--r-pill); background: var(--lime); color: var(--on-accent); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
 .colour { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 8px; border-radius: var(--r-pill); border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-weight: 600; font-size: 13px; }
 [dir='rtl'] .colour { padding: 0 8px 0 14px; }
 .colour i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(var(--fg-rgb), 0.3); }

@@ -13,7 +13,7 @@
 .day:disabled { color: rgba(var(--fg-rgb), 0.22); }
 .today { color: var(--accent); font-weight: 800; }
 .inside { background: rgba(var(--lime-rgb), 0.16); border-radius: 0; }
-.edge { background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 50%; }
+.edge { background: var(--lime); color: var(--on-accent); font-weight: 800; border-radius: 50%; }
 .taken { text-decoration: line-through; color: rgba(var(--fg-rgb), 0.25); }
 .place { flex-direction: column; align-items: flex-start; }
 
@@ -34,7 +34,7 @@
 .box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
 .box span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .box.done { border: 1.5px solid rgba(var(--lime-rgb), 0.7); background: rgba(var(--lime-rgb), 0.08); color: var(--accent); }
-.box.done .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+.box.done .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--on-accent); display: grid; place-items: center; }
 .box:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
 
 /* Booking sent */
@@ -43,7 +43,7 @@
 .rings::before, .rings::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(var(--lime-rgb), 0.3); }
 .rings::before { inset: 0; }
 .rings::after { inset: 22px; border-color: rgba(var(--lime-rgb), 0.5); }
-.rings span { width: 104px; height: 104px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; box-shadow: 0 0 60px rgba(var(--lime-rgb), 0.5); animation: popIn 500ms var(--ease-out) both; }
+.rings span { width: 104px; height: 104px; border-radius: 50%; background: var(--lime); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 0 60px rgba(var(--lime-rgb), 0.5); animation: popIn 500ms var(--ease-out) both; }
 .rings svg { width: 44px; height: 44px; stroke-width: 2.6; }
 @keyframes popIn { from { transform: scale(0.6); opacity: 0; } }
 .ticket { width: 100%; text-align: start; }
