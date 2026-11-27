@@ -24,6 +24,7 @@ export function OccasionsHub() {
       <div className="stack">
         {LIST.map((o) => (
           <Link key={o.key} to={`/occasions/${o.key}`} className={`${s.card}${o.top ? ' ' + s.top : ''}`}>
+            <img className={s.bg} src={o.img} alt="" loading="lazy" />
             <span className={s.ico}><PathIcon d={o.d} /></span>
             <span className="grow">
               {o.top && <span className={s.badge}>{t('MOST BOOKED')}</span>}
@@ -78,11 +79,11 @@ export function OccasionDetail() {
   return (
     <Screen bar glow="top">
       <TopBar back="/occasions" />
-      <div>
-        <p className="eyebrow">{t('SPECIAL OCCASIONS')}</p>
-        <h1 className="title-md" style={{ marginTop: 6 }}>{t(o.name)}</h1>
-        <p className="muted" style={{ marginTop: 8, lineHeight: 1.5 }}>{t(o.intro)}</p>
+      <div className={s.hero}>
+        <img src={o.img} alt="" />
+        <div><p className="eyebrow">{t('SPECIAL OCCASIONS')}</p><h1 className="title-md" style={{ marginTop: 4 }}>{t(o.name)}</h1></div>
       </div>
+      <p className="muted" style={{ lineHeight: 1.5, marginTop: -4 }}>{t(o.intro)}</p>
 
       <h2 className={s.h}>{t('Choose a package')}</h2>
       <div className="stack" role="radiogroup" aria-label={t('Choose a package')}>

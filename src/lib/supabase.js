@@ -12,9 +12,11 @@ export const supabase = import.meta.env.VITE_SUPABASE_URL
 
 // ── Login ──────────────────────────────────────────────
 export const signInWithGoogle = () =>
-  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } })
+  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + '/home', queryParams: { prompt: 'select_account' } } })
 
-export const sendEmailCode = (email) => supabase.auth.signInWithOtp({ email })
+// The email has a 6-digit code (needs {{ .Token }} in the Supabase email template) and a link back to this app.
+export const sendEmailCode = (email) =>
+  supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + '/home' } })
 export const verifyEmailCode = (email, token) => supabase.auth.verifyOtp({ email, token, type: 'email' })
 export const signOut = () => supabase.auth.signOut()
 

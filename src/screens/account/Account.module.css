@@ -1,13 +1,13 @@
 .h { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
 .bcard { display: flex; flex-direction: column; gap: 14px; }
 .bTop { display: flex; gap: 12px; align-items: center; }
-.bImg { width: 96px; height: 64px; flex: none; border-radius: 16px; padding: 4px; background: radial-gradient(100px 30px at 50% 110%, rgba(221, 244, 110, 0.5), transparent 70%), #0d0f08; }
+.bImg { width: 100px; height: 68px; flex: none; border-radius: 16px; background: #0d0f08; }
 .bName { display: block; font-size: 16px; font-weight: 700; margin: 6px 0 2px; }
 .bTop small { font-size: 12px; }
 
 .hero { display: flex; align-items: center; gap: 10px; overflow: hidden; background: radial-gradient(240px 120px at 90% 100%, rgba(221, 244, 110, 0.35), transparent 70%), var(--glass); }
 .hero small { display: block; font-size: 12px; }
-.heroImg { width: 140px; height: 86px; flex: none; margin-inline-end: -26px; }
+.heroImg { width: 132px; height: 92px; flex: none; border-radius: 18px; }
 .heroPrice { margin-top: 8px; font-size: 13px; color: var(--text-2); }
 .heroPrice b { color: var(--lime); font-size: 20px; font-weight: 800; }
 
@@ -43,7 +43,7 @@
 /* Saved grid */
 .savedGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .scard { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: radial-gradient(160px 60px at 50% 70%, rgba(221, 244, 110, 0.35), transparent 70%), #0d0f08; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 196px; }
-.scard .simg { height: 78px; margin: 22px -6px 6px; }
+.scard .simg { height: 92px; margin: -12px -12px 8px; border-radius: 0; }
 .scard b { font-size: 14px; font-weight: 700; }
 .scard small { font-size: 11px; color: var(--text-2); }
 .scardFoot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }

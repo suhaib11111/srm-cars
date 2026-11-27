@@ -1,72 +1,67 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, Heart } from 'lucide-react'
+import { ArrowUpRight, Clock, Heart, Star } from 'lucide-react'
 import CarSilhouette from './CarSilhouette'
 import { useI18n } from '../i18n/I18n'
+import { imgProps, splitName } from '../lib/brands'
 import styles from './CarCard.module.css'
 
 /**
  * A car in a list.
- *   car:     { name, year, gearbox, seats, pricePerDay, photo?, subtitle? }
- *   variant: 'featured' (big card on Home) | 'row' (compact, for search results)
+ *   car:     { name, brand?, modelOnly?, year, gearbox, seats, pricePerDay, photos?, rating? }
+ *   variant: 'featured' (offer card: big price + brand on the left, photo on the right) | 'row' (compact)
  *   to:      screen to open when tapped (Car details)
  *   saved / onToggleSave: the heart (featured only)
- *   rentedUntil: date the car comes back → shows "Rented · back Mon 7 Dec, 10:00"
+ *   rentedUntil: date the car comes back → "Rented · back Mon 7 Dec, 10:00"
  */
-export default function CarCard({
-  car,
-  variant = 'featured',
-  to,
-  saved = false,
-  onToggleSave,
-  rentedUntil,
-  className = '',
-}) {
+export default function CarCard({ car, variant = 'featured', to, saved = false, onToggleSave, rentedUntil, className = '' }) {
   const { t, money, dayTime } = useI18n()
-  const sub = car.subtitle ?? [car.year, car.gearbox && t(car.gearbox), car.seats && t('{n} seats', { n: car.seats })].filter(Boolean).join(' · ')
+  const n = splitName(car.name)
+  const brand = car.brand || n.brand
+  const model = car.modelOnly || n.model
+  const specs = car.subtitle ?? [car.year || n.year, car.gearbox && t(car.gearbox === 'Automatic' ? 'Auto' : car.gearbox), car.seats && t('{n} seats', { n: car.seats })].filter(Boolean).join(' · ')
   const price = money(car.pricePerDay)
   const src = car.photo || car.photos?.[0]
-  const photo = src
-    ? <img src={src} alt="" loading="lazy" />
-    : <CarSilhouette />
   const rented = rentedUntil && (
     <span className={styles.rented}>
       <Clock aria-hidden="true" />
       {t('Rented · back {time}', { time: dayTime(rentedUntil) })}
     </span>
   )
-  const cover = to && (
-    <Link to={to} className={styles.cover} aria-label={t('{car}, {price} per day', { car: car.name, price })}>
-      {variant === 'featured' && (
-        <span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span>
-      )}
-    </Link>
-  )
+  const label = t('{car}, {price} per day', { car: car.name, price })
 
   if (variant === 'row') {
     return (
       <article className={`${styles.row} ${className}`}>
-        <div className={styles.thumb}>{photo}</div>
+        <div className={styles.thumb}>{src ? <img {...imgProps(src, '120px')} alt="" loading="lazy" /> : <CarSilhouette />}</div>
         <div className={styles.rowBody}>
-          <h3 className={styles.rowName}>{car.name}</h3>
-          <p className={styles.sub}>{sub}</p>
+          <span className={styles.rowBrand}>{brand}</span>
+          <h3 className={styles.rowName}>{model}</h3>
+          <p className={styles.rowSub}>{specs}</p>
           {rented}
           <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
         </div>
-        {cover}
+        {to && <Link to={to} className={styles.cover} aria-label={label} />}
       </article>
     )
   }
 
   return (
-    <article className={`${styles.featured} ${className}`}>
-      <div className={styles.head}>
-        <h3 className={styles.name}>{car.name}</h3>
-        <p className={styles.sub}>{sub}</p>
-        {rented}
+    <article className={`${styles.offer} ${className}`}>
+      <div className={styles.photo}>
+        {src ? <img {...imgProps(src)} alt="" loading="lazy" /> : <CarSilhouette />}
       </div>
-      <div className={styles.photo}>{photo}</div>
-      <p className={styles.price}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
-      {cover}
+      <div className={styles.text}>
+        <p className={styles.price}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
+        <h3 className={styles.brand}>{brand}</h3>
+        <p className={styles.model}>{model}</p>
+        <p className={styles.specs}>{specs}</p>
+        {rented || (car.rating ? <span className={styles.rating}><Star aria-hidden="true" />{car.rating}</span> : null)}
+      </div>
+      {to && (
+        <Link to={to} className={styles.cover} aria-label={label}>
+          <span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span>
+        </Link>
+      )}
       {onToggleSave && (
         <button
           type="button"

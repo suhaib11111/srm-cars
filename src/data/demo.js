@@ -2,8 +2,9 @@
 // Used when there is no .env file, so every screen can be tried before Supabase is set up.
 // Same functions and shapes as ./real.js.
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
+import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v1'
+const KEY = 'srm-demo-db-v2'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -16,19 +17,9 @@ const at = (days, hour = 10, min = 0) => {
 const soon = (h) => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(0, 0, 0); return d.toISOString() }
 
 function seed() {
-  const car = (id, name, plate, type, gearbox, seats, fuel, price, occasions, status = 'available') =>
-    ({ id, name, plate, type, gearbox, seats, fuel, price_per_day: price, status, occasions, photos: [], created_at: at(-200) })
-  const cars = [
-    car(1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport', 'Business', 'Birthday']),
-    car(2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport', 'Business']),
-    car(3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Road trip', 'Airport', 'Self-drive']),
-    car(4, 'Kia Sportage 2022', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Road trip', 'Self-drive']),
-    car(5, 'Mercedes E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'Business', 'Birthday', 'With driver']),
-    car(6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver', 'Road trip']),
-    car(7, 'Kia Picanto 2022', '12-D 2208', 'Economy', 'Manual', 4, 'Petrol', 25, ['Self-drive', 'Business']),
-    car(8, 'Toyota Hiace 2021', '12-D 6610', 'Van', 'Manual', 12, 'Diesel', 80, ['With driver', 'Airport', 'Road trip']),
-    car(9, 'Mercedes S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver', 'Business'], 'maintenance'),
-  ]
+  const car = (id, name, plate, type, gearbox, seats, fuel, price, occasions, photo, status = 'available') =>
+    ({ id, name, plate, type, gearbox, seats, fuel, price_per_day: price, status, occasions, photos: photo ? [`/cars/${photo}.webp`] : [], created_at: at(-200) })
+  const cars = FLEET.map((c) => car(...c))
   const person = (id, full_name, phone, role = 'customer', email = '') =>
     ({ id, full_name, phone, email, role, language: 'en', blocked: false, on_shift: role !== 'customer', created_at: at(-120) })
   const profiles = [
@@ -96,6 +87,25 @@ function seed() {
   }
 }
 
+// The sample fleet (same as supabase/seed-fleet.sql). Photos: Wikimedia Commons, see src/lib/photoCredits.json
+export const FLEET = [
+  [1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport', 'Business', 'Birthday'], 'toyota-camry'],
+  [2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport', 'Business'], 'toyota-corolla'],
+  [3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Road trip', 'Airport', 'Self-drive'], 'hyundai-tucson'],
+  [4, 'Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Road trip', 'Self-drive'], 'kia-sportage'],
+  [5, 'Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'Business', 'Birthday', 'With driver'], 'mercedes-e-class'],
+  [6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver', 'Road trip'], 'toyota-land-cruiser'],
+  [7, 'Mercedes-Benz S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver', 'Business'], 'mercedes-s-class'],
+  [8, 'Mercedes-Benz G-Class 2022', '12-C 6363', 'Luxury', 'Automatic', 5, 'Petrol', 250, ['Wedding', 'Birthday', 'Road trip'], 'mercedes-g-class'],
+  [9, 'Lexus LX 600 2023', '12-D 6000', 'Luxury', 'Automatic', 7, 'Petrol', 200, ['Wedding', 'With driver', 'Road trip', 'Business'], 'lexus-lx'],
+  [10, 'Lexus ES 350 2022', '12-D 3500', 'Sedan', 'Automatic', 5, 'Petrol', 85, ['Business', 'Airport', 'Self-drive', 'Wedding'], 'lexus-es'],
+  [11, 'Range Rover Vogue 2023', '12-E 1001', 'Luxury', 'Automatic', 5, 'Petrol', 220, ['Wedding', 'With driver', 'Business'], 'range-rover'],
+  [12, 'Range Rover Sport 2023', '12-E 2002', 'Luxury', 'Automatic', 5, 'Petrol', 170, ['Wedding', 'Road trip', 'Birthday'], 'range-rover-sport'],
+  [13, 'BMW X5 2023', '12-F 5005', 'SUV', 'Automatic', 5, 'Petrol', 150, ['Business', 'Road trip', 'Self-drive'], 'bmw-x5'],
+  [14, 'BMW 5 Series 2023', '12-F 5050', 'Sedan', 'Automatic', 5, 'Petrol', 110, ['Business', 'Self-drive', 'Airport'], 'bmw-5-series'],
+  [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['Road trip', 'With driver', 'Airport'], 'nissan-patrol'],
+]
+
 const EXTRAS = [
   { id: 'deco', name: 'Wedding decoration', note: 'Ribbons + fresh flowers, ready at pick-up', price: 25, per: 'once', active: true },
   { id: 'seat', name: 'Child seat', note: 'For kids 1–4 years', price: 3, per: 'day', active: true },
@@ -118,10 +128,10 @@ const clone = (v) => JSON.parse(JSON.stringify(v))
 export function carOut(c, bookings = load().bookings) {
   const active = bookings.filter((b) => b.car_id === c.id && b.status === 'active').sort((a, b) => a.ends_at.localeCompare(b.ends_at))[0]
   const reviews = load().reviews.filter((r) => r.car_id === c.id && !r.hidden)
-  const year = (c.name.match(/(19|20)\d{2}$/) || [])[0]
+  const n = splitName(c.name)
   return {
-    id: c.id, name: c.name, model: year ? c.name.replace(/\s*(19|20)\d{2}$/, '') : c.name, year: year ? +year : null,
-    brand: c.name.split(' ')[0].toUpperCase(), plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
+    id: c.id, name: c.name, model: n.full, modelOnly: n.model, year: n.year,
+    brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: c.photos || [],
     back: active ? active.ends_at : null,
     rating: reviews.length ? Math.round((reviews.reduce((t, r) => t + r.rating, 0) / reviews.length) * 10) / 10 : null,
@@ -161,12 +171,17 @@ export const sendEmailCode = (email) => wait({ email })
 export async function verifyEmailCode(email, code) {
   if (!/^\d{6}$/.test(code)) throw new Error('Wrong code. Check the email and try again.')
   const d = load()
-  // In demo mode every email signs in as the demo owner, so all screens (staff, admin) can be tried.
-  const p = d.profiles.find((x) => x.id === 'demo-user'); p.email = email; save()
-  localStorage.setItem(SESSION, JSON.stringify({ user: { id: 'demo-user', email } })); emit()
+  // Each email is its own account. A new email starts with no name or phone, so the app asks for them.
+  // In demo mode new accounts are owners, so the staff app and admin can be tried too.
+  let p = d.profiles.find((x) => x.email && x.email.toLowerCase() === email.toLowerCase())
+  if (!p) {
+    p = { id: 'u-' + Date.now().toString(36), full_name: '', phone: '', email, role: 'owner', language: 'en', blocked: false, on_shift: false, created_at: new Date().toISOString() }
+    d.profiles.push(p); save()
+  }
+  localStorage.setItem(SESSION, JSON.stringify({ user: { id: p.id, email } })); emit()
   return wait(getSessionSync())
 }
-export async function signInWithGoogle() { return verifyEmailCode('demo@gmail.com', '000000') }
+export async function signInWithGoogle() { return verifyEmailCode('google.demo@gmail.com', '000000') }
 export async function signOut() { localStorage.removeItem(SESSION); emit(); return wait(true) }
 export async function getProfile() { return wait(profileOut(load().profiles.find((p) => p.id === me()))) }
 export async function updateProfile(patch) {

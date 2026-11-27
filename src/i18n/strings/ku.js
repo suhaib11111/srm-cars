@@ -485,5 +485,9 @@ export default {
  "Roomy SUV for families and mountain roads. Cleaned and checked before every rental.": "SUVێکی فراوان بۆ خێزان و ڕێگای چیا. پێش هەموو کرێیەک پاک و پشکنین دەکرێت.",
  "Premium car for weddings, business and special days. Washed and polished before every rental.": "ئۆتۆمبێلێکی پریمیۆم بۆ ئاهەنگی بووک، بازرگانی و ڕۆژە تایبەتەکان. پێش هەموو کرێیەک دەشۆردرێت و بریقەدار دەکرێت.",
  "Big van for groups, families and airport runs. Cleaned and checked before every rental.": "ڤانێکی گەورە بۆ گرووپ، خێزان و فڕۆکەخانە. پێش هەموو کرێیەک پاک و پشکنین دەکرێت.",
- "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "بچووک، ئاسان بۆ پارککردن و زۆر کەمخەرج. پێش هەموو کرێیەک پاک و پشکنین دەکرێت."
+ "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "بچووک، ئاسان بۆ پارککردن و زۆر کەمخەرج. پێش هەموو کرێیەک پاک و پشکنین دەکرێت.",
+ "Welcome! Who are you?": "بەخێربێیت! تۆ کێیت؟",
+ "e.g. Ahmed Karim": "بۆ نموونە ئەحمەد کەریم",
+ "Photo credits": "سەرچاوەی وێنەکان",
+ "Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.": "وێنەی نموونە لە ویکیمیدیا کۆمنز. نووسینگە بە وێنەی ئۆتۆمبێلەکانی خۆی دەیانگۆڕێت."
 }

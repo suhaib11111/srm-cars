@@ -15,6 +15,7 @@ export default function AboutYou() {
   const { profile, setProfile } = useApp()
   const [name, setName] = useState(profile?.fullName || '')
   const [phone, setPhone] = useState(profile?.phone || '+964 ')
+  const welcome = !profile?.fullName
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const ok = name.trim().length > 1 && phone.replace(/\D/g, '').length >= 10
@@ -31,14 +32,14 @@ export default function AboutYou() {
 
   return (
     <Screen glow="top" className={s.auth}>
-      <h1>{t('A bit about you')}</h1>
+      <h1>{welcome ? t('Welcome! Who are you?') : t('A bit about you')}</h1>
       <p>{t('The office uses this to confirm your booking on WhatsApp.')}</p>
       <form className="stack" onSubmit={save} style={{ textAlign: 'start' }}>
         <Field label={t('Full name')} id="name">
-          <input id="name" className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input id="name" className="input" autoComplete="name" placeholder={t('e.g. Ahmed Karim')} value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
         <Field label={t('Phone (WhatsApp)')} id="phone">
-          <input id="phone" className="input" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <input id="phone" className="input" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="+964 750 123 4567" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </Field>
         {error && <p className={s.error} role="alert">{error}</p>}
         <Button type="submit" full loading={busy}>{t('Continue')}</Button>

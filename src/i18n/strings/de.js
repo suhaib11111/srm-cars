@@ -485,5 +485,9 @@ export default {
  "Roomy SUV for families and mountain roads. Cleaned and checked before every rental.": "Geräumiger SUV für Familien und Bergstraßen. Vor jeder Miete gereinigt und geprüft.",
  "Premium car for weddings, business and special days. Washed and polished before every rental.": "Premium-Auto für Hochzeiten, Business und besondere Tage. Vor jeder Miete gewaschen und poliert.",
  "Big van for groups, families and airport runs. Cleaned and checked before every rental.": "Großer Van für Gruppen, Familien und Flughafenfahrten. Vor jeder Miete gereinigt und geprüft.",
- "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "Klein, leicht zu parken und sehr sparsam. Vor jeder Miete gereinigt und geprüft."
+ "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "Klein, leicht zu parken und sehr sparsam. Vor jeder Miete gereinigt und geprüft.",
+ "Welcome! Who are you?": "Willkommen! Wer bist du?",
+ "e.g. Ahmed Karim": "z. B. Ahmed Karim",
+ "Photo credits": "Bildnachweise",
+ "Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.": "Beispielfotos von Wikimedia Commons. Das Büro ersetzt sie durch Fotos der eigenen Autos."
 }

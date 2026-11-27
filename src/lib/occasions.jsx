@@ -1,7 +1,7 @@
 // "Rent for" occasions (Home row + Special occasions screens). `tag` matches cars.occasions in the database.
 export const OCCASIONS = [
   {
-    key: 'wedding', tag: 'Wedding', label: 'Wedding', name: 'Wedding cars', line: 'Decorated cars, drivers and convoys', from: 70, top: true,
+    key: 'wedding', img: '/occasions/wedding.webp', tag: 'Wedding', label: 'Wedding', name: 'Wedding cars', line: 'Decorated cars, drivers and convoys', from: 70, top: true,
     d: 'M9 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10 6l2-3 2 3',
     intro: 'Arrive in style. Every wedding car is washed, polished and decorated before it reaches you.',
     packages: [
@@ -11,9 +11,9 @@ export const OCCASIONS = [
     ],
     includes: ['Full wash and polish the same day', 'Decoration put on and taken off by us', 'Free delivery to the hall or your home'],
   },
-  { key: 'selfdrive', tag: 'Self-drive', label: 'Self-drive', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
+  { key: 'selfdrive', img: '/cars/toyota-camry-sm.webp', tag: 'Self-drive', label: 'Self-drive', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
   {
-    key: 'driver', tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
+    key: 'driver', img: '/cars/mercedes-s-class-sm.webp', tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
     d: 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8',
     intro: 'A friendly, licensed driver who knows Erbil and the region. You just sit back.',
     packages: [
@@ -24,7 +24,7 @@ export const OCCASIONS = [
     includes: ['Driver, fuel and parking included', 'Waiting between stops is free', 'Clean car, water bottles inside'],
   },
   {
-    key: 'airport', tag: 'Airport', label: 'Airport', name: 'Airport transfer', line: 'To or from Erbil Airport', from: 25,
+    key: 'airport', img: '/occasions/airport.webp', tag: 'Airport', label: 'Airport', name: 'Airport transfer', line: 'To or from Erbil Airport', from: 25,
     d: 'M2 16l20-7-2-2-7 2-5-5H6l3 6-4 1-2-2H2l1 4z',
     intro: 'Fixed price between Erbil International Airport and anywhere in the city. No surprises.',
     packages: [
@@ -35,7 +35,7 @@ export const OCCASIONS = [
     includes: ['Driver waits at arrivals with your name', 'Flight tracking, free waiting if late', 'Help with luggage'],
   },
   {
-    key: 'birthday', tag: 'Birthday', label: 'Birthday', name: 'Birthday surprise', line: 'Balloons and a surprise', from: 60,
+    key: 'birthday', img: '/occasions/birthday.webp', tag: 'Birthday', label: 'Birthday', name: 'Birthday surprise', line: 'Balloons and a surprise', from: 60,
     d: 'M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M7 11V8M12 11V8M17 11V8',
     intro: 'Surprise someone with a decorated car. We can deliver it to their door.',
     packages: [
@@ -45,7 +45,7 @@ export const OCCASIONS = [
     includes: ['Balloons and banner in your colours', 'Delivered at the time you choose', 'Photo spot setup on request'],
   },
   {
-    key: 'business', tag: 'Business', label: 'Business', name: 'Business & monthly', line: 'Monthly price, invoices', from: 30,
+    key: 'business', img: '/occasions/business.webp', tag: 'Business', label: 'Business', name: 'Business & monthly', line: 'Monthly price, invoices', from: 30,
     d: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18',
     intro: 'For companies and long stays. Lower daily price the longer you keep the car.',
     packages: [
@@ -55,7 +55,7 @@ export const OCCASIONS = [
     includes: ['Official invoice with company name', 'Free car swap for service', 'Maintenance included'],
   },
   {
-    key: 'roadtrip', tag: 'Road trip', label: 'Road trip', name: 'Road trip', line: 'Unlimited kilometres', from: 55,
+    key: 'roadtrip', img: '/occasions/roadtrip.webp', tag: 'Road trip', label: 'Road trip', name: 'Road trip', line: 'Unlimited kilometres', from: 55,
     d: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
     intro: 'Duhok, Sulaymaniyah, the mountains: take the car anywhere in the Kurdistan Region.',
     packages: [

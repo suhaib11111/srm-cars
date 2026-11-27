@@ -485,5 +485,9 @@ export default {
  "Roomy SUV for families and mountain roads. Cleaned and checked before every rental.": "Aileler ve dağ yolları için geniş SUV. Her kiralamadan önce temizlenir ve kontrol edilir.",
  "Premium car for weddings, business and special days. Washed and polished before every rental.": "Düğün, iş ve özel günler için premium araç. Her kiralamadan önce yıkanır ve parlatılır.",
  "Big van for groups, families and airport runs. Cleaned and checked before every rental.": "Gruplar, aileler ve havalimanı için büyük minibüs. Her kiralamadan önce temizlenir ve kontrol edilir.",
- "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "Küçük, park etmesi kolay ve çok az yakar. Her kiralamadan önce temizlenir ve kontrol edilir."
+ "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "Küçük, park etmesi kolay ve çok az yakar. Her kiralamadan önce temizlenir ve kontrol edilir.",
+ "Welcome! Who are you?": "Hoş geldin! Sen kimsin?",
+ "e.g. Ahmed Karim": "örn. Ahmed Karim",
+ "Photo credits": "Fotoğraf kaynakları",
+ "Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.": "Wikimedia Commons'tan örnek fotoğraflar. Ofis bunları kendi araçlarının fotoğraflarıyla değiştirecek."
 }

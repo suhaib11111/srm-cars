@@ -485,5 +485,9 @@ export default {
  "Roomy SUV for families and mountain roads. Cleaned and checked before every rental.": "SUV واسعة للعائلات وطرق الجبال. تُنظف وتُفحص قبل كل إيجار.",
  "Premium car for weddings, business and special days. Washed and polished before every rental.": "سيارة فاخرة للأعراس والأعمال والأيام المميزة. تُغسل وتُلمّع قبل كل إيجار.",
  "Big van for groups, families and airport runs. Cleaned and checked before every rental.": "فان كبيرة للمجموعات والعائلات والمطار. تُنظف وتُفحص قبل كل إيجار.",
- "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "صغيرة وسهلة الركن وموفرة جدًا للوقود. تُنظف وتُفحص قبل كل إيجار."
+ "Small, easy to park and very cheap on fuel. Cleaned and checked before every rental.": "صغيرة وسهلة الركن وموفرة جدًا للوقود. تُنظف وتُفحص قبل كل إيجار.",
+ "Welcome! Who are you?": "أهلًا بك! من أنت؟",
+ "e.g. Ahmed Karim": "مثال: أحمد كريم",
+ "Photo credits": "مصادر الصور",
+ "Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.": "صور نموذجية من ويكيميديا كومنز. سيستبدلها المكتب بصور سياراته."
 }

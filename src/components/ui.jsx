@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Globe, Minus, Plus, Star } from 'lucide-react'
 import IconButton from './IconButton'
 import CarSilhouette from './CarSilhouette'
 import { LANGUAGES, useI18n } from '../i18n/I18n'
+import { imgProps } from '../lib/brands'
 
 /** Page wrapper. glow: 'top' | 'bottom' | 'none'. nav: leave room for the floating navbar. */
 export function Screen({ glow = 'top', nav = false, bar = false, className = '', children }) {
@@ -143,7 +144,7 @@ export function Stars({ value, size = 14 }) {
 export function CarImage({ car, className = '' }) {
   return (
     <div className={`car-img ${className}`}>
-      {car?.photos?.[0] ? <img src={car.photos[0]} alt="" loading="lazy" /> : <CarSilhouette />}
+      {car?.photos?.[0] ? <img {...imgProps(car.photos[0], '160px')} alt="" loading="lazy" className="car-photo" /> : <CarSilhouette />}
     </div>
   )
 }

@@ -66,8 +66,9 @@ export default function Home() {
       <div className="hscroll" style={{ marginTop: -6 }}>
         {OCCASIONS.map((o) => (
           <Link key={o.key} className={s.occ} to={o.packages ? `/occasions/${o.key}` : `/search?occasion=${encodeURIComponent(o.tag)}`}>
-            <span className={s.occBox}><PathIcon d={o.d} /></span>
-            {t(o.label)}
+            <img src={o.img} alt="" loading="lazy" />
+            <span className={s.occIco}><PathIcon d={o.d} size={18} /></span>
+            <span className={s.occText}><b>{t(o.label)}</b>{o.from ? <small>{t('from {p}', { p: '$' + o.from })}</small> : null}</span>
           </Link>
         ))}
       </div>
@@ -85,7 +86,7 @@ export default function Home() {
           {featured.map((c) => (
             <CarCard
               key={c.id}
-              car={{ ...c, name: c.model, subtitle: carSub(c, t) }}
+              car={c}
               to={`/cars/${c.id}`}
               saved={saved.includes(c.id)}
               onToggleSave={user ? () => toggleSaved(c.id) : () => nav('/login')}

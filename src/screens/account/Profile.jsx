@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, ChevronRight, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
-import { LanguageMenu, Loading, Screen } from '../../components/ui'
+import { Bell, Camera, ChevronRight, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { LanguageMenu, Loading, Screen, TopBar } from '../../components/ui'
+import CREDITS from '../../lib/photoCredits.json'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { waLink } from '../../lib/config'
@@ -71,6 +72,7 @@ export default function Profile() {
           <LanguageMenu />
         </div>
         <Row href={waLink(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
+        <Row to="/credits" icon={Camera} label={t('Photo credits')} />
       </nav>
 
       {(isStaff || isManager) && (
@@ -84,6 +86,25 @@ export default function Profile() {
         <Row icon={LogOut} label={t('Log out')} onClick={logout} danger />
       </nav>
       {isDemo && <p className="tiny faint center">{t('Demo mode: data is saved only in this browser.')}</p>}
+    </Screen>
+  )
+}
+
+/** Photos from Wikimedia Commons need the photographer's name and licence shown */
+export function Credits() {
+  const { t } = useI18n()
+  return (
+    <Screen glow="top">
+      <TopBar title={t('Photo credits')} back="/profile" />
+      <p className="muted small">{t('Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.')}</p>
+      <div className="list">
+        {CREDITS.map((c) => (
+          <a key={c.file} href={c.source} target="_blank" rel="noreferrer" className="list-row">
+            <img src={c.file} alt="" style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 10, flex: 'none' }} loading="lazy" />
+            <span className="grow" style={{ minWidth: 0 }}><b style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title.replace(/\.[a-z]+$/i, '')}</b><small>{c.artist} · {c.license}</small></span>
+          </a>
+        ))}
+      </div>
     </Screen>
   )
 }

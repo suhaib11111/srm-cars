@@ -20,10 +20,14 @@ Each part takes about 10 minutes.
    VITE_SUPABASE_ANON_KEY=sb_publishable_…
    ```
    With `.env` present, the app uses the real database. Without it, it runs on demo data.
-4. **Email code** (so the email shows a 6-digit code, not only a link):
+4. **Email sign-in for customers' Gmail.** Supabase's free built-in mailer only sends to your own team, so add a sender:
+   - **Authentication → Emails → SMTP Settings → Enable custom SMTP**.
+   - For Gmail: host `smtp.gmail.com`, port `587`, username = your Gmail, password = a Google **App password** (Google Account → Security → 2-Step Verification → App passwords).
+   - Sender name `SRM CARS`.
+5. **Email code** (so the email shows a 6-digit code, not only a link):
    - Go to **Authentication → Emails → Magic Link**.
    - Make sure the message contains `{{ .Token }}`, for example: `Your SRM CARS code is {{ .Token }}`.
-5. **Become the owner.**
+6. **Become the owner.**
    - Open the app and sign in once with your email.
    - Then run this in the SQL Editor, using your own email:
    ```sql
@@ -31,10 +35,10 @@ Each part takes about 10 minutes.
    where id = (select id from auth.users where email = 'you@example.com');
    ```
    - From then on, add your staff from **Admin → Staff**. They sign in once first.
-6. **Add your cars** in **Admin → Cars → Add a car**, with photos.
-7. **Office details**: edit the phone, WhatsApp number and address in `src/lib/config.js`.
+7. **Add your cars** in **Admin → Cars → Add a car**, with photos.
+8. **Office details**: edit the phone, WhatsApp number and address in `src/lib/config.js`.
 
-### Google sign-in (optional)
+### Google sign-in ("Continue with Google")
 
 1. In Google Cloud Console, open **APIs & Services → Credentials → Create OAuth client ID** and choose **Web application**.
 2. Under **Authorised redirect URI**, enter `https://xxxx.supabase.co/auth/v1/callback`.

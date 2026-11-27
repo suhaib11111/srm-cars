@@ -20,7 +20,7 @@ import Documents, { MyDocuments } from './screens/booking/Documents'
 import Sent from './screens/booking/Sent'
 import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
-import Profile from './screens/account/Profile'
+import Profile, { Credits } from './screens/account/Profile'
 import { Handover, ReturnCheck, StaffToday } from './screens/staff/Staff'
 import { AdminBookings, AdminCalendar, AdminLayout, AdminSales, Dashboard } from './screens/admin/Admin'
 import { Cars, Customers, Promos, Staff } from './screens/admin/Manage'
@@ -29,6 +29,16 @@ import { Screen } from './components/ui'
 import { MANAGER_ROLES, STAFF_ROLES } from './state/App'
 
 const ComponentsPreview = lazy(() => import('./dev/ComponentsPreview'))
+
+/** Signed in but no name or phone yet (new email or Google account): ask for them first */
+function ProfileGate() {
+  const { profile } = useApp()
+  const loc = useLocation()
+  if (profile && (!profile.fullName?.trim() || !profile.phone?.replace(/\D/g, '')) && loc.pathname !== '/about-you') {
+    return <Navigate to="/about-you" replace state={{ next: loc.pathname + loc.search }} />
+  }
+  return null
+}
 
 /** Signed-in only: otherwise go to Login and come back after */
 function RequireAuth() {
@@ -79,6 +89,7 @@ export default function App() {
   const wide = useLocation().pathname.startsWith('/admin')
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
+      <ProfileGate />
       <Suspense fallback={<div className="screen"><Loading /></div>}>
         <Routes>
           <Route path="/" element={<Welcome />} />
@@ -112,6 +123,7 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/rewards" element={<Rewards />} />
             <Route path="/documents" element={<MyDocuments />} />
+            <Route path="/credits" element={<Credits />} />
           </Route>
 
           <Route element={<RequireRole roles={STAFF_ROLES} />}>

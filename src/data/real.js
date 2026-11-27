@@ -5,6 +5,7 @@ import {
   supabase as sb, signInWithGoogle as googleLogin, sendEmailCode as sendCode, verifyEmailCode as verifyCode,
   signOut as logOut, uploadDocument as upload, documentUrl,
 } from '../lib/supabase'
+import { splitName } from '../lib/brands'
 
 const friendly = (e) => {
   if (!e) return new Error('Something went wrong. Try again.')
@@ -17,14 +18,15 @@ const must = ({ data, error }) => { if (error) throw friendly(error); return dat
 const uid = async () => (await sb.auth.getSession()).data.session?.user?.id
 
 // ── shapes ──
-const photoUrl = (p) => (/^https?:/.test(p) ? p : sb.storage.from('car-photos').getPublicUrl(p).data.publicUrl)
+// full URLs and the app's own /cars/ photos as they are; anything else is a file in the car-photos bucket
+const photoUrl = (p) => (/^(https?:|\/)/.test(p) ? p : sb.storage.from('car-photos').getPublicUrl(p).data.publicUrl)
 function carOut(c, back = {}, ratings = {}) {
   if (!c) return null
-  const year = (c.name.match(/(19|20)\d{2}$/) || [])[0]
+  const n = splitName(c.name)
   const r = ratings[c.id] || []
   return {
-    id: c.id, name: c.name, model: year ? c.name.replace(/\s*(19|20)\d{2}$/, '') : c.name, year: year ? +year : null,
-    brand: c.name.split(' ')[0].toUpperCase(), plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
+    id: c.id, name: c.name, model: n.full, modelOnly: n.model, year: n.year,
+    brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: (c.photos || []).map(photoUrl),
     photoPaths: c.photos || [], back: back[c.id] || null,
     rating: r.length ? Math.round((r.reduce((t, x) => t + x, 0) / r.length) * 10) / 10 : null, reviewsCount: r.length,

@@ -21,6 +21,15 @@ import { I18nProvider } from './i18n/I18n'
 import { AppProvider } from './state/App'
 import App from './App'
 
+// Hide the logo loading screen once the app is on screen (shown at least ~0.9 s so it doesn't flash)
+function hideSplash() {
+  const el = document.getElementById('splash')
+  if (!el) return
+  const wait = Math.max(0, 900 - performance.now())
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500) }, wait)
+}
+requestAnimationFrame(() => requestAnimationFrame(hideSplash))
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

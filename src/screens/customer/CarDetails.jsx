@@ -84,7 +84,7 @@ export default function CarDetails() {
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}
       >
         <span className={s.glow} aria-hidden="true" />
-        {photos.length ? <img src={photos[shot]} alt={c.name} draggable="false" /> : <CarImage car={c} className={s.placeholder} />}
+        {photos.length ? <img src={photos[shot]} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
       </div>
       {photos.length > 1 && <p className={s.hint}>{t('Drag the photo to turn the car')} · {shot + 1}/{photos.length}</p>}
 
@@ -103,7 +103,7 @@ export default function CarDetails() {
         <span className={s.tag}>{t(c.type || 'Car')}</span>
         {c.rating ? <span className="row small"><Stars value={c.rating} /><span className="faint">({t('{n} trips', { n: c.reviewsCount })})</span></span> : <span className="small faint">{t('New car')}</span>}
       </div>
-      <h1 className="title-md" style={{ marginTop: -6 }}>{c.name}</h1>
+      <div style={{ marginTop: -6 }}><p className={s.brand}>{c.brand}</p><h1 className="title-md">{c.modelOnly || c.model} {c.year}</h1></div>
       {c.back && <p className={s.rented}><Clock aria-hidden="true" />{t('Rented now · back {time}. You can book it for later dates.', { time: dayTime(c.back) })}</p>}
 
       <Segmented
