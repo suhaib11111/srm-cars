@@ -1,0 +1,522 @@
+// Staff desk – the office screen for an iPad or a laptop (it still works on a phone).
+//   Cars          every car and its state; rented cars are greyed with who has them and when they come back
+//   New rental    walk-in customer: name + phone, the car, the return time → the car is rented straight away
+//   Returns       rentals coming back; WhatsApp reminders every 3 hours in the last week before the return
+//   App bookings  pick-ups and returns booked in the app (hand-over / return checks)
+//   Monthly sales owner and managers only
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, BellRing, CalendarCheck, Car, ChartColumn, Check, KeyRound, MessageCircle, Phone, RefreshCw, Search } from 'lucide-react'
+import { BrandMark, Button, Chip } from '../../components'
+import { Empty, ErrorNote, Field, Loading, Toggle } from '../../components/ui'
+import api from '../../data/api'
+import { LANGUAGES, useI18n } from '../../i18n/I18n'
+import { imgProps } from '../../lib/brands'
+import { telLink } from '../../lib/config'
+import { DAY, rentalDays } from '../../lib/pricing'
+import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
+import { MANAGER_ROLES, useApp, useLoad } from '../../state/App'
+import { monthKey, salesOf } from '../admin/Admin'
+import { ymd } from '../booking/shared'
+import { buildJobs } from './Staff'
+import s from './Desk.module.css'
+
+const SECTIONS = [
+  { key: 'cars', label: 'Cars', icon: Car },
+  { key: 'rent', label: 'New rental', icon: KeyRound },
+  { key: 'returns', label: 'Returns & reminders', icon: BellRing },
+  { key: 'app', label: 'App bookings', icon: CalendarCheck },
+  { key: 'sales', label: 'Monthly sales', icon: ChartColumn, managers: true },
+]
+
+function useNow(ms = 60e3) {
+  const [now, setNow] = useState(Date.now())
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), ms); return () => clearInterval(id) }, [ms])
+  return now
+}
+
+/** 3d 4h · 5h 20m · 12m */
+function span(ms) {
+  const a = Math.abs(ms), d = Math.floor(a / DAY), h = Math.floor((a % DAY) / 3600e3), m = Math.floor((a % 3600e3) / 60e3)
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`
+}
+
+export default function StaffDesk() {
+  const { t, fmt } = useI18n()
+  const { profile, setProfile } = useApp()
+  const [params, setParams] = useSearchParams()
+  const manager = MANAGER_ROLES.includes(profile?.role)
+  const sections = SECTIONS.filter((x) => !x.managers || manager)
+  const tab = sections.some((x) => x.key === params.get('tab')) ? params.get('tab') : 'cars'
+  const cur = sections.find((x) => x.key === tab)
+  const go = (key, extra) => { setParams({ tab: key, ...(extra || {}) }); window.scrollTo({ top: 0 }) }
+
+  const cars = useLoad(() => api.adminCars(), [])
+  const bookings = useLoad(() => api.allBookings(), [])
+  const reload = () => { cars.reload(); bookings.reload() }
+  const now = useNow()
+  const all = bookings.data || []
+  const active = all.filter((b) => b.status === 'active')
+  const due = active.filter((b) => staffReminder(b, now).due)
+  const loading = (cars.loading && !cars.data) || (bookings.loading && !bookings.data)
+  const data = { cars: cars.data || [], all, active, now, go, reload }
+
+  async function shift(on) { setProfile(await api.updateProfile({ onShift: on })) }
+
+  return (
+    <div className={s.desk}>
+      <aside className={`${s.side} dark-zone`} aria-label={t('Staff desk')}>
+        <div className={s.brand}>
+          <BrandMark height={38} chip />
+          <span className={s.brandText}><b>{t('Staff desk')}</b><small>{profile?.fullName || ''}</small></span>
+        </div>
+        <nav className={s.nav} aria-label={t('Sections')}>
+          {sections.map(({ key, label, icon: Icon }) => (
+            <button key={key} type="button" className={tab === key ? s.on : ''} aria-current={tab === key ? 'page' : undefined} onClick={() => go(key)}>
+              <Icon aria-hidden="true" /><span>{t(label)}</span>
+              {key === 'returns' && due.length > 0 && <b className={s.count}>{due.length}<span className="sr-only"> {t('reminders due')}</span></b>}
+            </button>
+          ))}
+        </nav>
+        <div className={s.sideFoot}>
+          <div className={s.shift}>
+            <span><b>{profile?.onShift ? t('On shift') : t('Off shift')}</b><small>{t('The office sees who is working')}</small></span>
+            <Toggle label={t('On shift')} on={!!profile?.onShift} onChange={shift} />
+          </div>
+          {manager && <Link to="/admin" className={s.sideLink}><ChartColumn aria-hidden="true" />{t('Admin panel')}</Link>}
+          <Link to="/home" className={s.sideLink}><ArrowLeft className="flip-rtl" aria-hidden="true" />{t('Back to the app')}</Link>
+        </div>
+      </aside>
+
+      <main className={s.main}>
+        <header className={s.top}>
+          <div>
+            <p className={s.when}>{fmt(now, { weekday: 'long', day: 'numeric', month: 'long' })} · {fmt(now, { hour: '2-digit', minute: '2-digit', hour12: false })}</p>
+            <h1>{t(cur.label)}</h1>
+          </div>
+          <Button size="md" variant="glass" icon={<RefreshCw />} onClick={reload}>{t('Refresh')}</Button>
+        </header>
+        <ErrorNote error={cars.error || bookings.error} onRetry={reload} />
+        {loading ? <Loading rows={3} height={170} /> : (
+          <>
+            {tab === 'cars' && <Fleet {...data} />}
+            {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('n') || ''}`} {...data} />}
+            {tab === 'returns' && <Returns {...data} />}
+            {tab === 'app' && <AppJobs {...data} />}
+            {tab === 'sales' && manager && <Sales {...data} />}
+          </>
+        )}
+      </main>
+    </div>
+  )
+}
+
+/* ───────── Cars ───────── */
+function Fleet({ cars, active, now, go, reload }) {
+  const { t } = useI18n()
+  const [f, setF] = useState('all')
+  const [q, setQ] = useState('')
+  const rentalOf = (id) => active.find((b) => b.carId === id)
+  const stateOf = (c) => (rentalOf(c.id) ? 'rented' : c.status === 'maintenance' ? 'garage' : 'free')
+  const count = (x) => cars.filter((c) => stateOf(c) === x).length
+  const soon = active.filter((b) => new Date(b.endsAt) - now <= REMIND_WINDOW).length
+  const shown = cars
+    .filter((c) => (f === 'all' || stateOf(c) === f) && (!q || `${c.name} ${c.plate || ''}`.toLowerCase().includes(q.trim().toLowerCase())))
+    .sort((a, z) => ['free', 'rented', 'garage'].indexOf(stateOf(a)) - ['free', 'rented', 'garage'].indexOf(stateOf(z)))
+
+  return (
+    <>
+      <div className={s.kpis}>
+        <button type="button" className={s.kpi} onClick={() => setF('free')}><small>{t('Available')}</small><b>{count('free')}</b></button>
+        <button type="button" className={s.kpi} onClick={() => setF('rented')}><small>{t('Rented out')}</small><b>{count('rented')}</b></button>
+        <button type="button" className={s.kpi} onClick={() => go('returns')}><small>{t('Back within 7 days')}</small><b>{soon}</b></button>
+        <div className={s.kpi}><small>{t('In the garage')}</small><b>{count('garage')}</b></div>
+      </div>
+      <div className={s.tools}>
+        <div className={s.chips} role="group" aria-label={t('Show')}>
+          {[['all', 'All'], ['free', 'Available'], ['rented', 'Rented'], ['garage', 'Garage']].map(([v, l]) => (
+            <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>
+          ))}
+        </div>
+        <label className={s.search}>
+          <Search aria-hidden="true" />
+          <span className="sr-only">{t('Find a car')}</span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Car or plate')} />
+        </label>
+      </div>
+      {shown.length ? (
+        <div className={s.grid}>
+          {shown.map((c) => <CarTile key={c.id} car={c} rental={rentalOf(c.id)} state={stateOf(c)} now={now} go={go} reload={reload} />)}
+        </div>
+      ) : <Empty title={t('No cars here')} text={t('Try another filter.')} />}
+    </>
+  )
+}
+
+function CarTile({ car, rental, state, now, go, reload }) {
+  const { t, money } = useI18n()
+  const src = car.photos?.[0]
+  return (
+    <article className={`${s.tile}${state !== 'free' ? ' ' + s.off : ''}`}>
+      <div className={s.photo}>
+        {src && <img {...imgProps(src, '280px')} alt="" loading="lazy" />}
+        {state !== 'free' && <span className={s.sticker}>{state === 'rented' ? t('RENTED') : t('GARAGE')}</span>}
+        {car.plate && <span className={s.plate}>{car.plate}</span>}
+      </div>
+      <div className={s.tileBody}>
+        <div className={s.nameRow}>
+          <b className={s.carName}>{car.model || car.name}</b>
+          <span className={s.ppd}>{money(car.pricePerDay)}<small>/{t('day')}</small></span>
+        </div>
+        {state === 'free' && <p className={s.stateLine}><i className={s.dotFree} />{t('Available now')}</p>}
+        {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Admin → Cars)')}</p>}
+        {rental && <Renter b={rental} now={now} />}
+        <div className={s.actions}>
+          {state === 'free' && <Button size="md" full icon={<KeyRound />} onClick={() => go('rent', { car: String(car.id) })}>{t('Rent out')}</Button>}
+          {rental && inReminderWindow(rental, now) && <WaButton b={rental} reload={reload} />}
+          {rental && <ReturnButton b={rental} reload={reload} />}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Renter({ b, now }) {
+  const { t, dayTime } = useI18n()
+  const left = new Date(b.endsAt) - now
+  return (
+    <div className={s.renter}>
+      <p className={s.who}><b>{b.customer?.name || t('Customer')}</b><span className={s.src}>{b.walkin ? t('Walk-in') : t('App')}</span></p>
+      {b.customer?.phone && <a href={telLink(b.customer.phone)} className={s.phone} dir="ltr"><Phone aria-hidden="true" />{b.customer.phone}</a>}
+      <p className={s.back}>
+        {t('Back {time}', { time: dayTime(b.endsAt) })}
+        <span className={left < 0 ? s.late : s.left}>{left < 0 ? t('{t} late', { t: span(left) }) : t('in {t}', { t: span(left) })}</span>
+      </p>
+    </div>
+  )
+}
+
+/** Car came back: walk-ins in two taps; app bookings go through the full return check */
+function ReturnButton({ b, reload }) {
+  const { t } = useI18n()
+  const [ask, setAsk] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  if (!b.walkin) return <Button size="md" variant="glass" full to={`/staff/return/${b.id}`} icon={<Check />}>{t('Check returned car')}</Button>
+  if (!ask) return <Button size="md" variant="glass" full icon={<Check />} onClick={() => setAsk(true)}>{t('Car returned')}</Button>
+  async function yes() {
+    setBusy(true); setErr('')
+    try { await api.quickReturn(b.id); reload() } catch (e) { setErr(e.message); setBusy(false) }
+  }
+  return (
+    <div className={s.confirm} role="group" aria-label={t('Is the car back?')}>
+      <Button size="md" full loading={busy} onClick={yes}>{t('Yes, it is back')}</Button>
+      <Button size="md" variant="glass" onClick={() => setAsk(false)} disabled={busy}>{t('Cancel')}</Button>
+      {err && <p className={s.err} role="alert">{err}</p>}
+    </div>
+  )
+}
+
+/** WhatsApp reminder in the customer's language; remembers when it was sent (next one 3 hours later) */
+function WaButton({ b, reload, full = true }) {
+  const { t } = useI18n()
+  const due = staffReminder(b).due
+  async function send() {
+    window.open(reminderLink(b), '_blank', 'noopener')
+    try { await api.markReminded(b.id) } catch { /* the message still went out */ }
+    reload()
+  }
+  return (
+    <Button size="md" full={full} variant={due ? 'primary' : 'glass'} className={due ? s.waDue : ''} icon={<MessageCircle />} onClick={send} disabled={!b.customer?.phone}>
+      {due ? t('Send reminder') : t('Remind again')}
+    </Button>
+  )
+}
+
+/* ───────── New rental (walk-in) ───────── */
+function RentForm({ cars, active, now, go, reload }) {
+  const { t, money, dayTime } = useI18n()
+  const [params] = useSearchParams()
+  const busyIds = new Set(active.map((b) => b.carId))
+  const free = cars.filter((c) => c.status !== 'maintenance' && !busyIds.has(c.id))
+  const [carId, setCarId] = useState(() => { const c = +params.get('car'); return free.some((x) => x.id === c) ? c : null })
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [lang, setLang] = useState('ku')
+  const [date, setDate] = useState(() => ymd(new Date(Date.now() + DAY)))
+  const [hour, setHour] = useState('10:00')
+  const [ppd, setPpd] = useState('')
+  const [total, setTotal] = useState('')
+  const [note, setNote] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [done, setDone] = useState(null)
+  const car = free.find((c) => c.id === carId)
+
+  useEffect(() => { if (car) { setPpd(String(car.pricePerDay)); setTotal('') } }, [carId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const ends = new Date(`${date}T${hour || '10:00'}`)
+  const days = ends - now > 0 ? rentalDays(new Date(now), ends) : 0
+  const auto = days * (+ppd || 0)
+
+  async function submit(e) {
+    e.preventDefault()
+    const digits = phone.replace(/\D/g, '')
+    if (!car) return setErr(t('Choose the car first.'))
+    if (!name.trim()) return setErr(t('Add the customer’s name.'))
+    if (digits.length < 9) return setErr(t('Add a phone number, like 0750 123 4567.'))
+    if (!(ends - Date.now() > 30 * 60e3)) return setErr(t('Pick a return time later than now.'))
+    setBusy(true); setErr('')
+    try {
+      const b = await api.rentOut({ carId: car.id, name: name.trim(), phone: phone.trim(), lang, endsAt: ends.toISOString(), total: total !== '' ? +total : auto, note })
+      setDone(b); reload()
+    } catch (x) { setErr(t(x.message || 'Could not save. Try again.')) } finally { setBusy(false) }
+  }
+
+  if (done) {
+    return (
+      <section className={`${s.card} ${s.doneCard}`} aria-live="polite">
+        <span className={s.doneIcon}><Check aria-hidden="true" /></span>
+        <h2>{t('{car} is rented out', { car: done.car?.model || done.car?.name })}</h2>
+        <p>{t('{name} · back {time}', { name: done.customer?.name, time: dayTime(done.endsAt) })}</p>
+        <p className="faint small">{t('It now shows as RENTED in the app, and reminders start a week before the return.')}</p>
+        <div className={s.row}>
+          <Button size="md" onClick={() => go('rent', { n: String(Date.now()) })}>{t('Rent out another car')}</Button>
+          <Button size="md" variant="glass" onClick={() => go('cars')}>{t('See all cars')}</Button>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <form className={s.rent} onSubmit={submit} noValidate>
+      <section className={s.pick} aria-labelledby="pick-car">
+        <h2 id="pick-car" className={s.h2}>{t('1. Choose the car')} <small>{t('{n} available', { n: free.length })}</small></h2>
+        {free.length ? (
+          <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>
+            {free.map((c) => (
+              <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}`} onClick={() => setCarId(c.id)}>
+                <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}</span>
+                <b>{c.model || c.name}</b>
+                <small>{c.plate} · {money(c.pricePerDay)}/{t('day')}</small>
+                {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
+              </button>
+            ))}
+          </div>
+        ) : <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+      </section>
+
+      <section className={`${s.card} ${s.formCard}`} aria-labelledby="who">
+        <h2 id="who" className={s.h2}>{t('2. Customer and return')}</h2>
+        {car && (
+          <div className={s.chosen}>
+            <span className={s.chosenPhoto}>{car.photos?.[0] && <img {...imgProps(car.photos[0], '120px')} alt="" />}</span>
+            <span><b>{car.model || car.name}</b><small>{car.plate}</small></span>
+          </div>
+        )}
+        <Field label={t('Full name')} id="wname">
+          <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
+        </Field>
+        <div className={s.two}>
+          <Field label={t('Phone (WhatsApp)')} id="wphone">
+            <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
+          </Field>
+          <Field label={t('Reminder language')} id="wlang">
+            <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+            </select>
+          </Field>
+        </div>
+        <div className={s.two}>
+          <Field label={t('Return date')} id="wdate">
+            <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
+          </Field>
+          <Field label={t('Return time')} id="whour">
+            <input id="whour" className="input" type="time" step="900" value={hour} onChange={(e) => { setHour(e.target.value); setErr('') }} />
+          </Field>
+        </div>
+        <div className={s.two}>
+          <Field label={t('Price per day ($)')} id="wppd">
+            <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />
+          </Field>
+          <Field label={t('Total ($)')} hint={days ? t('{n} days', { n: days }) : ''} id="wtotal">
+            <input id="wtotal" className="input" type="number" inputMode="decimal" min="0" value={total} placeholder={String(auto)} onChange={(e) => setTotal(e.target.value)} />
+          </Field>
+        </div>
+        <Field label={t('Note')} hint={t('(optional)')} id="wnote">
+          <input id="wnote" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Deposit, ID kept, fuel level…')} />
+        </Field>
+        <p className={s.summary}>
+          {car && days ? t('{car} · until {time} · {total}', { car: car.model || car.name, time: dayTime(ends), total: money(total !== '' ? +total : auto) }) : t('Pick the car and the return time.')}
+        </p>
+        {err && <p className={s.err} role="alert">{err}</p>}
+        <Button type="submit" full loading={busy} icon={<KeyRound />}>{car ? t('Rent out {car}', { car: car.model || car.name }) : t('Rent out the car')}</Button>
+      </section>
+    </form>
+  )
+}
+
+/* ───────── Returns & reminders ───────── */
+function Returns({ active, now, reload, go }) {
+  const { t } = useI18n()
+  const sorted = [...active].sort((a, z) => a.endsAt.localeCompare(z.endsAt))
+  const dueNow = sorted.filter((b) => staffReminder(b, now).due)
+  const week = sorted.filter((b) => inReminderWindow(b, now) && !staffReminder(b, now).due)
+  const later = sorted.filter((b) => !inReminderWindow(b, now))
+  return (
+    <>
+      <p className={s.note}>
+        <BellRing aria-hidden="true" />
+        {t('From a week before the return time, send the renter a WhatsApp reminder every 3 hours. Customers with the app also get them in the app automatically.')}
+      </p>
+      {!sorted.length && <Empty title={t('No cars are out right now')} text={t('Rent a car out and it shows up here.')} action={<Button size="md" onClick={() => go('rent')}>{t('New rental')}</Button>} />}
+      {[[t('Reminder due now'), dueNow], [t('Coming back within 7 days'), week], [t('Later'), later]].map(([title, list]) => list.length ? (
+        <section key={title} className={s.group} aria-label={title}>
+          <h2 className={s.h2}>{title} <small>{list.length}</small></h2>
+          <div className={s.rows}>{list.map((b) => <ReturnRow key={b.id} b={b} now={now} reload={reload} />)}</div>
+        </section>
+      ) : null)}
+    </>
+  )
+}
+
+function ReturnRow({ b, now, reload }) {
+  const { t, time, day } = useI18n()
+  const r = staffReminder(b, now)
+  const inWin = inReminderWindow(b, now)
+  return (
+    <article className={`${s.rowCard}${r.due ? ' ' + s.dueEdge : ''}`}>
+      <span className={s.rowPhoto}>{b.car?.photos?.[0] && <img {...imgProps(b.car.photos[0], '140px')} alt="" loading="lazy" />}</span>
+      <div className={s.rowMain}>
+        <p className={s.rowCar}><b>{b.car?.model || b.car?.name}</b> <span className={s.plateSm}>{b.car?.plate}</span></p>
+        <Renter b={b} now={now} />
+        <p className={s.remind}>
+          {r.due
+            ? (b.remindedAt ? t('Last reminder {time} – send the next one', { time: time(b.remindedAt) }) : t('No reminder sent yet'))
+            : inWin ? t('Next reminder at {time}', { time: time(r.next) }) : t('Reminders start {day}', { day: day(r.next) })}
+          {!b.walkin && <span className={s.inApp}>{t('In-app reminders on')}</span>}
+        </p>
+      </div>
+      <div className={s.rowActions}>
+        {inWin && <WaButton b={b} reload={reload} />}
+        <ReturnButton b={b} reload={reload} />
+      </div>
+    </article>
+  )
+}
+
+/* ───────── App bookings: today's pick-ups and returns ───────── */
+function AppJobs({ all }) {
+  const { t, time, day } = useI18n()
+  const [when, setWhen] = useState('today')
+  const date = new Date(); if (when === 'tomorrow') date.setDate(date.getDate() + 1)
+  const jobs = buildJobs(all, date, when === 'today')
+  return (
+    <>
+      <div className={s.chips} role="group" aria-label={t('Day')}>
+        {[['today', 'Today'], ['tomorrow', 'Tomorrow']].map(([v, l]) => <Chip key={v} tone="lime" selected={when === v} onClick={() => setWhen(v)}>{t(l)}</Chip>)}
+      </div>
+      {jobs.length ? (
+        <div className={s.grid}>
+          {jobs.map(({ b, kind, at, doneAt, late }) => (
+            <article key={b.id + kind} className={`${s.card} ${s.job}${doneAt ? ' ' + s.jobDone : ''}${late && !doneAt ? ' ' + s.dueEdge : ''}`}>
+              <p className={s.jobHead}>
+                <b className={s.jobTime}>{time(at)}</b>
+                <span className={kind === 'pickup' ? s.kindPick : s.kindRet}>{kind === 'pickup' ? t('PICK-UP') : t('RETURN')}</span>
+                {late && !doneAt && <span className={s.late}>{t('Late')}</span>}
+              </p>
+              <p><b>{b.car?.name}</b> <span className={s.plateSm}>{b.car?.plate}</span></p>
+              <p className={s.faint}>{b.customer?.name}{kind === 'return' && !doneAt ? ' · ' + t('due {time}', { time: day(b.endsAt) + ' ' + time(b.endsAt) }) : ''}</p>
+              {doneAt
+                ? <p className={s.doneLine}>✓ {t('Done at {time}', { time: time(doneAt) })}</p>
+                : <Button size="md" full to={kind === 'pickup' ? `/staff/handover/${b.id}` : `/staff/return/${b.id}`}>{kind === 'pickup' ? t('Start handover') : t('Check returned car')}</Button>}
+            </article>
+          ))}
+        </div>
+      ) : <Empty title={when === 'today' ? t('No app pick-ups or returns today') : t('None tomorrow yet')} text={t('Bookings made in the app show up here on their day.')} />}
+    </>
+  )
+}
+
+/* ───────── Monthly sales (owner + managers) ───────── */
+function Sales({ all }) {
+  const { t, money, fmt } = useI18n()
+  const today = new Date()
+  const months = Array.from({ length: 12 }, (_, i) => new Date(today.getFullYear(), today.getMonth() - 11 + i, 1))
+  const [m, setM] = useState(11)
+  const sum = (list) => list.reduce((x, b) => x + (b.total || 0), 0)
+  const rows = salesOf(all, monthKey(months[m]))
+  const total = sum(rows)
+  const prev = m > 0 ? sum(salesOf(all, monthKey(months[m - 1]))) : 0
+  const change = prev ? Math.round(((total - prev) / prev) * 100) : null
+  const daysN = rows.reduce((x, b) => x + rentalDays(b.startsAt, b.endsAt), 0)
+  const walk = sum(rows.filter((b) => b.walkin))
+  const trend = months.slice(Math.max(0, m - 5), m + 1).map((d) => ({ d, v: sum(salesOf(all, monthKey(d))) }))
+  const top = Math.max(1, ...trend.map((x) => x.v))
+  const byCar = Object.values(rows.reduce((acc, b) => {
+    const k = b.carId
+    acc[k] ||= { car: b.car, n: 0, days: 0, sales: 0 }
+    acc[k].n += 1; acc[k].days += rentalDays(b.startsAt, b.endsAt); acc[k].sales += b.total || 0
+    return acc
+  }, {})).sort((a, z) => z.sales - a.sales)
+
+  return (
+    <>
+      <div className={s.months} role="group" aria-label={t('Month')}>
+        {months.map((d, i) => (
+          <button key={i} type="button" aria-pressed={m === i} className={m === i ? s.on : ''} onClick={() => setM(i)}>
+            <small>{d.getFullYear()}</small><b>{fmt(d, { month: 'short' })}</b>
+          </button>
+        ))}
+      </div>
+      <div className={s.kpis}>
+        <div className={`${s.kpi} ${s.hero}`}>
+          <small>{t('Sales in {month}', { month: fmt(months[m], { month: 'long' }) })}</small>
+          <b>{money(total)}</b>
+          {change !== null && <span className={change >= 0 ? s.up : s.down}>{change >= 0 ? '▲' : '▼'} {Math.abs(change)}% {t('vs last month')}</span>}
+        </div>
+        <div className={s.kpi}><small>{t('Rentals')}</small><b>{rows.length}</b></div>
+        <div className={s.kpi}><small>{t('Days rented')}</small><b>{daysN}</b></div>
+        <div className={s.kpi}><small>{t('Average per day')}</small><b>{money(daysN ? total / daysN : 0)}</b></div>
+      </div>
+      <div className={s.salesCols}>
+        <section className={s.card} aria-labelledby="trend">
+          <h2 id="trend" className={s.h2}>{t('Last 6 months')}</h2>
+          <div className={s.bars}>
+            {trend.map(({ d, v }, i) => (
+              <div key={i} className={`${s.bar}${i === trend.length - 1 ? ' ' + s.barOn : ''}`}>
+                <span className={s.barVal}>{money(v)}</span>
+                <i style={{ height: `${Math.max(4, (v / top) * 100)}%` }} aria-hidden="true" />
+                <small>{fmt(d, { month: 'short' })}</small>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className={s.card} aria-labelledby="split">
+          <h2 id="split" className={s.h2}>{t('Where the money came from')}</h2>
+          {[[t('App bookings'), total - walk], [t('Walk-in rentals'), walk]].map(([l, v]) => (
+            <div key={l} className={s.split}>
+              <p><span>{l}</span><b>{money(v)}</b></p>
+              <span className={s.track}><i style={{ width: `${total ? (v / total) * 100 : 0}%` }} /></span>
+            </div>
+          ))}
+        </section>
+      </div>
+      <section className={s.card} aria-labelledby="bycar">
+        <h2 id="bycar" className={s.h2}>{t('Cars this month')}</h2>
+        {byCar.length ? (
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <thead><tr><th>{t('Car')}</th><th>{t('Rentals')}</th><th>{t('Days')}</th><th>{t('Sales')}</th></tr></thead>
+              <tbody>
+                {byCar.map((x) => (
+                  <tr key={x.car?.id || x.car?.name}><td><b>{x.car?.model || x.car?.name}</b> <span className={s.plateSm}>{x.car?.plate}</span></td><td>{x.n}</td><td>{x.days}</td><td><b>{money(x.sales)}</b></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className={s.faint}>{t('No rentals started this month yet.')}</p>}
+      </section>
+    </>
+  )
+}

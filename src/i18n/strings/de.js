@@ -535,5 +535,11 @@ export default {
  "Dark mode": "Dunkler Modus",
  "Light mode": "Heller Modus",
  "Hello SRM CARS, I would like to rent the {car}.": "Hallo SRM CARS, ich möchte den {car} mieten.",
- "Pick a car and drive it yourself": "Auto wählen und selbst fahren"
+ "Pick a car and drive it yourself": "Auto wählen und selbst fahren",
+ "RENTED": "VERMIETET",
+ "Return reminder": "Rückgabe-Erinnerung",
+ "Please return the {car} by {time}.": "Bitte gib {car} bis {time} zurück.",
+ "Notifications (new)": "Mitteilungen (neu)",
+ "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "Hallo {name}, eine Erinnerung von SRM CARS: Bitte gib {car} bis {time} zurück. Brauchst du mehr Tage? Antworte hier.",
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Hallo {name}, {car} sollte um {time} zurück sein. Bitte bring das Auto zurück oder ruf uns an. – SRM CARS"
 }

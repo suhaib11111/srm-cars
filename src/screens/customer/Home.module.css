@@ -109,3 +109,7 @@
 /* the track holds the list twice; moving it by half (plus half a gap) loops without a jump */
 @keyframes logosSlide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
 @media (prefers-reduced-motion: reduce) { .logosTrack { animation: none; } }
+
+/* new return reminder waiting */
+.bellWrap { position: relative; display: inline-flex; }
+.bellDot { position: absolute; top: 6px; inset-inline-end: 6px; width: 11px; height: 11px; border-radius: 50%; background: #e5767a; border: 2px solid var(--bg); pointer-events: none; }

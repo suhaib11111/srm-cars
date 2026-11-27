@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v3'
+const KEY = 'srm-demo-db-v4'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -57,6 +57,10 @@ function seed() {
     bk('u-dilan', 5, at(16, 18), at(17, 18), 'pending', 'Wedding', { delivery: true, address: 'Ankawa' }),
     bk('u-karwan', 1, at(0, 10), at(3, 10), 'confirmed', 'Wedding'),
     bk('u-lana', 6, at(-1, 12), at(2, 12), 'active', 'Wedding', { km_out: 18800, fuel_out: 'Full' }),
+    // walk-in rentals typed in at the staff desk (no app account)
+    bk(null, 13, at(-3, 11), at(3, 18), 'active', 'Self-drive', { source: 'walkin', walkin_name: 'Hawre Jalal', walkin_phone: '0750 445 2211', walkin_lang: 'ku' }),
+    bk(null, 11, at(-1, 9), at(12, 10), 'active', 'Self-drive', { source: 'walkin', walkin_name: 'Dara Kamal', walkin_phone: '0751 220 8890', walkin_lang: 'ar' }),
+    bk(null, 7, at(-30, 10), at(-27, 10), 'completed', 'Self-drive', { source: 'walkin', walkin_name: 'Soran Aziz', walkin_phone: '0770 118 4402', walkin_lang: 'ku' }),
   ]
   bookings.forEach((b) => { b.total = priceBooking({ pricePerDay: cars.find((c) => c.id === b.car_id).price_per_day, days: rentalDays(b.starts_at, b.ends_at), extras: EXTRAS, chosen: b.extras, delivery: b.delivery }).total })
   return {
@@ -163,7 +167,10 @@ export function bookingOut(b) {
   const rev = d.reviews.find((r) => r.booking_id === b.id)
   return {
     id: b.id, customerId: b.customer_id, carId: b.car_id, car: c ? carOut(c, d.bookings) : null,
-    customer: p ? { id: p.id, name: p.full_name, phone: p.phone } : null,
+    customer: b.source === 'walkin'
+      ? { id: null, name: b.walkin_name || '', phone: b.walkin_phone || '', lang: b.walkin_lang || 'ku', walkin: true }
+      : p ? { id: p.id, name: p.full_name, phone: p.phone, lang: p.language || 'en' } : null,
+    source: b.source || 'app', walkin: b.source === 'walkin', remindedAt: b.reminded_at || null,
     startsAt: b.starts_at, endsAt: b.ends_at, occasion: b.occasion, pickupPlace: b.pickup_place, delivery: b.delivery, address: b.address,
     extras: b.extras || [], promoCode: b.promo_code, discount: +b.discount || 0, freeDay: !!b.free_day, details: b.details || {},
     total: +b.total, deposit: +b.deposit, status: b.status, createdAt: b.created_at, confirmedAt: b.confirmed_at,
@@ -296,6 +303,27 @@ export async function setStatus(id, status, extra = {}) {
   if (status === 'completed' && car.status === 'rented') car.status = 'available'
   save(); return wait(bookingOut(b))
 }
+// Walk-in rental from the staff desk (same rules as the database: no double booking)
+export async function rentOut({ carId, name, phone, lang, endsAt, total, note }) {
+  const d = load(); const car = d.cars.find((c) => c.id === +carId)
+  if (!car || car.status === 'maintenance') throw new Error('This car is not available.')
+  if (!name?.trim() || !phone?.trim()) throw new Error('Add the name and phone number.')
+  const now = new Date(), end = new Date(endsAt)
+  if (end - now < 30 * 60e3) throw new Error('Pick a return time later than now.')
+  const clash = d.bookings.some((b) => b.car_id === car.id && ['pending', 'confirmed', 'active'].includes(b.status) && new Date(b.starts_at) < end && new Date(b.ends_at) > now)
+  if (clash) throw new Error('This car is already booked for those dates.')
+  const b = {
+    id: Math.max(0, ...d.bookings.map((x) => x.id)) + 1, customer_id: null, car_id: car.id, starts_at: now.toISOString(), ends_at: end.toISOString(),
+    occasion: 'Self-drive', pickup_place: 'Office', delivery: false, address: '', extras: [], promo_code: null, discount: 0, free_day: false, details: {},
+    total: total ?? rentalDays(now, end) * car.price_per_day, deposit: 200, status: 'active', created_at: now.toISOString(), confirmed_at: now.toISOString(),
+    handed_over_at: now.toISOString(), returned_at: null, fuel_out: null, km_out: null, fuel_in: null, km_in: null, damage_notes: note || '', extra_charges: 0,
+    source: 'walkin', walkin_name: name.trim(), walkin_phone: phone.trim(), walkin_lang: lang || 'ku', reminded_at: null,
+  }
+  d.bookings.push(b); car.status = 'rented'; save()
+  return wait(bookingOut(b))
+}
+export async function markReminded(id) { load().bookings.find((x) => x.id === +id).reminded_at = new Date().toISOString(); save(); return wait(true) }
+export const quickReturn = (id) => setStatus(id, 'completed')
 export const handOver = (id, { fuelOut, kmOut, damageNotes }) => setStatus(id, 'active', { fuel_out: fuelOut, km_out: kmOut, damage_notes: damageNotes || '' })
 export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) => setStatus(id, 'completed', { fuel_in: fuelIn, km_in: kmIn, extra_charges: extraCharges, damage_notes: damageNotes || '' })
 

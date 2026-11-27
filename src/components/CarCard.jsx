@@ -46,7 +46,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   // Big card for the sideways list on Home: photo on top, name + price below
   if (variant === 'tile') {
     return (
-      <article className={`${styles.tile} ${className}`}>
+      <article className={`${styles.tile}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
         <div className={styles.tilePhoto}>
           {src ? <img {...imgProps(src, '300px')} alt="" loading="lazy" /> : <CarSilhouette />}
           {popular && <span className={styles.popular}><Flame aria-hidden="true" />{t('Popular')}</span>}
@@ -67,7 +67,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
 
   if (variant === 'row') {
     return (
-      <article className={`${styles.row} ${className}`}>
+      <article className={`${styles.row}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
         <div className={styles.thumb}>{src ? <img {...imgProps(src, '120px')} alt="" loading="lazy" /> : <CarSilhouette />}</div>
         <div className={styles.rowBody}>
           <span className={styles.rowBrand}>{brand}</span>
@@ -91,8 +91,9 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     power ? { icon: Zap, v: `${power} hp` } : { icon: CalendarDays, v: car.year || n.year },
   ].filter((f) => f.v)
   return (
-    <article className={`${styles.offer} ${className}`}>
+    <article className={`${styles.offer}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
       <div className={styles.photo}>
+        {rentedUntil && <span className={styles.sticker} aria-hidden="true">{t('RENTED')}</span>}
         {src ? <img {...imgProps(src, '(max-width: 480px) 92vw, 440px')} alt="" loading="lazy" /> : <CarSilhouette />}
         {to && <Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
         {rentedUntil

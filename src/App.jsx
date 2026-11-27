@@ -22,6 +22,7 @@ import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
 import Profile, { Credits } from './screens/account/Profile'
 import { Handover, ReturnCheck, StaffToday } from './screens/staff/Staff'
+import StaffDesk from './screens/staff/Desk'
 import { AdminBookings, AdminCalendar, AdminLayout, AdminSales, Dashboard } from './screens/admin/Admin'
 import { Cars, Customers, Promos, Staff } from './screens/admin/Manage'
 import { Button } from './components'
@@ -86,7 +87,8 @@ function TabsLayout() {
 }
 
 export default function App() {
-  const wide = useLocation().pathname.startsWith('/admin')
+  const path = useLocation().pathname
+  const wide = path.startsWith('/admin') || path === '/staff' // the admin panel and the staff desk use the whole screen
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
       <ProfileGate />
@@ -127,7 +129,8 @@ export default function App() {
           </Route>
 
           <Route element={<RequireRole roles={STAFF_ROLES} />}>
-            <Route path="/staff" element={<StaffToday />} />
+            <Route path="/staff" element={<StaffDesk />} />
+            <Route path="/staff/today" element={<StaffToday />} />
             <Route path="/staff/handover/:id" element={<Handover />} />
             <Route path="/staff/return/:id" element={<ReturnCheck />} />
           </Route>

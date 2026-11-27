@@ -13,6 +13,7 @@ import { ymd } from '../booking/shared'
 import HomeMap from './HomeMap'
 import s from './Home.module.css'
 import { asset } from '../../lib/asset'
+import { unseenReminder } from '../../lib/reminders'
 
 const TYPES = ['SUV', 'Sedan', 'Luxury', 'Van']
 const MARQUEE = ['BMW', 'MERCEDES', 'TOYOTA', 'NISSAN', 'RANGE ROVER', 'BYD'] // sliding logos under "Available cars"
@@ -66,7 +67,10 @@ export default function Home() {
           <h1 className={s.title}>{t('Find your next drive')}</h1>
         </div>
         <IconButton label={dark ? t('Light mode') : t('Dark mode')} icon={dark ? <Sun /> : <Moon />} onClick={() => { setTheme(dark ? 'light' : 'dark'); setDark(!dark) }} />
-        <IconButton label={t('Notifications')} icon={<Bell />} to={user ? '/notifications' : '/login'} />
+        <span className={s.bellWrap}>
+          <IconButton label={unseenReminder(mine.data || []) ? t('Notifications (new)') : t('Notifications')} icon={<Bell />} to={user ? '/notifications' : '/login'} />
+          {unseenReminder(mine.data || []) && <i className={s.bellDot} aria-hidden="true" />}
+        </span>
         <Link to={user ? '/profile' : '/login'} className={s.avatar} aria-label={user ? t('Profile') : t('Sign in')}>{(first || '?')[0].toUpperCase()}</Link>
       </header>
       <IconButton className={s.locate} label={t('Locate office')} icon={<LocateFixed />} onClick={() => window.open(OFFICE.maps, '_blank')} />

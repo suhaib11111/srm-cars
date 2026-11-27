@@ -14,6 +14,22 @@ import s from './Staff.module.css'
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString()
 const FUEL = ['¼', '½', '¾', 'Full']
 
+/** App bookings to hand over or take back on a day (late returns show up today) */
+export function buildJobs(bookings, date, isToday) {
+  const out = []
+  for (const b of bookings) {
+    if (b.walkin) continue // walk-in rentals are handled on the desk's Cars and Returns tabs
+    // pick-ups: confirmed cars leaving that day (and the ones already handed over that day)
+    if (b.status === 'confirmed' && sameDay(b.startsAt, date)) out.push({ b, kind: 'pickup', at: b.startsAt })
+    if (b.status !== 'cancelled' && b.handedOverAt && sameDay(b.handedOverAt, date)) out.push({ b, kind: 'pickup', at: b.startsAt, doneAt: b.handedOverAt })
+    // returns: cars due back that day, late ones (shown today) and the ones already back
+    const late = isToday && b.status === 'active' && new Date(b.endsAt) < new Date(new Date().setHours(0, 0, 0, 0))
+    if (b.status === 'active' && (sameDay(b.endsAt, date) || late)) out.push({ b, kind: 'return', at: b.endsAt, late: late || new Date(b.endsAt) < new Date() })
+    if (b.returnedAt && sameDay(b.returnedAt, date)) out.push({ b, kind: 'return', at: b.endsAt, doneAt: b.returnedAt })
+  }
+  return out.sort((a, z) => new Date(a.at) - new Date(z.at))
+}
+
 /* ───────── Today's jobs ───────── */
 export function StaffToday() {
   const { t, time, day } = useI18n()
@@ -23,20 +39,7 @@ export function StaffToday() {
   const [tab, setTab] = useState('all')
   const date = useMemo(() => { const d = new Date(); if (when === 'tomorrow') d.setDate(d.getDate() + 1); return d }, [when])
 
-  const jobs = useMemo(() => {
-    const out = []
-    const isToday = when === 'today'
-    for (const b of list.data || []) {
-      // pick-ups: confirmed cars leaving that day (and the ones already handed over that day)
-      if (b.status === 'confirmed' && sameDay(b.startsAt, date)) out.push({ b, kind: 'pickup', at: b.startsAt })
-      if (b.status !== 'cancelled' && b.handedOverAt && sameDay(b.handedOverAt, date)) out.push({ b, kind: 'pickup', at: b.startsAt, doneAt: b.handedOverAt })
-      // returns: cars due back that day, late ones (shown today) and the ones already back
-      const late = isToday && b.status === 'active' && new Date(b.endsAt) < new Date(new Date().setHours(0, 0, 0, 0))
-      if (b.status === 'active' && (sameDay(b.endsAt, date) || late)) out.push({ b, kind: 'return', at: b.endsAt, late: late || new Date(b.endsAt) < new Date() })
-      if (b.returnedAt && sameDay(b.returnedAt, date)) out.push({ b, kind: 'return', at: b.endsAt, doneAt: b.returnedAt })
-    }
-    return out.sort((a, z) => new Date(a.at) - new Date(z.at))
-  }, [list.data, date, when])
+  const jobs = useMemo(() => buildJobs(list.data || [], date, when === 'today'), [list.data, date, when])
 
   const shown = jobs.filter((j) => tab === 'all' || j.kind === tab)
   const left = (k) => jobs.filter((j) => j.kind === k && !j.doneAt).length

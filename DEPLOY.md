@@ -107,3 +107,12 @@ Each part takes about 10 minutes.
 - Supabase → Authentication → URL Configuration → Redirect URLs must include `https://suhaib11111.github.io/srm-cars/**` (Google sign-in).
 - The repo is PUBLIC, so `backup.yml` skips itself (its dumps hold customer data). Run backups from a private repo instead.
 - Pictures and links go through `src/lib/asset.js` so the app works inside the `/srm-cars/` folder.
+
+## Staff desk (walk-in rentals, reminders, monthly sales)
+
+- `/staff` is the staff desk for an iPad or laptop (sidebar ≥ 900px, tabs on smaller screens). The old phone list is at `/staff/today`.
+- `supabase/schema-4.sql` (applied 27 Nov 2026) adds walk-in rentals: bookings with `source = 'walkin'`, a name + phone instead of an account,
+  and `reminded_at` for the WhatsApp reminders. Staff rent a car out with the `staff_rent_out` function.
+- Reminders: from 7 days before the return time, every 3 hours. App customers see them in Notifications (dot on the bell);
+  walk-in customers get a WhatsApp message staff send from the desk, in the language picked on the rental form.
+- Monthly sales on the desk: owner and managers only. Accounts need the staff/manager/owner role (see "make yourself owner" above).

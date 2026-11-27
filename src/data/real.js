@@ -10,6 +10,7 @@ import { splitName } from '../lib/brands'
 const friendly = (e) => {
   if (!e) return new Error('Something went wrong. Try again.')
   if (e.code === '23P01') return new Error('This car is already booked for those dates.')
+  if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('Walk-in rentals need the database update: run supabase/schema-4.sql in Supabase.')
   if (/rate limit/i.test(e.message)) return new Error('Too many tries. Wait a minute and try again.')
   if (/Failed to fetch|NetworkError/i.test(e.message)) return new Error('No internet connection. Try again.')
   return new Error(e.message)
@@ -45,7 +46,11 @@ function bookingOut(b) {
   const p = one(b.profiles)
   return {
     id: b.id, customerId: b.customer_id, carId: b.car_id, car: carOut(one(b.cars)),
-    customer: p ? { id: p.id, name: p.full_name || '', phone: p.phone || '' } : null,
+    // walk-in rentals (from the staff desk) have a name + phone instead of an app account
+    customer: b.source === 'walkin'
+      ? { id: null, name: b.walkin_name || '', phone: b.walkin_phone || '', lang: b.walkin_lang || 'ku', walkin: true }
+      : p ? { id: p.id, name: p.full_name || '', phone: p.phone || '', lang: p.language || 'en' } : null,
+    source: b.source || 'app', walkin: b.source === 'walkin', remindedAt: b.reminded_at || null,
     startsAt: b.starts_at, endsAt: b.ends_at, occasion: b.occasion, pickupPlace: b.pickup_place, delivery: b.delivery, address: b.address,
     extras: b.extras || [], promoCode: b.promo_code, discount: +b.discount || 0, freeDay: !!b.free_day, details: b.details || {},
     total: +b.total, deposit: +b.deposit, status: b.status, createdAt: b.created_at, confirmedAt: b.confirmed_at,
@@ -59,7 +64,7 @@ const promoOut = (p) => p && ({
   code: p.code, title: p.title, description: p.description, kind: p.kind, value: +p.value, occasion: p.occasion,
   minDays: p.min_days, firstOnly: p.first_only, validUntil: p.valid_until, active: p.active,
 })
-const BOOKING = '*, cars(*), profiles(id, full_name, phone), extensions(*), reviews(rating, tags, comment)'
+const BOOKING = '*, cars(*), profiles(id, full_name, phone, language), extensions(*), reviews(rating, tags, comment)'
 
 async function carExtras() {
   const [back, rev] = await Promise.all([sb.rpc('car_returns'), sb.from('reviews').select('car_id, rating').eq('hidden', false)])
@@ -181,6 +186,13 @@ export async function setStatus(id, status, extra = {}) {
   must(await sb.from('bookings').update({ status, ...extra }).eq('id', id))
   return getBooking(id)
 }
+// Walk-in rental from the staff desk: the car is rented from now until endsAt (schema-4.sql)
+export async function rentOut({ carId, name, phone, lang, endsAt, total, note }) {
+  const id = must(await sb.rpc('staff_rent_out', { p_car: +carId, p_name: name, p_phone: phone, p_lang: lang, p_ends: endsAt, p_total: total ?? null, p_note: note || null }))
+  return getBooking(id)
+}
+export async function markReminded(id) { must(await sb.from('bookings').update({ reminded_at: new Date().toISOString() }).eq('id', id)); return true }
+export const quickReturn = (id) => setStatus(id, 'completed')
 export const handOver = (id, { fuelOut, kmOut, damageNotes }) => setStatus(id, 'active', { fuel_out: fuelOut, km_out: kmOut, damage_notes: damageNotes || '' })
 export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) =>
   setStatus(id, 'completed', { fuel_in: fuelIn, km_in: kmIn, extra_charges: extraCharges, damage_notes: damageNotes || '' })

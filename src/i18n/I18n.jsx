@@ -71,3 +71,18 @@ export function I18nProvider({ children }) {
 }
 
 export const useI18n = () => useContext(I18nContext)
+
+/** Words and dates in a language other than the screen's – e.g. a WhatsApp message in the customer's language. */
+export function translateIn(code) {
+  const info = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0]
+  const dict = DICT[info.code] || {}
+  const loc = intlLocale(info.locale)
+  return {
+    t: (key, vars) => {
+      let s = dict[key] ?? key
+      if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k])
+      return s
+    },
+    dayTime: (d) => new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(d)),
+  }
+}

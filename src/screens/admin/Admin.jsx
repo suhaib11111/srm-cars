@@ -72,7 +72,7 @@ export function useAdminData() {
   return { bookings, cars, all: bookings.data || [], fleet: cars.data || [], reload: () => { bookings.reload(); cars.reload() } }
 }
 
-const monthKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}` }
+export const monthKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}` }
 const counted = (b) => ['active', 'completed'].includes(b.status)
 export const salesOf = (list, key) => list.filter((b) => counted(b) && monthKey(b.startsAt) === key)
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString()

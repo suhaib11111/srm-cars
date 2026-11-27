@@ -535,5 +535,11 @@ export default {
  "Dark mode": "حالت تیره",
  "Light mode": "حالت روشن",
  "Hello SRM CARS, I would like to rent the {car}.": "سلام SRM CARS، می‌خواهم {car} را اجاره کنم.",
- "Pick a car and drive it yourself": "یک خودرو انتخاب کنید و خودتان برانید"
+ "Pick a car and drive it yourself": "یک خودرو انتخاب کنید و خودتان برانید",
+ "RENTED": "اجاره‌ای",
+ "Return reminder": "یادآوری بازگرداندن",
+ "Please return the {car} by {time}.": "لطفاً {car} را تا {time} برگردانید.",
+ "Notifications (new)": "اعلان‌ها (جدید)",
+ "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "سلام {name}، یادآوری از SRM CARS: لطفاً {car} را تا {time} برگردانید. روز بیشتری لازم دارید؟ همین‌جا پاسخ دهید.",
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "سلام {name}، موعد بازگرداندن {car} ساعت {time} بود. لطفاً آن را برگردانید یا با ما تماس بگیرید. – SRM CARS"
 }

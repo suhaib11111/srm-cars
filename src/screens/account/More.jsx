@@ -11,6 +11,7 @@ import { useApp, useLoad } from '../../state/App'
 import { placeLabel } from './Bookings'
 import s from './Account.module.css'
 import { appUrl } from '../../lib/asset'
+import { lastReminderSlot, NOTES_SEEN } from '../../lib/reminders'
 
 /* ───────── Saved cars ───────── */
 export function Saved() {
@@ -77,10 +78,14 @@ export function Notifications() {
       if (b.returnedAt) out.push({ at: b.returnedAt, icon: Star, title: t('Thanks for driving with us'), body: b.review ? t('You rated this trip {n} stars.', { n: b.review.rating }) : t('How was the {car}? Tap to rate your trip.', { car }), to: b.review ? null : `/bookings/${b.id}/review` })
       if (b.status === 'cancelled') out.push({ at: b.createdAt, icon: Bell, title: t('Booking cancelled'), body: t('{code} was cancelled. No charge was made.', { code }) })
       if (b.extension?.status === 'approved') out.push({ at: b.extension.createdAt, icon: CheckCircle2, title: t('Extension approved'), body: t('New return time: {time}.', { time: dayTime(b.extension.newEndsAt) }) })
+      const slot = lastReminderSlot(b) // every 3 hours from a week before the return time
+      if (slot) out.push({ at: slot.toISOString(), icon: Clock, title: t('Return reminder'), body: t('Please return the {car} by {time}.', { car, time: dayTime(b.endsAt) }), warn: Date.now() > new Date(b.endsAt).getTime() })
       if (b.extension?.status === 'declined') out.push({ at: b.extension.createdAt, icon: Bell, title: t('Extension not possible'), body: t('Please return the car at the usual time.'), warn: true })
     }
     return out.filter((n) => new Date(n.at).getTime() <= Date.now()).sort((a, b) => b.at.localeCompare(a.at))
   }, [all, t, money, dayTime])
+
+  useEffect(() => { try { localStorage.setItem(NOTES_SEEN, String(Date.now())) } catch { /* private mode */ } }, [notes.length])
 
   const hh = Math.max(0, Math.floor(Math.abs(left) / 3600e3)), mm = Math.max(0, Math.floor((Math.abs(left) % 3600e3) / 60e3))
 

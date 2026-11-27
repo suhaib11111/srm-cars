@@ -535,5 +535,11 @@ export default {
  "Dark mode": "دۆخی تاریک",
  "Light mode": "دۆخی ڕووناک",
  "Hello SRM CARS, I would like to rent the {car}.": "سڵاو SRM CARS، دەمەوێت {car} بە کرێ بگرم.",
- "Pick a car and drive it yourself": "ئۆتۆمبێلێک هەڵبژێرە و خۆت لێی بخوڕە"
+ "Pick a car and drive it yourself": "ئۆتۆمبێلێک هەڵبژێرە و خۆت لێی بخوڕە",
+ "RENTED": "بەکرێدراوە",
+ "Return reminder": "بیرخستنەوەی گەڕاندنەوە",
+ "Please return the {car} by {time}.": "تکایە {car} تا {time} بگەڕێنەوە.",
+ "Notifications (new)": "ئاگادارکردنەوەکان (نوێ)",
+ "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "سڵاو {name}، بیرخستنەوەیەک لە SRM CARS: تکایە {car} تا {time} بگەڕێنەوە. ڕۆژی زیاترت پێویستە؟ لێرە وەڵام بدەرەوە.",
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "سڵاو {name}، کاتی گەڕاندنەوەی {car} {time} بوو. تکایە بیگەڕێنەوە یان پەیوەندیمان پێوە بکە. – SRM CARS"
 }
