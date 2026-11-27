@@ -32,7 +32,7 @@ export default function Welcome() {
   return (
     <main className={`${s.welcome} dark-zone`}>
       <div className={s.welcomeTop}>
-        <BrandMark />
+        <BrandMark height={50} />
         <LanguageMenu />
       </div>
       <div

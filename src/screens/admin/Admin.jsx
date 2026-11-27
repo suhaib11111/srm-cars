@@ -29,7 +29,7 @@ export function AdminLayout() {
   return (
     <div className={s.shell}>
       <aside className={s.side} aria-label={t('Admin')}>
-        <div className={s.brand}><BrandMark /><p className="tiny faint" style={{ marginTop: 6 }}>{t('Admin')}</p></div>
+        <div className={s.brand}><BrandMark height={40} chip /><p className="tiny faint" style={{ marginTop: 6 }}>{t('Admin')}</p></div>
         {PAGES.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end}><Icon aria-hidden="true" />{t(label)}</NavLink>
         ))}

@@ -1,13 +1,17 @@
+import { asset } from '../lib/asset'
 import styles from './Brand.module.css'
 
 export const BRAND_NAME = 'SRM CARS'
 
-/** Logo placeholder until the real logo is ready: a lime dot + SRM CARS. */
-export function BrandMark({ className = '' }) {
+/**
+ * The SRM logo (chrome letters + blue ring, cut out of its dark background: public/brand/logo.webp).
+ *   height: logo height in px
+ *   chip:   put it on a small navy tile – for light backgrounds, where the chrome letters would fade
+ */
+export function BrandMark({ height = 44, chip = false, className = '' }) {
   return (
-    <span className={`${styles.mark} ${className}`}>
-      <span className={styles.dot} aria-hidden="true" />
-      {BRAND_NAME}
+    <span className={`${styles.mark}${chip ? ' ' + styles.chip : ''} ${className}`}>
+      <img src={asset('/brand/logo.webp')} alt={BRAND_NAME} height={height} style={{ height }} draggable="false" />
     </span>
   )
 }

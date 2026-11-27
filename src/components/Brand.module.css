@@ -1,21 +1,6 @@
-.mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-latin);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  white-space: nowrap;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px rgba(var(--lime-rgb), 0.7);
-}
+.mark { display: inline-flex; align-items: center; line-height: 0; }
+.mark img { width: auto; max-width: none; user-select: none; -webkit-user-select: none; }
+.chip { padding: 6px 12px; border-radius: 16px; background: radial-gradient(120% 140% at 50% 40%, #18264a, #0a0d14); box-shadow: 0 6px 18px rgba(10, 13, 20, 0.25); }
 
 .glow {
   position: absolute;
