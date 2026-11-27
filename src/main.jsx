@@ -3,6 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { BASE } from './lib/asset'
 
+// GitHub Pages demo: a direct link like /srm-cars/demo/staff arrives as /srm-cars/demo/?p=/srm-cars/demo/staff – put it back
+try {
+  const p = new URLSearchParams(window.location.search).get('p')
+  if (p && BASE && p.startsWith(BASE + '/')) window.history.replaceState(null, '', p)
+} catch { /* ignore */ }
+
 // Fonts are bundled with the app (no Google request): Urbanist for Latin text,
 // Noto Sans Arabic for Kurdish, Arabic and Persian. Only the weights the design uses;
 // each file downloads only when a page needs it.

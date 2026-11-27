@@ -44,11 +44,11 @@ jobs:
           BASE_PATH: /srm-cars/demo/
 
       # GitHub Pages has no app routing: any unknown link gets 404.html, so make that the app too
-      # (a refreshed demo page goes back to the demo's start).
+      # (a demo link goes to the demo with ?p=<the link>, and the demo puts the link back – see main.jsx).
       - name: Let direct links open the app
         run: |
           cp dist/index.html dist/404.html
-          sed -i 's#<head>#<head><script>if(location.pathname.indexOf("/srm-cars/demo/")===0)location.replace("/srm-cars/demo/")</script>#' dist/404.html
+          sed -i 's#<head>#<head><script>if(location.pathname.indexOf("/srm-cars/demo/")===0)location.replace("/srm-cars/demo/?p="+encodeURIComponent(location.pathname+location.search+location.hash))</script>#' dist/404.html
           grep -q 'srm-cars/demo/' dist/404.html
 
       - uses: actions/upload-pages-artifact@v3
