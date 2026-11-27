@@ -542,5 +542,6 @@ export default {
  "Notifications (new)": "Mitteilungen (neu)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "Hallo {name}, eine Erinnerung von SRM CARS: Bitte gib {car} bis {time} zurück. Brauchst du mehr Tage? Antworte hier.",
  "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Hallo {name}, {car} sollte um {time} zurück sein. Bitte bring das Auto zurück oder ruf uns an. – SRM CARS",
- "Message from SRM CARS": "Nachricht von SRM CARS"
+ "Message from SRM CARS": "Nachricht von SRM CARS",
+ "Staff page": "Mitarbeiterseite"
 }

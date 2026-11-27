@@ -542,5 +542,6 @@ export default {
  "Notifications (new)": "اعلان‌ها (جدید)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "سلام {name}، یادآوری از SRM CARS: لطفاً {car} را تا {time} برگردانید. روز بیشتری لازم دارید؟ همین‌جا پاسخ دهید.",
  "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "سلام {name}، موعد بازگرداندن {car} ساعت {time} بود. لطفاً آن را برگردانید یا با ما تماس بگیرید. – SRM CARS",
- "Message from SRM CARS": "پیام از SRM CARS"
+ "Message from SRM CARS": "پیام از SRM CARS",
+ "Staff page": "صفحه کارکنان"
 }

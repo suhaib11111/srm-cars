@@ -10,7 +10,7 @@ import { splitName } from '../lib/brands'
 const friendly = (e) => {
   if (!e) return new Error('Something went wrong. Try again.')
   if (e.code === '23P01') return new Error('This car is already booked for those dates.')
-  if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('This needs the database update: run supabase/schema-5.sql in the Supabase SQL Editor.')
+  if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('This needs a database update: run the newest supabase/schema-*.sql file in the Supabase SQL Editor.')
   if (/rate limit/i.test(e.message)) return new Error('Too many tries. Wait a minute and try again.')
   if (/Failed to fetch|NetworkError/i.test(e.message)) return new Error('No internet connection. Try again.')
   return new Error(e.message)
@@ -281,3 +281,22 @@ export async function logReminder(bookingId, kind) {
   if (error && error.code !== '23505') throw friendly(error) // already logged is fine
   return true
 }
+
+// ── Staff page: email + password sign-in, and the owner password (schema-6.sql) ──
+export async function signInWithPassword(email, password) {
+  const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password })
+  if (error) throw new Error(/invalid login|invalid credentials/i.test(error.message) ? 'Wrong email or password.' : friendly(error).message)
+  return true
+}
+export async function setMyPassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw friendly(error); return true }
+export async function ownerStatus() {
+  const { data, error } = await sb.rpc('owner_status')
+  return error ? { hasPassword: false, until: null, missing: true } : { hasPassword: !!data?.hasPassword, until: data?.until || null }
+}
+export async function ownerUnlock(password) {
+  const r = must(await sb.rpc('owner_unlock', { p_password: password }))
+  if (!r?.ok) throw new Error(r?.error || 'Wrong owner password.')
+  return r.until
+}
+export async function ownerLock() { must(await sb.rpc('owner_lock')); return true }
+export async function setOwnerPassword(next, old) { must(await sb.rpc('set_owner_password', { p_new: next, p_old: old || null })); return true }

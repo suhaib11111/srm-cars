@@ -120,3 +120,13 @@ Each part takes about 10 minutes.
   the rental shows in their app) and a `notices` table for in-app messages staff send. Until it runs, the desk still works for walk-ins
   and shows "This needs the database update" for the new parts.
 - Desk → Customers: everyone with an account, with their ID and licence photos (private bucket; only the customer and staff can open them).
+
+## Staff page (staff.html) – one page for all staff, owner tools behind the owner password
+
+- Live: https://suhaib11111.github.io/srm-cars/staff.html · Demo: …/srm-cars/demo/staff.html (owner password `123456`).
+- The car menu (index.html) and the staff page are two pages of one Vite build (`vite.config.js` → `build.rollupOptions.input`).
+  Same data, same sign-in. Old `/staff` and `/admin` links forward to the staff page.
+- Run `supabase/schema-6.sql`: staff can add/edit cars (and photos); owner password (bcrypt, unreadable table, 5 tries → 15 min block);
+  typing it on a staff account opens the owner tools for 4 hours (`is_manager()` is true while unlocked) or until Lock.
+- Setup: make yourself owner once (`update public.profiles set role = 'owner' where email = 'you@…';`), open the staff page,
+  Settings → set the owner password. Give the office email the staff role (Owner tools → Staff & roles), sign in with it on the iPad.

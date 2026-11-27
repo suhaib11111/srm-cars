@@ -7,19 +7,20 @@
 //   App bookings  pick-ups and returns booked in the app (hand-over / return checks)
 //   Monthly sales owner and managers only
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, MessageCircle, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
-import { BrandMark, Button, Chip } from '../../components'
-import { Empty, ErrorNote, Field, Loading, Toggle } from '../../components/ui'
+import { useSearchParams } from 'react-router-dom'
+import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, MessageCircle, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import { Button, Chip } from '../../components'
+import { Empty, ErrorNote, Field, Loading } from '../../components/ui'
 import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
 import { telLink } from '../../lib/config'
 import { DAY, rentalDays } from '../../lib/pricing'
 import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
-import { MANAGER_ROLES, useApp, useLoad } from '../../state/App'
+import { useLoad } from '../../state/App'
 import { monthKey, salesOf } from '../admin/Admin'
 import { ymd } from '../booking/shared'
+import { useOwner } from './owner'
 import { buildJobs, DocsCheck } from './Staff'
 import s from './Desk.module.css'
 
@@ -44,14 +45,12 @@ function span(ms) {
   return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`
 }
 
-export default function StaffDesk() {
+export default function Desk() {
   const { t, fmt } = useI18n()
-  const { profile, setProfile } = useApp()
+  const { owner } = useOwner()
   const [params, setParams] = useSearchParams()
-  const manager = MANAGER_ROLES.includes(profile?.role)
-  const sections = SECTIONS.filter((x) => !x.managers || manager)
-  const tab = sections.some((x) => x.key === params.get('tab')) ? params.get('tab') : 'cars'
-  const cur = sections.find((x) => x.key === tab)
+  const tab = SECTIONS.some((x) => x.key === params.get('tab')) ? params.get('tab') : 'cars'
+  const cur = SECTIONS.find((x) => x.key === tab)
   const go = (key, extra) => { setParams({ tab: key, ...(extra || {}) }); window.scrollTo({ top: 0 }) }
 
   const cars = useLoad(() => api.adminCars(), [])
@@ -60,57 +59,29 @@ export default function StaffDesk() {
   const now = useNow()
   const all = bookings.data || []
   const active = all.filter((b) => b.status === 'active')
-  const due = active.filter((b) => staffReminder(b, now).due)
   const loading = (cars.loading && !cars.data) || (bookings.loading && !bookings.data)
   const data = { cars: cars.data || [], all, active, now, go, reload }
 
-  async function shift(on) { setProfile(await api.updateProfile({ onShift: on })) }
-
   return (
-    <div className={s.desk}>
-      <aside className={`${s.side} dark-zone`} aria-label={t('Staff desk')}>
-        <div className={s.brand}>
-          <BrandMark height={38} chip />
-          <span className={s.brandText}><b>{t('Staff desk')}</b><small>{profile?.fullName || ''}</small></span>
+    <div className={s.page}>
+      <header className={s.top}>
+        <div>
+          <h1>{t(cur.label)}</h1>
+          <p className={s.when}>{fmt(now, { weekday: 'long', day: 'numeric', month: 'long' })} · {fmt(now, { hour: '2-digit', minute: '2-digit', hour12: false })}</p>
         </div>
-        <nav className={s.nav} aria-label={t('Sections')}>
-          {sections.map(({ key, label, icon: Icon }) => (
-            <button key={key} type="button" className={tab === key ? s.on : ''} aria-current={tab === key ? 'page' : undefined} onClick={() => go(key)}>
-              <Icon aria-hidden="true" /><span>{t(label)}</span>
-              {key === 'returns' && due.length > 0 && <b className={s.count}>{due.length}<span className="sr-only"> {t('reminders due')}</span></b>}
-            </button>
-          ))}
-        </nav>
-        <div className={s.sideFoot}>
-          <div className={s.shift}>
-            <span><b>{profile?.onShift ? t('On shift') : t('Off shift')}</b><small>{t('The office sees who is working')}</small></span>
-            <Toggle label={t('On shift')} on={!!profile?.onShift} onChange={shift} />
-          </div>
-          {manager && <Link to="/admin" className={s.sideLink}><ChartColumn aria-hidden="true" />{t('Admin panel')}</Link>}
-          <Link to="/home" className={s.sideLink}><ArrowLeft className="flip-rtl" aria-hidden="true" />{t('Back to the app')}</Link>
-        </div>
-      </aside>
-
-      <main className={s.main}>
-        <header className={s.top}>
-          <div>
-            <p className={s.when}>{fmt(now, { weekday: 'long', day: 'numeric', month: 'long' })} · {fmt(now, { hour: '2-digit', minute: '2-digit', hour12: false })}</p>
-            <h1>{t(cur.label)}</h1>
-          </div>
-          <Button size="md" variant="glass" icon={<RefreshCw />} onClick={reload}>{t('Refresh')}</Button>
-        </header>
-        <ErrorNote error={cars.error || bookings.error} onRetry={reload} />
-        {loading ? <Loading rows={3} height={170} /> : (
-          <>
-            {tab === 'cars' && <Fleet {...data} />}
-            {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('cust') || ''}-${params.get('n') || ''}`} {...data} />}
-            {tab === 'people' && <People key={params.get('q') || ''} {...data} />}
-            {tab === 'returns' && <Returns {...data} />}
-            {tab === 'app' && <AppJobs {...data} />}
-            {tab === 'sales' && manager && <Sales {...data} />}
-          </>
-        )}
-      </main>
+        <button type="button" className={s.refresh} onClick={reload} aria-label={t('Refresh')} title={t('Refresh')}><RefreshCw aria-hidden="true" /></button>
+      </header>
+      <ErrorNote error={cars.error || bookings.error} onRetry={reload} />
+      {loading ? <Loading rows={3} height={170} /> : (
+        <>
+          {tab === 'cars' && <Fleet {...data} />}
+          {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('cust') || ''}-${params.get('n') || ''}`} {...data} />}
+          {tab === 'returns' && <Returns {...data} />}
+          {tab === 'people' && <People key={params.get('q') || ''} {...data} />}
+          {tab === 'app' && <AppJobs {...data} />}
+          {tab === 'sales' && (owner ? <Sales {...data} /> : <Empty title={t('Owner tools are locked')} text={t('Tap “Unlock owner tools” in the menu and type the owner password.')} />)}
+        </>
+      )}
     </div>
   )
 }

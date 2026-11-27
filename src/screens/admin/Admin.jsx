@@ -48,7 +48,7 @@ export function AdminLayout() {
   )
 }
 
-export function Page({ title, sub, right, back = true, children }) {
+export function Page({ title, sub, right, back = false, children }) {
   const { t } = useI18n()
   return (
     <main className={s.page}>

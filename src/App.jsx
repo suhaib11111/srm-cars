@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { CalendarDays, House, Search as SearchIcon, UserRound } from 'lucide-react'
 import { GlassNavbar } from './components'
@@ -21,13 +21,7 @@ import Sent from './screens/booking/Sent'
 import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
 import Profile, { Credits } from './screens/account/Profile'
-import { Handover, ReturnCheck, StaffToday } from './screens/staff/Staff'
-import StaffDesk from './screens/staff/Desk'
-import { AdminBookings, AdminCalendar, AdminLayout, AdminSales, Dashboard } from './screens/admin/Admin'
-import { Cars, Customers, Promos, Staff } from './screens/admin/Manage'
-import { Button } from './components'
-import { Screen } from './components/ui'
-import { MANAGER_ROLES, STAFF_ROLES } from './state/App'
+import { staffPage } from './lib/asset'
 
 const ComponentsPreview = lazy(() => import('./dev/ComponentsPreview'))
 
@@ -50,23 +44,11 @@ function RequireAuth() {
   return <Outlet />
 }
 
-/** Staff app and admin: only for the right roles */
-function RequireRole({ roles }) {
-  const { session, profile } = useApp()
-  const { t } = useI18n()
+/** Old links to /staff… and /admin…: the staff tools are their own page now (staff.html) */
+function ToStaffPage() {
   const loc = useLocation()
-  if (session === undefined || (session && !profile)) return <div className="screen"><Loading /></div>
-  if (!session) return <Navigate to="/login" replace state={{ from: loc.pathname }} />
-  if (!roles.includes(profile.role)) {
-    return (
-      <Screen glow="top" className="center">
-        <h1 className="title-md" style={{ marginTop: 80 }}>{t('This part is for the SRM CARS team')}</h1>
-        <p className="muted">{t('Ask the owner to give your account access.')}</p>
-        <Button to="/home">{t('Back to home')}</Button>
-      </Screen>
-    )
-  }
-  return <Outlet />
+  useEffect(() => { window.location.replace(staffPage(loc.pathname + loc.search)) }, [loc.pathname, loc.search])
+  return <div className="screen"><Loading /></div>
 }
 
 /** Tab screens with the floating glass navbar */
@@ -87,8 +69,7 @@ function TabsLayout() {
 }
 
 export default function App() {
-  const path = useLocation().pathname
-  const wide = path.startsWith('/admin') || path === '/staff' // the admin panel and the staff desk use the whole screen
+  const wide = false
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
       <ProfileGate />
@@ -128,25 +109,8 @@ export default function App() {
             <Route path="/credits" element={<Credits />} />
           </Route>
 
-          <Route element={<RequireRole roles={STAFF_ROLES} />}>
-            <Route path="/staff" element={<StaffDesk />} />
-            <Route path="/staff/today" element={<StaffToday />} />
-            <Route path="/staff/handover/:id" element={<Handover />} />
-            <Route path="/staff/return/:id" element={<ReturnCheck />} />
-          </Route>
-
-          <Route element={<RequireRole roles={MANAGER_ROLES} />}>
-            <Route element={<AdminLayout />}>
-              <Route path="/admin" element={<Dashboard />} />
-              <Route path="/admin/bookings" element={<AdminBookings />} />
-              <Route path="/admin/calendar" element={<AdminCalendar />} />
-              <Route path="/admin/sales" element={<AdminSales />} />
-              <Route path="/admin/customers" element={<Customers />} />
-              <Route path="/admin/cars" element={<Cars />} />
-              <Route path="/admin/staff" element={<Staff />} />
-              <Route path="/admin/promos" element={<Promos />} />
-            </Route>
-          </Route>
+          <Route path="/staff/*" element={<ToStaffPage />} />
+          <Route path="/admin/*" element={<ToStaffPage />} />
 
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>

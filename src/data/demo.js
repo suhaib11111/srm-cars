@@ -397,3 +397,31 @@ export async function sentReminders() { return wait(load().reminders.map(clone))
 export async function logReminder(bookingId, kind) { const d = load(); if (!d.reminders.some((r) => r.booking_id === bookingId && r.kind === kind)) d.reminders.push({ booking_id: bookingId, kind, sent_at: new Date().toISOString() }); save(); return wait(true) }
 
 export function resetDemo() { localStorage.removeItem(KEY); db = null; load() }
+
+// ── Staff page sign-in + owner password (demo: any email + any 6+ letter password; the owner password is 123456) ──
+export async function signInWithPassword(email, password) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email?.trim() || '') || (password || '').length < 6) throw new Error('Wrong email or password.')
+  const d = load()
+  let p = d.profiles.find((x) => x.email && x.email.toLowerCase() === email.trim().toLowerCase())
+  if (!p) { // a new email on the staff page is an office (staff) account
+    p = { id: 'u-' + Date.now().toString(36), full_name: 'Office iPad', phone: '+964 750 000 0000', email: email.trim(), role: 'staff', language: 'en', blocked: false, on_shift: true, created_at: new Date().toISOString() }
+    d.profiles.push(p); save()
+  }
+  localStorage.setItem(SESSION, JSON.stringify({ user: { id: p.id, email: email.trim() } })); emit()
+  return wait(true)
+}
+export async function setMyPassword(password) { if ((password || '').length < 6) throw new Error('Use at least 6 characters.'); return wait(true) }
+const ownerPw = () => load().settings.ownerPw || '123456'
+export async function ownerStatus() {
+  const u = (load().settings.ownerUnlocks || {})[me()]
+  return wait({ hasPassword: true, until: u && new Date(u) > new Date() ? u : null })
+}
+export async function ownerUnlock(password) {
+  if (password !== ownerPw()) throw new Error('Wrong owner password.')
+  const d = load(); d.settings.ownerUnlocks ||= {}
+  const until = new Date(Date.now() + 4 * 3600e3).toISOString()
+  d.settings.ownerUnlocks[me()] = until; save()
+  return wait(until)
+}
+export async function ownerLock() { const d = load(); if (d.settings.ownerUnlocks) delete d.settings.ownerUnlocks[me()]; save(); return wait(true) }
+export async function setOwnerPassword(next) { if ((next || '').length < 6) throw new Error('Use at least 6 characters.'); load().settings.ownerPw = next; save(); return wait(true) }

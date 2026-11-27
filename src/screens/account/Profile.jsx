@@ -10,7 +10,7 @@ import { waLink } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
-import { asset } from '../../lib/asset'
+import { asset, staffPage } from '../../lib/asset'
 
 export default function Profile() {
   const { t, lang } = useI18n()
@@ -89,8 +89,7 @@ export default function Profile() {
 
       {(isStaff || isManager) && (
         <nav className="list" aria-label={t('Work')}>
-          {isStaff && <Row to="/staff" icon={Truck} label={t("Staff · Today's jobs")} />}
-          {isManager && <Row to="/admin" icon={LayoutDashboard} label={t('Admin panel')} />}
+          {(isStaff || isManager) && <Row href={staffPage('/staff')} icon={Truck} label={t('Staff page')} />}
         </nav>
       )}
 

@@ -1,52 +1,14 @@
-/* Staff desk – iPad / laptop first. Under 900px the sidebar becomes a bar of tabs across the top. */
-.desk { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
-.main { flex: 1; min-width: 0; padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
-
-/* ---------- side / top bar ---------- */
-.side {
-  position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px;
-  padding: calc(12px + env(safe-area-inset-top)) 16px 10px; background: var(--nav-bg); color: #e8edf6;
-  border-bottom: 1px solid rgba(200, 215, 240, 0.09);
-}
-.brand { display: flex; align-items: center; gap: 12px; }
-.brandText { display: flex; flex-direction: column; line-height: 1.2; }
-.brandText b { font-size: 15px; font-weight: 800; }
-.brandText small { font-size: 12px; color: rgba(232, 237, 246, 0.6); }
-.nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-.nav::-webkit-scrollbar { display: none; }
-.nav button {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 14px; border: 0;
-  background: transparent; color: rgba(232, 237, 246, 0.72); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
-  transition: background-color var(--fast), color var(--fast);
-}
-.nav button svg { width: 19px; height: 19px; flex: none; }
-.nav button:hover { color: #fff; background: rgba(200, 215, 240, 0.08); }
-.nav button.on { background: var(--lime); color: var(--on-accent); font-weight: 800; }
-.nav button:focus-visible { outline: 2px solid #7fa2f0; outline-offset: 2px; }
-.count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #e5767a; color: #fff; font-size: 12px; display: grid; place-items: center; }
-.sideFoot { display: none; }
-
-@media (min-width: 900px) {
-  .desk { flex-direction: row; }
-  .side { width: 264px; flex: none; height: 100dvh; padding: 26px 16px 20px; gap: 22px; border-bottom: 0; border-inline-end: 1px solid rgba(200, 215, 240, 0.09); }
-  .nav { flex-direction: column; overflow: visible; margin: 0; padding: 0; gap: 4px; }
-  .nav button { height: 48px; width: 100%; }
-  .count { margin-inline-start: auto; }
-  .sideFoot { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
-  .main { padding: 30px 34px 48px; gap: 22px; }
-}
-.shift { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(200, 215, 240, 0.06); margin-bottom: 6px; }
-.shift span { display: flex; flex-direction: column; }
-.shift b { font-size: 14px; }
-.shift small { font-size: 11px; color: rgba(232, 237, 246, 0.55); }
-.sideLink { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 14px; color: rgba(232, 237, 246, 0.72); font-size: 14px; font-weight: 600; }
-.sideLink svg { width: 18px; height: 18px; }
-.sideLink:hover { background: rgba(200, 215, 240, 0.08); color: #fff; }
+/* Staff desk content (the sidebar is in StaffApp.module.css) */
+.page { padding: 20px 16px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1320px; margin: 0 auto; }
+@media (min-width: 900px) { .page { padding: 32px 40px 56px; gap: 24px; } }
+.refresh { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border); display: grid; place-items: center; background: var(--surface); color: var(--text-2); cursor: pointer; }
+.refresh:hover { color: var(--text); }
+.refresh svg { width: 18px; height: 18px; }
 
 /* ---------- header ---------- */
-.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .top h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
-.when { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.when { font-size: 13px; font-weight: 600; color: var(--text-3); margin-top: 2px; }
 
 /* ---------- shared pieces ---------- */
 .card { border-radius: 22px; padding: 18px; background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
@@ -61,8 +23,8 @@
 .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .kpi {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; border-radius: 20px; text-align: start;
-  background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow); color: var(--text); font: inherit;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: 18px; text-align: start;
+  background: var(--surface); border: 1px solid var(--glass-border); color: var(--text); font: inherit;
 }
 button.kpi { cursor: pointer; transition: border-color var(--fast), transform var(--fast) var(--ease-out); }
 button.kpi:hover { border-color: rgba(var(--lime-rgb), 0.5); }
@@ -83,7 +45,7 @@ button.kpi:active { transform: scale(0.98); }
 
 /* ---------- car tiles ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-.tile { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+.tile { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--glass-border); }
 .photo { position: relative; aspect-ratio: 3 / 2; background: var(--studio); }
 .photo img { width: 100%; height: 100%; object-fit: contain; }
 .off .photo img { filter: grayscale(1); opacity: 0.5; }
