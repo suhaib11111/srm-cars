@@ -80,7 +80,8 @@ export async function verifyEmailCode(email, code) {
   if (error) throw new Error(/expired/i.test(error.message) ? 'That code has expired. Send a new one.' : 'Wrong code. Check the email and try again.')
   return data.session
 }
-export async function signInWithGoogle() { const { error } = await googleLogin(); if (error) throw friendly(error) }
+// The browser now leaves for Google and comes back signed in on `next`, so the caller must not move on by itself
+export async function signInWithGoogle(next) { const { error } = await googleLogin(next); if (error) throw friendly(error); return 'redirect' }
 export const signOut = () => logOut()
 export async function getProfile() {
   const id = await uid(); if (!id) return null

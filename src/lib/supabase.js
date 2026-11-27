@@ -12,8 +12,9 @@ export const supabase = import.meta.env.VITE_SUPABASE_URL
   : null
 
 // ── Login ──────────────────────────────────────────────
-export const signInWithGoogle = () =>
-  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: appUrl('/home'), queryParams: { prompt: 'select_account' } } })
+// `next` = the screen to come back to after Google (Home, or the booking they started)
+export const signInWithGoogle = (next = '/home') =>
+  supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: appUrl(next), queryParams: { prompt: 'select_account' } } })
 
 // The email has a 6-digit code (needs {{ .Token }} in the Supabase email template) and a link back to this app.
 export const sendEmailCode = (email) =>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button, GoogleIcon } from '../../components'
 import { Screen, TopBar } from '../../components/ui'
@@ -12,6 +12,7 @@ export default function Login() {
   const from = useLocation().state?.from
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
+  const [gBusy, setGBusy] = useState(false)
   const [error, setError] = useState('')
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 
@@ -27,12 +28,24 @@ export default function Login() {
     } finally { setBusy(false) }
   }
 
+  // Coming back from Google with the browser's Back button: stop the spinner
+  useEffect(() => {
+    const shown = (e) => { if (e.persisted) setGBusy(false) }
+    window.addEventListener('pageshow', shown)
+    return () => window.removeEventListener('pageshow', shown)
+  }, [])
+
   async function google() {
-    setError('')
+    setError(''); setGBusy(true)
     try {
-      await api.signInWithGoogle()
-      nav(from || '/home', { replace: true })
-    } catch (err) { setError(t(err.message || 'Google sign-in did not work. Try email instead.')) }
+      const r = await api.signInWithGoogle(from || '/home')
+      // Real sign-in: stay here with the spinner while the browser goes to Google; it comes back signed in
+      if (r === 'redirect') return
+      nav(from || '/home', { replace: true }) // demo: signed in right away
+    } catch (err) {
+      setGBusy(false)
+      setError(t(err.message || 'Google sign-in did not work. Try email instead.'))
+    }
   }
 
   return (
@@ -50,7 +63,7 @@ export default function Login() {
         <Button type="submit" full loading={busy}>{t('Send code')}</Button>
       </form>
       <div className={s.or}>{t('OR')}</div>
-      <Button variant="glass" full icon={<GoogleIcon />} onClick={google}>{t('Continue with Google')}</Button>
+      <Button variant="glass" full icon={<GoogleIcon />} onClick={google} loading={gBusy} disabled={busy}>{t('Continue with Google')}</Button>
       <p className={s.terms}>{t('By continuing you agree to our Terms & Privacy Policy.')}</p>
     </Screen>
   )
