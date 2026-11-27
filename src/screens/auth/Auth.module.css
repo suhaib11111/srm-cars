@@ -12,17 +12,17 @@
 .welcomeTop { display: flex; align-items: center; justify-content: space-between; }
 .slider { position: relative; flex: 1; min-height: 230px; margin-inline: -24px; direction: ltr; touch-action: pan-y; }
 .halo { position: absolute; right: -10%; left: 10%; bottom: 8%; height: 75%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.32), rgba(221, 244, 110, 0.08) 60%, transparent); }
+  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.2), rgba(221, 244, 110, 0.05) 60%, transparent); }
 .slide { /* every car the same height; side views run off the right edge of the screen */
   position: absolute; bottom: 16%; height: 62%; width: auto; max-width: none;
   opacity: 0; transform: translateX(28%); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
-  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55)); pointer-events: none; user-select: none;
+  pointer-events: none; user-select: none;
 }
 .side { right: -16%; }
-.front { left: 5%; width: 90%; height: 66%; object-fit: contain; object-position: center bottom; }
+.front { left: 4%; width: 92%; height: 96%; bottom: 0; object-fit: contain; object-position: center bottom; }
 .slide.on { opacity: 1; transform: none; }
 .slide.prev { opacity: 0; transform: translateX(-22%); }
-.shadow { position: absolute; left: 6%; right: -4%; bottom: 15%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
+.shadow { display: none; position: absolute; left: 6%; right: -4%; bottom: 15%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
 @media (prefers-reduced-motion: reduce) { .slide, .slide.prev { transform: none; transition: opacity 300ms; } }
 .carName { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -6px 0 18px; }
 .carName b { font-size: 13px; font-weight: 700; color: rgba(var(--fg-rgb), 0.85); letter-spacing: 0.02em; }
