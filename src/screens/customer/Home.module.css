@@ -42,3 +42,25 @@
 .returnBanner > svg { width: 22px; height: 22px; flex: none; }
 .returnBanner b { display: block; font-size: 14px; font-weight: 800; }
 .returnBanner small { display: block; font-size: 12px; font-weight: 600; opacity: 0.7; }
+
+/* Car types (All cars / Luxury / SUV …) */
+.types { gap: 10px; }
+.type { flex: none; width: 112px; padding: 10px; border-radius: 20px; border: 1px solid var(--glass-border); background: var(--glass); color: #fff; text-align: start; display: flex; flex-direction: column; gap: 2px; }
+.type img { width: 100%; height: 44px; object-fit: cover; border-radius: 12px; margin-bottom: 6px; }
+.typeAll { height: 44px; margin-bottom: 6px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); font-size: 22px; }
+.type b { font-size: 14px; font-weight: 800; }
+.type small { font-size: 11px; color: var(--text-3); }
+.typeOn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.typeOn small { color: rgba(11, 12, 8, 0.6); }
+.typeOn .typeAll { background: rgba(0, 0, 0, 0.12); }
+
+/* Special offer banner */
+.offer { position: relative; isolation: isolate; overflow: hidden; height: 170px; border-radius: 26px; padding: 18px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; border: 1px solid rgba(221, 244, 110, 0.35); }
+.offer img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.offer::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.35) 70%); }
+[dir='rtl'] .offer::after { background: linear-gradient(-100deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0.35) 70%); }
+.offerTag { position: absolute; top: 16px; inset-inline-start: 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--lime); }
+.offer b { font-size: 24px; font-weight: 800; line-height: 1.1; max-width: 70%; }
+.offer small { font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+.offerGo { position: absolute; inset-inline-end: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; }
+.offerGo svg { width: 18px; height: 18px; }

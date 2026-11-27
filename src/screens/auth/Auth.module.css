@@ -7,20 +7,26 @@
   padding: calc(18px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, #000 0%, #000 44%, #2b3112 60%, #9fb04a 80%, var(--lime) 100%);
+  background: linear-gradient(180deg, #000 0%, #000 50%, #2b3112 64%, #9fb04a 82%, var(--lime) 100%);
 }
 .welcomeTop { display: flex; align-items: center; justify-content: space-between; }
-.welcomeCar {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  margin-inline: -24px -60px;
-  min-height: 220px;
+.slider { position: relative; flex: 1; min-height: 230px; margin-inline: -24px; direction: ltr; touch-action: pan-y; }
+.halo { position: absolute; right: -10%; left: 10%; bottom: 8%; height: 75%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(221, 244, 110, 0.32), rgba(221, 244, 110, 0.08) 60%, transparent); }
+.slide { /* same width for every car, front flush with the right edge of the screen */
+  position: absolute; right: 0; bottom: 18%; width: 96%; height: auto; max-height: 82%; object-fit: contain; object-position: right bottom;
+  opacity: 0; transform: translateX(28%); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55)); pointer-events: none; user-select: none;
 }
-.welcomeCar svg { width: 118%; max-width: none; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)); animation: driveIn 900ms var(--ease-out) both; }
-[dir='rtl'] .welcomeCar svg { transform: scaleX(-1); animation-name: driveInRtl; }
-@keyframes driveIn { from { opacity: 0; transform: translateX(40px); } }
-@keyframes driveInRtl { from { opacity: 0; transform: scaleX(-1) translateX(40px); } }
+.slide.on { opacity: 1; transform: none; }
+.slide.prev { opacity: 0; transform: translateX(-22%); }
+.shadow { position: absolute; left: 6%; right: -4%; bottom: 15%; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); }
+@media (prefers-reduced-motion: reduce) { .slide, .slide.prev { transform: none; transition: opacity 300ms; } }
+.carName { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -6px 0 18px; }
+.carName b { font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.85); letter-spacing: 0.02em; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.3); transition: width var(--medium) var(--ease-out), background-color var(--fast); }
+.dots .dotOn { width: 22px; background: var(--lime); }
 .welcomeText { text-align: center; color: var(--ink); display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
 .welcomeText h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 .welcomeText p { font-size: 15px; font-weight: 600; opacity: 0.75; line-height: 1.4; max-width: 280px; margin-inline: auto; }

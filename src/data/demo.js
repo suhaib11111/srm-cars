@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v2'
+const KEY = 'srm-demo-db-v3'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -19,7 +19,7 @@ const soon = (h) => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(
 function seed() {
   const car = (id, name, plate, type, gearbox, seats, fuel, price, occasions, photo, status = 'available') =>
     ({ id, name, plate, type, gearbox, seats, fuel, price_per_day: price, status, occasions, photos: photo ? [`/cars/${photo}.webp`] : [], created_at: at(-200) })
-  const cars = FLEET.map((c) => car(...c))
+  const cars = FLEET.map((c) => ({ ...car(...c), spin: [], specs: SPECS[c[0]] || {} }))
   const person = (id, full_name, phone, role = 'customer', email = '') =>
     ({ id, full_name, phone, email, role, language: 'en', blocked: false, on_shift: role !== 'customer', created_at: at(-120) })
   const profiles = [
@@ -46,10 +46,10 @@ function seed() {
     }
   }
   const bookings = [
-    bk('u-karwan', 4, at(-24, 10), at(-21, 10), 'completed', 'Road trip'),
+    bk('u-karwan', 4, at(-24, 10), at(-21, 10), 'completed'),
     bk('demo-user', 4, at(-24 + 40, 10), at(-24 + 43, 10), 'cancelled'),
-    bk('demo-user', 4, at(-21, 10), at(-18, 10), 'completed', 'Road trip', { km_out: 24310, km_in: 24690, fuel_out: 'Full', fuel_in: 'Full' }),
-    bk('u-lana', 6, at(-12, 12), at(-11, 12), 'completed', 'Birthday'),
+    bk('demo-user', 4, at(-21, 10), at(-18, 10), 'completed', { km_out: 24310, km_in: 24690, fuel_out: 'Full', fuel_in: 'Full' }),
+    bk('u-lana', 6, at(-12, 12), at(-11, 12), 'completed'),
     bk('demo-user', 2, at(-2, 15), soon(5), 'active', 'Self-drive', { km_out: 31240, fuel_out: 'Full' }),
     bk('demo-user', 1, at(8, 10), at(11, 10), 'pending', 'Wedding', { extras: ['deco'] }),
     bk('u-sara', 3, at(9, 18), at(12, 18), 'pending', 'Airport', { pickup_place: 'Erbil Airport' }),
@@ -89,22 +89,35 @@ function seed() {
 
 // The sample fleet (same as supabase/seed-fleet.sql). Photos: Wikimedia Commons, see src/lib/photoCredits.json
 export const FLEET = [
-  [1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport', 'Business', 'Birthday'], 'toyota-camry'],
-  [2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport', 'Business'], 'toyota-corolla'],
-  [3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Road trip', 'Airport', 'Self-drive'], 'hyundai-tucson'],
-  [4, 'Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Road trip', 'Self-drive'], 'kia-sportage'],
-  [5, 'Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'Business', 'Birthday', 'With driver'], 'mercedes-e-class'],
-  [6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver', 'Road trip'], 'toyota-land-cruiser'],
-  [7, 'Mercedes-Benz S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver', 'Business'], 'mercedes-s-class'],
-  [8, 'Mercedes-Benz G-Class 2022', '12-C 6363', 'Luxury', 'Automatic', 5, 'Petrol', 250, ['Wedding', 'Birthday', 'Road trip'], 'mercedes-g-class'],
-  [9, 'Lexus LX 600 2023', '12-D 6000', 'Luxury', 'Automatic', 7, 'Petrol', 200, ['Wedding', 'With driver', 'Road trip', 'Business'], 'lexus-lx'],
-  [10, 'Lexus ES 350 2022', '12-D 3500', 'Sedan', 'Automatic', 5, 'Petrol', 85, ['Business', 'Airport', 'Self-drive', 'Wedding'], 'lexus-es'],
-  [11, 'Range Rover Vogue 2023', '12-E 1001', 'Luxury', 'Automatic', 5, 'Petrol', 220, ['Wedding', 'With driver', 'Business'], 'range-rover'],
-  [12, 'Range Rover Sport 2023', '12-E 2002', 'Luxury', 'Automatic', 5, 'Petrol', 170, ['Wedding', 'Road trip', 'Birthday'], 'range-rover-sport'],
-  [13, 'BMW X5 2023', '12-F 5005', 'SUV', 'Automatic', 5, 'Petrol', 150, ['Business', 'Road trip', 'Self-drive'], 'bmw-x5'],
-  [14, 'BMW 5 Series 2023', '12-F 5050', 'Sedan', 'Automatic', 5, 'Petrol', 110, ['Business', 'Self-drive', 'Airport'], 'bmw-5-series'],
-  [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['Road trip', 'With driver', 'Airport'], 'nissan-patrol'],
+  [1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport'], 'toyota-camry'],
+  [2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport'], 'toyota-corolla'],
+  [3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Airport', 'Self-drive'], 'hyundai-tucson'],
+  [4, 'Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Self-drive'], 'kia-sportage'],
+  [5, 'Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'With driver'], 'mercedes-e-class'],
+  [6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver'], 'toyota-land-cruiser'],
+  [7, 'Mercedes-Benz S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver'], 'mercedes-s-class'],
+  [8, 'Mercedes-Benz G-Class 2022', '12-C 6363', 'Luxury', 'Automatic', 5, 'Petrol', 250, ['Wedding'], 'mercedes-g-class'],
+  [9, 'Lexus LX 600 2023', '12-D 6000', 'Luxury', 'Automatic', 7, 'Petrol', 200, ['Wedding', 'With driver'], 'lexus-lx'],
+  [10, 'Lexus ES 350 2022', '12-D 3500', 'Sedan', 'Automatic', 5, 'Petrol', 85, ['Airport', 'Self-drive', 'Wedding'], 'lexus-es'],
+  [11, 'Range Rover Vogue 2023', '12-E 1001', 'Luxury', 'Automatic', 5, 'Petrol', 220, ['Wedding', 'With driver'], 'range-rover'],
+  [12, 'Range Rover Sport 2023', '12-E 2002', 'Luxury', 'Automatic', 5, 'Petrol', 170, ['Wedding'], 'range-rover-sport'],
+  [13, 'BMW X5 2023', '12-F 5005', 'SUV', 'Automatic', 5, 'Petrol', 150, ['Self-drive'], 'bmw-x5'],
+  [14, 'BMW 5 Series 2023', '12-F 5050', 'Sedan', 'Automatic', 5, 'Petrol', 110, ['Self-drive', 'Airport'], 'bmw-5-series'],
+  [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['With driver', 'Airport'], 'nissan-patrol'],
 ]
+
+// horsepower, top speed (km/h), engine – shown on the car page
+const SPECS = {
+  1: { power: 203, topSpeed: 210, engine: '2.5L 4-cylinder' }, 2: { power: 169, topSpeed: 180, engine: '2.0L 4-cylinder' },
+  3: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' }, 4: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' },
+  5: { power: 255, topSpeed: 250, engine: '2.0L turbo' }, 6: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6' },
+  7: { power: 429, topSpeed: 250, engine: '3.0L turbo inline-6' }, 8: { power: 577, topSpeed: 220, engine: '4.0L twin-turbo V8' },
+  9: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6' }, 10: { power: 302, topSpeed: 210, engine: '3.5L V6' },
+  11: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' }, 12: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' },
+  13: { power: 375, topSpeed: 250, engine: '3.0L turbo inline-6' }, 14: { power: 248, topSpeed: 250, engine: '2.0L turbo' },
+  15: { power: 400, topSpeed: 210, engine: '5.6L V8' },
+}
+const spinCache = {} // 360° photos added in Admin during this visit (too big to keep in the browser)
 
 const EXTRAS = [
   { id: 'deco', name: 'Wedding decoration', note: 'Ribbons + fresh flowers, ready at pick-up', price: 25, per: 'once', active: true },
@@ -133,6 +146,7 @@ export function carOut(c, bookings = load().bookings) {
     id: c.id, name: c.name, model: n.full, modelOnly: n.model, year: n.year,
     brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: c.photos || [],
+    spin: spinCache[c.id] || c.spin || [], specs: c.specs || {}, canSpin: true,
     back: active ? active.ends_at : null,
     rating: reviews.length ? Math.round((reviews.reduce((t, r) => t + r.rating, 0) / reviews.length) * 10) / 10 : null,
     reviewsCount: reviews.length,
@@ -287,11 +301,15 @@ export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) => 
 
 // ── Admin ──
 export async function adminCars() { return wait(load().cars.map((c) => carOut(c)).sort((a, b) => a.name.localeCompare(b.name))) }
-export async function saveCar(car) {
+export async function saveCar(car, files = [], spinFiles = null) {
   const d = load()
-  const row = { name: car.name, plate: car.plate, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel, price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [] }
-  if (car.id) Object.assign(d.cars.find((c) => c.id === car.id), row)
-  else d.cars.push({ id: Math.max(...d.cars.map((c) => c.id)) + 1, photos: [], created_at: new Date().toISOString(), ...row })
+  const row = { name: car.name, plate: car.plate, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel, price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [], specs: car.specs || {} }
+  let id = car.id
+  if (id) Object.assign(d.cars.find((c) => c.id === id), row)
+  else { id = Math.max(...d.cars.map((c) => c.id)) + 1; d.cars.push({ id, photos: [], spin: [], created_at: new Date().toISOString(), ...row }) }
+  const c = d.cars.find((x) => x.id === id)
+  if (files.length) c.photos = [...(c.photos || []), ...files.map((f) => URL.createObjectURL(f))]
+  if (spinFiles) spinCache[id] = spinFiles.map((f) => URL.createObjectURL(f))
   save(); return wait(true)
 }
 export async function people() { return wait(load().profiles.map(profileOut)) }

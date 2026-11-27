@@ -148,3 +148,28 @@ Welcome! Who are you?	بەخێربێیت! تۆ کێیت؟	أهلًا بك! من 
 e.g. Ahmed Karim	بۆ نموونە ئەحمەد کەریم	مثال: أحمد كريم	örn. Ahmed Karim	مثلاً احمد کریم	z. B. Ahmed Karim	ex. Ahmed Karim
 Photo credits	سەرچاوەی وێنەکان	مصادر الصور	Fotoğraf kaynakları	منابع عکس‌ها	Bildnachweise	Crédits photo
 Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.	وێنەی نموونە لە ویکیمیدیا کۆمنز. نووسینگە بە وێنەی ئۆتۆمبێلەکانی خۆی دەیانگۆڕێت.	صور نموذجية من ويكيميديا كومنز. سيستبدلها المكتب بصور سياراته.	Wikimedia Commons'tan örnek fotoğraflar. Ofis bunları kendi araçlarının fotoğraflarıyla değiştirecek.	عکس‌های نمونه از ویکی‌مدیا کامنز. دفتر آن‌ها را با عکس ماشین‌های خودش جایگزین می‌کند.	Beispielfotos von Wikimedia Commons. Das Büro ersetzt sie durch Fotos der eigenen Autos.	Photos d'exemple de Wikimedia Commons. L'agence les remplacera par ses propres voitures.
+Our cars	ئۆتۆمبێلەکانمان	سياراتنا	Araçlarımız	ماشین‌های ما	Unsere Autos	Nos voitures
+360° View	بینینی 360°	عرض 360°	360° Görünüm	نمای 360°	360°-Ansicht	Vue 360°
+360° view of {car}	بینینی 360° ی {car}	عرض 360° لـ {car}	{car} 360° görünüm	نمای 360° از {car}	360°-Ansicht: {car}	Vue 360° de {car}
+Close	داخستن	إغلاق	Kapat	بستن	Schließen	Fermer
+Loading 360° view… {a}/{b}	بینینی 360° بار دەکرێت… {a}/{b}	جارٍ تحميل عرض 360°… {a}/{b}	360° görünüm yükleniyor… {a}/{b}	در حال بارگذاری نمای 360°… {a}/{b}	360°-Ansicht lädt… {a}/{b}	Chargement de la vue 360°… {a}/{b}
+Turn the car	ئۆتۆمبێلەکە بسووڕێنە	أدر السيارة	Aracı döndür	چرخاندن ماشین	Auto drehen	Faire tourner la voiture
+Drag the car to turn it all the way around	ئۆتۆمبێلەکە ڕابکێشە بۆ ئەوەی بە تەواوی بیسووڕێنیت	اسحب السيارة لتدويرها بالكامل	Tamamen döndürmek için aracı sürükle	ماشین را بکشید تا کامل بچرخد	Zieh am Auto, um es ganz zu drehen	Faites glisser la voiture pour en faire le tour
+Fuel type	جۆری سووتەمەنی	نوع الوقود	Yakıt türü	نوع سوخت	Kraftstoff	Carburant
+Power	هێز	القوة	Güç	قدرت	Leistung	Puissance
+Top speed	خێرایی زۆر	السرعة القصوى	Azami hız	حداکثر سرعت	Höchstgeschwindigkeit	Vitesse max
+Engine	بزوێنەر	المحرك	Motor	موتور	Motor	Moteur
+Full insurance available	بیمەی تەواو بەردەستە	تأمين شامل متاح	Tam sigorta mevcut	بیمه کامل موجود است	Vollkasko verfügbar	Assurance complète disponible
+Deposit drops from {a} to {b}	بارمتە لە {a} دادەبەزێت بۆ {b}	ينخفض التأمين من {a} إلى {b}	Depozito {a}'dan {b}'a düşer	ودیعه از {a} به {b} کاهش می‌یابد	Kaution sinkt von {a} auf {b}	La caution passe de {a} à {b}
+Insured	بیمەکراو	مؤمّن	Sigortalı	بیمه شده	Versichert	Assurée
+Specifications	تایبەتمەندییەکان	المواصفات	Özellikler	مشخصات	Technische Daten	Caractéristiques
+Price	نرخ	السعر	Fiyat	قیمت	Preis	Prix
+All cars	هەموو ئۆتۆمبێلەکان	كل السيارات	Tüm araçlar	همه ماشین‌ها	Alle Autos	Toutes les voitures
+{n} cars	{n} ئۆتۆمبێل	{n} سيارات	{n} araç	{n} ماشین	{n} Autos	{n} voitures
+SPECIAL OFFER	ئۆفەری تایبەت	عرض خاص	ÖZEL TEKLİF	پیشنهاد ویژه	SONDERANGEBOT	OFFRE SPÉCIALE
+Use code {code} when you book	لە کاتی حیجزکردن کۆدی {code} بەکاربهێنە	استخدم الرمز {code} عند الحجز	Rezervasyonda {code} kodunu kullan	هنگام رزرو از کد {code} استفاده کنید	Nutze den Code {code} bei der Buchung	Utilisez le code {code} en réservant
+Available cars	ئۆتۆمبێلە بەردەستەکان	السيارات المتاحة	Müsait araçlar	ماشین‌های موجود	Verfügbare Autos	Voitures disponibles
+Sort	ڕیزکردن	ترتيب	Sırala	مرتب‌سازی	Sortieren	Trier
+Recommended	پێشنیارکراو	موصى بها	Önerilen	پیشنهادی	Empfohlen	Recommandées
+Price: low to high	نرخ: کەم بۆ زۆر	السعر: من الأقل للأعلى	Fiyat: düşükten yükseğe	قیمت: کم به زیاد	Preis: aufsteigend	Prix croissant
+Price: high to low	نرخ: زۆر بۆ کەم	السعر: من الأعلى للأقل	Fiyat: yüksekten düşüğe	قیمت: زیاد به کم	Preis: absteigend	Prix décroissant

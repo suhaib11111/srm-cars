@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronRight, Clock, MapPin, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, ChevronRight, Clock, MapPin, Search, SlidersHorizontal } from 'lucide-react'
 import { CarCard, Chip } from '../../components'
 import { Empty, ErrorNote, LanguageMenu, Loading, Screen, SectionHead } from '../../components/ui'
 import api from '../../data/api'
@@ -14,13 +14,21 @@ export default function Home() {
   const nav = useNavigate()
   const { user, profile, saved, toggleSaved } = useApp()
   const [brand, setBrand] = useState('ALL')
+  const [type, setType] = useState('All')
+  const [sort, setSort] = useState('rec')
+  const promos = useLoad(() => api.listPromos(), [])
   const [q, setQ] = useState('')
   const cars = useLoad(() => api.listCars(), [])
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
   const active = (mine.data || []).find((b) => b.status === 'active')
 
   const brands = useMemo(() => ['ALL', ...new Set((cars.data || []).map((c) => c.brand))], [cars.data])
-  const featured = (cars.data || []).filter((c) => brand === 'ALL' || c.brand === brand)
+  const all = cars.data || []
+  const types = ['All', ...['Luxury', 'SUV', 'Sedan', 'Van', 'Economy'].filter((x) => all.some((c) => c.type === x))]
+  const featured = all.filter((c) => (brand === 'ALL' || c.brand === brand) && (type === 'All' || c.type === type))
+    .sort((a, b) => (sort === 'low' ? a.pricePerDay - b.pricePerDay : sort === 'high' ? b.pricePerDay - a.pricePerDay : (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay))
+  const offer = (promos.data || [])[0]
+  const offerCar = all.find((c) => c.type === 'Luxury' && c.photos?.length) || all.find((c) => c.photos?.length)
   const first = profile?.fullName?.split(' ')[0]
 
   function search(e) {
@@ -79,7 +87,35 @@ export default function Home() {
         ))}
       </div>
 
-      <SectionHead title={t('Featured cars')} action={<Link to="/search">{t('See all')}</Link>} />
+      <div className={`${s.types} hscroll`} style={{ marginTop: -2 }}>
+        {types.map((x) => {
+          const pic = x === 'All' ? null : all.find((c) => c.type === x && c.photos?.length)?.photos[0]
+          return (
+            <button key={x} type="button" aria-pressed={type === x} className={`${s.type}${type === x ? ' ' + s.typeOn : ''}`} onClick={() => setType(x)}>
+              {pic ? <img src={pic.replace(/\.webp$/, '-sm.webp')} alt="" loading="lazy" /> : <span className={s.typeAll}>▦</span>}
+              <b>{t(x === 'All' ? 'All cars' : x)}</b>
+              <small>{t('{n} cars', { n: x === 'All' ? all.length : all.filter((c) => c.type === x).length })}</small>
+            </button>
+          )
+        })}
+      </div>
+
+      {offer && offerCar && (
+        <Link to={`/cars/${offerCar.id}`} className={s.offer}>
+          <img src={offerCar.photos[0]} alt="" loading="lazy" />
+          <span className={s.offerTag}>{t('SPECIAL OFFER')}</span>
+          <b>{t(offer.title)}</b>
+          <small>{t('Use code {code} when you book', { code: offer.code })}</small>
+          <span className={s.offerGo} aria-hidden="true"><ArrowRight className="flip-rtl" /></span>
+        </Link>
+      )}
+
+      <SectionHead title={t('Available cars')} action={<Link to="/search">{t('See all')}</Link>} />
+      <div className="row" role="group" aria-label={t('Sort')} style={{ marginTop: -6, flexWrap: 'wrap' }}>
+        {[['rec', 'Recommended'], ['low', 'Price: low to high'], ['high', 'Price: high to low']].map(([v, l]) => (
+          <Chip key={v} tone="lime" selected={sort === v} onClick={() => setSort(v)}>{t(l)}</Chip>
+        ))}
+      </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={2} height={262} /> : (
         <div className="stack" style={{ gap: 16 }}>

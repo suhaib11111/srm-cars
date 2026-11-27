@@ -29,6 +29,7 @@ function carOut(c, back = {}, ratings = {}) {
     brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: (c.photos || []).map(photoUrl),
     photoPaths: c.photos || [], back: back[c.id] || null,
+    spin: (c.spin || []).map(photoUrl), spinPaths: c.spin || [], specs: c.specs || {}, canSpin: 'spin' in c,
     rating: r.length ? Math.round((r.reduce((t, x) => t + x, 0) / r.length) * 10) / 10 : null, reviewsCount: r.length,
   }
 }
@@ -188,16 +189,31 @@ export async function adminCars() {
   const [cars, [b, r]] = await Promise.all([sb.from('cars').select('*').order('name'), carExtras()])
   return must(cars).map((c) => carOut(c, b, r))
 }
-export async function saveCar(car, files = []) {
-  const paths = [...(car.photoPaths || [])]
+let hasSpin
+async function spinColumns() {
+  if (hasSpin === undefined) hasSpin = !(await sb.from('cars').select('spin, specs').limit(1)).error
+  return hasSpin
+}
+async function uploadAll(files, folder = '') {
+  const out = []
   for (const f of files) {
-    const path = `${Date.now()}-${f.name.replace(/[^\w.-]+/g, '-')}`
+    const path = `${folder}${Date.now()}-${out.length}-${f.name.replace(/[^\w.-]+/g, '-')}`
     must(await sb.storage.from('car-photos').upload(path, f, { contentType: f.type }))
-    paths.push(path)
+    out.push(path)
   }
+  return out
+}
+export async function saveCar(car, files = [], spinFiles = null) {
+  const paths = [...(car.photoPaths || []), ...(await uploadAll(files))]
   const row = {
     name: car.name, plate: car.plate || null, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel,
     price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [], photos: paths,
+  }
+  if (await spinColumns()) {
+    row.specs = car.specs || {}
+    if (spinFiles) row.spin = await uploadAll(spinFiles, 'spin/')
+  } else if (spinFiles?.length) {
+    throw new Error('Run supabase/schema-3.sql once to turn on 360° photos.')
   }
   if (car.id) must(await sb.from('cars').update(row).eq('id', car.id))
   else must(await sb.from('cars').insert(row))

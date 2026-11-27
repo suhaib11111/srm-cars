@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ImagePlus, MessageCircle, Minus, Plus, Search, X } from 'lucide-react'
+import { Check, ImagePlus, MessageCircle, Minus, Plus, Rotate3d, Search, X } from 'lucide-react'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading, StatusPill, Segmented, Stars, Toggle } from '../../components/ui'
 import api from '../../data/api'
@@ -92,6 +92,9 @@ function CarForm({ initial, onDone }) {
   const { t } = useI18n()
   const [c, setC] = useState({ ...EMPTY_CAR, ...initial })
   const [files, setFiles] = useState([])
+  const [spin, setSpin] = useState(null)
+  const sp = c.specs || {}
+  const setSp = (k) => (e) => setC({ ...c, specs: { ...sp, [k]: k === 'engine' ? e.target.value : (e.target.value ? +e.target.value : undefined) } })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const set = (k) => (e) => setC({ ...c, [k]: e.target.value })
@@ -99,7 +102,7 @@ function CarForm({ initial, onDone }) {
 
   async function save(e) {
     e.preventDefault(); setBusy(true); setError(null)
-    try { await api.saveCar({ ...c, name: c.name.trim() }, files); onDone() } catch (err) { setError(err) } finally { setBusy(false) }
+    try { await api.saveCar({ ...c, name: c.name.trim() }, files, spin); onDone() } catch (err) { setError(err) } finally { setBusy(false) }
   }
   return (
     <form className={`card ${s.form}`} onSubmit={save}>
@@ -111,6 +114,9 @@ function CarForm({ initial, onDone }) {
       <Field label={t('Fuel')} id="cf"><select id="cf" className="input" value={c.fuel} onChange={set('fuel')}>{['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
       <Field label={t('Price per day ($)')} id="cpr"><input id="cpr" className="input" type="number" min="1" value={c.pricePerDay} onChange={set('pricePerDay')} /></Field>
       <Field label={t('Status')} id="cst"><select id="cst" className="input" value={c.status} onChange={set('status')} disabled={c.status === 'rented'}>{['available', 'maintenance', ...(c.status === 'rented' ? ['rented'] : [])].map((x) => <option key={x} value={x}>{t(x === 'available' ? 'Available' : x === 'maintenance' ? 'In the garage' : 'Rented')}</option>)}</select></Field>
+      <Field label={t('Power (hp)')} id="chp"><input id="chp" className="input" type="number" min="0" value={sp.power || ''} onChange={setSp('power')} /></Field>
+      <Field label={t('Top speed (km/h)')} id="cts"><input id="cts" className="input" type="number" min="0" value={sp.topSpeed || ''} onChange={setSp('topSpeed')} /></Field>
+      <Field label={t('Engine')} id="cen"><input id="cen" className="input" placeholder="3.0L turbo inline-6" value={sp.engine || ''} onChange={setSp('engine')} /></Field>
       <div className={`${s.full} stack`} style={{ gap: 8 }}>
         <span className="field-label">{t('Good for')}</span>
         <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -122,6 +128,13 @@ function CarForm({ initial, onDone }) {
         <span className="grow"><b>{t('Add photos')}</b><small>{files.length ? t('{n} new photos ready', { n: files.length }) : t('{n} photos now. First photo shows in lists.', { n: (c.photos || []).length })}</small></span>
         <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setFiles([...e.target.files])} />
       </label>
+      {c.canSpin !== false && (
+        <label className={`${s.full} choice`} style={{ cursor: 'pointer' }}>
+          <span className="ico"><Rotate3d /></span>
+          <span className="grow"><b>{t('360° photos')}</b><small>{spin ? t('{n} angles ready, in file-name order', { n: spin.length }) : (c.spin || []).length ? t('{n} angles now. Choose new ones to replace them.', { n: c.spin.length }) : t('Walk around the car and take 24–36 photos at the same height, then choose them all.')}</small></span>
+          <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setSpin([...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })))} />
+        </label>
+      )}
       <ErrorNote error={error} />
       <div className={`${s.full} ${s.actions}`}>
         <Button variant="glass" onClick={onDone}>{t('Cancel')}</Button>

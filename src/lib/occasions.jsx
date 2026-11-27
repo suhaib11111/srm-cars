@@ -13,7 +13,7 @@ export const OCCASIONS = [
   },
   { key: 'selfdrive', img: '/cars/toyota-camry-sm.webp', tag: 'Self-drive', label: 'Self-drive', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
   {
-    key: 'driver', img: '/cars/mercedes-s-class-sm.webp', tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
+    key: 'driver', img: '/occasions/driver.webp', tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
     d: 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8',
     intro: 'A friendly, licensed driver who knows Erbil and the region. You just sit back.',
     packages: [
@@ -33,36 +33,6 @@ export const OCCASIONS = [
       ['Van', '$45', 'Up to 10 people, families and groups.'],
     ],
     includes: ['Driver waits at arrivals with your name', 'Flight tracking, free waiting if late', 'Help with luggage'],
-  },
-  {
-    key: 'birthday', img: '/occasions/birthday.webp', tag: 'Birthday', label: 'Birthday', name: 'Birthday surprise', line: 'Balloons and a surprise', from: 60,
-    d: 'M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 21h20M7 11V8M12 11V8M17 11V8',
-    intro: 'Surprise someone with a decorated car. We can deliver it to their door.',
-    packages: [
-      ['Surprise car', '$60 / day', 'Car with balloons and a "Happy Birthday" banner.'],
-      ['Surprise + driver', '$110', 'Driver brings the car and drives the birthday person for 3 hours.'],
-    ],
-    includes: ['Balloons and banner in your colours', 'Delivered at the time you choose', 'Photo spot setup on request'],
-  },
-  {
-    key: 'business', img: '/occasions/business.webp', tag: 'Business', label: 'Business', name: 'Business & monthly', line: 'Monthly price, invoices', from: 30,
-    d: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18',
-    intro: 'For companies and long stays. Lower daily price the longer you keep the car.',
-    packages: [
-      ['1 week', '$38 / day', 'Save 15% compared to the daily price.'],
-      ['1 month', '$30 / day', 'Save 30%, monthly invoice for your company.'],
-    ],
-    includes: ['Official invoice with company name', 'Free car swap for service', 'Maintenance included'],
-  },
-  {
-    key: 'roadtrip', img: '/occasions/roadtrip.webp', tag: 'Road trip', label: 'Road trip', name: 'Road trip', line: 'Unlimited kilometres', from: 55,
-    d: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
-    intro: 'Duhok, Sulaymaniyah, the mountains: take the car anywhere in the Kurdistan Region.',
-    packages: [
-      ['3 days', '$55 / day', 'SUV with unlimited kilometres.'],
-      ['5+ days', '$48 / day', 'Longer trip, lower price.'],
-    ],
-    includes: ['Unlimited kilometres', '24/7 phone help on the road', 'Free roadside help'],
   },
 ]
 

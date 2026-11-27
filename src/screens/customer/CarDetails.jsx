@@ -1,11 +1,12 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Check, Clock, Fuel, Gauge, Heart, Share2, Users, CalendarDays } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, Clock, Fuel, Gauge, Heart, Rotate3d, Share2, ShieldCheck, Users, Zap, Cog } from 'lucide-react'
 import { Button, IconButton } from '../../components'
+import Spin360 from '../../components/Spin360'
 import { BottomBar, CarImage, Empty, ErrorNote, Loading, Screen, Segmented, Stars, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { DEPOSIT } from '../../lib/pricing'
+import { DEPOSIT, DEPOSIT_INSURED } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './CarDetails.module.css'
 
@@ -26,14 +27,16 @@ export default function CarDetails() {
   const reviews = useLoad(() => api.carReviews(id), [id])
   const [tab, setTab] = useState('about')
   const [shot, setShot] = useState(0)
+  const [spin, setSpin] = useState(false)
   const [copied, setCopied] = useState(false)
-  const drag = useRef(null)
 
   if (car.loading && !car.data) return <Screen><TopBar title={t('Car details')} /><Loading rows={3} height={160} /></Screen>
   if (!car.data) return <Screen><TopBar title={t('Car details')} /><ErrorNote error={car.error || new Error('This car is not available.')} /></Screen>
   const c = car.data
   const photos = c.photos || []
+  const frames = c.spin || []
   const isSaved = saved.includes(c.id)
+  const sp = c.specs || {}
 
   async function share() {
     const url = window.location.href
@@ -43,17 +46,7 @@ export default function CarDetails() {
     } catch { /* closed the share sheet */ }
   }
 
-  // Drag sideways on the photo to turn through the pictures
-  const onDown = (e) => { drag.current = { x: e.clientX, start: shot } }
-  const onMove = (e) => {
-    if (!drag.current || photos.length < 2) return
-    const step = Math.round((e.clientX - drag.current.x) / 40)
-    setShot(((drag.current.start - step) % photos.length + photos.length) % photos.length)
-  }
-  const onUp = () => { drag.current = null }
-
   function book() {
-    // A different car starts a fresh booking, but keeps the occasion picked on the occasions screen
     if (draft.carId !== c.id) {
       const keep = { occasion: draft.occasion, details: draft.details }
       setDraft(null)
@@ -63,61 +56,70 @@ export default function CarDetails() {
   }
 
   const specs = [
-    { icon: Gauge, v: c.gearbox === 'Automatic' ? t('Auto') : t('Manual'), l: t('Gearbox') },
-    { icon: Users, v: c.seats, l: t('Seats') },
-    { icon: Fuel, v: t(c.fuel || 'Petrol'), l: t('Fuel') },
-    { icon: CalendarDays, v: c.year || '—', l: t('Model') },
-  ]
+    { icon: Fuel, l: t('Fuel type'), v: t(c.fuel || 'Petrol') },
+    { icon: Users, l: t('Seats'), v: t('{n} seats', { n: c.seats }) },
+    sp.power && { icon: Zap, l: t('Power'), v: `${sp.power} hp` },
+    sp.topSpeed && { icon: Gauge, l: t('Top speed'), v: `${sp.topSpeed} km/h` },
+    { icon: Cog, l: t('Gearbox'), v: t(c.gearbox) },
+    sp.engine ? { icon: Zap, l: t('Engine'), v: sp.engine } : { icon: CalendarDays, l: t('Model'), v: c.year || '—' },
+  ].filter(Boolean)
 
   return (
     <Screen bar glow="none">
       <TopBar
-        title={t('Car details')}
         right={<>
           <IconButton label={copied ? t('Link copied') : t('Share')} icon={copied ? <Check /> : <Share2 />} onClick={share} />
           <IconButton label={isSaved ? t('Remove from saved') : t('Save car')} icon={<Heart fill={isSaved ? 'currentColor' : 'none'} />} active={isSaved} onClick={user ? () => toggleSaved(c.id) : () => nav('/login')} />
         </>}
       />
 
-      <div
-        className={s.stage}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}
-      >
-        <span className={s.glow} aria-hidden="true" />
+      <div className={s.title}>
+        <p className={s.brand}>{c.brand}</p>
+        <h1>{c.modelOnly || c.model}</h1>
+        <p className={s.year}>{c.year}</p>
+      </div>
+
+      <div className={s.stage}>
         {photos.length ? <img src={photos[shot]} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
       </div>
-      {photos.length > 1 && <p className={s.hint}>{t('Drag the photo to turn the car')} · {shot + 1}/{photos.length}</p>}
+
+      <div className="between">
+        {c.rating ? <span className="row small"><Stars value={c.rating} /><span className="faint">({t('{n} trips', { n: c.reviewsCount })})</span></span> : <span className={s.tag}>{t(c.type || 'Car')}</span>}
+        {frames.length >= 3 && (
+          <button type="button" className={s.spinBtn} onClick={() => setSpin(true)}><Rotate3d aria-hidden="true" />{t('360° View')}<ChevronRight className="flip-rtl" aria-hidden="true" /></button>
+        )}
+      </div>
 
       {photos.length > 1 && (
         <div className={s.thumbs}>
           {photos.slice(0, 4).map((p, i) => (
             <button key={p} type="button" className={`${s.thumb}${shot === i ? ' ' + s.thumbOn : ''}`} aria-label={t('Photo {n}', { n: i + 1 })} onClick={() => setShot(i)}>
               <img src={p} alt="" />
+              {i === 3 && photos.length > 4 && <span className={s.more}>+{photos.length - 4}</span>}
             </button>
           ))}
-          {photos.length > 4 && <button type="button" className={s.more} onClick={() => setTab('gallery')}>+{photos.length - 4}</button>}
         </div>
       )}
-
-      <div className="between">
-        <span className={s.tag}>{t(c.type || 'Car')}</span>
-        {c.rating ? <span className="row small"><Stars value={c.rating} /><span className="faint">({t('{n} trips', { n: c.reviewsCount })})</span></span> : <span className="small faint">{t('New car')}</span>}
-      </div>
-      <div style={{ marginTop: -6 }}><p className={s.brand}>{c.brand}</p><h1 className="title-md">{c.modelOnly || c.model} {c.year}</h1></div>
       {c.back && <p className={s.rented}><Clock aria-hidden="true" />{t('Rented now · back {time}. You can book it for later dates.', { time: dayTime(c.back) })}</p>}
+
+      <div className={s.insured}>
+        <span className={s.shield}><ShieldCheck aria-hidden="true" /></span>
+        <span className="grow"><b>{t('Full insurance available')}</b><small>{t('Deposit drops from {a} to {b}', { a: money(DEPOSIT), b: money(DEPOSIT_INSURED) })}</small></span>
+        <span className={s.insuredTag}><Check aria-hidden="true" />{t('Insured')}</span>
+      </div>
 
       <Segmented
         label={t('Car information')}
         value={tab}
         onChange={setTab}
-        options={[{ value: 'about', label: t('About') }, { value: 'gallery', label: t('Gallery') }, { value: 'reviews', label: t('Reviews') }]}
+        options={[{ value: 'about', label: t('Specifications') }, { value: 'gallery', label: t('Gallery') }, { value: 'reviews', label: t('Reviews') }]}
       />
 
       {tab === 'about' && (
         <>
           <div className={s.specs}>
             {specs.map(({ icon: Icon, v, l }) => (
-              <div key={l}><Icon aria-hidden="true" /><b>{v}</b><small>{l}</small></div>
+              <div key={l}><span><Icon aria-hidden="true" /></span><small>{l}</small><b>{v}</b></div>
             ))}
           </div>
           <p className="muted" style={{ lineHeight: 1.55 }}>{t(ABOUT[c.type] || ABOUT.Sedan)}</p>
@@ -151,11 +153,13 @@ export default function CarDetails() {
 
       <BottomBar>
         <div className="price grow">
+          <small>{t('Price')}</small>
           <b>{money(c.pricePerDay)}</b> <span>{t('/day')}</span>
-          <small>{t('Deposit {d} at pick-up', { d: money(DEPOSIT) })}</small>
         </div>
         <Button onClick={book}>{t('Book now')}</Button>
       </BottomBar>
+
+      {spin && <Spin360 frames={frames} title={c.name} onClose={() => setSpin(false)} />}
     </Screen>
   )
 }

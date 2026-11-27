@@ -89,8 +89,8 @@
   z-index: 2;
   inset-inline-end: 12px;
   top: 12px;
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -102,7 +102,7 @@
   transition: background-color var(--fast), color var(--fast), transform var(--fast) var(--ease-out);
 }
 .heart:active { transform: scale(0.88); }
-.heart svg { width: 17px; height: 17px; stroke-width: 2; }
+.heart svg { width: 23px; height: 23px; stroke-width: 2.2; }
 .saved { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .saved svg { fill: currentColor; }
 
