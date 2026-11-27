@@ -1,7 +1,7 @@
 .h { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
 .bcard { display: flex; flex-direction: column; gap: 14px; }
 .bTop { display: flex; gap: 12px; align-items: center; }
-.bImg { width: 100px; height: 68px; flex: none; border-radius: 16px; background: var(--photo-bg); }
+.bImg { width: 100px; height: 68px; flex: none; border-radius: 16px; background: var(--studio); }
 .bName { display: block; font-size: 16px; font-weight: 700; margin: 6px 0 2px; }
 .bTop small { font-size: 12px; }
 

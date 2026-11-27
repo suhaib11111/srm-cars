@@ -18,6 +18,8 @@
   --accent: #8a6d3b;               /* gold is too pale for text on white, so text uses this deeper gold */
   --lime-soft: #f3ecdf;
   --photo-bg: #eae5dc;
+  /* light studio behind the cut-out car photos (like a showroom shot) */
+  --studio: radial-gradient(120% 95% at 50% 42%, #ffffff 0%, #f2eee7 55%, #e4ddd2 100%);
   --shadow: 0 8px 24px rgba(30, 26, 20, 0.07), 0 1px 2px rgba(30, 26, 20, 0.05);
 
   --glass: #ffffff;
@@ -69,6 +71,7 @@
   --accent: #b89b6a;                      /* muted gold */
   --lime-soft: rgba(184, 155, 106, 0.14); /* pale gold tints, selected backgrounds */
   --photo-bg: #171513;
+  --studio: radial-gradient(120% 95% at 50% 42%, #f1ece4 0%, #e1dacd 55%, #c9c0b0 100%);
   --shadow: none;
   --glass: rgba(232, 222, 204, 0.05);
   --glass-strong: rgba(232, 222, 204, 0.09);

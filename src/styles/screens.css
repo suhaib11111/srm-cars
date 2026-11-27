@@ -201,7 +201,7 @@ select.input { appearance: none; }
 /* Car summary strip (top of booking screens) */
 .car-strip { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-border); }
 [dir='rtl'] .car-strip { padding: 8px 8px 8px 16px; }
-.car-strip .car-img { width: 88px; height: 58px; flex: none; border-radius: 16px; background: var(--photo-bg); }
+.car-strip .car-img { width: 88px; height: 58px; flex: none; border-radius: 16px; background: var(--studio); }
 .car-strip b { font-size: 15px; font-weight: 700; }
 .car-strip small { display: block; font-size: 12px; color: var(--text-2); }
 .car-strip .price { color: var(--accent); font-weight: 800; font-size: 17px; white-space: nowrap; }
