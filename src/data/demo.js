@@ -168,9 +168,9 @@ export function bookingOut(b) {
   return {
     id: b.id, customerId: b.customer_id, carId: b.car_id, car: c ? carOut(c, d.bookings) : null,
     customer: b.source === 'walkin'
-      ? { id: null, name: b.walkin_name || '', phone: b.walkin_phone || '', lang: b.walkin_lang || 'ku', walkin: true }
+      ? { id: b.customer_id || null, name: b.walkin_name || p?.full_name || '', phone: b.walkin_phone || p?.phone || '', lang: p?.language || b.walkin_lang || 'ku', walkin: true }
       : p ? { id: p.id, name: p.full_name, phone: p.phone, lang: p.language || 'en' } : null,
-    source: b.source || 'app', walkin: b.source === 'walkin', remindedAt: b.reminded_at || null,
+    source: b.source || 'app', walkin: b.source === 'walkin', hasApp: !!b.customer_id, remindedAt: b.reminded_at || null,
     startsAt: b.starts_at, endsAt: b.ends_at, occasion: b.occasion, pickupPlace: b.pickup_place, delivery: b.delivery, address: b.address,
     extras: b.extras || [], promoCode: b.promo_code, discount: +b.discount || 0, freeDay: !!b.free_day, details: b.details || {},
     total: +b.total, deposit: +b.deposit, status: b.status, createdAt: b.created_at, confirmedAt: b.confirmed_at,
@@ -278,13 +278,26 @@ export async function myDocuments() {
   load().documents.filter((x) => x.customer_id === me()).forEach((x) => { out[x.kind] = { verified: x.verified, uploadedAt: x.uploaded_at } })
   return wait(out)
 }
+// Demo keeps a small copy of the photo in this browser so staff can see it on the desk (the real app keeps it in Supabase)
+async function smallCopy(file) {
+  try {
+    const img = await createImageBitmap(file)
+    const k = Math.min(1, 900 / Math.max(img.width, img.height))
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+    return c.toDataURL('image/jpeg', 0.7)
+  } catch { return null }
+}
 export async function uploadDocument(file, kind) {
+  const url = await smallCopy(file)
   const d = load(); d.documents = d.documents.filter((x) => !(x.customer_id === me() && x.kind === kind))
-  d.documents.push({ customer_id: me(), kind, path: 'demo/' + file.name, verified: false, uploaded_at: new Date().toISOString() })
-  save(); return wait(true)
+  d.documents.push({ customer_id: me(), kind, path: 'demo/' + file.name, data_url: url, verified: false, uploaded_at: new Date().toISOString() })
+  let ok = true; try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { ok = false }
+  if (!ok) { d.documents.at(-1).data_url = null; save() } // browser storage full: keep the record without the picture
+  return wait(true)
 }
 export async function customerDocs(customerId) {
-  return wait(load().documents.filter((x) => x.customer_id === customerId).map((x) => ({ kind: x.kind, verified: x.verified, url: null })))
+  return wait(load().documents.filter((x) => x.customer_id === customerId).map((x) => ({ kind: x.kind, verified: x.verified, url: x.data_url || null })))
 }
 export async function verifyDocs(customerId) { load().documents.forEach((x) => { if (x.customer_id === customerId) x.verified = true }); save(); return wait(true) }
 
@@ -304,8 +317,10 @@ export async function setStatus(id, status, extra = {}) {
   save(); return wait(bookingOut(b))
 }
 // Walk-in rental from the staff desk (same rules as the database: no double booking)
-export async function rentOut({ carId, name, phone, lang, endsAt, total, note }) {
+export async function rentOut({ carId, customerId, name, phone, lang, endsAt, total, note }) {
   const d = load(); const car = d.cars.find((c) => c.id === +carId)
+  const who = customerId ? d.profiles.find((x) => x.id === customerId) : null
+  name = name?.trim() || who?.full_name || ''; phone = phone?.trim() || who?.phone || ''; lang = lang || who?.language || 'ku'
   if (!car || car.status === 'maintenance') throw new Error('This car is not available.')
   if (!name?.trim() || !phone?.trim()) throw new Error('Add the name and phone number.')
   const now = new Date(), end = new Date(endsAt)
@@ -313,7 +328,7 @@ export async function rentOut({ carId, name, phone, lang, endsAt, total, note })
   const clash = d.bookings.some((b) => b.car_id === car.id && ['pending', 'confirmed', 'active'].includes(b.status) && new Date(b.starts_at) < end && new Date(b.ends_at) > now)
   if (clash) throw new Error('This car is already booked for those dates.')
   const b = {
-    id: Math.max(0, ...d.bookings.map((x) => x.id)) + 1, customer_id: null, car_id: car.id, starts_at: now.toISOString(), ends_at: end.toISOString(),
+    id: Math.max(0, ...d.bookings.map((x) => x.id)) + 1, customer_id: who?.id || null, car_id: car.id, starts_at: now.toISOString(), ends_at: end.toISOString(),
     occasion: 'Self-drive', pickup_place: 'Office', delivery: false, address: '', extras: [], promo_code: null, discount: 0, free_day: false, details: {},
     total: total ?? rentalDays(now, end) * car.price_per_day, deposit: 200, status: 'active', created_at: now.toISOString(), confirmed_at: now.toISOString(),
     handed_over_at: now.toISOString(), returned_at: null, fuel_out: null, km_out: null, fuel_in: null, km_in: null, damage_notes: note || '', extra_charges: 0,
@@ -324,6 +339,16 @@ export async function rentOut({ carId, name, phone, lang, endsAt, total, note })
 }
 export async function markReminded(id) { load().bookings.find((x) => x.id === +id).reminded_at = new Date().toISOString(); save(); return wait(true) }
 export const quickReturn = (id) => setStatus(id, 'completed')
+
+// ── In-app messages from the office ──
+const notices = () => { const d = load(); d.notices ||= []; return d.notices }
+export async function sendNotice({ customerId, bookingId = null, kind = 'message', data = {}, title = null, body = null }) {
+  const list = notices()
+  list.push({ id: list.length + 1, customer_id: customerId, booking_id: bookingId, kind, data, title, body, created_at: new Date().toISOString(), read_at: null })
+  save(); return wait(true)
+}
+export async function myNotices() { return wait(notices().filter((n) => n.customer_id === me()).sort((a, z) => z.created_at.localeCompare(a.created_at)).map(clone)) }
+export async function markNoticesRead() { notices().forEach((n) => { if (n.customer_id === me() && !n.read_at) n.read_at = new Date().toISOString() }); save(); return wait(true) }
 export const handOver = (id, { fuelOut, kmOut, damageNotes }) => setStatus(id, 'active', { fuel_out: fuelOut, km_out: kmOut, damage_notes: damageNotes || '' })
 export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) => setStatus(id, 'completed', { fuel_in: fuelIn, km_in: kmIn, extra_charges: extraCharges, damage_notes: damageNotes || '' })
 

@@ -541,5 +541,6 @@ export default {
  "Please return the {car} by {time}.": "تکایە {car} تا {time} بگەڕێنەوە.",
  "Notifications (new)": "ئاگادارکردنەوەکان (نوێ)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "سڵاو {name}، بیرخستنەوەیەک لە SRM CARS: تکایە {car} تا {time} بگەڕێنەوە. ڕۆژی زیاترت پێویستە؟ لێرە وەڵام بدەرەوە.",
- "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "سڵاو {name}، کاتی گەڕاندنەوەی {car} {time} بوو. تکایە بیگەڕێنەوە یان پەیوەندیمان پێوە بکە. – SRM CARS"
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "سڵاو {name}، کاتی گەڕاندنەوەی {car} {time} بوو. تکایە بیگەڕێنەوە یان پەیوەندیمان پێوە بکە. – SRM CARS",
+ "Message from SRM CARS": "نامە لە SRM CARS"
 }

@@ -541,5 +541,6 @@ export default {
  "Please return the {car} by {time}.": "Lütfen {car} aracını {time} tarihine kadar iade edin.",
  "Notifications (new)": "Bildirimler (yeni)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "Merhaba {name}, SRM CARS'tan hatırlatma: lütfen {car} aracını {time} tarihine kadar iade edin. Daha fazla güne mi ihtiyacınız var? Buradan yanıtlayın.",
- "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Merhaba {name}, {car} aracının iade zamanı {time} idi. Lütfen aracı getirin veya bizi arayın. – SRM CARS"
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Merhaba {name}, {car} aracının iade zamanı {time} idi. Lütfen aracı getirin veya bizi arayın. – SRM CARS",
+ "Message from SRM CARS": "SRM CARS'tan mesaj"
 }

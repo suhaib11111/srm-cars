@@ -541,5 +541,6 @@ export default {
  "Please return the {car} by {time}.": "Merci de rendre {car} avant {time}.",
  "Notifications (new)": "Notifications (nouveau)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "Bonjour {name}, rappel de SRM CARS : merci de rendre {car} avant {time}. Besoin de plus de jours ? Répondez ici.",
- "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Bonjour {name}, le retour de {car} était prévu le {time}. Merci de rapporter le véhicule ou de nous appeler. – SRM CARS"
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "Bonjour {name}, le retour de {car} était prévu le {time}. Merci de rapporter le véhicule ou de nous appeler. – SRM CARS",
+ "Message from SRM CARS": "Message de SRM CARS"
 }

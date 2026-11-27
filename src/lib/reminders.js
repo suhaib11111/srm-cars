@@ -21,6 +21,8 @@ export function lastReminderSlot(b, now = Date.now()) {
 
 /** Staff: is a WhatsApp reminder due now? And when is the next one? */
 export function staffReminder(b, now = Date.now()) {
+  // customers with the app get them in the app automatically; WhatsApp is optional for them
+  if (b.hasApp && inReminderWindow(b, now)) return { due: false, auto: true, next: lastReminderSlot(b, now) }
   if (!inReminderWindow(b, now)) return { due: false, next: new Date(new Date(b.endsAt).getTime() - REMIND_WINDOW) }
   const last = b.remindedAt ? new Date(b.remindedAt).getTime() : 0
   const next = last + REMIND_EVERY

@@ -10,7 +10,7 @@ import { splitName } from '../lib/brands'
 const friendly = (e) => {
   if (!e) return new Error('Something went wrong. Try again.')
   if (e.code === '23P01') return new Error('This car is already booked for those dates.')
-  if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('Walk-in rentals need the database update: run supabase/schema-4.sql in Supabase.')
+  if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('This needs the database update: run supabase/schema-5.sql in the Supabase SQL Editor.')
   if (/rate limit/i.test(e.message)) return new Error('Too many tries. Wait a minute and try again.')
   if (/Failed to fetch|NetworkError/i.test(e.message)) return new Error('No internet connection. Try again.')
   return new Error(e.message)
@@ -47,10 +47,11 @@ function bookingOut(b) {
   return {
     id: b.id, customerId: b.customer_id, carId: b.car_id, car: carOut(one(b.cars)),
     // walk-in rentals (from the staff desk) have a name + phone instead of an app account
+    // desk rentals: typed name + phone, and linked to the customer's account if they have the app
     customer: b.source === 'walkin'
-      ? { id: null, name: b.walkin_name || '', phone: b.walkin_phone || '', lang: b.walkin_lang || 'ku', walkin: true }
+      ? { id: b.customer_id || null, name: b.walkin_name || p?.full_name || '', phone: b.walkin_phone || p?.phone || '', lang: p?.language || b.walkin_lang || 'ku', walkin: true }
       : p ? { id: p.id, name: p.full_name || '', phone: p.phone || '', lang: p.language || 'en' } : null,
-    source: b.source || 'app', walkin: b.source === 'walkin', remindedAt: b.reminded_at || null,
+    source: b.source || 'app', walkin: b.source === 'walkin', hasApp: !!b.customer_id, remindedAt: b.reminded_at || null,
     startsAt: b.starts_at, endsAt: b.ends_at, occasion: b.occasion, pickupPlace: b.pickup_place, delivery: b.delivery, address: b.address,
     extras: b.extras || [], promoCode: b.promo_code, discount: +b.discount || 0, freeDay: !!b.free_day, details: b.details || {},
     total: +b.total, deposit: +b.deposit, status: b.status, createdAt: b.created_at, confirmedAt: b.confirmed_at,
@@ -187,12 +188,24 @@ export async function setStatus(id, status, extra = {}) {
   return getBooking(id)
 }
 // Walk-in rental from the staff desk: the car is rented from now until endsAt (schema-4.sql)
-export async function rentOut({ carId, name, phone, lang, endsAt, total, note }) {
-  const id = must(await sb.rpc('staff_rent_out', { p_car: +carId, p_name: name, p_phone: phone, p_lang: lang, p_ends: endsAt, p_total: total ?? null, p_note: note || null }))
+export async function rentOut({ carId, customerId, name, phone, lang, endsAt, total, note }) {
+  const args = { p_car: +carId, p_name: name, p_phone: phone, p_lang: lang, p_ends: endsAt, p_total: total ?? null, p_note: note || null }
+  if (customerId) args.p_customer = customerId // signed-up customer (schema-5.sql)
+  const id = must(await sb.rpc('staff_rent_out', args))
   return getBooking(id)
 }
 export async function markReminded(id) { must(await sb.from('bookings').update({ reminded_at: new Date().toISOString() }).eq('id', id)); return true }
 export const quickReturn = (id) => setStatus(id, 'completed')
+
+// ── In-app messages from the office (schema-5.sql) ──
+export async function sendNotice({ customerId, bookingId = null, kind = 'message', data = {}, title = null, body = null }) {
+  must(await sb.from('notices').insert({ customer_id: customerId, booking_id: bookingId, kind, data, title, body })); return true
+}
+export async function myNotices() {
+  const { data, error } = await sb.from('notices').select('*').eq('customer_id', await uid()).order('created_at', { ascending: false }).limit(50)
+  return error ? [] : data // before schema-5.sql there is no notices table: just no messages
+}
+export async function markNoticesRead() { await sb.from('notices').update({ read_at: new Date().toISOString() }).eq('customer_id', await uid()).is('read_at', null); return true }
 export const handOver = (id, { fuelOut, kmOut, damageNotes }) => setStatus(id, 'active', { fuel_out: fuelOut, km_out: kmOut, damage_notes: damageNotes || '' })
 export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) =>
   setStatus(id, 'completed', { fuel_in: fuelIn, km_in: kmIn, extra_charges: extraCharges, damage_notes: damageNotes || '' })

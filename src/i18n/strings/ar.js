@@ -541,5 +541,6 @@ export default {
  "Please return the {car} by {time}.": "يرجى إرجاع {car} قبل {time}.",
  "Notifications (new)": "الإشعارات (جديد)",
  "Hello {name}, a reminder from SRM CARS: please return the {car} by {time}. Need more days? Reply here.": "مرحباً {name}، تذكير من SRM CARS: يرجى إرجاع {car} قبل {time}. تحتاج أياماً إضافية؟ رُدّ هنا.",
- "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "مرحباً {name}، كان موعد إرجاع {car} في {time}. يرجى إعادتها أو الاتصال بنا. – SRM CARS"
+ "Hello {name}, the {car} was due back at {time}. Please bring it back or call us. – SRM CARS": "مرحباً {name}، كان موعد إرجاع {car} في {time}. يرجى إعادتها أو الاتصال بنا. – SRM CARS",
+ "Message from SRM CARS": "رسالة من SRM CARS"
 }

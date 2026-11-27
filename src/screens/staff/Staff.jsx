@@ -98,11 +98,14 @@ export function StaffToday() {
   )
 }
 
-/** ID + licence photos with a Verify button */
-function DocsCheck({ customerId }) {
+const DOC_ORDER = ['licence_front', 'licence_back', 'id_front', 'id_back']
+const DOC_LABEL = { licence_front: 'Licence – front', licence_back: 'Licence – back', id_front: 'ID – front', id_back: 'ID – back' }
+
+/** ID + licence photos with a Verify button (staff desk, hand-over) */
+export function DocsCheck({ customerId, startOpen = false }) {
   const { t } = useI18n()
   const docs = useLoad(() => api.customerDocs(customerId), [customerId])
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(startOpen)
   const all = docs.data || []
   const verified = all.length === 4 && all.every((d) => d.verified)
   async function verify() { await api.verifyDocs(customerId); docs.reload() }
@@ -115,7 +118,12 @@ function DocsCheck({ customerId }) {
       </div>
       {open && (
         <div className="grid-2">
-          {all.map((d) => d.url ? <a key={d.kind} href={d.url} target="_blank" rel="noreferrer"><img src={d.url} alt={t(d.kind)} className={s.doc} /></a> : <div key={d.kind} className={s.docEmpty}>{t('Demo photo')}</div>)}
+          {[...all].sort((a, z) => DOC_ORDER.indexOf(a.kind) - DOC_ORDER.indexOf(z.kind)).map((d) => (
+            <figure key={d.kind} className={s.docFig}>
+              {d.url ? <a href={d.url} target="_blank" rel="noreferrer"><img src={d.url} alt={DOC_LABEL[d.kind] || d.kind} className={s.doc} /></a> : <div className={s.docEmpty}>{t('Demo photo')}</div>}
+              <figcaption>{DOC_LABEL[d.kind] || d.kind}{d.verified ? ' ✓' : ''}</figcaption>
+            </figure>
+          ))}
         </div>
       )}
       {!verified && all.length === 4 && <Button size="md" variant="glass" onClick={verify}>{t('Mark documents verified')}</Button>}

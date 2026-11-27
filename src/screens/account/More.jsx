@@ -58,6 +58,7 @@ function useNow(ms = 30000) {
 export function Notifications() {
   const { t, dayTime, money } = useI18n()
   const list = useLoad(() => api.myBookings(), [])
+  const sent = useLoad(() => api.myNotices(), []) // messages from the office (e.g. a return reminder sent by staff)
   const now = useNow()
   const all = list.data || []
   const active = all.filter((b) => b.status === 'active').sort((a, b) => a.endsAt.localeCompare(b.endsAt))[0]
@@ -82,10 +83,18 @@ export function Notifications() {
       if (slot) out.push({ at: slot.toISOString(), icon: Clock, title: t('Return reminder'), body: t('Please return the {car} by {time}.', { car, time: dayTime(b.endsAt) }), warn: Date.now() > new Date(b.endsAt).getTime() })
       if (b.extension?.status === 'declined') out.push({ at: b.extension.createdAt, icon: Bell, title: t('Extension not possible'), body: t('Please return the car at the usual time.'), warn: true })
     }
+    for (const n of sent.data || []) {
+      out.push(n.kind === 'return_reminder'
+        ? { at: n.created_at, icon: Clock, title: t('Return reminder'), body: t('Please return the {car} by {time}.', { car: n.data?.car || '', time: dayTime(n.data?.endsAt) }), warn: Date.now() > new Date(n.data?.endsAt).getTime() }
+        : { at: n.created_at, icon: Bell, title: n.title || t('Message from SRM CARS'), body: n.body || '' })
+    }
     return out.filter((n) => new Date(n.at).getTime() <= Date.now()).sort((a, b) => b.at.localeCompare(a.at))
-  }, [all, t, money, dayTime])
+  }, [all, sent.data, t, money, dayTime])
 
-  useEffect(() => { try { localStorage.setItem(NOTES_SEEN, String(Date.now())) } catch { /* private mode */ } }, [notes.length])
+  useEffect(() => {
+    try { localStorage.setItem(NOTES_SEEN, String(Date.now())) } catch { /* private mode */ }
+    if ((sent.data || []).some((n) => !n.read_at)) api.markNoticesRead().catch(() => {})
+  }, [notes.length, sent.data])
 
   const hh = Math.max(0, Math.floor(Math.abs(left) / 3600e3)), mm = Math.max(0, Math.floor((Math.abs(left) % 3600e3) / 60e3))
 

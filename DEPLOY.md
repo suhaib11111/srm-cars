@@ -116,3 +116,7 @@ Each part takes about 10 minutes.
 - Reminders: from 7 days before the return time, every 3 hours. App customers see them in Notifications (dot on the bell);
   walk-in customers get a WhatsApp message staff send from the desk, in the language picked on the rental form.
 - Monthly sales on the desk: owner and managers only. Accounts need the staff/manager/owner role (see "make yourself owner" above).
+- `supabase/schema-5.sql` (run it in the SQL Editor): desk rentals can be linked to a signed-up customer (their in-app reminders,
+  the rental shows in their app) and a `notices` table for in-app messages staff send. Until it runs, the desk still works for walk-ins
+  and shows "This needs the database update" for the new parts.
+- Desk → Customers: everyone with an account, with their ID and licence photos (private bucket; only the customer and staff can open them).

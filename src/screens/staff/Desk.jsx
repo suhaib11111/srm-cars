@@ -1,12 +1,14 @@
 // Staff desk – the office screen for an iPad or a laptop (it still works on a phone).
 //   Cars          every car and its state; rented cars are greyed with who has them and when they come back
-//   New rental    walk-in customer: name + phone, the car, the return time → the car is rented straight away
-//   Returns       rentals coming back; WhatsApp reminders every 3 hours in the last week before the return
+//   New rental    a signed-up customer (search) or a walk-in (name + phone), the car, the return time → rented straight away
+//   Returns       rentals coming back; reminders every 3 hours in the last week: in the app for app customers
+//                 (automatic, WhatsApp optional), on WhatsApp for walk-ins (staff tap Send)
+//   Customers     everyone who signed up, with their ID and licence photos
 //   App bookings  pick-ups and returns booked in the app (hand-over / return checks)
 //   Monthly sales owner and managers only
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, BellRing, CalendarCheck, Car, ChartColumn, Check, KeyRound, MessageCircle, Phone, RefreshCw, Search } from 'lucide-react'
+import { ArrowLeft, Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, MessageCircle, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
 import { BrandMark, Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading, Toggle } from '../../components/ui'
 import api from '../../data/api'
@@ -18,13 +20,14 @@ import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '..
 import { MANAGER_ROLES, useApp, useLoad } from '../../state/App'
 import { monthKey, salesOf } from '../admin/Admin'
 import { ymd } from '../booking/shared'
-import { buildJobs } from './Staff'
+import { buildJobs, DocsCheck } from './Staff'
 import s from './Desk.module.css'
 
 const SECTIONS = [
   { key: 'cars', label: 'Cars', icon: Car },
   { key: 'rent', label: 'New rental', icon: KeyRound },
   { key: 'returns', label: 'Returns & reminders', icon: BellRing },
+  { key: 'people', label: 'Customers', icon: Users },
   { key: 'app', label: 'App bookings', icon: CalendarCheck },
   { key: 'sales', label: 'Monthly sales', icon: ChartColumn, managers: true },
 ]
@@ -100,7 +103,8 @@ export default function StaffDesk() {
         {loading ? <Loading rows={3} height={170} /> : (
           <>
             {tab === 'cars' && <Fleet {...data} />}
-            {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('n') || ''}`} {...data} />}
+            {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('cust') || ''}-${params.get('n') || ''}`} {...data} />}
+            {tab === 'people' && <People key={params.get('q') || ''} {...data} />}
             {tab === 'returns' && <Returns {...data} />}
             {tab === 'app' && <AppJobs {...data} />}
             {tab === 'sales' && manager && <Sales {...data} />}
@@ -170,10 +174,10 @@ function CarTile({ car, rental, state, now, go, reload }) {
         </div>
         {state === 'free' && <p className={s.stateLine}><i className={s.dotFree} />{t('Available now')}</p>}
         {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Admin → Cars)')}</p>}
-        {rental && <Renter b={rental} now={now} />}
+        {rental && <Renter b={rental} now={now} go={go} />}
         <div className={s.actions}>
           {state === 'free' && <Button size="md" full icon={<KeyRound />} onClick={() => go('rent', { car: String(car.id) })}>{t('Rent out')}</Button>}
-          {rental && inReminderWindow(rental, now) && <WaButton b={rental} reload={reload} />}
+          {rental && inReminderWindow(rental, now) && <RemindButtons b={rental} reload={reload} />}
           {rental && <ReturnButton b={rental} reload={reload} />}
         </div>
       </div>
@@ -181,12 +185,15 @@ function CarTile({ car, rental, state, now, go, reload }) {
   )
 }
 
-function Renter({ b, now }) {
+function Renter({ b, now, go }) {
   const { t, dayTime } = useI18n()
   const left = new Date(b.endsAt) - now
   return (
     <div className={s.renter}>
-      <p className={s.who}><b>{b.customer?.name || t('Customer')}</b><span className={s.src}>{b.walkin ? t('Walk-in') : t('App')}</span></p>
+      <p className={s.who}>
+        <b>{b.customer?.name || t('Customer')}</b><span className={s.src}>{b.hasApp ? t('Has the app') : t('Walk-in')}</span>
+        {b.hasApp && go && <button type="button" className={s.docLink} onClick={() => go('people', { q: b.customer?.name || '' })}><FileText aria-hidden="true" />{t('ID & licence')}</button>}
+      </p>
       {b.customer?.phone && <a href={telLink(b.customer.phone)} className={s.phone} dir="ltr"><Phone aria-hidden="true" />{b.customer.phone}</a>}
       <p className={s.back}>
         {t('Back {time}', { time: dayTime(b.endsAt) })}
@@ -217,8 +224,31 @@ function ReturnButton({ b, reload }) {
   )
 }
 
+/** App customers: reminders arrive in the app on their own; staff can send one now, and WhatsApp is optional */
+function RemindButtons({ b, reload }) {
+  const { t } = useI18n()
+  const [sent, setSent] = useState(false)
+  const [err, setErr] = useState('')
+  if (!b.hasApp) return <WaButton b={b} reload={reload} />
+  async function inApp() {
+    setErr('')
+    try {
+      await api.sendNotice({ customerId: b.customer?.id || b.customerId, bookingId: b.id, kind: 'return_reminder', data: { car: b.car?.model || b.car?.name, endsAt: b.endsAt } })
+      try { await api.markReminded(b.id) } catch { /* fine */ }
+      setSent(true); reload()
+    } catch (e) { setErr(e.message) }
+  }
+  return (
+    <div className={s.remindPair}>
+      <Button size="md" full variant="glass" icon={sent ? <Check /> : <Bell />} onClick={inApp} disabled={sent}>{sent ? t('Sent in the app') : t('Send in the app now')}</Button>
+      <WaButton b={b} reload={reload} optional />
+      {err && <p className={s.err} role="alert">{err}</p>}
+    </div>
+  )
+}
+
 /** WhatsApp reminder in the customer's language; remembers when it was sent (next one 3 hours later) */
-function WaButton({ b, reload, full = true }) {
+function WaButton({ b, reload, full = true, optional = false }) {
   const { t } = useI18n()
   const due = staffReminder(b).due
   async function send() {
@@ -228,7 +258,7 @@ function WaButton({ b, reload, full = true }) {
   }
   return (
     <Button size="md" full={full} variant={due ? 'primary' : 'glass'} className={due ? s.waDue : ''} icon={<MessageCircle />} onClick={send} disabled={!b.customer?.phone}>
-      {due ? t('Send reminder') : t('Remind again')}
+      {optional ? t('WhatsApp too') : due ? t('Send reminder') : t('Remind again')}
     </Button>
   )
 }
@@ -240,9 +270,19 @@ function RentForm({ cars, active, now, go, reload }) {
   const busyIds = new Set(active.map((b) => b.carId))
   const free = cars.filter((c) => c.status !== 'maintenance' && !busyIds.has(c.id))
   const [carId, setCarId] = useState(() => { const c = +params.get('car'); return free.some((x) => x.id === c) ? c : null })
+  // the customer: someone who signed up in the app (linked → in-app reminders) or a walk-in without the app
+  const people = useLoad(() => api.people(), [])
+  const customers = (people.data || []).filter((p) => !p.blocked) // anyone with an account (staff can rent too)
+  const [who, setWho] = useState(null)
+  const [mode, setMode] = useState('app')
+  const [find, setFind] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [lang, setLang] = useState('ku')
+  useEffect(() => { const id = params.get('cust'); if (id && !who) { const p = customers.find((x) => x.id === id); if (p) setWho(p) } }, [people.data]) // eslint-disable-line react-hooks/exhaustive-deps
+  const matches = find.trim().length < 2 ? [] : customers
+    .filter((p) => `${p.fullName} ${p.phone} ${p.email}`.toLowerCase().includes(find.trim().toLowerCase()))
+    .slice(0, 6)
   const [date, setDate] = useState(() => ymd(new Date(Date.now() + DAY)))
   const [hour, setHour] = useState('10:00')
   const [ppd, setPpd] = useState('')
@@ -261,14 +301,19 @@ function RentForm({ cars, active, now, go, reload }) {
 
   async function submit(e) {
     e.preventDefault()
-    const digits = phone.replace(/\D/g, '')
+    const app = mode === 'app'
+    const digits = (app ? who?.phone || '' : phone).replace(/\D/g, '')
     if (!car) return setErr(t('Choose the car first.'))
-    if (!name.trim()) return setErr(t('Add the customer’s name.'))
-    if (digits.length < 9) return setErr(t('Add a phone number, like 0750 123 4567.'))
+    if (app && !who) return setErr(t('Search and pick the customer, or choose New walk-in.'))
+    if (!app && !name.trim()) return setErr(t('Add the customer’s name.'))
+    if (digits.length < 9) return setErr(app ? t('This customer has no phone number in the app yet.') : t('Add a phone number, like 0750 123 4567.'))
     if (!(ends - Date.now() > 30 * 60e3)) return setErr(t('Pick a return time later than now.'))
     setBusy(true); setErr('')
     try {
-      const b = await api.rentOut({ carId: car.id, name: name.trim(), phone: phone.trim(), lang, endsAt: ends.toISOString(), total: total !== '' ? +total : auto, note })
+      const b = await api.rentOut({
+        carId: car.id, endsAt: ends.toISOString(), total: total !== '' ? +total : auto, note,
+        ...(app ? { customerId: who.id, name: who.fullName, phone: who.phone, lang: who.language || 'en' } : { name: name.trim(), phone: phone.trim(), lang }),
+      })
       setDone(b); reload()
     } catch (x) { setErr(t(x.message || 'Could not save. Try again.')) } finally { setBusy(false) }
   }
@@ -279,7 +324,9 @@ function RentForm({ cars, active, now, go, reload }) {
         <span className={s.doneIcon}><Check aria-hidden="true" /></span>
         <h2>{t('{car} is rented out', { car: done.car?.model || done.car?.name })}</h2>
         <p>{t('{name} · back {time}', { name: done.customer?.name, time: dayTime(done.endsAt) })}</p>
-        <p className="faint small">{t('It now shows as RENTED in the app, and reminders start a week before the return.')}</p>
+        <p className="faint small">{done.hasApp
+          ? t('It shows as RENTED in the app and in their bookings. Reminders arrive in their app from a week before the return.')
+          : t('It shows as RENTED in the app. WhatsApp reminders start a week before the return (Returns & reminders).')}</p>
         <div className={s.row}>
           <Button size="md" onClick={() => go('rent', { n: String(Date.now()) })}>{t('Rent out another car')}</Button>
           <Button size="md" variant="glass" onClick={() => go('cars')}>{t('See all cars')}</Button>
@@ -314,19 +361,59 @@ function RentForm({ cars, active, now, go, reload }) {
             <span><b>{car.model || car.name}</b><small>{car.plate}</small></span>
           </div>
         )}
-        <Field label={t('Full name')} id="wname">
-          <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
-        </Field>
-        <div className={s.two}>
-          <Field label={t('Phone (WhatsApp)')} id="wphone">
-            <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
-          </Field>
-          <Field label={t('Reminder language')} id="wlang">
-            <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
-              {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
-            </select>
-          </Field>
+        <div className={s.modes} role="radiogroup" aria-label={t('Customer')}>
+          {[['app', 'Has the app'], ['walkin', 'New walk-in']].map(([v, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? s.on : ''} onClick={() => { setMode(v); setErr('') }}>{t(l)}</button>
+          ))}
         </div>
+        {mode === 'app' ? (who ? (
+          <div className={s.person}>
+            <div className={s.personHead}>
+              <span className={s.initial} aria-hidden="true">{(who.fullName || '?')[0]}</span>
+              <span className={s.personText}><b>{who.fullName || t('No name yet')}</b><small dir="ltr">{who.phone || t('No phone')}{who.email ? ' · ' + who.email : ''}</small></span>
+              <button type="button" className={s.clear} aria-label={t('Pick someone else')} onClick={() => setWho(null)}><X aria-hidden="true" /></button>
+            </div>
+            <p className={s.appNote}><Bell aria-hidden="true" />{t('Reminders go to their app automatically. WhatsApp is optional.')}</p>
+            <p className={s.docsTitle}>{t('ID and licence')}</p>
+            <DocsCheck customerId={who.id} startOpen />
+          </div>
+        ) : (
+          <div className={s.finder}>
+            <label className={s.search}>
+              <Search aria-hidden="true" />
+              <span className="sr-only">{t('Find a customer')}</span>
+              <input value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('Name, phone or email')} autoComplete="off" />
+            </label>
+            {people.loading && !people.data ? <p className={s.faint}>{t('Loading customers…')}</p>
+              : find.trim().length < 2 ? <p className={s.faint}>{t('{n} people have an account. Type 2 letters to search.', { n: customers.length })}</p>
+              : matches.length ? (
+                <ul className={s.results}>
+                  {matches.map((p) => (
+                    <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
+                      <span className={s.initial} aria-hidden="true">{(p.fullName || '?')[0]}</span>
+                      <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
+                    </button></li>
+                  ))}
+                </ul>
+              ) : <p className={s.faint}>{t('No one found. Choose New walk-in to type their details.')}</p>}
+          </div>
+        )) : (
+          <>
+            <Field label={t('Full name')} id="wname">
+              <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
+            </Field>
+            <div className={s.two}>
+              <Field label={t('Phone (WhatsApp)')} id="wphone">
+                <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
+              </Field>
+              <Field label={t('Reminder language')} id="wlang">
+                <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
+                  {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+                </select>
+              </Field>
+            </div>
+          </>
+        )}
         <div className={s.two}>
           <Field label={t('Return date')} id="wdate">
             <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
@@ -367,20 +454,20 @@ function Returns({ active, now, reload, go }) {
     <>
       <p className={s.note}>
         <BellRing aria-hidden="true" />
-        {t('From a week before the return time, send the renter a WhatsApp reminder every 3 hours. Customers with the app also get them in the app automatically.')}
+        {t('From a week before the return time, renters are reminded every 3 hours. Customers with the app get them in the app automatically (WhatsApp is optional). For walk-ins without the app, tap Send reminder to send it on WhatsApp.')}
       </p>
       {!sorted.length && <Empty title={t('No cars are out right now')} text={t('Rent a car out and it shows up here.')} action={<Button size="md" onClick={() => go('rent')}>{t('New rental')}</Button>} />}
-      {[[t('Reminder due now'), dueNow], [t('Coming back within 7 days'), week], [t('Later'), later]].map(([title, list]) => list.length ? (
+      {[[t('WhatsApp reminder due now'), dueNow], [t('Coming back within 7 days'), week], [t('Later'), later]].map(([title, list]) => list.length ? (
         <section key={title} className={s.group} aria-label={title}>
           <h2 className={s.h2}>{title} <small>{list.length}</small></h2>
-          <div className={s.rows}>{list.map((b) => <ReturnRow key={b.id} b={b} now={now} reload={reload} />)}</div>
+          <div className={s.rows}>{list.map((b) => <ReturnRow key={b.id} b={b} now={now} reload={reload} go={go} />)}</div>
         </section>
       ) : null)}
     </>
   )
 }
 
-function ReturnRow({ b, now, reload }) {
+function ReturnRow({ b, now, reload, go }) {
   const { t, time, day } = useI18n()
   const r = staffReminder(b, now)
   const inWin = inReminderWindow(b, now)
@@ -389,19 +476,81 @@ function ReturnRow({ b, now, reload }) {
       <span className={s.rowPhoto}>{b.car?.photos?.[0] && <img {...imgProps(b.car.photos[0], '140px')} alt="" loading="lazy" />}</span>
       <div className={s.rowMain}>
         <p className={s.rowCar}><b>{b.car?.model || b.car?.name}</b> <span className={s.plateSm}>{b.car?.plate}</span></p>
-        <Renter b={b} now={now} />
+        <Renter b={b} now={now} go={go} />
         <p className={s.remind}>
-          {r.due
+          {r.auto ? t('Reminded in the app every 3 hours · last at {time}', { time: time(r.next) }) : r.due
             ? (b.remindedAt ? t('Last reminder {time} – send the next one', { time: time(b.remindedAt) }) : t('No reminder sent yet'))
             : inWin ? t('Next reminder at {time}', { time: time(r.next) }) : t('Reminders start {day}', { day: day(r.next) })}
-          {!b.walkin && <span className={s.inApp}>{t('In-app reminders on')}</span>}
+          {b.hasApp && <span className={s.inApp}>{t('In-app reminders on')}</span>}
         </p>
       </div>
       <div className={s.rowActions}>
-        {inWin && <WaButton b={b} reload={reload} />}
+        {inWin && <RemindButtons b={b} reload={reload} />}
         <ReturnButton b={b} reload={reload} />
       </div>
     </article>
+  )
+}
+
+/* ───────── Customers: everyone who signed up, with their ID and licence ───────── */
+function People({ all, go }) {
+  const { t, day } = useI18n()
+  const [params] = useSearchParams()
+  const people = useLoad(() => api.people(), [])
+  const docs = useLoad(() => api.allDocuments(), [])
+  const [q, setQ] = useState(params.get('q') || '')
+  const [f, setF] = useState('all')
+  const [open, setOpen] = useState(() => (params.get('q') ? 'first' : null))
+  const docsOf = (id) => (docs.data || []).filter((d) => d.customerId === id)
+  const stateOf = (id) => { const d = docsOf(id); return d.length === 4 && d.every((x) => x.verified) ? 'ok' : d.length === 4 ? 'check' : d.length ? 'some' : 'none' }
+  const list = (people.data || [])
+    .filter((p) => !q.trim() || `${p.fullName} ${p.phone} ${p.email}`.toLowerCase().includes(q.trim().toLowerCase()))
+    .filter((p) => f === 'all' || (f === 'check' ? stateOf(p.id) === 'check' : stateOf(p.id) === 'ok'))
+    .sort((a, z) => (a.fullName || '~').localeCompare(z.fullName || '~'))
+  const openId = open === 'first' ? list[0]?.id : open
+  const label = { ok: t('ID & licence verified'), check: t('4 photos – check them'), some: t('{n} of 4 photos'), none: t('No photos yet') }
+  const out = (id) => all.find((b) => b.customerId === id && b.status === 'active')
+
+  return (
+    <>
+      <div className={s.tools}>
+        <div className={s.chips} role="group" aria-label={t('Show')}>
+          {[['all', 'Everyone'], ['check', 'Photos to check'], ['ok', 'Verified']].map(([v, l]) => <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>)}
+        </div>
+        <label className={s.search}>
+          <Search aria-hidden="true" />
+          <span className="sr-only">{t('Find a customer')}</span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Name, phone or email')} />
+        </label>
+      </div>
+      <ErrorNote error={people.error} onRetry={people.reload} />
+      {people.loading && !people.data ? <Loading rows={3} /> : list.length ? (
+        <div className={s.rows}>
+          {list.map((p) => {
+            const st = stateOf(p.id), b = out(p.id)
+            return (
+              <article key={p.id} className={`${s.card} ${s.personRow}`}>
+                <div className={s.personLine}>
+                  <span className={s.initial} aria-hidden="true">{(p.fullName || '?')[0]}</span>
+                  <span className={s.personText}>
+                    <b>{p.fullName || t('No name yet')}{p.role !== 'customer' && <span className={s.roleTag}>{t(p.role)}</span>}</b>
+                    <small dir="ltr">{[p.phone, p.email].filter(Boolean).join(' · ')}</small>
+                  </span>
+                  <span className={`${s.docState} ${s['doc_' + st]}`}>{label[st].replace('{n}', docsOf(p.id).length)}</span>
+                  {b && <span className={s.src}>{t('Has {car}', { car: b.car?.model || b.car?.name })}</span>}
+                  <span className={s.personActions}>
+                    <Button size="md" variant="glass" icon={<FileText />} onClick={() => setOpen(openId === p.id ? null : p.id)} aria-expanded={openId === p.id}>{openId === p.id ? t('Hide') : t('ID & licence')}</Button>
+                    {!b && <Button size="md" icon={<KeyRound />} onClick={() => go('rent', { cust: p.id })}>{t('Rent a car')}</Button>}
+                  </span>
+                </div>
+                {openId === p.id && <div className={s.docsBox}><DocsCheck key={p.id} customerId={p.id} startOpen /></div>}
+                <p className={s.faint}>{t('Signed up {day}', { day: day(p.createdAt) })}</p>
+              </article>
+            )
+          })}
+        </div>
+      ) : <Empty title={t('No customers here')} text={q ? t('Try another name or number.') : t('People who sign up in the app show up here.')} />}
+    </>
   )
 }
 
@@ -494,7 +643,7 @@ function Sales({ all }) {
         </section>
         <section className={s.card} aria-labelledby="split">
           <h2 id="split" className={s.h2}>{t('Where the money came from')}</h2>
-          {[[t('App bookings'), total - walk], [t('Walk-in rentals'), walk]].map(([l, v]) => (
+          {[[t('Booked in the app'), total - walk], [t('Rented at the office'), walk]].map(([l, v]) => (
             <div key={l} className={s.split}>
               <p><span>{l}</span><b>{money(v)}</b></p>
               <span className={s.track}><i style={{ width: `${total ? (v / total) * 100 : 0}%` }} /></span>

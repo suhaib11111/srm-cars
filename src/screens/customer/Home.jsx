@@ -29,6 +29,8 @@ export default function Home() {
   const [dark, setDark] = useState(resolved() === 'dark')
   const cars = useLoad(() => api.listCars(), [])
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
+  const notices = useLoad(() => (user ? api.myNotices() : []), [user?.id])
+  const newNote = unseenReminder(mine.data || []) || (notices.data || []).some((n) => !n.read_at)
   const promos = useLoad(() => api.listPromos(), [])
   const active = (mine.data || []).find((b) => b.status === 'active')
   const all = cars.data || []
@@ -68,8 +70,8 @@ export default function Home() {
         </div>
         <IconButton label={dark ? t('Light mode') : t('Dark mode')} icon={dark ? <Sun /> : <Moon />} onClick={() => { setTheme(dark ? 'light' : 'dark'); setDark(!dark) }} />
         <span className={s.bellWrap}>
-          <IconButton label={unseenReminder(mine.data || []) ? t('Notifications (new)') : t('Notifications')} icon={<Bell />} to={user ? '/notifications' : '/login'} />
-          {unseenReminder(mine.data || []) && <i className={s.bellDot} aria-hidden="true" />}
+          <IconButton label={newNote ? t('Notifications (new)') : t('Notifications')} icon={<Bell />} to={user ? '/notifications' : '/login'} />
+          {newNote && <i className={s.bellDot} aria-hidden="true" />}
         </span>
         <Link to={user ? '/profile' : '/login'} className={s.avatar} aria-label={user ? t('Profile') : t('Sign in')}>{(first || '?')[0].toUpperCase()}</Link>
       </header>
