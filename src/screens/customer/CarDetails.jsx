@@ -48,7 +48,7 @@ export default function CarDetails() {
 
   function book() {
     if (draft.carId !== c.id) {
-      const keep = { occasion: draft.occasion, details: draft.details }
+      const keep = { occasion: draft.occasion, details: draft.details, startDate: draft.startDate, pickupTime: draft.pickupTime, delivery: draft.delivery }
       setDraft(null)
       setDraft({ ...keep, carId: c.id, occasion: keep.occasion || c.occasions[0] || 'Self-drive' })
     }

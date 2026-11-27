@@ -514,5 +514,18 @@ export default {
  "Sort": "Sırala",
  "Recommended": "Önerilen",
  "Price: low to high": "Fiyat: düşükten yükseğe",
- "Price: high to low": "Fiyat: yüksekten düşüğe"
+ "Price: high to low": "Fiyat: yüksekten düşüğe",
+ "Good morning, {name}": "Günaydın, {name}",
+ "Good afternoon, {name}": "Tünaydın, {name}",
+ "Good evening, {name}": "İyi akşamlar, {name}",
+ "Find your next drive": "Sıradaki sürüşünü bul",
+ "Locate office": "Ofisi bul",
+ "Pick-up location": "Teslim alma yeri",
+ "Pick-up date & time": "Teslim tarihi ve saati",
+ "{n} cars available": "{n} araç müsait",
+ "Erbil Citadel": "Erbil Kalesi",
+ "60m Street": "60m Caddesi",
+ "Limited time": "Sınırlı süre",
+ "Drive more for less": "Daha az öde, daha çok sür",
+ "Popular": "Popüler"
 }

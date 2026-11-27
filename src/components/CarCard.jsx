@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, Heart, Star } from 'lucide-react'
+import { ArrowUpRight, Clock, Flame, Heart, Star } from 'lucide-react'
 import CarSilhouette from './CarSilhouette'
 import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
@@ -13,7 +13,7 @@ import styles from './CarCard.module.css'
  *   saved / onToggleSave: the heart (featured only)
  *   rentedUntil: date the car comes back → "Rented · back Mon 7 Dec, 10:00"
  */
-export default function CarCard({ car, variant = 'featured', to, saved = false, onToggleSave, rentedUntil, className = '' }) {
+export default function CarCard({ car, variant = 'featured', to, saved = false, onToggleSave, rentedUntil, popular = false, className = '' }) {
   const { t, money, dayTime } = useI18n()
   const n = splitName(car.name)
   const brand = car.brand || n.brand
@@ -28,6 +28,40 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     </span>
   )
   const label = t('{car}, {price} per day', { car: car.name, price })
+
+  const heart = onToggleSave && (
+    <button
+      type="button"
+      className={`${styles.heart} ${saved ? styles.saved : ''}`}
+      aria-pressed={saved}
+      aria-label={saved ? t('Remove {car} from saved', { car: car.name }) : t('Save {car}', { car: car.name })}
+      onClick={onToggleSave}
+    >
+      <Heart aria-hidden="true" />
+    </button>
+  )
+
+  // Big card for the sideways list on Home: photo on top, name + price below
+  if (variant === 'tile') {
+    return (
+      <article className={`${styles.tile} ${className}`}>
+        <div className={styles.tilePhoto}>
+          {src ? <img {...imgProps(src, '300px')} alt="" loading="lazy" /> : <CarSilhouette />}
+          {popular && <span className={styles.popular}><Flame aria-hidden="true" />{t('Popular')}</span>}
+        </div>
+        <div className={styles.tileBody}>
+          <span className={styles.rowBrand}>{brand}</span>
+          <h3 className={styles.tileName}>{model} <span>{car.year || n.year}</span></h3>
+          {rented || <p className={styles.rowSub}>{specs}</p>}
+          <div className={styles.tileFoot}>
+            <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
+          </div>
+        </div>
+        {to && <Link to={to} className={styles.cover} aria-label={label}><span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span></Link>}
+        {heart}
+      </article>
+    )
+  }
 
   if (variant === 'row') {
     return (

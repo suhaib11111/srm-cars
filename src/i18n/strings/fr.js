@@ -514,5 +514,18 @@ export default {
  "Sort": "Trier",
  "Recommended": "Recommandées",
  "Price: low to high": "Prix croissant",
- "Price: high to low": "Prix décroissant"
+ "Price: high to low": "Prix décroissant",
+ "Good morning, {name}": "Bonjour, {name}",
+ "Good afternoon, {name}": "Bon après-midi, {name}",
+ "Good evening, {name}": "Bonsoir, {name}",
+ "Find your next drive": "Trouvez votre prochain trajet",
+ "Locate office": "Localiser l'agence",
+ "Pick-up location": "Lieu de retrait",
+ "Pick-up date & time": "Date et heure de retrait",
+ "{n} cars available": "{n} voitures dispo",
+ "Erbil Citadel": "Citadelle d'Erbil",
+ "60m Street": "Rue 60 m",
+ "Limited time": "Durée limitée",
+ "Drive more for less": "Roulez plus, payez moins",
+ "Popular": "Populaire"
 }

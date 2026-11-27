@@ -514,5 +514,18 @@ export default {
  "Sort": "مرتب‌سازی",
  "Recommended": "پیشنهادی",
  "Price: low to high": "قیمت: کم به زیاد",
- "Price: high to low": "قیمت: زیاد به کم"
+ "Price: high to low": "قیمت: زیاد به کم",
+ "Good morning, {name}": "صبح بخیر، {name}",
+ "Good afternoon, {name}": "عصر بخیر، {name}",
+ "Good evening, {name}": "عصر بخیر، {name}",
+ "Find your next drive": "سفر بعدی‌تان را پیدا کنید",
+ "Locate office": "مکان دفتر",
+ "Pick-up location": "محل تحویل",
+ "Pick-up date & time": "تاریخ و ساعت تحویل",
+ "{n} cars available": "{n} ماشین آزاد",
+ "Erbil Citadel": "ارگ اربیل",
+ "60m Street": "خیابان ۶۰ متری",
+ "Limited time": "زمان محدود",
+ "Drive more for less": "بیشتر برانید، کمتر بپردازید",
+ "Popular": "محبوب"
 }

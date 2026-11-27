@@ -173,3 +173,16 @@ Sort	ڕیزکردن	ترتيب	Sırala	مرتب‌سازی	Sortieren	Trier
 Recommended	پێشنیارکراو	موصى بها	Önerilen	پیشنهادی	Empfohlen	Recommandées
 Price: low to high	نرخ: کەم بۆ زۆر	السعر: من الأقل للأعلى	Fiyat: düşükten yükseğe	قیمت: کم به زیاد	Preis: aufsteigend	Prix croissant
 Price: high to low	نرخ: زۆر بۆ کەم	السعر: من الأعلى للأقل	Fiyat: yüksekten düşüğe	قیمت: زیاد به کم	Preis: absteigend	Prix décroissant
+Good morning, {name}	بەیانیت باش، {name}	صباح الخير، {name}	Günaydın, {name}	صبح بخیر، {name}	Guten Morgen, {name}	Bonjour, {name}
+Good afternoon, {name}	نیوەڕۆت باش، {name}	مساء الخير، {name}	Tünaydın, {name}	عصر بخیر، {name}	Guten Tag, {name}	Bon après-midi, {name}
+Good evening, {name}	ئێوارەت باش، {name}	مساء الخير، {name}	İyi akşamlar, {name}	عصر بخیر، {name}	Guten Abend, {name}	Bonsoir, {name}
+Find your next drive	گەشتی داهاتووت بدۆزەرەوە	اعثر على رحلتك القادمة	Sıradaki sürüşünü bul	سفر بعدی‌تان را پیدا کنید	Finde deine nächste Fahrt	Trouvez votre prochain trajet
+Locate office	دۆزینەوەی نووسینگە	موقع المكتب	Ofisi bul	مکان دفتر	Büro finden	Localiser l'agence
+Pick-up location	شوێنی وەرگرتن	مكان الاستلام	Teslim alma yeri	محل تحویل	Abholort	Lieu de retrait
+Pick-up date & time	ڕێکەوت و کاتی وەرگرتن	تاريخ ووقت الاستلام	Teslim tarihi ve saati	تاریخ و ساعت تحویل	Abholdatum & -zeit	Date et heure de retrait
+{n} cars available	{n} ئۆتۆمبێل بەردەستە	{n} سيارات متاحة	{n} araç müsait	{n} ماشین آزاد	{n} Autos frei	{n} voitures dispo
+Erbil Citadel	قەڵای هەولێر	قلعة أربيل	Erbil Kalesi	ارگ اربیل	Zitadelle Erbil	Citadelle d'Erbil
+60m Street	شەقامی ٦٠ مەتری	شارع 60 متري	60m Caddesi	خیابان ۶۰ متری	60m-Straße	Rue 60 m
+Limited time	بۆ ماوەیەکی کەم	لفترة محدودة	Sınırlı süre	زمان محدود	Nur kurz	Durée limitée
+Drive more for less	زیاتر لێبخوڕە، کەمتر بدە	قُد أكثر وادفع أقل	Daha az öde, daha çok sür	بیشتر برانید، کمتر بپردازید	Mehr fahren, weniger zahlen	Roulez plus, payez moins
+Popular	بەناوبانگ	الأكثر طلبًا	Popüler	محبوب	Beliebt	Populaire

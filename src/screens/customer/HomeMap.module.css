@@ -1,0 +1,45 @@
+.map { position: absolute; inset-inline: 0; top: 0; height: 42vh; min-height: 300px; max-height: 380px; overflow: hidden; z-index: -1; direction: ltr; animation: mapIn 300ms ease-out both; }
+@keyframes mapIn { from { opacity: 0; } }
+.wrap { position: absolute; inset: 0; will-change: transform; }
+.svg { width: 100%; height: 100%; display: block; }
+.fade { position: absolute; inset-inline: 0; bottom: 0; height: 55%; background: linear-gradient(180deg, rgba(242, 243, 238, 0), var(--bg) 88%); }
+
+.ground { fill: #f8f9f4; }
+.block { fill: #e6e9de; }
+.park { fill: #e1ecc4; }
+.road { stroke: #ffffff; stroke-width: 7; stroke-linecap: round; }
+.ring { fill: none; stroke: #ffffff; stroke-width: 9; }
+.ringBig { fill: none; stroke: #ffffff; stroke-width: 13; }
+.lane { fill: none; stroke: #dbe8a6; stroke-width: 1.6; stroke-dasharray: 6 7; }
+.citadel { fill: #d9cdb2; stroke: #c9bb9b; stroke-width: 1.5; }
+.label { font: 700 7.5px var(--font-latin); fill: rgba(18, 20, 12, 0.5); text-anchor: middle; letter-spacing: 0.03em; }
+
+.car rect:first-child { fill: #1b1d14; }
+.carLime rect:first-child { fill: #b7cf2f; }
+.glass { fill: rgba(255, 255, 255, 0.55); }
+
+/* cars: rotate round the ring centre, or drive along the long road */
+.orbit { animation: spin 12s ease-in-out infinite; }
+.o1 { animation-duration: 14s; }
+.o2 { animation-duration: 9s; animation-direction: reverse; }
+.o3 { animation-duration: 11s; animation-delay: -4s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.straight { animation: drive 10s ease-in-out infinite alternate; }
+@keyframes drive { to { transform: translate(360px, -33px); } }
+
+/* office pin */
+.pin { fill: var(--ink); }
+.pinDot { fill: var(--lime); }
+.pulse { fill: rgba(221, 244, 110, 0.55); stroke: #b7cf2f; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+.pulse2 { animation-delay: 1s; }
+@keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.5); opacity: 0; } }
+.pillIn { animation: mapIn 300ms ease-out both; }
+.pill { fill: #ffffff; filter: drop-shadow(0 2px 4px rgba(18, 20, 12, 0.18)); }
+.pillText { font: 700 8px var(--font-latin); fill: var(--ink); text-anchor: middle; }
+.blink { fill: #3aa655; animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .map, .orbit, .straight, .pulse, .blink { animation: none; }
+  .pulse2 { opacity: 0; }
+}

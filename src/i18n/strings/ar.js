@@ -514,5 +514,18 @@ export default {
  "Sort": "ترتيب",
  "Recommended": "موصى بها",
  "Price: low to high": "السعر: من الأقل للأعلى",
- "Price: high to low": "السعر: من الأعلى للأقل"
+ "Price: high to low": "السعر: من الأعلى للأقل",
+ "Good morning, {name}": "صباح الخير، {name}",
+ "Good afternoon, {name}": "مساء الخير، {name}",
+ "Good evening, {name}": "مساء الخير، {name}",
+ "Find your next drive": "اعثر على رحلتك القادمة",
+ "Locate office": "موقع المكتب",
+ "Pick-up location": "مكان الاستلام",
+ "Pick-up date & time": "تاريخ ووقت الاستلام",
+ "{n} cars available": "{n} سيارات متاحة",
+ "Erbil Citadel": "قلعة أربيل",
+ "60m Street": "شارع 60 متري",
+ "Limited time": "لفترة محدودة",
+ "Drive more for less": "قُد أكثر وادفع أقل",
+ "Popular": "الأكثر طلبًا"
 }

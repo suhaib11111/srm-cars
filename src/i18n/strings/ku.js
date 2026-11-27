@@ -514,5 +514,18 @@ export default {
  "Sort": "ڕیزکردن",
  "Recommended": "پێشنیارکراو",
  "Price: low to high": "نرخ: کەم بۆ زۆر",
- "Price: high to low": "نرخ: زۆر بۆ کەم"
+ "Price: high to low": "نرخ: زۆر بۆ کەم",
+ "Good morning, {name}": "بەیانیت باش، {name}",
+ "Good afternoon, {name}": "نیوەڕۆت باش، {name}",
+ "Good evening, {name}": "ئێوارەت باش، {name}",
+ "Find your next drive": "گەشتی داهاتووت بدۆزەرەوە",
+ "Locate office": "دۆزینەوەی نووسینگە",
+ "Pick-up location": "شوێنی وەرگرتن",
+ "Pick-up date & time": "ڕێکەوت و کاتی وەرگرتن",
+ "{n} cars available": "{n} ئۆتۆمبێل بەردەستە",
+ "Erbil Citadel": "قەڵای هەولێر",
+ "60m Street": "شەقامی ٦٠ مەتری",
+ "Limited time": "بۆ ماوەیەکی کەم",
+ "Drive more for less": "زیاتر لێبخوڕە، کەمتر بدە",
+ "Popular": "بەناوبانگ"
 }
