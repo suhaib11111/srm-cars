@@ -10,8 +10,8 @@ export const DEFAULT_TABS = [
 ]
 
 /**
- * Floating glass bar at the bottom. The tab for the current screen
- * grows into a lime pill with its icon and name.
+ * Glass bar docked to the bottom edge. The tab for the current screen
+ * grows into a gold pill with its icon and name.
  *   tabs: [{ to, label, icon }] – defaults to Home, Search, Bookings, Profile
  */
 export default function GlassNavbar({ tabs = DEFAULT_TABS, label = 'Main' }) {

@@ -24,7 +24,7 @@
   --glass-strong: #eee9e1;
   --glass-border: rgba(30, 26, 20, 0.08);
   --line: rgba(30, 26, 20, 0.16);
-  --nav-bg: rgba(28, 26, 23, 0.95);
+  --nav-bg: #1c1a17;
   --menu-bg: #ffffff;
   --bar-bg: rgba(255, 255, 255, 0.94);
 
@@ -52,8 +52,8 @@
   --fast: 160ms;
   --medium: 280ms;
 
-  /* Room the floating navbar needs at the bottom of each screen */
-  --nav-space: calc(120px + env(safe-area-inset-bottom));
+  /* Room the docked navbar needs at the bottom of each screen (68px bar + a little air) */
+  --nav-space: calc(96px + env(safe-area-inset-bottom));
 
   color-scheme: light;
 }
@@ -74,7 +74,7 @@
   --glass-strong: rgba(232, 222, 204, 0.09);
   --glass-border: rgba(232, 222, 204, 0.08); /* faint sand */
   --line: rgba(232, 222, 204, 0.16);
-  --nav-bg: rgba(28, 26, 23, 0.96);
+  --nav-bg: #1c1a17;
   --menu-bg: rgba(28, 26, 23, 0.98);
   --bar-bg: rgba(28, 26, 23, 0.92);
   --map-ground: #121110; --map-block: #1c1a17; --map-park: #1f1d17; --map-road: #26231f;
