@@ -34,7 +34,6 @@
 .title p { margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--text-3); }
 .price { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
 .price b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
-.price .month { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
 .price span { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text-3); }
 
 .facts {

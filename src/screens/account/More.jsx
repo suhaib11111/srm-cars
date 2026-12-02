@@ -6,7 +6,7 @@ import { CarImage, Empty, ErrorNote, Loading, Screen, TopBar } from '../../compo
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
 import { OFFICE, waLink } from '../../lib/config'
-import { bookingCode, DAY, LATE_FEE, LOYALTY_EVERY, loyalty } from '../../lib/pricing'
+import { bookingCode, DAY, LATE_FEE, LOYALTY_EVERY, loyalty, priceOf } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import { placeLabel } from './Bookings'
 import s from './Account.module.css'
@@ -35,7 +35,7 @@ export function Saved() {
               <b>{c.model}</b>
               <small>{c.year} · {t(c.gearbox)} · {t('{n} seats', { n: c.seats })}</small>
               <div className={s.scardFoot}>
-                <strong>{money(c.pricePerDay)} <span>{t('/day')}</span></strong>
+                <strong>{money(priceOf(c).amount)} <span>{t(priceOf(c).unit)}</span></strong>
                 <Link to={`/cars/${c.id}`} className={s.sgo} aria-label={t('Book {car}', { car: c.name })}><ArrowUpRight className="flip-rtl" /></Link>
               </div>
             </article>

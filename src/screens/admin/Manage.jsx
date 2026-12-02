@@ -112,7 +112,7 @@ function CarForm({ initial, onDone }) {
       <Field label={t('Gearbox')} id="cg"><select id="cg" className="input" value={c.gearbox} onChange={set('gearbox')}>{['Automatic', 'Manual'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
       <Field label={t('Seats')} id="cs"><input id="cs" className="input" type="number" min="2" max="20" value={c.seats} onChange={set('seats')} /></Field>
       <Field label={t('Fuel')} id="cf"><select id="cf" className="input" value={c.fuel} onChange={set('fuel')}>{['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
-      <Field label={t('Price per day ($)')} id="cpr"><input id="cpr" className="input" type="number" min="1" value={c.pricePerDay} onChange={set('pricePerDay')} /></Field>
+      <Field label={sp.monthIn || sp.monthOut ? t('Extra day after the month ($)') : t('Price per day ($)')} id="cpr"><input id="cpr" className="input" type="number" min="1" value={c.pricePerDay} onChange={set('pricePerDay')} /></Field>
       <Field label={t('Per month, inside the city ($)')} id="cmi"><input id="cmi" className="input" type="number" min="0" value={sp.monthIn || ''} onChange={setSp('monthIn')} /></Field>
       <Field label={t('Per month, outside the city ($)')} id="cmo"><input id="cmo" className="input" type="number" min="0" value={sp.monthOut || ''} onChange={setSp('monthOut')} /></Field>
       <Field label={t('Status')} id="cst"><select id="cst" className="input" value={c.status} onChange={set('status')} disabled={c.status === 'rented'}>{['available', 'maintenance', ...(c.status === 'rented' ? ['rented'] : [])].map((x) => <option key={x} value={x}>{t(x === 'available' ? 'Available' : x === 'maintenance' ? 'In the garage' : 'Rented')}</option>)}</select></Field>
@@ -171,7 +171,7 @@ export function Cars() {
               </div>
               {c.back && <p className="small muted">{t('Back {time}', { time: dayTime(c.back) })}</p>}
               <div className="between">
-                <span className="small muted">{t('Price per day')}</span>
+                <span className="small muted">{c.specs?.monthIn || c.specs?.monthOut ? `${money(c.specs.monthIn || c.specs.monthOut)}${t('/month')} · ${t('extra day')}` : t('Price per day')}</span>
                 <div className="stepper">
                   <button type="button" aria-label={t('Lower price')} onClick={() => price(c, -5)}><Minus /></button>
                   <b>{money(c.pricePerDay)}</b>

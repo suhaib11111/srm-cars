@@ -573,5 +573,6 @@ export default {
  "/month": "/مانگ",
  "Where will you drive?": "لە کوێ لێدەخوڕیت؟",
  "Petrol + electric": "بەنزین + کارەبا",
- "30 days or more": "30 ڕۆژ یان زیاتر"
+ "30 days or more": "30 ڕۆژ یان زیاتر",
+ "This car is rented by the month. Pick a return day at least one month later.": "ئەم ئۆتۆمبێلە مانگانە بەکرێ دەدرێت. ڕۆژی گەڕاندنەوە لانیکەم یەک مانگ دواتر هەڵبژێرە."
 }

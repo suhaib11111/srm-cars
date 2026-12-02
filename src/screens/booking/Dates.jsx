@@ -5,7 +5,7 @@ import { Button } from '../../components'
 import { BottomBar, ErrorNote, Field, Loading, Screen, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { DAY, DELIVERY_FEE, isMonthly, monthPrice, rentFor } from '../../lib/pricing'
+import { DAY, DELIVERY_FEE, isMonthly, MIN_MONTH, monthPrice, rentFor } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import { CarStrip, StepBar, TIMES, useBooking, ymd } from './shared'
 import s from './Booking.module.css'
@@ -55,7 +55,8 @@ export default function Dates() {
   }
   const move = (n) => { const d = new Date(month + 'T00:00'); d.setMonth(d.getMonth() + n); setMonth(ymd(d)) }
   const canPrev = month > ymd(new Date(new Date().setDate(1)))
-  const monthly = isMonthly(car.specs, days) // 30 days or more: inside or outside the city sets the price
+  const monthly = isMonthly(car.specs) // rented by the month: inside or outside the city sets the price
+  const tooShort = monthly && days < MIN_MONTH
   const area = draft.details?.area || 'city'
   const setArea = (v) => setDraft({ details: { ...draft.details, area: v } })
   const rent = rentFor({ pricePerDay: car.pricePerDay, days, specs: car.specs, area }) + (delivery ? DELIVERY_FEE : 0)
@@ -100,6 +101,7 @@ export default function Dates() {
           {taken.size > 0 && ' · ' + t('Crossed-out days are already booked.')}
         </p>
       </section>
+      {tooShort && <p className={`notice${days ? ' danger' : ' plain'}`} role="status">{t('This car is rented by the month. Pick a return day at least one month later.')}</p>}
       {error && <p className="notice danger" role="alert">{error}</p>}
 
       <div className="grid-2">
@@ -153,7 +155,7 @@ export default function Dates() {
           <small>{days ? t('{n} days', { n: days }) + ' · ' + car.model : t('Pick your dates')}</small>
         </div>
         <Button
-          disabled={!ready || (delivery && !(draft.address || '').trim())}
+          disabled={!ready || tooShort || (delivery && !(draft.address || '').trim())}
           onClick={() => { setArea(monthly ? area : undefined); nav(`/book/${carId}/extras`) }}
         >{t('Continue')}</Button>
       </BottomBar>

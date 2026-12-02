@@ -14,13 +14,16 @@ export function rentalDays(start, end) {
 
 /** Monthly price of a car (set in the car form), or 0. area: 'city' | 'outside' */
 export const monthPrice = (specs, area) => +((area === 'outside' ? specs?.monthOut || specs?.monthIn : specs?.monthIn || specs?.monthOut) || 0)
-export const isMonthly = (specs, days) => days >= 30 && !!monthPrice(specs)
+export const isMonthly = (specs) => !!monthPrice(specs)
+export const MIN_MONTH = 28 // shortest month: 3 Feb to 3 Mar
+/** The price to show for a car: by the month when it has a monthly price, else by the day. Use t(unit). */
+export const priceOf = (car) => (isMonthly(car.specs) ? { amount: monthPrice(car.specs), unit: '/month' } : { amount: car.pricePerDay, unit: '/day' })
 
-/** Rent for the days. From 30 days a car with a monthly price uses it: 30 or 31 days = one month,
-    days left over use the day price but never cost more than one more month. Same rule: rent_price in supabase/schema-8.sql */
+/** Rent for the days. A car with a monthly price is rented by the month: up to 31 days = one month,
+    extra days after that use the day price but never cost more than one more month. Same rule: rent_price in supabase/schema-9.sql */
 export function rentFor({ pricePerDay, days, specs, area }) {
-  if (!isMonthly(specs, days)) return days * pricePerDay
-  const m = monthPrice(specs, area), months = Math.floor(days / 30)
+  if (!isMonthly(specs) || days <= 0) return days * pricePerDay
+  const m = monthPrice(specs, area), months = Math.max(1, Math.floor(days / 30))
   return months * m + Math.min(Math.max(0, days - months * 31) * pricePerDay, m)
 }
 

@@ -6,7 +6,7 @@ import Spin360 from '../../components/Spin360'
 import { BottomBar, CarImage, Empty, ErrorNote, Loading, Screen, Segmented, Stars, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { DEPOSIT, DEPOSIT_INSURED } from '../../lib/pricing'
+import { DEPOSIT, DEPOSIT_INSURED, priceOf } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './CarDetails.module.css'
 import { asset } from '../../lib/asset'
@@ -38,11 +38,12 @@ export default function CarDetails() {
   const frames = c.spin || []
   const isSaved = saved.includes(c.id)
   const sp = c.specs || {}
+  const { amount, unit } = priceOf(c)
 
   async function share() {
     const url = window.location.href
     try {
-      if (navigator.share) await navigator.share({ title: c.name, text: `${c.name} · ${money(c.pricePerDay)}${t('/day')}`, url })
+      if (navigator.share) await navigator.share({ title: c.name, text: `${c.name} · ${money(amount)}${t(unit)}`, url })
       else { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800) }
     } catch { /* closed the share sheet */ }
   }
@@ -163,7 +164,7 @@ export default function CarDetails() {
       <BottomBar>
         <div className="price grow">
           <small>{t('Price')}</small>
-          <b>{money(c.pricePerDay)}</b> <span>{t('/day')}</span>
+          <b>{money(amount)}</b> <span>{t(unit)}</span>
         </div>
         <Button onClick={book}>{t('Book now')}</Button>
       </BottomBar>

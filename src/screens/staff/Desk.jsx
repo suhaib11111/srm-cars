@@ -15,7 +15,7 @@ import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
 import { telLink } from '../../lib/config'
-import { DAY, isMonthly, rentalDays, rentFor } from '../../lib/pricing'
+import { DAY, isMonthly, priceOf, rentalDays, rentFor } from '../../lib/pricing'
 import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
 import { useLoad } from '../../state/App'
 import { monthKey, salesOf } from '../admin/Admin'
@@ -141,7 +141,7 @@ function CarTile({ car, rental, state, now, go, reload }) {
       <div className={s.tileBody}>
         <div className={s.nameRow}>
           <b className={s.carName}>{car.model || car.name}</b>
-          <span className={s.ppd}>{money(car.pricePerDay)}<small>/{t('day')}</small></span>
+          <span className={s.ppd}>{money(priceOf(car).amount)}<small>{t(priceOf(car).unit)}</small></span>
         </div>
         {state === 'free' && <p className={s.stateLine}><i className={s.dotFree} />{t('Available now')}</p>}
         {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Admin → Cars)')}</p>}
@@ -270,7 +270,7 @@ function RentForm({ cars, active, now, go, reload }) {
 
   const ends = new Date(`${date}T${hour || '10:00'}`)
   const days = ends - now > 0 ? rentalDays(new Date(now), ends) : 0
-  const monthly = isMonthly(car?.specs, days)
+  const monthly = isMonthly(car?.specs)
   const auto = rentFor({ pricePerDay: +ppd || 0, days, specs: car?.specs, area })
 
   async function submit(e) {
@@ -319,7 +319,7 @@ function RentForm({ cars, active, now, go, reload }) {
               <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}`} onClick={() => setCarId(c.id)}>
                 <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}</span>
                 <b>{c.model || c.name}</b>
-                <small>{c.plate} · {money(c.pricePerDay)}/{t('day')}</small>
+                <small>{c.plate} · {money(priceOf(c).amount)}{t(priceOf(c).unit)}</small>
                 {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
               </button>
             ))}
@@ -405,7 +405,7 @@ function RentForm({ cars, active, now, go, reload }) {
           </Field>
         )}
         <div className={s.two}>
-          <Field label={t('Price per day ($)')} id="wppd">
+          <Field label={monthly ? t('Extra day after the month ($)') : t('Price per day ($)')} id="wppd">
             <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />
           </Field>
           <Field label={t('Total ($)')} hint={days ? t('{n} days', { n: days }) : ''} id="wtotal">

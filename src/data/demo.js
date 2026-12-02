@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v5'
+const KEY = 'srm-demo-db-v6'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -108,6 +108,8 @@ export const FLEET = [
   [13, 'BMW X5 2023', '12-F 5005', 'SUV', 'Automatic', 5, 'Petrol', 150, ['Self-drive'], 'bmw-x5'],
   [14, 'BMW 5 Series 2023', '12-F 5050', 'Sedan', 'Automatic', 5, 'Petrol', 110, ['Self-drive', 'Airport'], 'bmw-5-series'],
   [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['With driver', 'Airport'], 'nissan-patrol'],
+  [16, 'Toyota Corolla 2021', '', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport'], 'toyota-corolla-2021'],
+  [17, 'Nissan Patrol 2025', '', 'SUV', 'Automatic', 8, 'Petrol', 130, ['Self-drive', 'With driver', 'Airport'], 'nissan-patrol-2025'],
 ]
 
 // horsepower, top speed (km/h), engine, monthly price in / outside the city ($) – shown on the car page
@@ -120,6 +122,7 @@ const SPECS = {
   11: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' }, 12: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' },
   13: { power: 375, topSpeed: 250, engine: '3.0L turbo inline-6' }, 14: { power: 248, topSpeed: 250, engine: '2.0L turbo' },
   15: { power: 400, topSpeed: 210, engine: '5.6L V8' },
+  16: { power: 139, engine: '1.8L petrol', monthIn: 550, monthOut: 650 }, 17: { power: 425, engine: '3.5L V6 turbo', monthIn: 3000, monthOut: 3500 },
 }
 const spinCache = {} // 360° photos added in Admin during this visit (too big to keep in the browser)
 

@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom'
 import { CarImage } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { rentalDays } from '../../lib/pricing'
+import { priceOf, rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 
 export const TIMES = Array.from({ length: 29 }, (_, i) => {
@@ -48,7 +48,7 @@ export function CarStrip({ car, right }) {
         <b>{car.name}</b>
         <small>{t(car.gearbox)} · {t('{n} seats', { n: car.seats })}</small>
       </div>
-      {right ?? <span className="price">{money(car.pricePerDay)}<small className="faint" style={{ display: 'inline', fontSize: 12 }}> {t('/day')}</small></span>}
+      {right ?? <span className="price">{money(priceOf(car).amount)}<small className="faint" style={{ display: 'inline', fontSize: 12 }}> {t(priceOf(car).unit)}</small></span>}
     </div>
   )
 }

@@ -573,5 +573,6 @@ export default {
  "/month": "/Monat",
  "Where will you drive?": "Wo fährst du?",
  "Petrol + electric": "Benzin + Elektro",
- "30 days or more": "Ab 30 Tagen"
+ "30 days or more": "Ab 30 Tagen",
+ "This car is rented by the month. Pick a return day at least one month later.": "Dieses Auto wird monatsweise vermietet. Wähle einen Rückgabetag mindestens einen Monat später."
 }

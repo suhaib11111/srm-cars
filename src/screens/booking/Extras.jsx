@@ -36,7 +36,7 @@ export default function Extras() {
   const canFree = settings.data?.loyalty !== false && loyal.freeDays > 0
   const useFree = canFree && !!draft.freeDay
   const price = priceBooking({ pricePerDay: car.pricePerDay, days, extras: list, chosen, delivery: draft.delivery, promo, freeDay: useFree, specs: car.specs, area: draft.details?.area })
-  const monthly = isMonthly(car.specs, days)
+  const monthly = isMonthly(car.specs)
   const where = draft.details?.area === 'outside' ? t('Outside the city') : t('Inside the city')
 
   async function apply(e) {

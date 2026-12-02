@@ -573,5 +573,6 @@ export default {
  "/month": "/ماه",
  "Where will you drive?": "کجا رانندگی می‌کنید؟",
  "Petrol + electric": "بنزین + برق",
- "30 days or more": "30 روز یا بیشتر"
+ "30 days or more": "30 روز یا بیشتر",
+ "This car is rented by the month. Pick a return day at least one month later.": "این ماشین ماهانه اجاره داده می‌شود. روز بازگشت را حداقل یک ماه بعد انتخاب کنید."
 }

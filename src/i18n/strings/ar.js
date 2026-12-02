@@ -573,5 +573,6 @@ export default {
  "/month": "/شهر",
  "Where will you drive?": "أين ستقود السيارة؟",
  "Petrol + electric": "بنزين + كهرباء",
- "30 days or more": "30 يومًا أو أكثر"
+ "30 days or more": "30 يومًا أو أكثر",
+ "This car is rented by the month. Pick a return day at least one month later.": "هذه السيارة تؤجر بالشهر. اختر يوم إرجاع بعد شهر على الأقل."
 }

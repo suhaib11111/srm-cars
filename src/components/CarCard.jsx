@@ -5,6 +5,7 @@ import BrandLogo from './BrandLogo'
 import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
 import { waLink } from '../lib/config'
+import { priceOf } from '../lib/pricing'
 import styles from './CarCard.module.css'
 
 /**
@@ -21,7 +22,8 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   const brand = car.brand || n.brand
   const model = car.modelOnly || n.model
   const specs = car.subtitle ?? [car.year || n.year, car.gearbox && t(car.gearbox === 'Automatic' ? 'Auto' : car.gearbox), car.seats && t('{n} seats', { n: car.seats })].filter(Boolean).join(' · ')
-  const price = money(car.pricePerDay)
+  const { amount, unit } = priceOf(car) // by the month or by the day
+  const price = money(amount)
   const src = car.photo || car.photos?.[0]
   const rented = rentedUntil && (
     <span className={styles.rented}>
@@ -29,7 +31,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
       {t('Rented · back {time}', { time: dayTime(rentedUntil) })}
     </span>
   )
-  const label = t('{car}, {price} per day', { car: car.name, price })
+  const label = unit === '/month' ? `${car.name}, ${price} ${t('/month')}` : t('{car}, {price} per day', { car: car.name, price })
 
   const heart = onToggleSave && (
     <button
@@ -56,7 +58,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
           <h3 className={styles.tileName}>{model} <span>{car.year || n.year}</span></h3>
           {rented || <p className={styles.rowSub}>{specs}</p>}
           <div className={styles.tileFoot}>
-            <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
+            <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t(unit)}</span></bdi></p>
           </div>
         </div>
         {to && <Link to={to} className={styles.cover} aria-label={label}><span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span></Link>}
@@ -74,7 +76,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
           <h3 className={styles.rowName}>{model}</h3>
           <p className={styles.rowSub}>{specs}</p>
           {rented}
-          <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t('/day')}</span></bdi></p>
+          <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t(unit)}</span></bdi></p>
         </div>
         {to && <Link to={to} className={styles.cover} aria-label={label} />}
       </article>
@@ -109,8 +111,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
             <p>{[car.year || n.year, car.rating && `★ ${car.rating}`].filter(Boolean).join(' · ')}</p>
           </div>
           <p className={styles.price}>
-            <bdi><b>{price}</b></bdi><span>{t('/day')}</span>
-            {car.specs?.monthIn && <bdi className={styles.month}>{t('from {p}', { p: money(car.specs.monthIn) })} {t('/month')}</bdi>}
+            <bdi><b>{price}</b></bdi><span>{t(unit)}</span>
           </p>
         </div>
         <ul className={styles.facts}>

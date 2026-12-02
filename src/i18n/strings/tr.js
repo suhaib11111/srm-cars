@@ -573,5 +573,6 @@ export default {
  "/month": "/ay",
  "Where will you drive?": "Nerede kullanacaksın?",
  "Petrol + electric": "Benzin + elektrik",
- "30 days or more": "30 gün ve üzeri"
+ "30 days or more": "30 gün ve üzeri",
+ "This car is rented by the month. Pick a return day at least one month later.": "Bu araç aylık kiralanır. En az bir ay sonrası için iade günü seç."
 }
