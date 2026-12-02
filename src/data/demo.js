@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v7'
+const KEY = 'srm-demo-db-v8'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -110,6 +110,8 @@ export const FLEET = [
   [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['With driver', 'Airport'], 'nissan-patrol'],
   [16, 'Toyota Corolla 2021', '', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport'], 'toyota-corolla-2021'],
   [17, 'Nissan Patrol 2025', '', 'SUV', 'Automatic', 8, 'Petrol', 130, ['Self-drive', 'With driver', 'Airport'], 'nissan-patrol-2025'],
+  [18, 'Hyundai Elantra 2020', '', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive'], 'hyundai-elantra-2020'],
+  [19, 'Hyundai Elantra 2025', '', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive'], 'hyundai-elantra-2025'],
 ]
 
 // horsepower, top speed (km/h), engine, monthly price in / outside the city ($) – shown on the car page
@@ -123,6 +125,7 @@ const SPECS = {
   13: { power: 375, topSpeed: 250, engine: '3.0L turbo inline-6' }, 14: { power: 248, topSpeed: 250, engine: '2.0L turbo' },
   15: { power: 400, topSpeed: 210, engine: '5.6L V8' },
   16: { power: 139, engine: '1.8L petrol', monthIn: 550, monthOut: 650 }, 17: { power: 425, engine: '3.5L V6 turbo', monthIn: 3000, monthOut: 3500 },
+  18: { power: 147, engine: '2.0L petrol', monthIn: 500, monthOut: 500 }, 19: { power: 147, engine: '2.0L petrol', monthIn: 550, monthOut: 550 },
 }
 const spinCache = {} // 360° photos added in Admin during this visit (too big to keep in the browser)
 
