@@ -28,7 +28,8 @@ export default function Home() {
   const [sort, setSort] = useState('rec')
   const [fuel, setFuel] = useState('All')
   const [dark, setDark] = useState(resolved() === 'dark')
-  const cars = useLoad(() => api.listCars(), [])
+  // quiet refresh: a car rented out at the office gets its sticker here too
+  const cars = useLoad(() => api.listCars(), [], 60e3)
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
   const notices = useLoad(() => (user ? api.myNotices() : []), [user?.id])
   const newNote = unseenReminder(mine.data || []) || (notices.data || []).some((n) => !n.read_at)

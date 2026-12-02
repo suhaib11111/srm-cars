@@ -24,7 +24,7 @@ export default function CarDetails() {
   const nav = useNavigate()
   const { t, money, dayTime, fmt } = useI18n()
   const { user, saved, toggleSaved, setDraft, draft } = useApp()
-  const car = useLoad(() => api.getCar(id), [id])
+  const car = useLoad(() => api.getCar(id), [id], 60e3)
   const reviews = useLoad(() => api.carReviews(id), [id])
   const [tab, setTab] = useState('about')
   const [shot, setShot] = useState(0)
@@ -83,6 +83,7 @@ export default function CarDetails() {
 
       <div className={s.stage}>
         {photos.length ? <img src={asset(photos[shot])} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
+        {c.back && <span className={s.sticker} aria-hidden="true">{t('RENTED')}</span>}
       </div>
 
       <div className="between">

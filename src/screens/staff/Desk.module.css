@@ -93,7 +93,11 @@ button.kpi:active { transform: scale(0.98); }
 .pickTile b { font-size: 14px; padding: 0 4px; }
 .pickTile small { font-size: 12px; color: var(--text-3); padding: 0 4px; }
 .picked { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(var(--lime-rgb), 0.18); }
-.pickPhoto { width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; background: var(--studio); margin-bottom: 6px; overflow: hidden; }
+.pickOut { cursor: not-allowed; }
+.pickOut:hover { border-color: var(--glass-border); }
+.pickOut:active { transform: none; }
+.pickPhoto .sticker { padding: 5px 12px; font-size: 12px; }
+.pickPhoto { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; background: var(--studio); margin-bottom: 6px; overflow: hidden; }
 .pickPhoto img { width: 100%; height: 100%; object-fit: contain; }
 .tick { position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); }
 .tick svg { width: 16px; height: 16px; stroke-width: 3; }

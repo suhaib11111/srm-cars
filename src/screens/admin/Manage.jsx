@@ -16,8 +16,8 @@ const KINDS = ['id_front', 'id_back', 'licence_front', 'licence_back']
 /* ───────── Customers ───────── */
 export function Customers() {
   const { t, money, fmt } = useI18n()
-  const peopleQ = useLoad(() => api.people(), [])
-  const docs = useLoad(() => api.allDocuments(), [])
+  const peopleQ = useLoad(() => api.people(), [], 10e3) // new accounts show up by themselves
+  const docs = useLoad(() => api.allDocuments(), [], 30e3)
   const { all } = useAdminData()
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(null)

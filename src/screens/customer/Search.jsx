@@ -17,7 +17,8 @@ const DEF = { min: 0, max: 200 }
 export default function Search() {
   const { t, money } = useI18n()
   const [params, setParams] = useSearchParams()
-  const cars = useLoad(() => api.listCars(), [])
+  // quiet refresh: a car rented out at the office gets its sticker here too
+  const cars = useLoad(() => api.listCars(), [], 60e3)
   const all = cars.data || []
   const top = Math.max(DEF.max, Math.ceil(Math.max(0, ...all.map((c) => c.pricePerDay)) / STEP) * STEP)
 

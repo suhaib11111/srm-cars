@@ -148,6 +148,8 @@ function load() {
   if (!db) { db = seed(); save() }
   return db
 }
+// another tab changed the demo data: read it again (so the staff page sees new accounts straight away)
+window.addEventListener('storage', (e) => { if (e.key === KEY) db = null })
 function save() { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* storage full or private mode */ } }
 const wait = (v) => new Promise((r) => setTimeout(() => r(v), 120))
 const clone = (v) => JSON.parse(JSON.stringify(v))

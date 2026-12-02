@@ -31,6 +31,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
       {t('Rented · back {time}', { time: dayTime(rentedUntil) })}
     </span>
   )
+  const sticker = rentedUntil && <span className={styles.sticker} aria-hidden="true">{t('RENTED')}</span>
   const label = unit === '/month' ? `${car.name}, ${price} ${t('/month')}` : t('{car}, {price} per day', { car: car.name, price })
 
   const heart = onToggleSave && (
@@ -51,6 +52,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
       <article className={`${styles.tile}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
         <div className={styles.tilePhoto}>
           {src ? <img {...imgProps(src, '300px')} alt="" loading="lazy" /> : <CarSilhouette />}
+          {sticker}
           {popular && <span className={styles.popular}><Flame aria-hidden="true" />{t('Popular')}</span>}
         </div>
         <div className={styles.tileBody}>
@@ -70,7 +72,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   if (variant === 'row') {
     return (
       <article className={`${styles.row}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
-        <div className={styles.thumb}>{src ? <img {...imgProps(src, '120px')} alt="" loading="lazy" /> : <CarSilhouette />}</div>
+        <div className={styles.thumb}>{src ? <img {...imgProps(src, '120px')} alt="" loading="lazy" /> : <CarSilhouette />}{sticker}</div>
         <div className={styles.rowBody}>
           <span className={styles.rowBrand}>{brand}</span>
           <h3 className={styles.rowName}>{model}</h3>
@@ -95,7 +97,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   return (
     <article className={`${styles.offer}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
       <div className={styles.photo}>
-        {rentedUntil && <span className={styles.sticker} aria-hidden="true">{t('RENTED')}</span>}
+        {sticker}
         {src ? <img {...imgProps(src, '(max-width: 480px) 92vw, 440px')} alt="" loading="lazy" /> : <CarSilhouette />}
         {to && <Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
         {rentedUntil

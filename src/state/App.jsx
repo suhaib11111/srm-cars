@@ -74,8 +74,9 @@ export function AppProvider({ children }) {
 
 export const useApp = () => useContext(Ctx)
 
-/** Load data for a screen: const { data, loading, error, reload } = useLoad(() => api.getCar(id), [id]) */
-export function useLoad(fn, deps = []) {
+/** Load data for a screen: const { data, loading, error, reload } = useLoad(() => api.getCar(id), [id])
+ *  every: also refresh quietly every so many ms while the page is on screen, and when someone comes back to it */
+export function useLoad(fn, deps = [], every = 0) {
   const [state, setState] = useState({ data: undefined, loading: true, error: null })
   const [n, setN] = useState(0)
   useEffect(() => {
@@ -88,5 +89,15 @@ export function useLoad(fn, deps = []) {
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, n])
+  useEffect(() => {
+    if (!every) return
+    let alive = true
+    // a failed quiet refresh keeps what is on screen; the next one tries again
+    const tick = () => { if (!document.hidden) Promise.resolve().then(fn).then((data) => alive && setState({ data, loading: false, error: null }), () => {}) }
+    const id = setInterval(tick, every)
+    document.addEventListener('visibilitychange', tick)
+    return () => { alive = false; clearInterval(id); document.removeEventListener('visibilitychange', tick) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [...deps, n, every])
   return { ...state, reload: () => setN((x) => x + 1) }
 }

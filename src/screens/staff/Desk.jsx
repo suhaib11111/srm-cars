@@ -1,5 +1,5 @@
 // Staff desk – the office screen for an iPad or a laptop (it still works on a phone).
-//   Cars          every car and its state; rented cars are greyed with who has them and when they come back
+//   Cars          every car and its state; rented cars keep their photo under a RENTED sticker, with who has them and when they come back
 //   New rental    a signed-up customer (search) or a walk-in (name + phone), the car, the return time → rented straight away
 //   Returns       rentals coming back; reminders every 3 hours in the last week: in the app for app customers
 //                 (automatic, WhatsApp optional), on WhatsApp for walk-ins (staff tap Send)
@@ -55,12 +55,13 @@ export default function Desk() {
 
   const cars = useLoad(() => api.adminCars(), [])
   const bookings = useLoad(() => api.allBookings(), [])
-  const reload = () => { cars.reload(); bookings.reload() }
+  const [refreshed, setRefreshed] = useState(0)
+  const reload = () => { cars.reload(); bookings.reload(); setRefreshed((x) => x + 1) }
   const now = useNow()
   const all = bookings.data || []
   const active = all.filter((b) => b.status === 'active')
   const loading = (cars.loading && !cars.data) || (bookings.loading && !bookings.data)
-  const data = { cars: cars.data || [], all, active, now, go, reload }
+  const data = { cars: cars.data || [], all, active, now, go, reload, refreshed }
 
   return (
     <div className={s.page}>
@@ -132,7 +133,7 @@ function CarTile({ car, rental, state, now, go, reload }) {
   const { t, money } = useI18n()
   const src = car.photos?.[0]
   return (
-    <article className={`${s.tile}${state !== 'free' ? ' ' + s.off : ''}`}>
+    <article className={`${s.tile}${state === 'garage' ? ' ' + s.off : ''}`}>
       <div className={s.photo}>
         {src && <img {...imgProps(src, '280px')} alt="" loading="lazy" />}
         {state !== 'free' && <span className={s.sticker}>{state === 'rented' ? t('RENTED') : t('GARAGE')}</span>}
@@ -241,9 +242,10 @@ function RentForm({ cars, active, now, go, reload }) {
   const [params] = useSearchParams()
   const busyIds = new Set(active.map((b) => b.carId))
   const free = cars.filter((c) => c.status !== 'maintenance' && !busyIds.has(c.id))
+  const out = cars.filter((c) => busyIds.has(c.id)) // shown after the free ones with the sticker; can't be picked
   const [carId, setCarId] = useState(() => { const c = +params.get('car'); return free.some((x) => x.id === c) ? c : null })
   // the customer: someone who signed up in the app (linked → in-app reminders) or a walk-in without the app
-  const people = useLoad(() => api.people(), [])
+  const people = useLoad(() => api.people(), [], 10e3)
   const customers = (people.data || []).filter((p) => !p.blocked) // anyone with an account (staff can rent too)
   const [who, setWho] = useState(null)
   const [mode, setMode] = useState('app')
@@ -313,7 +315,8 @@ function RentForm({ cars, active, now, go, reload }) {
     <form className={s.rent} onSubmit={submit} noValidate>
       <section className={s.pick} aria-labelledby="pick-car">
         <h2 id="pick-car" className={s.h2}>{t('1. Choose the car')} <small>{t('{n} available', { n: free.length })}</small></h2>
-        {free.length ? (
+        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+        {free.length + out.length > 0 && (
           <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>
             {free.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}`} onClick={() => setCarId(c.id)}>
@@ -323,8 +326,15 @@ function RentForm({ cars, active, now, go, reload }) {
                 {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
               </button>
             ))}
+            {out.map((c) => (
+              <button key={c.id} type="button" role="radio" aria-checked="false" disabled className={`${s.pickTile} ${s.pickOut}`}>
+                <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}<span className={s.sticker}>{t('RENTED')}</span></span>
+                <b>{c.model || c.name}</b>
+                <small>{c.back ? t('Back {time}', { time: dayTime(c.back) }) : c.plate}</small>
+              </button>
+            ))}
           </div>
-        ) : <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+        )}
       </section>
 
       <section className={`${s.card} ${s.formCard}`} aria-labelledby="who">
@@ -475,11 +485,12 @@ function ReturnRow({ b, now, reload, go }) {
 }
 
 /* ───────── Customers: everyone who signed up, with their ID and licence ───────── */
-function People({ all, go }) {
+function People({ all, go, refreshed }) {
   const { t, day } = useI18n()
   const [params] = useSearchParams()
-  const people = useLoad(() => api.people(), [])
-  const docs = useLoad(() => api.allDocuments(), [])
+  // new accounts show up by themselves within seconds, newest first
+  const people = useLoad(() => api.people(), [refreshed], 10e3)
+  const docs = useLoad(() => api.allDocuments(), [refreshed], 30e3)
   const [q, setQ] = useState(params.get('q') || '')
   const [f, setF] = useState('all')
   const [open, setOpen] = useState(() => (params.get('q') ? 'first' : null))
@@ -488,7 +499,7 @@ function People({ all, go }) {
   const list = (people.data || [])
     .filter((p) => !q.trim() || `${p.fullName} ${p.phone} ${p.email}`.toLowerCase().includes(q.trim().toLowerCase()))
     .filter((p) => f === 'all' || (f === 'check' ? stateOf(p.id) === 'check' : stateOf(p.id) === 'ok'))
-    .sort((a, z) => (a.fullName || '~').localeCompare(z.fullName || '~'))
+    .sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt)))
   const openId = open === 'first' ? list[0]?.id : open
   const label = { ok: t('ID & licence verified'), check: t('4 photos – check them'), some: t('{n} of 4 photos'), none: t('No photos yet') }
   const out = (id) => all.find((b) => b.customerId === id && b.status === 'active')
