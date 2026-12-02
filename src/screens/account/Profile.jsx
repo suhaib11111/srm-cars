@@ -1,12 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, Camera, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { Bell, Camera, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, MapPin, Phone, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
 import { LanguageMenu, Loading, Screen, Segmented, TopBar } from '../../components/ui'
 import { useState } from 'react'
 import { getTheme, setTheme } from '../../lib/theme'
 import CREDITS from '../../lib/photoCredits.json'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
-import { waLink } from '../../lib/config'
+import { OFFICE, telLink, waLink } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
@@ -39,7 +39,7 @@ export default function Profile() {
       {!danger && <ChevronRight className="chev flip-rtl" aria-hidden="true" />}
     </>)
     if (to) return <Link to={to} className="list-row">{inner}</Link>
-    if (href) return <a href={href} target="_blank" rel="noreferrer" className="list-row">{inner}</a>
+    if (href) return <a href={href} {...(href.startsWith('tel:') ? {} : { target: '_blank', rel: 'noreferrer' })} className="list-row">{inner}</a>
     return <button type="button" className="list-row" onClick={onClick}>{inner}</button>
   }
 
@@ -77,13 +77,15 @@ export default function Profile() {
         </div>
         <div className="list-row" style={{ flexWrap: 'wrap' }}>
           <span className="ico"><Palette /></span>
-          <b className="grow">{t('Appearance')}</b>
+          <b style={{ flex: '1 0 auto' }}>{t('Appearance')}</b>
           <div style={{ width: 210 }}>
             <Segmented label={t('Appearance')} value={theme} onChange={(v) => { setTheme(v); setThemeState(v) }}
               options={[{ value: 'light', label: t('Light') }, { value: 'dark', label: t('Dark') }, { value: 'auto', label: t('System') }]} />
           </div>
         </div>
         <Row href={waLink(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
+        {OFFICE.phones.map((p) => <Row key={p} href={telLink(p)} icon={Phone} label={t('Call office')} value={<bdi dir="ltr">{p}</bdi>} />)}
+        <Row href={OFFICE.maps} icon={MapPin} label={t('SRM CARS office')} value={t('Get directions')} />
         <Row to="/credits" icon={Camera} label={t('Photo credits')} />
       </nav>
 

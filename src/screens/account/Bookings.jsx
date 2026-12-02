@@ -160,14 +160,16 @@ export function BookingDetails() {
       <section className={`card ${s.map}`}>
         <span className={s.pin} aria-hidden="true"><MapPin /></span>
         <div className="between" style={{ position: 'relative' }}>
-          <span><b>{b.delivery ? t('Delivery to you') : OFFICE.name}</b><small className="muted" style={{ display: 'block' }}>{b.delivery ? b.address : OFFICE.address}</small></span>
+          <span style={{ color: '#fff' }}><b>{b.delivery ? t('Delivery to you') : t(OFFICE.name)}</b><small style={{ display: 'block', opacity: 0.85 }}>{b.delivery ? b.address : t(OFFICE.address)}</small></span>
           <Button size="md" icon={<Navigation />} onClick={() => window.open(OFFICE.maps, '_blank')}>{t('Directions')}</Button>
         </div>
       </section>
 
       <div className="grid-2">
-        <Button variant="glass" icon={<Phone />} onClick={() => (window.location.href = telLink())}>{t('Call office')}</Button>
-        <Button variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(t('Hello, about my booking {code}', { code })), '_blank')}>{t('WhatsApp')}</Button>
+        {OFFICE.phones.map((p) => <Button key={p} size="md" variant="glass" icon={<Phone />} aria-label={`${t('Call office')} ${p}`} onClick={() => (window.location.href = telLink(p))}><bdi dir="ltr">{p}</bdi></Button>)}
+      </div>
+      <div>
+        <Button full variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(t('Hello, about my booking {code}', { code })), '_blank')}>{t('WhatsApp')}</Button>
       </div>
 
       {b.status === 'active' && <Button full to={`/bookings/${b.id}/extend`}>{t('Need it longer?')}</Button>}

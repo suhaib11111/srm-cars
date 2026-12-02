@@ -121,8 +121,8 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
         </ul>
         <div className={styles.actions}>
           {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
-          <a className={styles.wa} href={waLink(t('Hello SRM CARS, I would like to rent the {car}.', { car: full }))} target="_blank" rel="noreferrer">
-            <MessageCircle aria-hidden="true" />{t('WhatsApp')}
+          <a className={styles.wa} href={waLink(t('Hello SRM CARS, I would like to rent the {car}.', { car: full }))} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
+            <MessageCircle aria-hidden="true" />
           </a>
         </div>
       </div>

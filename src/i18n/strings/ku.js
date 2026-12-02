@@ -584,6 +584,7 @@ export default {
  "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "سڵاو {name}، ئۆتۆمبێلەکەت ({car}) ڕادەست کرا. تکایە تا {time} بیگەڕێنەوە. گەشتێکی خۆش! – SRM CARS",
  "{n} hp": "{n} ئەسپ",
  "{n} km/h": "{n} کم/کاتژمێر",
+ "Erbil": "هەولێر",
  "1 free day": "1 ڕۆژی بەخۆڕایی",
  "Admin": "بەڕێوەبردن",
  "All": "هەموو",

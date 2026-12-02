@@ -584,6 +584,7 @@ export default {
  "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "مرحبًا {name}، تم تسليم سيارتك ({car}). يرجى إرجاعها قبل {time}. رحلة سعيدة! – SRM CARS",
  "{n} hp": "{n} حصان",
  "{n} km/h": "{n} كم/س",
+ "Erbil": "أربيل",
  "1 free day": "يوم واحد مجاني",
  "Admin": "الإدارة",
  "All": "الكل",

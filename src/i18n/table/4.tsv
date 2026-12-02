@@ -242,3 +242,4 @@ Hello {name} – SRM CARS	سڵاو {name} – SRM CARS	مرحبًا {name} – S
 Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS	سڵاو {name}، ئۆتۆمبێلەکەت ({car}) ڕادەست کرا. تکایە تا {time} بیگەڕێنەوە. گەشتێکی خۆش! – SRM CARS	مرحبًا {name}، تم تسليم سيارتك ({car}). يرجى إرجاعها قبل {time}. رحلة سعيدة! – SRM CARS	Merhaba {name}, {car} aracın teslim edildi. İade: {time}. İyi yolculuklar! – SRM CARS	سلام {name}، ماشین شما ({car}) تحویل داده شد. لطفاً تا {time} برگردانید. سفر خوش! – SRM CARS	Hallo {name}, dein {car} ist übergeben. Rückgabe bis {time}. Gute Fahrt! – SRM CARS	Bonjour {name}, votre {car} vous a été remise. Retour avant {time}. Bon voyage ! – SRM CARS
 {n} hp	{n} ئەسپ	{n} حصان	{n} hp	{n} اسب بخار	{n} hp	{n} hp
 {n} km/h	{n} کم/کاتژمێر	{n} كم/س	{n} km/sa	{n} کیلومتر/ساعت	{n} km/h	{n} km/h
+Erbil	هەولێر	أربيل	Erbil	اربیل	Erbil	Erbil

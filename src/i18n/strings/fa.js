@@ -583,5 +583,6 @@ export default {
  "Hello {name} – SRM CARS": "سلام {name} – SRM CARS",
  "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "سلام {name}، ماشین شما ({car}) تحویل داده شد. لطفاً تا {time} برگردانید. سفر خوش! – SRM CARS",
  "{n} hp": "{n} اسب بخار",
- "{n} km/h": "{n} کیلومتر/ساعت"
+ "{n} km/h": "{n} کیلومتر/ساعت",
+ "Erbil": "اربیل"
 }

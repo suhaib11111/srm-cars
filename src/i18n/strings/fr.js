@@ -583,5 +583,6 @@ export default {
  "Hello {name} – SRM CARS": "Bonjour {name} – SRM CARS",
  "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "Bonjour {name}, votre {car} vous a été remise. Retour avant {time}. Bon voyage ! – SRM CARS",
  "{n} hp": "{n} hp",
- "{n} km/h": "{n} km/h"
+ "{n} km/h": "{n} km/h",
+ "Erbil": "Erbil"
 }

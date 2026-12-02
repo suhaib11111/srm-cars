@@ -30,7 +30,17 @@ const LOCALE: Record<string, string> = { en: 'en-GB', ku: 'ckb-IQ', ar: 'ar-IQ',
 const words = (lang?: string) => TEXT[lang || 'en'] || TEXT.en
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')
 const model = (name = '') => name.replace(/\s*(19|20)\d{2}$/, '')
+// the same Kurdish dates as the app (src/i18n/I18n.jsx)
+const KU_MONTHS = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم']
+const KU_DAYS: Record<string, string> = { Sun: 'یەکشەممە', Mon: 'دووشەممە', Tue: 'سێشەممە', Wed: 'چوارشەممە', Thu: 'پێنجشەممە', Fri: 'هەینی', Sat: 'شەممە' }
+function whenKu(d: string) {
+  const p: Record<string, string> = {}
+  new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Baghdad' })
+    .formatToParts(new Date(d)).forEach((x) => { p[x.type] = x.value })
+  return `${KU_DAYS[p.weekday]} ${Number(p.day)}ی ${KU_MONTHS[Number(p.month) - 1]}، ${p.hour}:${p.minute}`
+}
 function when(d: string, lang?: string) {
+  if (lang === 'ku') return whenKu(d)
   const opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Baghdad' }
   for (const loc of [LOCALE[lang || 'en'], 'ar-IQ', 'en-GB']) {
     try { return new Intl.DateTimeFormat(`${loc}-u-ca-gregory-nu-latn`, opts).format(new Date(d)) } catch { /* next */ }
