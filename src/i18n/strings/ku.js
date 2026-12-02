@@ -585,6 +585,8 @@ export default {
  "{n} hp": "{n} ئەسپ",
  "{n} km/h": "{n} کم/کاتژمێر",
  "Erbil": "هەولێر",
+ "Choose a WhatsApp number": "ژمارەیەکی واتسئاپ هەڵبژێرە",
+ "Hello SRM CARS, I need a car for a special occasion.": "سڵاو SRM CARS، ئۆتۆمبێلێکم بۆ بۆنەیەکی تایبەت پێویستە.",
  "1 free day": "1 ڕۆژی بەخۆڕایی",
  "Admin": "بەڕێوەبردن",
  "All": "هەموو",

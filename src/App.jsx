@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { CalendarDays, House, Search as SearchIcon, UserRound } from 'lucide-react'
 import { GlassNavbar } from './components'
 import { Loading } from './components/ui'
+import WhatsAppSheet from './components/WhatsAppSheet'
 import { useI18n } from './i18n/I18n'
 import { useApp } from './state/App'
 
@@ -73,6 +74,7 @@ export default function App() {
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
       <ProfileGate />
+      <WhatsAppSheet />
       <Suspense fallback={<div className="screen"><Loading /></div>}>
         <Routes>
           <Route path="/" element={<Welcome />} />

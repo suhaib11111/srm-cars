@@ -585,6 +585,8 @@ export default {
  "{n} hp": "{n} حصان",
  "{n} km/h": "{n} كم/س",
  "Erbil": "أربيل",
+ "Choose a WhatsApp number": "اختر رقم واتساب",
+ "Hello SRM CARS, I need a car for a special occasion.": "مرحبًا SRM CARS، أحتاج سيارة لمناسبة خاصة.",
  "1 free day": "يوم واحد مجاني",
  "Admin": "الإدارة",
  "All": "الكل",

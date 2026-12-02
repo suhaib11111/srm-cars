@@ -4,7 +4,7 @@ import { Check, ChevronRight, MessageCircle } from 'lucide-react'
 import { Button, Chip } from '../../components'
 import { BottomBar, Field, Screen, Stepper, TopBar } from '../../components/ui'
 import { useI18n } from '../../i18n/I18n'
-import { waLink } from '../../lib/config'
+import { askWhatsApp, waLink } from '../../lib/config'
 import { OCCASIONS, PathIcon } from '../../lib/occasions'
 import { useApp } from '../../state/App'
 import s from './Occasions.module.css'
@@ -36,7 +36,7 @@ export function OccasionsHub() {
           </Link>
         ))}
       </div>
-      <a className={s.ask} href={waLink('Hello SRM CARS, I need a car for a special occasion.')} target="_blank" rel="noreferrer">
+      <a className={s.ask} href={waLink(t('Hello SRM CARS, I need a car for a special occasion.'))} onClick={(e) => askWhatsApp(t('Hello SRM CARS, I need a car for a special occasion.'), e)} target="_blank" rel="noreferrer">
         <MessageCircle aria-hidden="true" />
         <span className="grow"><b>{t('Something else?')}</b><small>{t('Graduation, tours, VIP guests: tell us on WhatsApp')}</small></span>
         <span className={s.askBtn}>{t('Ask')}</span>

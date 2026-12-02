@@ -584,5 +584,7 @@ export default {
  "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "سلام {name}، ماشین شما ({car}) تحویل داده شد. لطفاً تا {time} برگردانید. سفر خوش! – SRM CARS",
  "{n} hp": "{n} اسب بخار",
  "{n} km/h": "{n} کیلومتر/ساعت",
- "Erbil": "اربیل"
+ "Erbil": "اربیل",
+ "Choose a WhatsApp number": "یک شماره واتساپ انتخاب کنید",
+ "Hello SRM CARS, I need a car for a special occasion.": "سلام SRM CARS، برای یک مناسبت خاص ماشین لازم دارم."
 }

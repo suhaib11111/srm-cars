@@ -243,3 +243,5 @@ Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! –
 {n} hp	{n} ئەسپ	{n} حصان	{n} hp	{n} اسب بخار	{n} hp	{n} hp
 {n} km/h	{n} کم/کاتژمێر	{n} كم/س	{n} km/sa	{n} کیلومتر/ساعت	{n} km/h	{n} km/h
 Erbil	هەولێر	أربيل	Erbil	اربیل	Erbil	Erbil
+Choose a WhatsApp number	ژمارەیەکی واتسئاپ هەڵبژێرە	اختر رقم واتساب	Bir WhatsApp numarası seç	یک شماره واتساپ انتخاب کنید	WhatsApp-Nummer wählen	Choisissez un numéro WhatsApp
+Hello SRM CARS, I need a car for a special occasion.	سڵاو SRM CARS، ئۆتۆمبێلێکم بۆ بۆنەیەکی تایبەت پێویستە.	مرحبًا SRM CARS، أحتاج سيارة لمناسبة خاصة.	Merhaba SRM CARS, özel bir gün için araca ihtiyacım var.	سلام SRM CARS، برای یک مناسبت خاص ماشین لازم دارم.	Hallo SRM CARS, ich brauche ein Auto für einen besonderen Anlass.	Bonjour SRM CARS, j'ai besoin d'une voiture pour une occasion spéciale.

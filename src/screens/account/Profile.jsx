@@ -6,7 +6,7 @@ import { getTheme, setTheme } from '../../lib/theme'
 import CREDITS from '../../lib/photoCredits.json'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
-import { OFFICE, telLink, waLink } from '../../lib/config'
+import { askWhatsApp, OFFICE, telLink } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
@@ -83,7 +83,7 @@ export default function Profile() {
               options={[{ value: 'light', label: t('Light') }, { value: 'dark', label: t('Dark') }, { value: 'auto', label: t('System') }]} />
           </div>
         </div>
-        <Row href={waLink(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
+        <Row onClick={() => askWhatsApp(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
         {OFFICE.phones.map((p) => <Row key={p} href={telLink(p)} icon={Phone} label={t('Call office')} value={<bdi dir="ltr">{p}</bdi>} />)}
         <Row href={OFFICE.maps} icon={MapPin} label={t('SRM CARS office')} value={t('Get directions')} />
         <Row to="/credits" icon={Camera} label={t('Photo credits')} />

@@ -4,7 +4,7 @@ import CarSilhouette from './CarSilhouette'
 import BrandLogo from './BrandLogo'
 import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
-import { waLink } from '../lib/config'
+import { askWhatsApp, waLink } from '../lib/config'
 import { priceOf } from '../lib/pricing'
 import styles from './CarCard.module.css'
 
@@ -88,6 +88,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   // Offer card (Home): photo on top, name + price, four specs, View details + WhatsApp
   const full = n.full || car.name
   const power = car.specs?.power
+  const hello = t('Hello SRM CARS, I would like to rent the {car}.', { car: full })
   const facts = [
     { icon: Users, v: t('{n} seats', { n: car.seats }) },
     { icon: Fuel, v: t(car.fuel || 'Petrol') },
@@ -121,7 +122,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
         </ul>
         <div className={styles.actions}>
           {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
-          <a className={styles.wa} href={waLink(t('Hello SRM CARS, I would like to rent the {car}.', { car: full }))} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
+          <a className={styles.wa} href={waLink(hello)} onClick={(e) => askWhatsApp(hello, e)} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
             <MessageCircle aria-hidden="true" />
           </a>
         </div>

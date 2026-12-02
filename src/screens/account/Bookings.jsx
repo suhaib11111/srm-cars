@@ -5,7 +5,7 @@ import { Button, IconButton } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, Segmented, StatusPill, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { OFFICE, telLink, waLink } from '../../lib/config'
+import { askWhatsApp, OFFICE, telLink } from '../../lib/config'
 import { bookingCode, rentalDays } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import s from './Account.module.css'
@@ -123,7 +123,7 @@ export function BookingDetails() {
   return (
     <Screen glow="top">
       <TopBar title={t('Booking {code}', { code })} back="/bookings" right={
-        <IconButton label={t('Message the office')} icon={<MoreHorizontal />} onClick={() => window.open(waLink(t('Hello, about my booking {code}', { code })), '_blank')} />
+        <IconButton label={t('Message the office')} icon={<MoreHorizontal />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))} />
       } />
 
       <section className={`card ${s.hero}`}>
@@ -169,7 +169,7 @@ export function BookingDetails() {
         {OFFICE.phones.map((p) => <Button key={p} size="md" variant="glass" icon={<Phone />} aria-label={`${t('Call office')} ${p}`} onClick={() => (window.location.href = telLink(p))}><bdi dir="ltr">{p}</bdi></Button>)}
       </div>
       <div>
-        <Button full variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(t('Hello, about my booking {code}', { code })), '_blank')}>{t('WhatsApp')}</Button>
+        <Button full variant="glass" icon={<MessageCircle />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))}>{t('WhatsApp')}</Button>
       </div>
 
       {b.status === 'active' && <Button full to={`/bookings/${b.id}/extend`}>{t('Need it longer?')}</Button>}
