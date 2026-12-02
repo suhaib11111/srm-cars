@@ -8,7 +8,7 @@ select v.* from (values
    '{"power": 147, "engine": "2.0L petrol", "monthIn": 550, "monthOut": 550}'::jsonb),
   ('Hyundai Elantra 2024', 'Sedan', 'Automatic', 5, 'Petrol', 35, array['Self-drive']::text[], array['/cars/hyundai-elantra-2024.webp']::text[],
    '{"power": 147, "engine": "2.0L petrol", "monthIn": 550, "monthOut": 550}'::jsonb),
-  ('Nissan Sunny', 'Sedan', 'Automatic', 5, 'Petrol', 35, array['Self-drive']::text[], array['/cars/nissan-sunny.webp']::text[],
+  ('Nissan Sunny 2023', 'Sedan', 'Automatic', 5, 'Petrol', 35, array['Self-drive']::text[], array['/cars/nissan-sunny.webp']::text[],
    '{"power": 109, "engine": "1.6L petrol", "monthIn": 400, "monthOut": 400}'::jsonb)
 ) as v(name, type, gearbox, seats, fuel, price_per_day, occasions, photos, specs)
 where not exists (select 1 from public.cars c where c.name = v.name);
