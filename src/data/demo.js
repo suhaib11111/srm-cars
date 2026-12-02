@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v6'
+const KEY = 'srm-demo-db-v7'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -98,7 +98,7 @@ export const FLEET = [
   [3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Airport', 'Self-drive'], 'hyundai-tucson'],
   [4, 'Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Self-drive'], 'kia-sportage'],
   [5, 'Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'With driver'], 'mercedes-e-class'],
-  [6, 'Toyota Land Cruiser 2023', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver'], 'toyota-land-cruiser'],
+  [6, 'Toyota Land Cruiser 2022', '12-C 5151', 'Luxury', 'Automatic', 7, 'Petrol', 120, ['Wedding', 'With driver'], 'toyota-land-cruiser'],
   [7, 'Mercedes-Benz S-Class 2023', '12-C 1010', 'Luxury', 'Automatic', 5, 'Petrol', 180, ['Wedding', 'With driver'], 'mercedes-s-class'],
   [8, 'Mercedes-Benz G-Class 2022', '12-C 6363', 'Luxury', 'Automatic', 5, 'Petrol', 250, ['Wedding'], 'mercedes-g-class'],
   [9, 'Lexus LX 600 2023', '12-D 6000', 'Luxury', 'Automatic', 7, 'Petrol', 200, ['Wedding', 'With driver'], 'lexus-lx'],
@@ -116,7 +116,7 @@ export const FLEET = [
 const SPECS = {
   1: { power: 203, topSpeed: 210, engine: '2.5L 4-cylinder' }, 2: { power: 121, topSpeed: 180, engine: '1.8L hybrid', monthIn: 550, monthOut: 650 },
   3: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' }, 4: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' },
-  5: { power: 255, topSpeed: 250, engine: '2.0L turbo' }, 6: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6' },
+  5: { power: 255, topSpeed: 250, engine: '2.0L turbo' }, 6: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6', monthIn: 2200, monthOut: 2200 },
   7: { power: 429, topSpeed: 250, engine: '3.0L turbo inline-6' }, 8: { power: 577, topSpeed: 220, engine: '4.0L twin-turbo V8' },
   9: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6' }, 10: { power: 302, topSpeed: 210, engine: '3.5L V6' },
   11: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' }, 12: { power: 395, topSpeed: 242, engine: '3.0L turbo inline-6' },
