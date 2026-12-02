@@ -2,7 +2,8 @@
 // Buttons call askWhatsApp(text) from lib/config.js. Mounted once in App.jsx.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { MessageCircle, X } from 'lucide-react'
+import { X } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon'
 import { useI18n } from '../i18n/I18n'
 import { OFFICE, waLink } from '../lib/config'
 import s from './WhatsAppSheet.module.css'
@@ -43,7 +44,7 @@ export default function WhatsAppSheet() {
         </header>
         {OFFICE.phones.map((p) => (
           <a key={p} className={s.number} href={waLink(text, p)} target="_blank" rel="noreferrer" onClick={() => setText(null)}>
-            <span className={s.icon}><MessageCircle aria-hidden="true" /></span>
+            <span className={s.icon}><WhatsAppIcon /></span>
             <bdi dir="ltr">{p}</bdi>
           </a>
         ))}

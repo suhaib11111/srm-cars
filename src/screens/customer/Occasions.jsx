@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Check, ChevronRight, MessageCircle } from 'lucide-react'
+import { Check, ChevronRight } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
 import { BottomBar, Field, Screen, Stepper, TopBar } from '../../components/ui'
 import { useI18n } from '../../i18n/I18n'
@@ -37,7 +38,7 @@ export function OccasionsHub() {
         ))}
       </div>
       <a className={s.ask} href={waLink(t('Hello SRM CARS, I need a car for a special occasion.'))} onClick={(e) => askWhatsApp(t('Hello SRM CARS, I need a car for a special occasion.'), e)} target="_blank" rel="noreferrer">
-        <MessageCircle aria-hidden="true" />
+        <WhatsAppIcon green />
         <span className="grow"><b>{t('Something else?')}</b><small>{t('Graduation, tours, VIP guests: tell us on WhatsApp')}</small></span>
         <span className={s.askBtn}>{t('Ask')}</span>
       </a>

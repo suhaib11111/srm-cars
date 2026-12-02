@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Cog, Flame, Fuel, Heart, MessageCircle, ShieldCheck, Users, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Cog, Flame, Fuel, Heart, ShieldCheck, Users, Zap } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon'
 import CarSilhouette from './CarSilhouette'
 import BrandLogo from './BrandLogo'
 import { useI18n } from '../i18n/I18n'
@@ -123,7 +124,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
         <div className={styles.actions}>
           {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
           <a className={styles.wa} href={waLink(hello)} onClick={(e) => askWhatsApp(hello, e)} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
-            <MessageCircle aria-hidden="true" />
+            <WhatsAppIcon />
           </a>
         </div>
       </div>

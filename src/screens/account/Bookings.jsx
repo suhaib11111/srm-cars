@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Check, MapPin, MessageCircle, MoreHorizontal, Navigation, Phone, Star, Timer } from 'lucide-react'
+import { Check, MapPin, MoreHorizontal, Navigation, Phone, Star, Timer } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, IconButton } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, Segmented, StatusPill, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -169,7 +170,7 @@ export function BookingDetails() {
         {OFFICE.phones.map((p) => <Button key={p} size="md" variant="glass" icon={<Phone />} aria-label={`${t('Call office')} ${p}`} onClick={() => (window.location.href = telLink(p))}><bdi dir="ltr">{p}</bdi></Button>)}
       </div>
       <div>
-        <Button full variant="glass" icon={<MessageCircle />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))}>{t('WhatsApp')}</Button>
+        <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))}>{t('WhatsApp')}</Button>
       </div>
 
       {b.status === 'active' && <Button full to={`/bookings/${b.id}/extend`}>{t('Need it longer?')}</Button>}

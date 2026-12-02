@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, Bell, Car, Check, CheckCircle2, Clock, Copy, Gift, Heart, MessageCircle, Navigation, Star } from 'lucide-react'
+import { ArrowUpRight, Bell, Car, Check, CheckCircle2, Clock, Copy, Gift, Heart, Navigation, Star } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -268,7 +269,7 @@ export function Rewards() {
 
       <a className="card between" href={waLink(t('Rent a car in Erbil with SRM CARS: {url}', { url: appUrl() }), '')} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
         <span><b>{t('Invite a friend, you both get $10')}</b><small className="muted" style={{ display: 'block', fontSize: 12 }}>{t('When they finish their first rental')}</small></span>
-        <span className="row lime-text small" style={{ fontWeight: 700 }}><MessageCircle size={18} />{t('Share')}</span>
+        <span className="row lime-text small" style={{ fontWeight: 700 }}><WhatsAppIcon green size={18} />{t('Share')}</span>
       </a>
     </Screen>
   )

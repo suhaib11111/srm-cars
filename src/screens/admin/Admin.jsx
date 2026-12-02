@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom'
 import {
-  ArrowLeft, Bell, CalendarDays, Car, ChartColumn, Download, LayoutDashboard, ListChecks, MessageCircle, Search, Tag, Users, UserCog,
+  ArrowLeft, Bell, CalendarDays, Car, ChartColumn, Download, LayoutDashboard, ListChecks, Search, Tag, Users, UserCog,
 } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { BrandMark, Button, Chip, GlassNavbar } from '../../components'
 import { Empty, ErrorNote, Loading, StatusPill } from '../../components/ui'
 import api from '../../data/api'
@@ -214,7 +215,7 @@ export function AdminBookings() {
                       <div><dt>{t('Deposit')}</dt><dd>{money(b.deposit)}</dd></div>
                     </dl>
                     <div className={s.actions}>
-                      {b.customer?.phone && <Button size="md" variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(translateIn(b.customer.lang).t('Hello {name}, about your booking {code} – SRM CARS', { name: b.customer.name.split(' ')[0], code: bookingCode(b.id) }), b.customer.phone), '_blank')}>{t('WhatsApp')}</Button>}
+                      {b.customer?.phone && <Button size="md" variant="glass" icon={<WhatsAppIcon green />} onClick={() => window.open(waLink(translateIn(b.customer.lang).t('Hello {name}, about your booking {code} – SRM CARS', { name: b.customer.name.split(' ')[0], code: bookingCode(b.id) }), b.customer.phone), '_blank')}>{t('WhatsApp')}</Button>}
                       {b.status === 'pending' && <><Button size="md" variant="glass" loading={busy === b.id} onClick={() => go(b, 'cancelled')}>{t('Reject')}</Button><Button size="md" loading={busy === b.id} onClick={() => go(b, 'confirmed')}>{t('Approve')}</Button></>}
                       {b.status === 'confirmed' && <Button size="md" to={`/staff/handover/${b.id}`}>{t('Car handed over')}</Button>}
                       {b.status === 'active' && <Button size="md" to={`/staff/return/${b.id}`}>{t('Car returned')}</Button>}
@@ -349,7 +350,7 @@ export function AdminSales() {
             {due.length ? due.map(({ b, r }) => (
               <div key={b.id + r.kind} className={s.carRow}>
                 <span className="grow"><b className="small">{b.customer?.name} · {b.car?.model}</b><small className="faint" style={{ display: 'block', fontSize: 12 }}>{t(r.label)} · {dayTime(r.kind === 'pickup_1d' ? b.startsAt : b.endsAt)}</small></span>
-                <Button size="md" variant={isSent(b, r.kind) ? 'glass' : 'primary'} icon={<MessageCircle />} onClick={() => remind(b, r)}>{isSent(b, r.kind) ? t('Sent') : t('Send')}</Button>
+                <Button size="md" variant={isSent(b, r.kind) ? 'glass' : 'primary'} icon={<WhatsAppIcon green={isSent(b, r.kind)} />} onClick={() => remind(b, r)}>{isSent(b, r.kind) ? t('Sent') : t('Send')}</Button>
               </div>
             )) : <p className="small faint">{t('No reminders due right now.')}</p>}
           </section>

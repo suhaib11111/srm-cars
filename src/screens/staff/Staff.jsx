@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Check, FileText, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
+import { Check, FileText, Phone, ShieldCheck } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button } from '../../components'
 import { Empty, ErrorNote, Field, Loading, Screen, Segmented, Toggle, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -219,7 +220,7 @@ export function Handover() {
       {finished ? (
         <div className="stack">
           <p className="notice">✓ {t('Handed over')}</p>
-          {b.customer?.phone && <Button full variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(msg, b.customer.phone), '_blank')}>{t('Send WhatsApp to customer')}</Button>}
+          {b.customer?.phone && <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={() => window.open(waLink(msg, b.customer.phone), '_blank')}>{t('Send WhatsApp to customer')}</Button>}
           <Button full onClick={() => nav('/staff')}>{t('Back to jobs')}</Button>
         </div>
       ) : (

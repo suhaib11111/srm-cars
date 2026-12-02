@@ -8,7 +8,8 @@
 //   Monthly sales owner and managers only
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, MessageCircle, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading } from '../../components/ui'
 import api from '../../data/api'
@@ -230,7 +231,7 @@ function WaButton({ b, reload, full = true, optional = false }) {
     reload()
   }
   return (
-    <Button size="md" full={full} variant={due ? 'primary' : 'glass'} className={due ? s.waDue : ''} icon={<MessageCircle />} onClick={send} disabled={!b.customer?.phone}>
+    <Button size="md" full={full} variant={due ? 'primary' : 'glass'} className={due ? s.waDue : ''} icon={<WhatsAppIcon green={!due} />} onClick={send} disabled={!b.customer?.phone}>
       {optional ? t('WhatsApp too') : due ? t('Send reminder') : t('Remind again')}
     </Button>
   )
