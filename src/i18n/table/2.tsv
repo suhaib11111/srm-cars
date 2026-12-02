@@ -11,10 +11,10 @@ When they finish their first rental	کاتێک یەکەم کرێیان تەوا�
 Share	هاوبەشکردن	مشاركة	Paylaş	اشتراک‌گذاری	Teilen	Partager
 You can rate this trip after you return the car.	دوای گەڕاندنەوەی ئۆتۆمبێلەکە دەتوانیت ئەم گەشتە هەڵبسەنگێنیت.	يمكنك تقييم هذه الرحلة بعد إعادة السيارة.	Aracı iade ettikten sonra bu yolculuğu puanlayabilirsin.	پس از برگرداندن ماشین می‌توانید به این سفر امتیاز دهید.	Du kannst die Fahrt nach der Rückgabe bewerten.	Vous pourrez noter ce trajet après avoir rendu la voiture.
 Thanks, {name}!	سوپاس، {name}!	شكرًا، {name}!	Teşekkürler, {name}!	ممنون، {name}!	Danke, {name}!	Merci, {name} !
-Your {n}-star review is now on the {car} page.	هەڵسەنگاندنی {n} ئەستێرەکەت ئێستا لە پەڕەی {car}ە.	تقييمك بـ {n} نجوم ظاهر الآن في صفحة {car}.	{n} yıldızlı yorumun artık {car} sayfasında.	نظر {n} ستاره شما اکنون در صفحه {car} است.	Deine {n}-Sterne-Bewertung steht jetzt beim {car}.	Votre avis {n} étoiles est maintenant sur la page {car}.
+Your {n}-star review is now on the {car} page.	هەڵسەنگاندنی {n} ئەستێرەکەت ئێستا لە پەڕەی {car}ە.	تقييمك ({n} من 5) ظاهر الآن في صفحة {car}.	{n} yıldızlı yorumun artık {car} sayfasında.	نظر {n} ستاره شما اکنون در صفحه {car} است.	Deine {n}-Sterne-Bewertung steht jetzt beim {car}.	Votre avis {n} étoiles est maintenant sur la page {car}.
 Edit my review	دەستکاری هەڵسەنگاندنەکەم	تعديل تقييمي	Yorumumu düzenle	ویرایش نظر من	Bewertung bearbeiten	Modifier mon avis
 Stars	ئەستێرەکان	النجوم	Yıldızlar	ستاره‌ها	Sterne	Étoiles
-{n} stars	{n} ئەستێرە	{n} نجوم	{n} yıldız	{n} ستاره	{n} Sterne	{n} étoiles
+{n} stars	{n} ئەستێرە	نجمة واحدة|نجمتان|{n} نجوم|{n} نجمة|{n} نجمة	{n} yıldız	{n} ستاره	{n} Sterne	{n} étoiles
 What was good?	چی باش بوو؟	ما الذي كان جيدًا؟	Ne iyiydi?	چه چیزی خوب بود؟	Was war gut?	Qu'est-ce qui était bien ?
 Anything to add?	شتێکی ترت هەیە بیڵێیت؟	هل تريد إضافة شيء؟	Eklemek istediğin bir şey var mı?	چیزی برای اضافه کردن دارید؟	Möchtest du noch etwas sagen?	Quelque chose à ajouter ?
 (optional)	(ئارەزوومەندانە)	(اختياري)	(isteğe bağlı)	(اختیاری)	(optional)	(facultatif)
@@ -52,15 +52,15 @@ Phone (WhatsApp)	مۆبایل (واتسئاپ)	الهاتف (واتساب)	Telef
 Continue	بەردەوامبە	متابعة	Devam	ادامه	Weiter	Continuer
 Enter a valid email, like name@gmail.com.	ئیمەیڵێکی دروست بنووسە، وەک name@gmail.com.	أدخل بريدًا صحيحًا، مثل name@gmail.com.	Geçerli bir e-posta gir, örn. name@gmail.com.	یک ایمیل معتبر وارد کنید، مثل name@gmail.com.	Gib eine gültige E-Mail ein, z. B. name@gmail.com.	Saisissez un e-mail valide, comme name@gmail.com.
 Welcome to SRM CARS	بەخێربێیت بۆ SRM CARS	مرحبًا بك في SRM CARS	SRM CARS'a hoş geldin	به SRM CARS خوش آمدید	Willkommen bei SRM CARS	Bienvenue chez SRM CARS
-Enter your email. We'll send you a 6-digit code.	ئیمەیڵەکەت بنووسە. کۆدێکی ٦ ژمارەییت بۆ دەنێرین.	أدخل بريدك. سنرسل لك رمزًا من 6 أرقام.	E-postanı gir. Sana 6 haneli bir kod göndereceğiz.	ایمیل خود را وارد کنید. یک کد ۶ رقمی می‌فرستیم.	Gib deine E-Mail ein. Wir senden dir einen 6-stelligen Code.	Saisissez votre e-mail. Nous vous enverrons un code à 6 chiffres.
+Enter your email. We'll send you a 6-digit code.	ئیمەیڵەکەت بنووسە. کۆدێکی 6 ژمارەییت بۆ دەنێرین.	أدخل بريدك. سنرسل لك رمزًا من 6 أرقام.	E-postanı gir. Sana 6 haneli bir kod göndereceğiz.	ایمیل خود را وارد کنید. یک کد ۶ رقمی می‌فرستیم.	Gib deine E-Mail ein. Wir senden dir einen 6-stelligen Code.	Saisissez votre e-mail. Nous vous enverrons un code à 6 chiffres.
 Email	ئیمەیڵ	البريد الإلكتروني	E-posta	ایمیل	E-Mail	E-mail
 Send code	ناردنی کۆد	إرسال الرمز	Kodu gönder	ارسال کد	Code senden	Envoyer le code
 OR	یان	أو	VEYA	یا	ODER	OU
 Continue with Google	بەردەوامبە بە گووگڵ	المتابعة مع Google	Google ile devam et	ادامه با گوگل	Weiter mit Google	Continuer avec Google
 By continuing you agree to our Terms & Privacy Policy.	بە بەردەوامبوون ڕازی دەبیت بە مەرج و سیاسەتی تایبەتمەندیمان.	بالمتابعة فإنك توافق على الشروط وسياسة الخصوصية.	Devam ederek Şartlar ve Gizlilik Politikamızı kabul edersin.	با ادامه، شرایط و سیاست حریم خصوصی ما را می‌پذیرید.	Mit dem Fortfahren stimmst du AGB und Datenschutz zu.	En continuant, vous acceptez nos conditions et notre politique de confidentialité.
 Enter the code	کۆدەکە بنووسە	أدخل الرمز	Kodu gir	کد را وارد کنید	Code eingeben	Saisissez le code
-We sent a 6-digit code to	کۆدێکی ٦ ژمارەییمان نارد بۆ	أرسلنا رمزًا من 6 أرقام إلى	6 haneli kodu şuraya gönderdik	یک کد ۶ رقمی فرستادیم به	Wir haben einen 6-stelligen Code gesendet an	Nous avons envoyé un code à 6 chiffres à
-6-digit code	کۆدی ٦ ژمارەیی	رمز من 6 أرقام	6 haneli kod	کد ۶ رقمی	6-stelliger Code	Code à 6 chiffres
+We sent a 6-digit code to	کۆدێکی 6 ژمارەییمان نارد بۆ	أرسلنا رمزًا من 6 أرقام إلى	6 haneli kodu şuraya gönderdik	یک کد ۶ رقمی فرستادیم به	Wir haben einen 6-stelligen Code gesendet an	Nous avons envoyé un code à 6 chiffres à
+6-digit code	کۆدی 6 ژمارەیی	رمز من 6 أرقام	6 haneli kod	کد ۶ رقمی	6-stelliger Code	Code à 6 chiffres
 Digit {n}	ژمارەی {n}	الرقم {n}	{n}. hane	رقم {n}	Ziffer {n}	Chiffre {n}
 Didn't get it?	نەگەیشت؟	لم يصلك؟	Gelmedi mi?	دریافت نکردید؟	Nicht bekommen?	Pas reçu ?
 Resend in {s}	ناردنەوە لە {s}	إعادة الإرسال بعد {s}	{s} sonra tekrar gönder	ارسال دوباره در {s}	Erneut senden in {s}	Renvoyer dans {s}
@@ -98,7 +98,7 @@ Pay at pick-up	لە کاتی وەرگرتن بدە	ادفع عند الاستل�
 Send request	ناردنی داواکاری	إرسال الطلب	Talebi gönder	ارسال درخواست	Anfrage senden	Envoyer la demande
 Upload once. We use them for every booking.	یەکجار باری بکە. بۆ هەموو حیجزەکان بەکاریان دەهێنین.	ارفعها مرة واحدة. نستخدمها لكل حجز.	Bir kez yükle. Her rezervasyonda kullanırız.	یک بار بارگذاری کنید. برای همه رزروها استفاده می‌کنیم.	Einmal hochladen. Wir nutzen sie für jede Buchung.	Envoyez-les une fois. Nous les utilisons pour chaque réservation.
 Add extras	زیادکردنی زیادەکان	إضافة خدمات	Ekstra ekle	افزودن خدمات اضافه	Extras hinzufügen	Ajouter des options
-Rent · {n} days × {p}	کرێ · {n} ڕۆژ × {p}	الإيجار · {n} أيام × {p}	Kira · {n} gün × {p}	اجاره · {n} روز × {p}	Miete · {n} Tage × {p}	Location · {n} jours × {p}
+Rent · {n} days × {p}	کرێ · {n} ڕۆژ × {p}	الإيجار · الأيام: {n} × {p}	Kira · {n} gün × {p}	اجاره · {n} روز × {p}	Miete · {n} Tage × {p}	Location · {n} jours × {p}
 Extras	زیادەکان	الإضافات	Ekstralar	اضافه‌ها	Extras	Options
 Delivery	گەیاندن	التوصيل	Teslimat	تحویل	Lieferung	Livraison
 Free day (loyalty)	ڕۆژی بەخۆڕایی (دڵسۆزی)	يوم مجاني (الولاء)	Ücretsiz gün (sadakat)	روز رایگان (وفاداری)	Gratistag (Treue)	Jour gratuit (fidélité)
@@ -113,7 +113,7 @@ Loyalty reward · {n} ready	خەڵاتی دڵسۆزی · {n} ئامادەیە	م
 Total to pay at pick-up	کۆی گشتی بۆ پارەدان لە کاتی وەرگرتن	الإجمالي المستحق عند الاستلام	Teslimde ödenecek toplam	مبلغ کل هنگام تحویل	Gesamt bei Abholung	Total à payer au retrait
 + refundable deposit {d}	+ بارمتەی گەڕاوە {d}	+ تأمين مسترد {d}	+ iade edilen depozito {d}	+ ودیعه قابل استرداد {d}	+ erstattbare Kaution {d}	+ caution remboursable {d}
 Booking request sent!	داواکاری حیجز نێردرا!	تم إرسال طلب الحجز!	Rezervasyon talebi gönderildi!	درخواست رزرو ارسال شد!	Buchungsanfrage gesendet!	Demande de réservation envoyée !
-The rental team will confirm within 30 minutes. We'll message you on WhatsApp.	تیمی کرێ لە ماوەی ٣٠ خولەکدا پشتڕاستی دەکاتەوە. لە واتسئاپ نامەت بۆ دەنێرین.	سيؤكد فريق التأجير خلال 30 دقيقة. سنراسلك على واتساب.	Kiralama ekibi 30 dakika içinde onaylayacak. Sana WhatsApp'tan yazacağız.	تیم اجاره ظرف ۳۰ دقیقه تأیید می‌کند. در واتس‌اپ به شما پیام می‌دهیم.	Das Team bestätigt innerhalb von 30 Minuten. Wir schreiben dir auf WhatsApp.	L'équipe confirme sous 30 minutes. Nous vous écrirons sur WhatsApp.
+The rental team will confirm within 30 minutes. We'll message you on WhatsApp.	تیمی کرێ لە ماوەی 30 خولەکدا پشتڕاستی دەکاتەوە. لە واتسئاپ نامەت بۆ دەنێرین.	سيؤكد فريق التأجير خلال 30 دقيقة. سنراسلك على واتساب.	Kiralama ekibi 30 dakika içinde onaylayacak. Sana WhatsApp'tan yazacağız.	تیم اجاره ظرف ۳۰ دقیقه تأیید می‌کند. در واتس‌اپ به شما پیام می‌دهیم.	Das Team bestätigt innerhalb von 30 Minuten. Wir schreiben dir auf WhatsApp.	L'équipe confirme sous 30 minutes. Nous vous écrirons sur WhatsApp.
 BOOKING ID	ژمارەی حیجز	رقم الحجز	REZERVASYON NO	شماره رزرو	BUCHUNGSNUMMER	N° DE RÉSERVATION
 Car	ئۆتۆمبێل	السيارة	Araç	ماشین	Auto	Voiture
 Dates	ڕێکەوتەکان	التواريخ	Tarihler	تاریخ‌ها	Daten	Dates

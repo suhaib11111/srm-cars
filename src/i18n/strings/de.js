@@ -574,5 +574,14 @@ export default {
  "Where will you drive?": "Wo fährst du?",
  "Petrol + electric": "Benzin + Elektro",
  "30 days or more": "Ab 30 Tagen",
- "This car is rented by the month. Pick a return day at least one month later.": "Dieses Auto wird monatsweise vermietet. Wähle einen Rückgabetag mindestens einen Monat später."
+ "This car is rented by the month. Pick a return day at least one month later.": "Dieses Auto wird monatsweise vermietet. Wähle einen Rückgabetag mindestens einen Monat später.",
+ "Hello {name}, about your booking {code} – SRM CARS": "Hallo {name}, es geht um deine Buchung {code} – SRM CARS",
+ "Hello {name}, your {car} is ready {time}. Bring your ID and licence. – SRM CARS": "Hallo {name}, dein {car} ist bereit: {time}. Bring Ausweis und Führerschein mit. – SRM CARS",
+ "Hello {name}, please return the {car} by {time}. Need more days? Reply here. – SRM CARS": "Hallo {name}, bitte bring den {car} bis {time} zurück. Brauchst du mehr Tage? Antworte hier. – SRM CARS",
+ "Hello {name}, 2 hours left: return the {car} by {time}. – SRM CARS": "Hallo {name}, noch 2 Stunden: bitte bring den {car} bis {time} zurück. – SRM CARS",
+ "Hello {name}, the {car} was due at {time}. Please call us. – SRM CARS": "Hallo {name}, der {car} war um {time} fällig. Bitte ruf uns an. – SRM CARS",
+ "Hello {name} – SRM CARS": "Hallo {name} – SRM CARS",
+ "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "Hallo {name}, dein {car} ist übergeben. Rückgabe bis {time}. Gute Fahrt! – SRM CARS",
+ "{n} hp": "{n} hp",
+ "{n} km/h": "{n} km/h"
 }

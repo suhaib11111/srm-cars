@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v11'
+const KEY = 'srm-demo-db-v12'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -48,7 +48,7 @@ function seed() {
   const bookings = [
     bk('u-karwan', 4, at(-24, 10), at(-21, 10), 'completed'),
     bk('demo-user', 4, at(-24 + 40, 10), at(-24 + 43, 10), 'cancelled'),
-    bk('demo-user', 4, at(-21, 10), at(-18, 10), 'completed', { km_out: 24310, km_in: 24690, fuel_out: 'Full', fuel_in: 'Full' }),
+    bk('demo-user', 4, at(-21, 10), at(-18, 10), 'completed', 'Self-drive', { km_out: 24310, km_in: 24690, fuel_out: 'Full', fuel_in: 'Full' }),
     bk('u-lana', 6, at(-12, 12), at(-11, 12), 'completed'),
     bk('demo-user', 2, at(-2, 15), soon(5), 'active', 'Self-drive', { km_out: 31240, fuel_out: 'Full' }),
     bk('demo-user', 1, at(8, 10), at(11, 10), 'pending', 'Wedding', { extras: ['deco'] }),

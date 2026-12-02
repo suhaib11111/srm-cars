@@ -3,14 +3,14 @@ Remove from saved	لە پاشەکەوتکراوەکان لابەرە	إزالة 
 Save car	ئۆتۆمبێلەکە پاشەکەوت بکە	حفظ السيارة	Aracı kaydet	ذخیره ماشین	Auto merken	Enregistrer la voiture
 Drag the photo to turn the car	وێنەکە ڕابکێشە بۆ سووڕاندنی ئۆتۆمبێلەکە	اسحب الصورة لتدوير السيارة	Aracı döndürmek için fotoğrafı sürükle	برای چرخاندن ماشین، عکس را بکشید	Foto ziehen, um das Auto zu drehen	Faites glisser la photo pour tourner la voiture
 Photo {n}	وێنەی {n}	الصورة {n}	Fotoğraf {n}	عکس {n}	Foto {n}	Photo {n}
-{n} trips	{n} گەشت	{n} رحلات	{n} yolculuk	{n} سفر	{n} Fahrten	{n} trajets
+{n} trips	{n} گەشت	رحلة واحدة|رحلتان|{n} رحلات|{n} رحلة|{n} رحلة	{n} yolculuk	{n} سفر	{n} Fahrten	{n} trajets
 New car	ئۆتۆمبێلی نوێ	سيارة جديدة	Yeni araç	ماشین جدید	Neues Auto	Nouvelle voiture
 Rented now · back {time}. You can book it for later dates.	ئێستا بەکرێدراوە · دەگەڕێتەوە {time}. دەتوانیت بۆ ڕێکەوتی دواتر حیجزی بکەیت.	مؤجرة الآن · تعود {time}. يمكنك حجزها لتواريخ لاحقة.	Şu an kirada · dönüş {time}. Daha sonraki tarihler için rezerve edebilirsin.	الان اجاره است · برمی‌گردد {time}. می‌توانید برای تاریخ‌های بعد رزرو کنید.	Gerade vermietet · zurück {time}. Du kannst spätere Daten buchen.	Louée actuellement · retour {time}. Vous pouvez la réserver plus tard.
 Car information	زانیاری ئۆتۆمبێل	معلومات السيارة	Araç bilgisi	اطلاعات ماشین	Infos zum Auto	Infos sur la voiture
 About	دەربارە	نبذة	Hakkında	درباره	Info	À propos
 Gallery	وێنەکان	المعرض	Galeri	گالری	Galerie	Galerie
 Reviews	هەڵسەنگاندنەکان	التقييمات	Yorumlar	نظرات	Bewertungen	Avis
-Minimum age 21	کەمترین تەمەن ٢١	الحد الأدنى للعمر 21	En az 21 yaş	حداقل سن ۲۱	Mindestalter 21	Âge minimum 21 ans
+Minimum age 21	کەمترین تەمەن 21	الحد الأدنى للعمر 21	En az 21 yaş	حداقل سن ۲۱	Mindestalter 21	Âge minimum 21 ans
 Valid driving licence + national ID	مۆڵەتی شۆفێری کارا + ناسنامەی نیشتمانی	رخصة قيادة سارية + هوية وطنية	Geçerli ehliyet + kimlik	گواهینامه معتبر + کارت ملی	Gültiger Führerschein + Ausweis	Permis valide + pièce d'identité
 {d} deposit, returned at drop-off	{d} بارمتە، لە کاتی گەڕاندنەوە دەدرێتەوە	{d} تأمين، يُعاد عند الإرجاع	{d} depozito, iadede geri verilir	{d} ودیعه، هنگام بازگشت پس داده می‌شود	{d} Kaution, bei Rückgabe zurück	{d} de caution, rendue au retour
 Photos coming soon	وێنەکان بەم زووانە دێن	الصور قريبًا	Fotoğraflar yakında	عکس‌ها به‌زودی	Fotos folgen bald	Photos bientôt
@@ -48,7 +48,7 @@ Flight number	ژمارەی گەشتی ئاسمانی	رقم الرحلة	Uçuş 
 e.g. TK 1218	بۆ نموونە TK 1218	مثال: TK 1218	örn. TK 1218	مثلاً TK 1218	z. B. TK 1218	ex. TK 1218
 Passengers	سەرنشینان	الركاب	Yolcular	مسافران	Fahrgäste	Passagers
 Large bags	جانتای گەورە	حقائب كبيرة	Büyük bavullar	چمدان بزرگ	Große Koffer	Grandes valises
-Your driver tracks the flight and waits 60 minutes free if it lands late.	شۆفێرەکەت گەشتەکە بەدوادەچێت و ئەگەر دواکەوت ٦٠ خولەک بەخۆڕایی چاوەڕێ دەکات.	يتابع السائق رحلتك وينتظر 60 دقيقة مجانًا إذا تأخرت.	Şoförün uçuşu takip eder ve gecikirse 60 dakika ücretsiz bekler.	راننده پرواز را دنبال می‌کند و اگر دیر بنشیند ۶۰ دقیقه رایگان منتظر می‌ماند.	Dein Fahrer verfolgt den Flug und wartet bei Verspätung 60 Minuten gratis.	Votre chauffeur suit le vol et attend 60 minutes gratuitement en cas de retard.
+Your driver tracks the flight and waits 60 minutes free if it lands late.	شۆفێرەکەت گەشتەکە بەدوادەچێت و ئەگەر دواکەوت 60 خولەک بەخۆڕایی چاوەڕێ دەکات.	يتابع السائق رحلتك وينتظر 60 دقيقة مجانًا إذا تأخرت.	Şoförün uçuşu takip eder ve gecikirse 60 dakika ücretsiz bekler.	راننده پرواز را دنبال می‌کند و اگر دیر بنشیند ۶۰ دقیقه رایگان منتظر می‌ماند.	Dein Fahrer verfolgt den Flug und wartet bei Verspätung 60 Minuten gratis.	Votre chauffeur suit le vol et attend 60 minutes gratuitement en cas de retard.
 Driver speaks	شۆفێر قسە دەکات بە	السائق يتحدث	Şoförün konuştuğu dil	راننده صحبت می‌کند	Fahrer spricht	Le chauffeur parle
 Fuel and the driver's time are included. Waiting time between stops is free.	سووتەمەنی و کاتی شۆفێر لەخۆدەگرێت. چاوەڕوانی نێوان وەستانەکان بەخۆڕاییە.	الوقود ووقت السائق مشمولان. الانتظار بين التوقفات مجاني.	Yakıt ve şoför süresi dahil. Duraklar arası bekleme ücretsiz.	سوخت و زمان راننده شامل است. انتظار بین توقف‌ها رایگان است.	Kraftstoff und Fahrerzeit sind inklusive. Warten zwischen Stopps ist gratis.	Carburant et temps du chauffeur inclus. L'attente entre les arrêts est gratuite.
 Decoration colour	ڕەنگی ڕازاندنەوە	لون الزينة	Süsleme rengi	رنگ تزئین	Dekofarbe	Couleur de la décoration
@@ -62,7 +62,7 @@ Minimum price per day	کەمترین نرخ بۆ ڕۆژێک	أقل سعر للي
 Maximum price per day	زۆرترین نرخ بۆ ڕۆژێک	أعلى سعر لليوم	Günlük en yüksek fiyat	حداکثر قیمت روزانه	Höchstpreis pro Tag	Prix maximum par jour
 Minimum	کەمترین	الأدنى	En az	حداقل	Minimum	Minimum
 Maximum	زۆرترین	الأعلى	En çok	حداکثر	Maximum	Maximum
-{n} cars in your budget	{n} ئۆتۆمبێل لە بودجەکەتدا	{n} سيارات ضمن ميزانيتك	Bütçende {n} araç	{n} ماشین در بودجه شما	{n} Autos in deinem Budget	{n} voitures dans votre budget
+{n} cars in your budget	{n} ئۆتۆمبێل لە بودجەکەتدا	السيارات ضمن ميزانيتك: {n}	Bütçende {n} araç	{n} ماشین در بودجه شما	{n} Autos in deinem Budget	{n} voitures dans votre budget
 Lowest price first	هەرزانترین سەرەتا	الأرخص أولًا	Önce en ucuz	ارزان‌ترین اول	Günstigste zuerst	Prix le plus bas d'abord
 No cars between {a} and {b}.	هیچ ئۆتۆمبێلێک لە نێوان {a} و {b} نییە.	لا توجد سيارات بين {a} و {b}.	{a} ile {b} arasında araç yok.	ماشینی بین {a} و {b} نیست.	Keine Autos zwischen {a} und {b}.	Aucune voiture entre {a} et {b}.
 Try widening your budget.	بودجەکەت فراوانتر بکە.	جرّب توسيع ميزانيتك.	Bütçeni genişletmeyi dene.	بودجه را بیشتر کنید.	Erweitere dein Budget.	Essayez d'élargir votre budget.

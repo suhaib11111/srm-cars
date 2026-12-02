@@ -574,5 +574,14 @@ export default {
  "Where will you drive?": "Nerede kullanacaksın?",
  "Petrol + electric": "Benzin + elektrik",
  "30 days or more": "30 gün ve üzeri",
- "This car is rented by the month. Pick a return day at least one month later.": "Bu araç aylık kiralanır. En az bir ay sonrası için iade günü seç."
+ "This car is rented by the month. Pick a return day at least one month later.": "Bu araç aylık kiralanır. En az bir ay sonrası için iade günü seç.",
+ "Hello {name}, about your booking {code} – SRM CARS": "Merhaba {name}, {code} numaralı rezervasyonun hakkında – SRM CARS",
+ "Hello {name}, your {car} is ready {time}. Bring your ID and licence. – SRM CARS": "Merhaba {name}, {car} aracın hazır: {time}. Kimliğini ve ehliyetini getir. – SRM CARS",
+ "Hello {name}, please return the {car} by {time}. Need more days? Reply here. – SRM CARS": "Merhaba {name}, lütfen {car} aracını {time} saatine kadar iade et. Daha fazla gün mü lazım? Buradan yaz. – SRM CARS",
+ "Hello {name}, 2 hours left: return the {car} by {time}. – SRM CARS": "Merhaba {name}, 2 saat kaldı: {car} aracını {time} saatine kadar iade et. – SRM CARS",
+ "Hello {name}, the {car} was due at {time}. Please call us. – SRM CARS": "Merhaba {name}, {car} aracının iade zamanı {time} idi. Lütfen bizi ara. – SRM CARS",
+ "Hello {name} – SRM CARS": "Merhaba {name} – SRM CARS",
+ "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "Merhaba {name}, {car} aracın teslim edildi. İade: {time}. İyi yolculuklar! – SRM CARS",
+ "{n} hp": "{n} hp",
+ "{n} km/h": "{n} km/sa"
 }

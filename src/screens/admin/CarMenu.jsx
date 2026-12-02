@@ -142,7 +142,7 @@ function Tile({ car, state, upcoming, reload, open, say }) {
           <li><Users aria-hidden="true" />{t('{n} seats', { n: car.seats })}</li>
           <li><Fuel aria-hidden="true" />{t(car.fuel || 'Petrol')}</li>
           <li><Cog aria-hidden="true" />{t(car.gearbox || 'Automatic')}</li>
-          {car.specs?.power ? <li><Zap aria-hidden="true" /><bdi>{car.specs.power} hp</bdi></li> : null}
+          {car.specs?.power ? <li><Zap aria-hidden="true" /><bdi>{t('{n} hp', { n: car.specs.power })}</bdi></li> : null}
         </ul>
         {car.specs?.monthOut && car.specs.monthOut !== car.specs.monthIn ? <p className={s.note}>{t('Outside the city {p} a month', { p: money(car.specs.monthOut) })}</p> : null}
         {state === 'rented' && car.back && <p className={s.note}><Clock aria-hidden="true" />{t('Back {time}', { time: dayTime(car.back) })}</p>}
@@ -310,7 +310,7 @@ function Editor({ initial, onCancel, onSaved }) {
 
           <section {...sec('price')}>
             <h2>{t('Price')}</h2>
-            <Pick label={t('Rented')} name="by" value={c.by} onChange={(by) => put({ by, monthIn: c.monthIn, pricePerDay: c.pricePerDay })} options={[['day', t('By the day')], ['month', t('By the month')]]} />
+            <Pick label={t('Rental type')} name="by" value={c.by} onChange={(by) => put({ by, monthIn: c.monthIn, pricePerDay: c.pricePerDay })} options={[['day', t('By the day')], ['month', t('By the month')]]} />
             <div className={s.three}>
               {month && (
                 <>

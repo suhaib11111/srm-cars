@@ -4,7 +4,7 @@ import { Check, FileText, MessageCircle, Phone, ShieldCheck } from 'lucide-react
 import { Button } from '../../components'
 import { Empty, ErrorNote, Field, Loading, Screen, Segmented, Toggle, TopBar } from '../../components/ui'
 import api from '../../data/api'
-import { useI18n } from '../../i18n/I18n'
+import { translateIn, useI18n } from '../../i18n/I18n'
 import { telLink, waLink } from '../../lib/config'
 import { bookingCode, LATE_FEE } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
@@ -169,7 +169,8 @@ export function Handover() {
   const checks = [car, ids, photos.every(Boolean), !!fuel && /^\d+$/.test(km.replace(/\s/g, '')), damageMarked || noDamage, paid]
   const doneCount = checks.filter(Boolean).length
   const finished = b.status === 'active' || b.status === 'completed'
-  const msg = t('Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS', { name: b.customer?.name?.split(' ')[0] || '', car: b.car?.model, time: time(b.endsAt) })
+  const tr = translateIn(b.customer?.lang || 'ku') // the customer's language
+  const msg = tr.t('Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS', { name: b.customer?.name?.split(' ')[0] || '', car: b.car?.model, time: tr.dayTime(b.endsAt) })
 
   async function finish() {
     setBusy(true); setError(null)

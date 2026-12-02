@@ -1,5 +1,6 @@
 // Small shared pieces used by many screens.
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check, Globe, Minus, Plus, Star } from 'lucide-react'
 import IconButton from './IconButton'
@@ -150,19 +151,37 @@ export function CarImage({ car, className = '' }) {
   )
 }
 
-/** Globe button with the language dropdown */
-export function LanguageMenu() {
+/** Globe button with the language list. The list opens above the whole page and stays inside the screen,
+ *  so no box around the button can cut it off. codes: only these languages (staff page). */
+export function LanguageMenu({ codes }) {
   const { lang, setLang, t } = useI18n()
-  const [open, setOpen] = useState(false)
+  const [at, setAt] = useState(null) // where the list opens: { top or bottom, left, dark }
   const ref = useRef(null)
+  const list = useRef(null)
+  const open = !!at
+  const langs = codes ? LANGUAGES.filter((l) => codes.includes(l.code)) : LANGUAGES
+  const close = () => { setAt(null); ref.current?.querySelector('button')?.focus() }
+
+  function toggle() {
+    if (open) return close()
+    const r = ref.current.getBoundingClientRect()
+    const w = 250, below = r.bottom + 10
+    setAt({
+      ...(below + langs.length * 62 + 60 <= window.innerHeight ? { top: below } : { bottom: 12 }), // 62 = the tallest row (Kurdish, Arabic)
+      left: Math.min(Math.max(12, r.right - w), window.innerWidth - w - 12),
+      dark: !!ref.current.closest('.dark-zone'),
+    })
+  }
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    list.current?.querySelector('[aria-selected=true], button')?.focus({ preventScroll: true })
+    const onKey = (e) => e.key === 'Escape' && close()
+    const onResize = () => setAt(null)
     document.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onDown)
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
-  }, [open])
+    window.addEventListener('resize', onResize)
+    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
+  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <div className="lang" ref={ref}>
       <IconButton
@@ -172,29 +191,32 @@ export function LanguageMenu() {
         active={open}
         aria-expanded={open}
         aria-haspopup="listbox"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
       />
-      {open && (
-        <div className="lang-menu" role="listbox" aria-label={t('Language')}>
-          <div className="lang-head">{t('LANGUAGE')}</div>
-          {LANGUAGES.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              role="option"
-              aria-selected={lang === l.code}
-              className={`lang-row${lang === l.code ? ' on' : ''}`}
-              onClick={() => { setLang(l.code); setOpen(false) }}
-            >
-              <span className="lang-code">{l.code.toUpperCase()}</span>
-              <span className="lang-names">
-                <b lang={l.code === 'ku' ? 'ckb' : l.code} className={l.dir === 'rtl' ? 'arabic' : ''}>{l.native}</b>
-                <small>{l.en}</small>
-              </span>
-              {lang === l.code && <Check className="lang-check" aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
+      {open && createPortal(
+        <div className={`lang-layer${at.dark ? ' dark-zone' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+          <div ref={list} className="lang-menu" role="listbox" aria-label={t('Language')} style={{ top: at.top, bottom: at.bottom, left: at.left }}>
+            <div className="lang-head">{t('LANGUAGE')}</div>
+            {langs.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                role="option"
+                aria-selected={lang === l.code}
+                className={`lang-row${lang === l.code ? ' on' : ''}`}
+                onClick={() => { setLang(l.code); close() }}
+              >
+                <span className="lang-code">{l.code.toUpperCase()}</span>
+                <span className="lang-names">
+                  <b lang={l.code === 'ku' ? 'ckb' : l.code} className={l.dir === 'rtl' ? 'arabic' : ''}>{l.native}</b>
+                  <small>{l.en}</small>
+                </span>
+                {lang === l.code && <Check className="lang-check" aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

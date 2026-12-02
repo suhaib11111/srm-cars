@@ -92,7 +92,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     { icon: Users, v: t('{n} seats', { n: car.seats }) },
     { icon: Fuel, v: t(car.fuel || 'Petrol') },
     { icon: Cog, v: t(car.gearbox || 'Automatic') },
-    power ? { icon: Zap, v: `${power} hp` } : { icon: CalendarDays, v: car.year || n.year },
+    power ? { icon: Zap, v: t('{n} hp', { n: power }) } : { icon: CalendarDays, v: car.year || n.year },
   ].filter((f) => f.v)
   return (
     <article className={`${styles.offer}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>

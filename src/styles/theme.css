@@ -102,6 +102,7 @@
   --glass-border: rgba(200, 215, 240, 0.14);
   --line: rgba(200, 215, 240, 0.22);
   --photo-bg: #0e1320;
+  --menu-bg: #171f30;   /* the language list on dark screens */
   --shadow: none;
   color: var(--text);
   color-scheme: dark;
@@ -112,6 +113,7 @@
   --font: var(--font-arabic);
   --tracking: 0;
 }
+[dir='rtl'] * { letter-spacing: 0 !important; }
 [dir='ltr'] {
   --tracking: 0.08em;
 }

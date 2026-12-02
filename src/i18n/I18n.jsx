@@ -25,6 +25,48 @@ function intlLocale(locale) {
   return `${base}-u-ca-gregory-nu-latn`
 }
 
+// Many phones have no Kurdish dates (they would show Arabic month names), so the names live here
+const KU_MONTHS = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم']
+const KU_DAYS = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە']
+const two = (n) => String(n).padStart(2, '0')
+function kuDate(date, o = {}) {
+  const d = new Date(date)
+  const month = o.month && (o.month === 'narrow' ? String(d.getMonth() + 1) : KU_MONTHS[d.getMonth()])
+  const dayMonth = o.day && month ? `${d.getDate()}ی ${month}` : month || (o.day ? String(d.getDate()) : '')
+  const words = [o.weekday && (o.weekday === 'narrow' ? KU_DAYS[d.getDay()][0] : KU_DAYS[d.getDay()]), dayMonth, o.year && String(d.getFullYear())].filter(Boolean).join(' ')
+  return [words, o.hour && `${two(d.getHours())}:${two(d.getMinutes())}`].filter(Boolean).join('، ')
+}
+
+/** Arabic: يوم واحد / يومان / 3 أيام / 11 يومًا / 100 يوم. The table holds the five forms split by | */
+function arForm(s, n) {
+  const forms = s.split('|')
+  if (forms.length < 5) return s
+  const r = n % 100
+  return forms[n === 1 ? 0 : n === 2 ? 1 : r >= 3 && r <= 10 ? 2 : r >= 11 ? 3 : 4]
+}
+
+function translator(code) {
+  const info = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0]
+  const dict = DICT[info.code] || {}
+  const loc = intlLocale(info.locale)
+  const t = (key, vars) => {
+    let s = dict[key] ?? key
+    if (info.code === 'ar' && vars && 'n' in vars) s = arForm(s, Number(vars.n))
+    if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k])
+    return s
+  }
+  const fmt = (date, opts) => (info.code === 'ku' ? kuDate(date, opts) : new Intl.DateTimeFormat(loc, opts).format(new Date(date)))
+  return {
+    info, t, fmt,
+    // "Fri 4 Dec"
+    day: (d) => fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }),
+    // "Fri 4 Dec, 10:00"
+    dayTime: (d) => fmt(d, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }),
+    time: (d) => fmt(d, { hour: '2-digit', minute: '2-digit', hour12: false }),
+    monthYear: (d) => fmt(d, { month: 'long', year: 'numeric' }),
+  }
+}
+
 const I18nContext = createContext(null)
 
 export function I18nProvider({ children }) {
@@ -44,28 +86,11 @@ export function I18nProvider({ children }) {
     try { localStorage.setItem(KEY, code) } catch { /* ignore */ }
   }, [])
 
-  const value = useMemo(() => {
-    const dict = DICT[lang] || {}
-    const loc = intlLocale(info.locale)
-    const t = (key, vars) => {
-      let s = dict[key] ?? key
-      if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k])
-      return s
-    }
-    const fmt = (date, opts) => new Intl.DateTimeFormat(loc, opts).format(new Date(date))
-    return {
-      lang, setLang, t, dir: info.dir, rtl: info.dir === 'rtl', info,
-      // "Fri 4 Dec"
-      day: (d) => fmt(d, { weekday: 'short', day: 'numeric', month: 'short' }),
-      // "Fri 4 Dec, 10:00"
-      dayTime: (d) => fmt(d, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }),
-      time: (d) => fmt(d, { hour: '2-digit', minute: '2-digit', hour12: false }),
-      monthYear: (d) => fmt(d, { month: 'long', year: 'numeric' }),
-      fmt,
-      money: (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US'),
-      num: (n) => (Number(n) || 0).toLocaleString('en-US'),
-    }
-  }, [lang, info, setLang])
+  const value = useMemo(() => ({
+    ...translator(lang), lang, setLang, dir: info.dir, rtl: info.dir === 'rtl',
+    money: (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US'),
+    num: (n) => (Number(n) || 0).toLocaleString('en-US'),
+  }), [lang, info, setLang])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
@@ -73,16 +98,4 @@ export function I18nProvider({ children }) {
 export const useI18n = () => useContext(I18nContext)
 
 /** Words and dates in a language other than the screen's – e.g. a WhatsApp message in the customer's language. */
-export function translateIn(code) {
-  const info = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0]
-  const dict = DICT[info.code] || {}
-  const loc = intlLocale(info.locale)
-  return {
-    t: (key, vars) => {
-      let s = dict[key] ?? key
-      if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k])
-      return s
-    },
-    dayTime: (d) => new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(d)),
-  }
-}
+export const translateIn = (code) => translator(code)

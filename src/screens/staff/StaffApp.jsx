@@ -7,7 +7,7 @@ import {
   Lock, LockOpen, LogOut, PencilLine, Settings, ShieldCheck, Tag, UserCog, Users, X,
 } from 'lucide-react'
 import { BrandMark, Button, GoogleIcon } from '../../components'
-import { Field, Loading, Toggle } from '../../components/ui'
+import { Field, LanguageMenu, Loading, Toggle } from '../../components/ui'
 import api, { isDemo } from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
 import { carMenu } from '../../lib/asset'
@@ -21,6 +21,7 @@ import { OwnerProvider, useOwner } from './owner'
 import { Handover, ReturnCheck, StaffToday } from './Staff'
 import s from './StaffApp.module.css'
 
+const STAFF_LANGS = ['en', 'ku', 'ar'] // the staff page is translated into these (src/i18n/table/staff.tsv)
 const OFFICE = [
   { to: '/staff?tab=cars', tab: 'cars', label: 'Cars', icon: Car },
   { to: '/staff?tab=rent', tab: 'rent', label: 'New rental', icon: KeyRound },
@@ -74,6 +75,7 @@ function Shell() {
         <div className={s.brand}>
           <BrandMark height={84} className={s.logo} />
           <p>{t('Staff page')}</p>
+          <div className={s.langTop}><LanguageMenu codes={STAFF_LANGS} /></div>
           <button type="button" className={s.topSettings} onClick={() => setDialog('settings')} aria-label={t('Settings')}><Settings aria-hidden="true" /></button>
         </div>
         <nav className={s.nav} aria-label={t('Sections')}>
@@ -153,6 +155,7 @@ function OwnerOnly({ onUnlock }) {
 
 /* ───────── dialogs ───────── */
 function Dialog({ title, onClose, children }) {
+  const { t } = useI18n()
   const box = useRef(null)
   useEffect(() => {
     const prev = document.activeElement
@@ -164,7 +167,7 @@ function Dialog({ title, onClose, children }) {
   return (
     <div className={s.backdrop} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <section ref={box} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="dlg-title">
-        <header><h2 id="dlg-title">{title}</h2><button type="button" data-close className={s.close} onClick={onClose} aria-label="Close"><X aria-hidden="true" /></button></header>
+        <header><h2 id="dlg-title">{title}</h2><button type="button" data-close className={s.close} onClick={onClose} aria-label={t('Close')}><X aria-hidden="true" /></button></header>
         {children}
       </section>
     </div>
@@ -269,6 +272,7 @@ function StaffLogin() {
 
   return (
     <main className={`${s.login} dark-zone`}>
+      <div className={s.langCorner}><LanguageMenu codes={STAFF_LANGS} /></div>
       <form className={s.loginCard} onSubmit={submit} noValidate>
         <BrandMark height={110} className={s.loginLogo} />
         <h1>{t('Staff page')}</h1>
@@ -304,6 +308,7 @@ function NotStaff() {
   const { profile } = useApp()
   return (
     <main className={`${s.login} dark-zone`}>
+      <div className={s.langCorner}><LanguageMenu codes={STAFF_LANGS} /></div>
       <div className={s.loginCard}>
         <BrandMark height={110} className={s.loginLogo} />
         <h1>{t('This page is for SRM CARS staff')}</h1>

@@ -3,7 +3,7 @@ import { Check, MessageCircle, Minus, Plus, Search, X } from 'lucide-react'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading, StatusPill, Segmented, Stars, Toggle } from '../../components/ui'
 import api from '../../data/api'
-import { useI18n } from '../../i18n/I18n'
+import { translateIn, useI18n } from '../../i18n/I18n'
 import { waLink } from '../../lib/config'
 import { OCCASION_TAGS } from '../../lib/occasions'
 import { bookingCode, rentalDays } from '../../lib/pricing'
@@ -69,7 +69,7 @@ export function Customers() {
                       </div>
                     )}
                     <div className={s.actions}>
-                      {p.phone && <Button size="md" variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(t('Hello {name} – SRM CARS', { name: p.fullName.split(' ')[0] }), p.phone), '_blank')}>{t('WhatsApp')}</Button>}
+                      {p.phone && <Button size="md" variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(translateIn(p.language).t('Hello {name} – SRM CARS', { name: p.fullName.split(' ')[0] }), p.phone), '_blank')}>{t('WhatsApp')}</Button>}
                       {d.length > 0 && <Button size="md" variant="glass" onClick={() => seeDocs(p)}>{t('See documents')}</Button>}
                       {d.length === 4 && !d.every((x) => x.verified) && <Button size="md" onClick={() => verify(p)}>{t('Mark verified')}</Button>}
                       <Button size="md" variant="glass" onClick={() => block(p)}>{p.blocked ? t('Unblock') : t('Block')}</Button>

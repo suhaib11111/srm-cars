@@ -6,7 +6,7 @@ import {
 import { BrandMark, Button, Chip, GlassNavbar } from '../../components'
 import { Empty, ErrorNote, Loading, StatusPill } from '../../components/ui'
 import api from '../../data/api'
-import { useI18n } from '../../i18n/I18n'
+import { translateIn, useI18n } from '../../i18n/I18n'
 import { waLink } from '../../lib/config'
 import { bookingCode, DAY, rentalDays } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
@@ -66,6 +66,12 @@ export function Page({ title, sub, right, back = false, children }) {
 }
 
 /** Everything the admin pages count from */
+const EXTRA = { deco: 'Wedding decoration', seat: 'Child seat', driver: 'Extra driver', ins: 'Full insurance' }
+const DETAIL = {
+  package: 'Package', packagePrice: 'Package price', direction: 'Direction', flight: 'Flight number', passengers: 'Passengers', bags: 'Bags',
+  driverLanguages: 'Driver’s languages', decoration: 'Decoration', hall: 'Hall', area: 'Driving area', city: 'Inside the city', outside: 'Outside the city',
+}
+
 export function useAdminData() {
   const bookings = useLoad(() => api.allBookings(), [])
   const cars = useLoad(() => api.adminCars(), [])
@@ -200,15 +206,15 @@ export function AdminBookings() {
                       <div><dt>{t('Phone')}</dt><dd dir="ltr">{b.customer?.phone || '—'}</dd></div>
                       <div><dt>{t('Pick-up')}</dt><dd>{dayTime(b.startsAt)} · {placeLabel(b, t)}</dd></div>
                       <div><dt>{t('Return')}</dt><dd>{dayTime(b.endsAt)} · {t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })}</dd></div>
-                      {b.extras.length > 0 && <div><dt>{t('Extras')}</dt><dd>{b.extras.join(', ')}</dd></div>}
+                      {b.extras.length > 0 && <div><dt>{t('Extras')}</dt><dd>{b.extras.map((x) => t(EXTRA[x] || x)).join(' · ')}</dd></div>}
                       {b.promoCode && <div><dt>{t('Promo')}</dt><dd>{b.promoCode} · −{money(b.discount)}</dd></div>}
                       {b.freeDay && <div><dt>{t('Loyalty')}</dt><dd>{t('1 free day')}</dd></div>}
-                      {Object.entries(b.details || {}).filter(([, v]) => v !== '' && v != null).map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{Array.isArray(v) ? v.join(', ') : String(v)}</dd></div>)}
+                      {Object.entries(b.details || {}).filter(([, v]) => v !== '' && v != null).map(([k, v]) => <div key={k}><dt>{t(DETAIL[k] || k)}</dt><dd>{[v].flat().map((x) => (k === 'packagePrice' ? money(x) : t(DETAIL[x] || String(x)))).join(' · ')}</dd></div>)}
                       <div><dt>{t('Documents')}</dt><dd>{d.length === 4 ? (d.every((x) => x.verified) ? t('Verified') : t('Uploaded, not checked')) : t('{n} of 4 uploaded', { n: d.length })}</dd></div>
                       <div><dt>{t('Deposit')}</dt><dd>{money(b.deposit)}</dd></div>
                     </dl>
                     <div className={s.actions}>
-                      {b.customer?.phone && <Button size="md" variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(t('Hello {name}, about your booking {code} – SRM CARS', { name: b.customer.name.split(' ')[0], code: bookingCode(b.id) }), b.customer.phone), '_blank')}>{t('WhatsApp')}</Button>}
+                      {b.customer?.phone && <Button size="md" variant="glass" icon={<MessageCircle />} onClick={() => window.open(waLink(translateIn(b.customer.lang).t('Hello {name}, about your booking {code} – SRM CARS', { name: b.customer.name.split(' ')[0], code: bookingCode(b.id) }), b.customer.phone), '_blank')}>{t('WhatsApp')}</Button>}
                       {b.status === 'pending' && <><Button size="md" variant="glass" loading={busy === b.id} onClick={() => go(b, 'cancelled')}>{t('Reject')}</Button><Button size="md" loading={busy === b.id} onClick={() => go(b, 'confirmed')}>{t('Approve')}</Button></>}
                       {b.status === 'confirmed' && <Button size="md" to={`/staff/handover/${b.id}`}>{t('Car handed over')}</Button>}
                       {b.status === 'active' && <Button size="md" to={`/staff/return/${b.id}`}>{t('Car returned')}</Button>}
@@ -238,7 +244,7 @@ export function AdminCalendar() {
     return { c, b, state }
   })
   const n = (k) => rows.filter((r) => r.state === k).length
-  const label = { out: t('Out'), free: t('Free'), garage: t('Garage'), wait: t('Waiting') }
+  const label = { out: t('Out'), free: t('Available'), garage: t('Garage'), wait: t('Waiting') }
   return (
     <Page title={t('Fleet calendar')} sub={t('Tap a day to see every car')}>
       <div className={s.days} role="tablist" aria-label={t('Day')}>
@@ -250,7 +256,7 @@ export function AdminCalendar() {
       </div>
       <div className="tiles">
         <div className="tile"><b>{n('out') + n('wait')}</b><small>{t('OUT')}</small></div>
-        <div className="tile"><b className="lime-text">{n('free')}</b><small>{t('FREE')}</small></div>
+        <div className="tile"><b className="lime-text">{n('free')}</b><small>{t('Available')}</small></div>
         <div className="tile"><b>{n('garage')}</b><small>{t('GARAGE')}</small></div>
       </div>
       {bookings.loading && !bookings.data ? <Loading rows={4} height={60} /> : (
@@ -296,6 +302,7 @@ export function AdminSales() {
   const isSent = (b, kind) => (sent.data || []).some((r) => r.booking_id === b.id && r.kind === kind)
 
   async function remind(b, rule) {
+    const { t, dayTime } = translateIn(b.customer?.lang || 'ku') // the customer's language, not the staff's
     const text = {
       pickup_1d: t('Hello {name}, your {car} is ready {time}. Bring your ID and licence. – SRM CARS', { name: b.customer?.name?.split(' ')[0] || '', car: b.car?.model, time: dayTime(b.startsAt) }),
       return_24h: t('Hello {name}, please return the {car} by {time}. Need more days? Reply here. – SRM CARS', { name: b.customer?.name?.split(' ')[0] || '', car: b.car?.model, time: dayTime(b.endsAt) }),

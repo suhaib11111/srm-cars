@@ -40,9 +40,9 @@ function useNow(ms = 60e3) {
 }
 
 /** 3d 4h · 5h 20m · 12m */
-function span(ms) {
+function span(ms, t) {
   const a = Math.abs(ms), d = Math.floor(a / DAY), h = Math.floor((a % DAY) / 3600e3), m = Math.floor((a % 3600e3) / 60e3)
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`
+  return d ? t('{d}d {h}h', { d, h }) : h ? t('{h}h {m}m', { h, m }) : t('{m}m', { m })
 }
 
 export default function Desk() {
@@ -169,7 +169,7 @@ function Renter({ b, now, go }) {
       {b.customer?.phone && <a href={telLink(b.customer.phone)} className={s.phone} dir="ltr"><Phone aria-hidden="true" />{b.customer.phone}</a>}
       <p className={s.back}>
         {t('Back {time}', { time: dayTime(b.endsAt) })}
-        <span className={left < 0 ? s.late : s.left}>{left < 0 ? t('{t} late', { t: span(left) }) : t('in {t}', { t: span(left) })}</span>
+        <span className={left < 0 ? s.late : s.left}>{left < 0 ? t('{t} late', { t: span(left, t) }) : t('in {t}', { t: span(left, t) })}</span>
       </p>
     </div>
   )
@@ -322,7 +322,7 @@ function RentForm({ cars, active, now, go, reload }) {
               <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}`} onClick={() => setCarId(c.id)}>
                 <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}</span>
                 <b>{c.model || c.name}</b>
-                <small>{c.plate} · {money(priceOf(c).amount)}{t(priceOf(c).unit)}</small>
+                <small>{c.plate && <><bdi dir="ltr">{c.plate}</bdi> · </>}<bdi>{money(priceOf(c).amount)}</bdi>{t(priceOf(c).unit)}</small>
                 {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
               </button>
             ))}

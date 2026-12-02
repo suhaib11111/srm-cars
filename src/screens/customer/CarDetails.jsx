@@ -60,8 +60,8 @@ export default function CarDetails() {
   const specs = [
     { icon: Fuel, l: c.fuel === 'Hybrid' ? t('Petrol + electric') : t('Fuel type'), v: t(c.fuel || 'Petrol') },
     { icon: Users, l: t('Seats'), v: t('{n} seats', { n: c.seats }) },
-    sp.power && { icon: Zap, l: t('Power'), v: `${sp.power} hp` },
-    sp.topSpeed && { icon: Gauge, l: t('Top speed'), v: `${sp.topSpeed} km/h` },
+    sp.power && { icon: Zap, l: t('Power'), v: t('{n} hp', { n: sp.power }) },
+    sp.topSpeed && { icon: Gauge, l: t('Top speed'), v: t('{n} km/h', { n: sp.topSpeed }) },
     { icon: Cog, l: t('Gearbox'), v: t(c.gearbox) },
     sp.engine ? { icon: Zap, l: t('Engine'), v: sp.engine } : { icon: CalendarDays, l: t('Model'), v: c.year || '—' },
   ].filter(Boolean)

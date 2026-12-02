@@ -1,0 +1,491 @@
+1 free day	1 ڕۆژی بەخۆڕایی	يوم واحد مجاني
+Admin	بەڕێوەبردن	الإدارة
+All	هەموو	الكل
+All rentals · {n}	هەموو بەکرێدانەکان · {n}	كل الإيجارات · {n}
+Approve	پەسەندکردن	موافقة
+Available all day	هەموو ڕۆژەکە بەردەستە	متاحة طوال اليوم
+Average per rental	تێکڕای هەر بەکرێدانێک	متوسط كل إيجار
+Back to the app	گەڕانەوە بۆ ئەپەکە	العودة إلى التطبيق
+By week	بەپێی هەفتە	حسب الأسبوع
+Calendar	ڕۆژژمێر	التقويم
+Cars out now	ئۆتۆمبێلە بەکرێدراوەکانی ئێستا	السيارات المؤجرة الآن
+Customer	کڕیار	العميل
+Dashboard	داشبۆرد	لوحة التحكم
+Day	ڕۆژ	اليوم
+Deposit	بارمتە	التأمين
+Details	وردەکاری	التفاصيل
+Documents	بەڵگەنامەکان	المستندات
+Export CSV	داگرتنی CSV	تصدير CSV
+First month	یەکەم مانگ	الشهر الأول
+Fleet calendar	ڕۆژژمێری ئۆتۆمبێلەکان	تقويم السيارات
+GARAGE	لە گەراج	في الورشة
+Garage	گەراج	الورشة
+Loyalty	پاداشتی دڵسۆزی	مكافأة الولاء
+Manage	بەڕێوەبردن	الإدارة
+Monthly sales	فرۆشی مانگانە	المبيعات الشهرية
+New booking requests show up here.	داواکارییە نوێیەکانی حیجز لێرە دەردەکەون.	تظهر طلبات الحجز الجديدة هنا.
+No bookings here	لێرە هیچ حیجزێک نییە	لا توجد حجوزات هنا
+No reminders due right now.	لە ئێستادا کاتی هیچ بیرخستنەوەیەک نەهاتووە.	لا توجد تذكيرات مستحقة الآن.
+No rentals this month yet.	هێشتا لەم مانگەدا هیچ ئۆتۆمبێلێک بەکرێ نەدراوە.	لا توجد إيجارات هذا الشهر حتى الآن.
+Nothing waiting	هیچ شتێک چاوەڕوان نییە	لا يوجد شيء بالانتظار
+OUT	بەکرێدراو	مؤجرة
+Open the staff app (today's jobs)	کردنەوەی ئەپی ستاف (کارەکانی ئەمڕۆ)	فتح تطبيق الموظفين (مهام اليوم)
+Out	بەکرێدراو	مؤجرة
+Phone	ژمارەی مۆبایل	رقم الهاتف
+Pick-ups today	وەرگرتنەکانی ئەمڕۆ	عمليات الاستلام اليوم
+Promo	کۆدی داشکاندن	رمز الخصم
+Reject	ڕەتکردنەوە	رفض
+Reminders	بیرخستنەوەکان	التذكيرات
+Rentals	بەکرێدانەکان	الإيجارات
+Returns today	گەڕاندنەوەکانی ئەمڕۆ	عمليات الإرجاع اليوم
+Sales	فرۆش	المبيعات
+Sales this month	فرۆشی ئەم مانگە	مبيعات هذا الشهر
+Search bookings	گەڕان لە حیجزەکاندا	البحث في الحجوزات
+Search name, phone, car or #SRM…	ناو، مۆبایل، ئۆتۆمبێل یان #SRM…	الاسم أو الهاتف أو السيارة أو #SRM…
+Send	ناردن	إرسال
+Sent	نێردرا	تم الإرسال
+Tap a day to see every car	ڕۆژێک دابگرە بۆ بینینی هەموو ئۆتۆمبێلەکان	اضغط على يوم لعرض كل السيارات
+Total	کۆی گشتی	الإجمالي
+Total sales · {m}	کۆی فرۆش · {m}	إجمالي المبيعات · {m}
+Uploaded, not checked	بارکراوە، هێشتا نەپشکنراوە	مرفوعة ولم تُراجَع بعد
+Waiting	چاوەڕوان	بالانتظار
+Waiting for approval	چاوەڕوانی پەسەندکردن	بانتظار الموافقة
+Week {n}	هەفتەی {n}	الأسبوع {n}
+WhatsApp + app	واتسئاپ + ئەپ	واتساب + التطبيق
+all on time	هەموو لە کاتی خۆیدان	الكل في الموعد
+next {time}	داهاتوو: {time}	التالي: {time}
+none left	هیچ نەماوە	لم يبقَ شيء
+{d}% vs last month	{d}% بەراورد بە مانگی پێشوو	{d}% مقارنةً بالشهر الماضي
+{d}% vs {m}	{d}% بەراورد بە {m}	{d}% مقارنةً بـ {m}
+{f} free · {g} garage	{f} بەردەست · {g} لە گەراج	متاحة: {f} · في الورشة: {g}
+{n} bookings	{n} حیجز	عدد الحجوزات: {n}
+{n} new booking requests	{n} داواکاریی نوێی حیجز	طلبات حجز جديدة: {n}
+{n} of 4 uploaded	{n} لە 4 بارکراوە	تم رفع {n} من 4
+{n} running late	{n} دواکەوتوو	متأخرة: {n}
+{who} · {from} → {to}	{who} · {from} ← {to}	{who} · {from} ← {to}
+Return in 24 hours	گەڕاندنەوە دوای 24 کاتژمێر	الإرجاع خلال 24 ساعة
+Return in 2 hours	گەڕاندنەوە دوای 2 کاتژمێر	الإرجاع خلال ساعتين
+Late by 30 minutes	30 خولەک دواکەوتووە	متأخرة 30 دقيقة
+(only staff see it)	(تەنها ستاف دەیبینێت)	(يراها الموظفون فقط)
+360° photos	وێنەی 360°	صور 360°
+A month, inside the city	مانگێک، ناو شار	شهر داخل المدينة
+A month, outside the city	مانگێک، دەرەوەی شار	شهر خارج المدينة
+Add a car	زیادکردنی ئۆتۆمبێل	إضافة سيارة
+Add a photo	زیادکردنی وێنە	إضافة صورة
+Add more	وێنەی زیاتر	إضافة المزيد
+Add the monthly price.	نرخی مانگانە بنووسە.	أضف السعر الشهري.
+Add the price of one extra day.	نرخی یەک ڕۆژی زیادە بنووسە.	أضف سعر اليوم الإضافي.
+Add the price per day.	نرخی ڕۆژانە بنووسە.	أضف السعر اليومي.
+Add to the menu	زیادکردن بۆ مینیو	إضافة إلى القائمة
+Add your first car to show it in the app.	یەکەم ئۆتۆمبێلت زیاد بکە بۆ ئەوەی لە ئەپەکەدا دەربکەوێت.	أضف أول سيارة لتظهر في التطبيق.
+Back {time}	دەگەڕێتەوە: {time}	تعود: {time}
+Best: the whole car from the front corner, on a plain or see-through background (PNG).	باشترین: وێنەی تەواوی ئۆتۆمبێلەکە لە گۆشەی پێشەوە، لەسەر باکگراوندێکی سادە یان بێ باکگراوند (PNG).	الأفضل: السيارة كاملة من الزاوية الأمامية، على خلفية سادة أو شفافة (PNG).
+Rental type	جۆری بەکرێدان	نوع الإيجار
+By the day	ڕۆژانە	باليوم
+By the month	مانگانە	بالشهر
+Car name	ناوی ئۆتۆمبێل	اسم السيارة
+Car or plate	ئۆتۆمبێل یان ژمارەی تابلۆ	السيارة أو رقم اللوحة
+Customers see every change straight away.	کڕیارەکان یەکسەر هەموو گۆڕانکارییەک دەبینن.	يرى العملاء كل تغيير فورًا.
+Customers won’t see it. You can put it back later.	کڕیارەکان نایبینن. دواتر دەتوانیت بیگەڕێنیتەوە.	لن يراها العملاء. يمكنك إعادتها لاحقًا.
+Each extra day after the month	هەر ڕۆژێکی زیادە دوای مانگەکە	كل يوم إضافي بعد الشهر
+Edit	دەستکاری	تعديل
+Edit the car menu	دەستکاریی مینیوی ئۆتۆمبێل	تعديل قائمة السيارات
+Edit {car}	دەستکاریی {car}	تعديل {car}
+Fill in the parts marked in red.	ئەو بەشانە پڕ بکەرەوە کە بە سوور نیشانە کراون.	املأ الخانات المحددة بالأحمر.
+Good for	گونجاوە بۆ	مناسبة لـ
+Keep car	هێشتنەوە	إبقاء السيارة
+Keep editing	بەردەوامبوون لە دەستکاری	متابعة التعديل
+Leave	دەرچوون	خروج
+Leave without saving your changes?	دەردەچیت بەبێ پاشەکەوتکردنی گۆڕانکارییەکان؟	هل تريد الخروج دون حفظ التغييرات؟
+Main photo	وێنەی سەرەکی	الصورة الرئيسية
+Make main	بیکە بە سەرەکی	اجعلها رئيسية
+Model year	ساڵی مۆدێل	سنة الموديل
+Name	ناو	الاسم
+No cars here	لێرە هیچ ئۆتۆمبێلێک نییە	لا توجد سيارات هنا
+No cars yet	هێشتا هیچ ئۆتۆمبێلێک نییە	لا توجد سيارات بعد
+No plate	بێ تابلۆ	بدون لوحة
+No year	بێ ساڵ	بدون سنة
+On the car’s own page	لە پەڕەی ئۆتۆمبێلەکەدا	في صفحة السيارة
+Out of garage	دەرهێنان لە گەراج	إخراج من الورشة
+Outside the city {p} a month	دەرەوەی شار: {p} بۆ مانگێک	خارج المدينة: {p} في الشهر
+Photos	وێنەکان	الصور
+Plate	ژمارەی تابلۆ	رقم اللوحة
+Power (hp)	هێز (ئەسپ)	القوة (حصان)
+Price per day	نرخی ڕۆژانە	السعر اليومي
+Put back in the menu	گەڕاندنەوە بۆ مینیو	إعادة إلى القائمة
+REMOVED	لابراوە	مُزالة
+Removed	لابراوەکان	المُزالة
+Remove	لابردن	إزالة
+Remove car	لابردنی ئۆتۆمبێل	إزالة السيارة
+Remove photo {n}	لابردنی وێنەی {n}	إزالة الصورة {n}
+Remove {car} from the menu?	لابردنی {car} لە مینیوەکە؟	هل تريد إزالة {car} من القائمة؟
+Save changes	پاشەکەوتکردن	حفظ التغييرات
+Show	پیشاندان	عرض
+Specs on the card	زانیارییەکانی سەر کارتەکە	المواصفات على البطاقة
+The card shows what customers will see. Tap a part of it to change it.	کارتەکە ئەوە پیشان دەدات کە کڕیارەکان دەیبینن. بۆ گۆڕینی هەر بەشێک، دەستی لێ بدە.	تعرض البطاقة ما سيراه العملاء. اضغط على أي جزء منها لتغييره.
+To garage	بۆ گەراج	إلى الورشة
+Top speed (km/h)	خێرایی بەرز (کم/کاتژمێر)	السرعة القصوى (كم/س)
+Try another filter.	فلتەرێکی تر تاقی بکەرەوە.	جرّب فلترًا آخر.
+Type	جۆر	النوع
+Undo	پاشگەزبوونەوە	تراجع
+Walk around the car and take 24–36 photos at the same height, then choose them all.	بە دەوری ئۆتۆمبێلەکەدا بسووڕێوە و 24 تا 36 وێنە لە هەمان بەرزییەوە بگرە، پاشان هەموویان هەڵبژێرە.	در حول السيارة والتقط من 24 إلى 36 صورة من الارتفاع نفسه، ثم اخترها كلها.
+What customers see	ئەوەی کڕیارەکان دەیبینن	ما يراه العملاء
+Write the car’s name, like Toyota Camry.	ناوی ئۆتۆمبێلەکە بنووسە، وەک Toyota Camry.	اكتب اسم السيارة، مثل Toyota Camry.
+Write the year with 4 digits, like 2024.	ساڵەکە بە 4 ژمارە بنووسە، وەک 2024.	اكتب السنة بأربعة أرقام، مثل 2024.
+Year	ساڵ	السنة
+{car} added. Customers see it now.	{car} زیاد کرا. کڕیارەکان ئێستا دەیبینن.	تمت إضافة {car}. يراها العملاء الآن.
+{car} is back in the menu.	{car} گەڕایەوە بۆ مینیوەکە.	عادت {car} إلى القائمة.
+{car} is in the garage. Customers don’t see it.	{car} لە گەراجە. کڕیارەکان نایبینن.	{car} في الورشة. لا يراها العملاء.
+{car} is off the menu.	{car} لە مینیوەکە لابرا.	تمت إزالة {car} من القائمة.
+{car} saved. Customers don’t see it yet.	{car} پاشەکەوت کرا. هێشتا کڕیارەکان نایبینن.	تم حفظ {car}. لا يراها العملاء بعد.
+{car} saved. Customers see it now.	{car} پاشەکەوت کرا. کڕیارەکان ئێستا دەیبینن.	تم حفظ {car}. يراها العملاء الآن.
+{n} angles now. Choose new ones to replace them.	ئێستا {n} گۆشە هەیە. بۆ گۆڕینیان وێنەی نوێ هەڵبژێرە.	عدد الزوايا الآن: {n}. اختر صورًا جديدة لاستبدالها.
+{n} angles ready, in file-name order	{n} گۆشە ئامادەیە، بەپێی ناوی فایلەکان	الزوايا الجاهزة: {n}، مرتبة حسب اسم الملف
+{n} upcoming bookings for this car stay. Call those customers.	{n} حیجزی داهاتووی ئەم ئۆتۆمبێلە دەمێننەوە. پەیوەندی بەو کڕیارانەوە بکە.	الحجوزات القادمة لهذه السيارة ({n}) ستبقى. اتصل بأولئك العملاء.
+1. Choose the car	1. ئۆتۆمبێلەکە هەڵبژێرە	1. اختر السيارة
+2. Customer and return	2. کڕیار و گەڕاندنەوە	2. العميل والإرجاع
+4 photos – check them	4 وێنە – بیانپشکنە	4 صور – راجعها
+Add a phone number, like 0750 123 4567.	ژمارەی مۆبایل بنووسە، وەک 0750 123 4567.	أضف رقم هاتف، مثل 0750 123 4567.
+Add the customer’s name.	ناوی کڕیارەکە بنووسە.	أضف اسم العميل.
+App bookings	حیجزەکانی ئەپ	حجوزات التطبيق
+Available now	ئێستا بەردەستە	متاحة الآن
+Average per day	تێکڕای ڕۆژانە	المتوسط اليومي
+Back within 7 days	لە ماوەی 7 ڕۆژدا دەگەڕێتەوە	تعود خلال 7 أيام
+Booked in the app	لە ئەپەوە حیجزکراوە	محجوزة من التطبيق
+Bookings made in the app show up here on their day.	ئەو حیجزانەی لە ئەپەوە دەکرێن، لە ڕۆژی خۆیاندا لێرە دەردەکەون.	تظهر حجوزات التطبيق هنا في يومها.
+Cars	ئۆتۆمبێلەکان	السيارات
+Cars this month	ئۆتۆمبێلەکانی ئەم مانگە	سيارات هذا الشهر
+Check returned car	پشکنینی ئۆتۆمبێلی گەڕاوە	فحص السيارة المُعادة
+Choose the car first.	سەرەتا ئۆتۆمبێلەکە هەڵبژێرە.	اختر السيارة أولًا.
+Coming back within 7 days	لە ماوەی 7 ڕۆژدا دەگەڕێنەوە	تعود خلال 7 أيام
+Could not save. Try again.	پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.	تعذر الحفظ. حاول مجددًا.
+Days	ڕۆژەکان	الأيام
+Deposit, ID kept, fuel level…	بارمتە، ناسنامەی هێڵراوە، ئاستی سووتەمەنی…	التأمين، الهوية المحفوظة، مستوى الوقود…
+Done at {time}	تەواو بوو لە {time}	اكتمل في {time}
+Every car is out	هەموو ئۆتۆمبێلەکان بەکرێدراون	كل السيارات مؤجرة
+Everyone	هەمووان	الجميع
+Extra day after the month ($)	ڕۆژی زیادە دوای مانگەکە ($)	اليوم الإضافي بعد الشهر ($)
+Find a customer	گەڕان بەدوای کڕیاردا	البحث عن عميل
+From a week before the return time, renters are reminded every 3 hours. Customers with the app get them in the app automatically (WhatsApp is optional). For walk-ins without the app, tap Send reminder to send it on WhatsApp.	لە هەفتەیەک پێش کاتی گەڕاندنەوەوە، هەر 3 کاتژمێر جارێک بیری کڕیارەکان دەخرێتەوە. ئەوانەی ئەپەکەیان هەیە، بیرخستنەوەکە خۆکارانە لە ئەپەکەدا وەردەگرن (واتسئاپ ئارەزوومەندانەیە). بۆ ئەوانەی ئەپیان نییە، «ناردنی بیرخستنەوە» دابگرە بۆ ئەوەی بە واتسئاپ بنێردرێت.	ابتداءً من أسبوع قبل موعد الإرجاع، يتم تذكير المستأجرين كل 3 ساعات. من لديه التطبيق يصله التذكير فيه تلقائيًا (واتساب اختياري). أما من ليس لديه التطبيق فاضغط «إرسال تذكير» لإرساله عبر واتساب.
+Has the app	ئەپی هەیە	لديه التطبيق
+Has {car}	{car} لای ئەوە	لديه {car}
+Hide	شاردنەوە	إخفاء
+ID & licence	ناسنامە و مۆڵەت	الهوية والرخصة
+ID & licence verified	ناسنامە و مۆڵەت پشتڕاستکراونەتەوە	تم التحقق من الهوية والرخصة
+ID and licence	ناسنامە و مۆڵەتی شۆفێری	الهوية ورخصة القيادة
+In the garage (change it in Edit the car menu)	لە گەراجە (لە «دەستکاریی مینیوی ئۆتۆمبێل» بیگۆڕە)	في الورشة (غيّرها من «تعديل قائمة السيارات»)
+In-app reminders on	بیرخستنەوەی ناو ئەپ چالاکە	تذكيرات التطبيق مفعّلة
+Is the car back?	ئایا ئۆتۆمبێلەکە گەڕایەوە؟	هل عادت السيارة؟
+It shows as RENTED in the app and in their bookings. Reminders arrive in their app from a week before the return.	لە ئەپەکە و لە حیجزەکانی کڕیارەکەدا وەک «بەکرێدراوە» دەردەکەوێت. لە هەفتەیەک پێش گەڕاندنەوەوە، بیرخستنەوەکان دەگەنە ئەپەکەی.	تظهر كـ«مؤجَّرة» في التطبيق وفي حجوزات العميل. تصله التذكيرات في التطبيق ابتداءً من أسبوع قبل الإرجاع.
+It shows as RENTED in the app. WhatsApp reminders start a week before the return (Returns & reminders).	لە ئەپەکەدا وەک «بەکرێدراوە» دەردەکەوێت. بیرخستنەوەکانی واتسئاپ هەفتەیەک پێش گەڕاندنەوە دەست پێدەکەن (گەڕاندنەوە و بیرخستنەوە).	تظهر كـ«مؤجَّرة» في التطبيق. تبدأ تذكيرات واتساب قبل أسبوع من الإرجاع (الإرجاع والتذكيرات).
+Last 6 months	6 مانگی ڕابردوو	آخر 6 أشهر
+Last reminder {time} – send the next one	دوا بیرخستنەوە {time} – ئەوەی داهاتوو بنێرە	آخر تذكير {time} – أرسل التالي
+Late	دواکەوتوو	متأخر
+Later	دواتر	لاحقًا
+Loading customers…	کڕیارەکان باردەکرێن…	جارٍ تحميل العملاء…
+Mark a car as returned first.	سەرەتا ئۆتۆمبێلێک وەک گەڕاوە دیاری بکە.	سجّل إرجاع سيارة أولًا.
+Month	مانگ	الشهر
+Monthly price	نرخی مانگانە	السعر الشهري
+Name, phone or email	ناو، مۆبایل یان ئیمەیڵ	الاسم أو الهاتف أو البريد الإلكتروني
+New rental	بەکرێدانی نوێ	إيجار جديد
+New walk-in	کڕیاری بێ ئەپ	عميل بدون التطبيق
+Next reminder at {time}	بیرخستنەوەی داهاتوو لە {time}	التذكير التالي في {time}
+No app pick-ups or returns today	ئەمڕۆ هیچ وەرگرتن و گەڕاندنەوەیەکی ئەپ نییە	لا يوجد استلام أو إرجاع من التطبيق اليوم
+No cars are out right now	لە ئێستادا هیچ ئۆتۆمبێلێک بەکرێ نەدراوە	لا توجد سيارات مؤجرة الآن
+No customers here	لێرە هیچ کڕیارێک نییە	لا يوجد عملاء هنا
+No name yet	هێشتا ناوی نییە	لا يوجد اسم بعد
+No one found. Choose New walk-in to type their details.	کەس نەدۆزرایەوە. «کڕیاری بێ ئەپ» هەڵبژێرە بۆ نووسینی زانیارییەکانی.	لم يتم العثور على أحد. اختر «عميل بدون التطبيق» لكتابة بياناته.
+No phone	ژمارەی مۆبایل نییە	لا يوجد رقم هاتف
+No photos yet	هێشتا وێنە نییە	لا توجد صور بعد
+No reminder sent yet	هێشتا هیچ بیرخستنەوەیەک نەنێردراوە	لم يُرسل أي تذكير بعد
+No rentals started this month yet.	هێشتا لەم مانگەدا هیچ بەکرێدانێک دەستی پێنەکردووە.	لم يبدأ أي إيجار هذا الشهر حتى الآن.
+None tomorrow yet	هێشتا هیچ شتێک بۆ سبەی نییە	لا شيء للغد حتى الآن
+Note	تێبینی	ملاحظة
+Owner tools are locked	ئامرازەکانی خاوەن داخراون	أدوات المالك مقفلة
+PICK-UP	وەرگرتن	استلام
+People who sign up in the app show up here.	ئەوانەی لە ئەپەکەدا هەژمار دروست دەکەن، لێرە دەردەکەون.	يظهر هنا من ينشئ حسابًا في التطبيق.
+Photos to check	وێنە بۆ پشکنین	صور للمراجعة
+Pick a return time later than now.	کاتێکی گەڕاندنەوە هەڵبژێرە کە دوای ئێستا بێت.	اختر وقت إرجاع بعد الوقت الحالي.
+Pick someone else	کەسێکی تر هەڵبژێرە	اختر شخصًا آخر
+Pick the car and the return time.	ئۆتۆمبێل و کاتی گەڕاندنەوە هەڵبژێرە.	اختر السيارة ووقت الإرجاع.
+Price per day ($)	نرخی ڕۆژانە ($)	السعر اليومي ($)
+RETURN	گەڕاندنەوە	إرجاع
+Refresh	نوێکردنەوە	تحديث
+Remind again	دووبارە بیری بخەرەوە	تذكير مرة أخرى
+Reminded in the app every 3 hours · last at {time}	هەر 3 کاتژمێر جارێک لە ئەپەکەدا بیری دەخرێتەوە · دوا جار لە {time}	تذكير في التطبيق كل 3 ساعات · آخر مرة في {time}
+Reminder language	زمانی بیرخستنەوە	لغة التذكير
+Reminders go to their app automatically. WhatsApp is optional.	بیرخستنەوەکان خۆکارانە دەچنە ئەپەکەی. واتسئاپ ئارەزوومەندانەیە.	تصل التذكيرات إلى تطبيقه تلقائيًا. واتساب اختياري.
+Reminders start {day}	بیرخستنەوەکان لە {day} دەست پێدەکەن	تبدأ التذكيرات {day}
+Rent a car	بەکرێدانی ئۆتۆمبێل	تأجير سيارة
+Rent a car out and it shows up here.	ئۆتۆمبێلێک بەکرێ بدە، لێرە دەردەکەوێت.	أجّر سيارة وستظهر هنا.
+Rent out	بەکرێدان	تأجير
+Rent out another car	بەکرێدانی ئۆتۆمبێلێکی تر	تأجير سيارة أخرى
+Rent out the car	بەکرێدانی ئۆتۆمبێلەکە	تأجير السيارة
+Rent out {car}	بەکرێدانی {car}	تأجير {car}
+Rented at the office	لە نووسینگە بەکرێدراوە	مؤجرة من المكتب
+Rented out	بەکرێدراوەکان	المؤجرة
+Return date	ڕێکەوتی گەڕاندنەوە	تاريخ الإرجاع
+Return time	کاتی گەڕاندنەوە	وقت الإرجاع
+Returns & reminders	گەڕاندنەوە و بیرخستنەوە	الإرجاع والتذكيرات
+Sales in {month}	فرۆشی {month}	مبيعات {month}
+Search and pick the customer, or choose New walk-in.	بگەڕێ و کڕیارەکە هەڵبژێرە، یان «کڕیاری بێ ئەپ» هەڵبژێرە.	ابحث عن العميل واختره، أو اختر «عميل بدون التطبيق».
+See all cars	بینینی هەموو ئۆتۆمبێلەکان	عرض كل السيارات
+Send reminder	ناردنی بیرخستنەوە	إرسال تذكير
+Send to their app now	ئێستا بۆ ئەپەکەی بنێرە	إرسال إلى تطبيقه الآن
+Sent to their app	بۆ ئەپەکەی نێردرا	أُرسل إلى تطبيقه
+Signed up {day}	هەژماری دروست کرد: {day}	أنشأ الحساب: {day}
+Start handover	دەستپێکردنی ڕادەستکردن	بدء التسليم
+Tap “Unlock owner tools” in the menu and type the owner password.	لە مینیوەکەدا «کردنەوەی ئامرازەکانی خاوەن» دابگرە و وشەی نهێنیی خاوەن بنووسە.	اضغط «فتح أدوات المالك» في القائمة واكتب كلمة مرور المالك.
+This customer has no phone number in the app yet.	ئەم کڕیارە هێشتا لە ئەپەکەدا ژمارەی مۆبایلی نییە.	هذا العميل ليس لديه رقم هاتف في التطبيق بعد.
+Today	ئەمڕۆ	اليوم
+Tomorrow	سبەی	غدًا
+Total ($)	کۆی گشتی ($)	الإجمالي ($)
+Try another name or number.	ناوێک یان ژمارەیەکی تر تاقی بکەرەوە.	جرّب اسمًا أو رقمًا آخر.
+Walk-in	بێ ئەپ	بدون التطبيق
+WhatsApp reminder due now	کاتی بیرخستنەوەی واتسئاپە	حان وقت تذكير واتساب
+WhatsApp too	واتسئاپیش	واتساب أيضًا
+Where the money came from	پارەکە لە کوێوە هاتووە	مصدر المبيعات
+Yes, it is back	بەڵێ، گەڕایەوە	نعم، عادت
+due {time}	کاتی گەڕاندنەوە: {time}	موعد الإرجاع: {time}
+in {t}	دوای {t}	بعد {t}
+vs last month	بەراورد بە مانگی پێشوو	مقارنةً بالشهر الماضي
+{car} is rented out	{car} بەکرێدرا	تم تأجير {car}
+{car} · until {time} · {total}	{car} · تا {time} · {total}	{car} · حتى {time} · {total}
+{name} · back {time}	{name} · گەڕاندنەوە: {time}	{name} · الإرجاع: {time}
+{n} available	{n} بەردەستە	متاحة: {n}
+{n} of 4 photos	{n} لە 4 وێنە	{n} من 4 صور
+{n} people have an account. Type 2 letters to search.	{n} کەس هەژماریان هەیە. بۆ گەڕان 2 پیت بنووسە.	عدد الحسابات: {n}. اكتب حرفين للبحث.
+{t} late	{t} دواکەوتووە	متأخرة {t}
+{d}d {h}h	{d} ڕۆژ و {h} کاتژمێر	{d} ي {h} س
+{h}h {m}m	{h} کاتژمێر و {m} خولەک	{h} س {m} د
+{m}m	{m} خولەک	{m} د
+% off	% داشکاندن	% خصم
++{n} day(s) · new return {time}	+{n} ڕۆژ · گەڕاندنەوەی نوێ {time}	أيام إضافية: {n} · الإرجاع الجديد {time}
+20% off for Eid	20% داشکاندن بۆ جەژن	خصم 20% بمناسبة العيد
+Add	زیادکردن	إضافة
+Add staff	زیادکردنی ستاف	إضافة موظف
+Add-ons	زیادەکان	الإضافات
+Block	بلۆککردن	حظر
+Blocked	بلۆککراوە	محظور
+Code	کۆد	الرمز
+Codes	کۆدەکان	الرموز
+Customers	کڕیارەکان	العملاء
+Customer accounts	هەژماری کڕیارەکان	حسابات العملاء
+All bookings	هەموو حیجزەکان	كل الحجوزات
+Decline	ڕەتکردنەوە	رفض
+Demo photo	وێنەی نموونە	صورة تجريبية
+Extensions	درێژکردنەوەکان	طلبات التمديد
+Extras & promos	زیادە و داشکاندنەکان	الإضافات والخصومات
+Extras earned this month: {m}	داهاتی زیادەکان لەم مانگەدا: {m}	إيراد الإضافات هذا الشهر: {m}
+Free days	ڕۆژە بەخۆڕاییەکان	الأيام المجانية
+Hide review	شاردنەوەی هەڵسەنگاندن	إخفاء التقييم
+Last trip	دوا گەشت	آخر رحلة
+Lower price	کەمکردنەوەی نرخ	خفض السعر
+Loyalty on or off	چالاککردن یان ناچالاککردنی دڵسۆزی	تفعيل أو إيقاف الولاء
+Loyalty: every 5th day free	دڵسۆزی: هەر پێنجەم ڕۆژ بەخۆڕاییە	الولاء: كل خامس يوم مجاني
+Mark verified	پشتڕاستکردنەوە	تأكيد التحقق
+Missing	نییە	ناقصة
+New promo code	کۆدی داشکاندنی نوێ	رمز خصم جديد
+No account with that email. Ask them to sign in to the app once, then try again.	هیچ هەژمارێک بەم ئیمەیڵە نییە. داوای لێ بکە جارێک بچێتە ناو ئەپەکە، پاشان دووبارە هەوڵ بدەرەوە.	لا يوجد حساب بهذا البريد. اطلب منه تسجيل الدخول إلى التطبيق مرة واحدة، ثم حاول مجددًا.
+No customers found	هیچ کڕیارێک نەدۆزرایەوە	لم يتم العثور على عملاء
+No documents	بەڵگەنامە نییە	لا توجد مستندات
+No extension requests	هیچ داواکارییەکی درێژکردنەوە نییە	لا توجد طلبات تمديد
+Off shift	لە دەوام نییە	خارج الدوام
+On or off	چالاک یان ناچالاک	تشغيل أو إيقاف
+On shift	لە دەوامە	في الدوام
+Only for occasion	تەنها بۆ بۆنەی	فقط لمناسبة
+Only the owner can change this person.	تەنها خاوەن دەتوانێت ئەم کەسە بگۆڕێت.	المالك فقط يمكنه تغيير هذا الشخص.
+Percent off	ڕێژەی داشکاندن	نسبة الخصم
+Raise price	زیادکردنی نرخ	رفع السعر
+Remove from team	لابردن لە تیم	إزالة من الفريق
+Reply	وەڵام	رد
+Review	پشکنین	مراجعة
+Role	ڕۆڵ	الدور
+Save code	پاشەکەوتکردنی کۆد	حفظ الرمز
+Search customers	گەڕان لە کڕیارەکاندا	البحث في العملاء
+Search name or phone…	ناو یان مۆبایل…	الاسم أو الهاتف…
+Section	بەش	القسم
+See documents	بینینی بەڵگەنامەکان	عرض المستندات
+Show again	پیشاندانەوە	إظهار مجددًا
+Staff & roles	ستاف و ڕۆڵەکان	الموظفون والأدوار
+They sign in to the app once with their email, then you add them here.	جارێک بە ئیمەیڵەکەیان دەچنە ناو ئەپەکە، پاشان لێرە زیادیان دەکەیت.	يسجلون الدخول إلى التطبيق مرة واحدة ببريدهم، ثم تضيفهم هنا.
+This is you.	ئەمە خۆتیت.	هذا أنت.
+Title customers see	ئەو ناونیشانەی کڕیارەکان دەیبینن	العنوان الذي يراه العملاء
+Turn {code} on or off	چالاککردن یان ناچالاککردنی {code}	تفعيل أو إيقاف {code}
+Unblock	لابردنی بلۆک	إلغاء الحظر
+Valid until	کارایە تا	صالح حتى
+Write a reply…	وەڵامێک بنووسە…	اكتب ردًا…
+Your reply	وەڵامەکەت	ردك
+average from {n} trips	تێکڕای {n} گەشت	المتوسط (عدد الرحلات: {n})
+picked {n}× this month	لەم مانگەدا {n} جار هەڵبژێردراوە	مرات الاختيار هذا الشهر: {n}
+used {n}×	{n} جار بەکارهاتووە	مرات الاستخدام: {n}
+{name} is already on the team.	{name} پێشتر لە تیمەکەدایە.	{name} موجود في الفريق بالفعل.
+{name} is now staff.	{name} ئێستا ستافە.	أصبح {name} من الموظفين.
+{n} customers	{n} کڕیار	عدد العملاء: {n}
+{n} free days used	{n} ڕۆژی بەخۆڕایی بەکارهاتووە	الأيام المجانية المستخدمة: {n}
+{n} on shift now	ئێستا {n} کەس لە دەوامن	في الدوام الآن: {n}
+{n} trips · {m}	{n} گەشت · {m}	الرحلات: {n} · {m}
+{n}/4 photos	{n}/4 وێنە	{n}/4 صور
+See bookings and calendar	بینینی حیجز و ڕۆژژمێر	عرض الحجوزات والتقويم
+Hand over and check cars	ڕادەستکردن و پشکنینی ئۆتۆمبێل	تسليم السيارات وفحصها
+Approve or reject bookings	پەسەندکردن یان ڕەتکردنەوەی حیجز	قبول الحجوزات أو رفضها
+Change prices and cars	گۆڕینی نرخ و ئۆتۆمبێلەکان	تغيير الأسعار والسيارات
+See sales and reports	بینینی فرۆش و ڕاپۆرتەکان	عرض المبيعات والتقارير
+Manage staff	بەڕێوەبردنی ستاف	إدارة الموظفين
+Owner	خاوەن	المالك
+Manager	بەڕێوەبەر	مدير
+Staff	ستاف	الموظفون
+Driver	شۆفێر	سائق
+owner	خاوەن	المالك
+manager	بەڕێوەبەر	مدير
+staff	ستاف	موظف
+driver	شۆفێر	سائق
+customer	کڕیار	عميل
+Approved	پەسەندکراوە	مقبول
+Declined	ڕەتکراوەتەوە	مرفوض
+id_front	ناسنامە – پێشەوە	الهوية – الوجه الأمامي
+id_back	ناسنامە – پشتەوە	الهوية – الوجه الخلفي
+licence_front	مۆڵەت – پێشەوە	الرخصة – الوجه الأمامي
+licence_back	مۆڵەت – پشتەوە	الرخصة – الوجه الخلفي
+ID – front	ناسنامە – پێشەوە	الهوية – الوجه الأمامي
+ID – back	ناسنامە – پشتەوە	الهوية – الوجه الخلفي
+Licence – front	مۆڵەت – پێشەوە	الرخصة – الوجه الأمامي
+Licence – back	مۆڵەت – پشتەوە	الرخصة – الوجه الخلفي
+Morning, {name}	بەیانیت باش، {name}	صباح الخير، {name}
+Afternoon, {name}	پاش نیوەڕۆت باش، {name}	مساء الخير، {name}
+Evening, {name}	ئێوارەت باش، {name}	مساء الخير، {name}
+Back to jobs	گەڕانەوە بۆ کارەکان	العودة إلى المهام
+Booking closed · car is available again	حیجزەکە داخرا · ئۆتۆمبێلەکە دووبارە بەردەستە	أُغلق الحجز · السيارة متاحة من جديد
+Call {name}	پەیوەندی بە {name}	الاتصال بـ {name}
+Car return check	پشکنینی گەڕاندنەوەی ئۆتۆمبێل	فحص إرجاع السيارة
+Checklist	لیستی پشکنین	قائمة الفحص
+Close booking & refund {m}	داخستنی حیجز و گەڕاندنەوەی {m}	إغلاق الحجز وإعادة {m}
+Compare with the pick-up notes	بەراوردی بکە لەگەڵ تێبینییەکانی کاتی وەرگرتن	قارن مع ملاحظات وقت الاستلام
+Confirmed bookings show up here on their day.	حیجزە پشتڕاستکراوەکان لە ڕۆژی خۆیاندا لێرە دەردەکەون.	تظهر الحجوزات المؤكدة هنا في يومها.
+Customer owes {m} more.	دەبێت کڕیارەکە {m} زیاتر بدات.	على العميل دفع {m} إضافية.
+Deposit held	بارمتەی وەرگیراو	التأمين المستلم
+Done	تەواو	تم
+Due {time}	کاتی گەڕاندنەوە: {time}	موعد الإرجاع: {time}
+Enter the mileage	ژمارەی کیلۆمەترەکە بنووسە	أدخل قراءة العداد
+Existing damage: {s}	زیانی پێشوو: {s}	أضرار سابقة: {s}
+Fuel and mileage	سووتەمەنی و کیلۆمەتر	الوقود وقراءة العداد
+Fuel level	ئاستی سووتەمەنی	مستوى الوقود
+Fuel now	سووتەمەنی ئێستا	الوقود الآن
+Fuel refill ({f} tank)	پڕکردنەوەی سووتەمەنی ({f} تانکی)	تعبئة الوقود ({f} خزان)
+Give back to customer	بۆ کڕیار دەگەڕێتەوە	يُعاد إلى العميل
+Hand over car	ڕادەستکردنی ئۆتۆمبێل	تسليم السيارة
+Hand over the car	ئۆتۆمبێلەکە ڕادەست بکە	سلّم السيارة
+Handed over	ڕادەستکرا	تم التسليم
+Hide photos	شاردنەوەی وێنەکان	إخفاء الصور
+ID and licence match the customer	ناسنامە و مۆڵەتەکە هی هەمان کڕیارن	الهوية والرخصة تعودان للعميل نفسه
+Late return	دواکەوتن لە گەڕاندنەوە	إرجاع متأخر
+Lower than at pick-up. Check again.	لە ژمارەی کاتی وەرگرتن کەمترە. دووبارە بیپشکنە.	أقل من قراءة وقت الاستلام. تحقق مجددًا.
+Mark documents verified	پشتڕاستکردنەوەی بەڵگەنامەکان	تأكيد التحقق من المستندات
+Mark existing scratches	ڕووشانە کۆنەکان دیاری بکە	حدد الخدوش الموجودة
+Mileage	کیلۆمەتر	قراءة العداد
+Mileage (km)	ژمارەی کیلۆمەتر (کم)	قراءة العداد (كم)
+More than 1 hour after {time}	زیاتر لە 1 کاتژمێر دوای {time}	بعد {time} بأكثر من ساعة
+New damage	زیانی نوێ	ضرر جديد
+New damage found	زیانی نوێ دۆزرایەوە	وُجد ضرر جديد
+New damage: {d}	زیانی نوێ: {d}	ضرر جديد: {d}
+No jobs left today	ئەمڕۆ هیچ کارێک نەماوە	لم تبقَ مهام اليوم
+No jobs tomorrow yet	هێشتا هیچ کارێک بۆ سبەی نییە	لا توجد مهام للغد حتى الآن
+No scratches	هیچ ڕووشانێک نییە	لا توجد خدوش
+Now (km)	ئێستا (کم)	الآن (كم)
+Payment received in cash	پارەکە بە کاش وەرگیرا	تم استلام المبلغ نقدًا
+Photos of the car	وێنەکانی ئۆتۆمبێلەکە	صور السيارة
+Pick-ups	وەرگرتنەکان	الاستلام
+Returns	گەڕاندنەوەکان	الإرجاع
+Pick-ups left	وەرگرتنی ماوە	استلام متبقٍ
+Returned late	درەنگ گەڕێندرایەوە	أُعيدت متأخرة
+Returns left	گەڕاندنەوەی ماوە	إرجاع متبقٍ
+STAFF · SRM CARS OFFICE	ستاف · نووسینگەی SRM CARS	الموظفون · مكتب SRM CARS
+See photos	بینینی وێنەکان	عرض الصور
+Send WhatsApp to customer	ناردنی واتسئاپ بۆ کڕیار	إرسال واتساب إلى العميل
+Take them with your phone, then tick each side	بە مۆبایلەکەت وێنە بگرە، پاشان هەر لایەک نیشانە بکە	التقطها بهاتفك، ثم ضع علامة على كل جهة
+Tap a side to mark damage. Leave clear if none.	بۆ دیاریکردنی زیان، لایەک دابگرە. ئەگەر زیان نییە، وەک خۆی بهێڵەرەوە.	اضغط على جهة لتحديد الضرر. اتركها كما هي إن لم يوجد ضرر.
+The office sees who is working now	نووسینگە دەبینێت کێ ئێستا کار دەکات	يرى المكتب من يعمل الآن
+Waiting for the office to confirm	چاوەڕێی پشتڕاستکردنەوەی نووسینگەیە	بانتظار تأكيد المكتب
+e.g. 24310	بۆ نموونە 24310	مثال: 24310
+was {f} at pick-up	لە کاتی وەرگرتندا {f} بوو	كان {f} عند الاستلام
+{a} / {b} done	{a} / {b} تەواوبووە	اكتمل {a} / {b}
+{n} km at pick-up	{n} کم لە کاتی وەرگرتندا	{n} كم عند الاستلام
+{n} km driven	ڕێگەی بڕاو: {n} کم	المسافة المقطوعة: {n} كم
+{n} of 4 photos uploaded	{n} لە 4 وێنە بارکراوە	تم رفع {n} من 4 صور
+{n} steps left	{n} هەنگاو ماوە	الخطوات المتبقية: {n}
+{r} rent + {d} refundable deposit	{r} کرێ + {d} بارمتە (دەگەڕێندرێتەوە)	{r} إيجار + {d} تأمين مسترد
+{s} · damage	{s} · زیان	{s} · ضرر
+Small scratch	ڕووشانی بچووک	خدش صغير
+Dent	قوپاوی	انبعاج
+Big damage	زیانی گەورە	ضرر كبير
+Front	پێشەوە	الأمام
+Rear	پشتەوە	الخلف
+Left	چەپ	اليسار
+Right	ڕاست	اليمين
+Left side	لای چەپ	الجهة اليسرى
+Right side	لای ڕاست	الجهة اليمنى
+6-digit code from the email	کۆدی 6 ژمارەیی ناو ئیمەیڵەکە	الرمز المكون من 6 أرقام من البريد الإلكتروني
+Change the owner password	گۆڕینی وشەی نهێنیی خاوەن	تغيير كلمة مرور المالك
+Current owner password	وشەی نهێنیی ئێستای خاوەن	كلمة مرور المالك الحالية
+Demo: any email and any password of 6+ letters. The owner password is 123456.	نموونە: هەر ئیمەیڵێک و هەر وشەیەکی نهێنی کە 6 پیت یان زیاتر بێت. وشەی نهێنیی خاوەن: 123456	تجريبي: أي بريد إلكتروني وأي كلمة مرور من 6 أحرف أو أكثر. كلمة مرور المالك: 123456
+Demo: the owner password is 123456	نموونە: وشەی نهێنیی خاوەن: 123456	تجريبي: كلمة مرور المالك: 123456
+Email me a code	کۆدێکم بە ئیمەیڵ بۆ بنێرە	أرسل لي رمزًا بالبريد الإلكتروني
+First time here?	یەکەم جارتە لێرە؟	أول مرة هنا؟
+Go to the car menu	چوون بۆ مینیوی ئۆتۆمبێل	الذهاب إلى قائمة السيارات
+Lock	داخستن	قفل
+My password	وشەی نهێنیی من	كلمة المرور الخاصة بي
+New owner password	وشەی نهێنیی نوێی خاوەن	كلمة مرور المالك الجديدة
+New password	وشەی نهێنیی نوێ	كلمة مرور جديدة
+Open the car menu	کردنەوەی مینیوی ئۆتۆمبێل	فتح قائمة السيارات
+Open until {time}	کراوەیە تا {time}	مفتوح حتى {time}
+Owner password	وشەی نهێنیی خاوەن	كلمة مرور المالك
+Owner password saved.	وشەی نهێنیی خاوەن پاشەکەوت کرا.	تم حفظ كلمة مرور المالك.
+Password	وشەی نهێنی	كلمة المرور
+Sales, the dashboard, staff accounts and promos open for 4 hours on this iPad, or until you tap Lock.	فرۆش، داشبۆرد، هەژماری ستاف و داشکاندنەکان بۆ 4 کاتژمێر لەسەر ئەم ئایپادە دەکرێنەوە، یان تا «داخستن» دادەگریت.	تبقى المبيعات ولوحة التحكم وحسابات الموظفين والخصومات مفتوحة لمدة 4 ساعات على هذا الآيباد، أو حتى تضغط «قفل».
+Save my password	پاشەکەوتکردنی وشەی نهێنیم	حفظ كلمة المرور
+Save owner password	پاشەکەوتکردنی وشەی نهێنیی خاوەن	حفظ كلمة مرور المالك
+Saved. Next time sign in with your email and this password.	پاشەکەوت کرا. جاری داهاتوو بە ئیمەیڵەکەت و ئەم وشە نهێنییە بچۆ ژوورەوە.	تم الحفظ. في المرة القادمة سجّل الدخول ببريدك وكلمة المرور هذه.
+Sections	بەشەکان	الأقسام
+Set it	دایبنێ	تعيين
+Set the owner password	دانانی وشەی نهێنیی خاوەن	تعيين كلمة مرور المالك
+Set the owner password, so the office iPad can open the owner tools.	وشەی نهێنیی خاوەن دابنێ، بۆ ئەوەی ئایپادی نووسینگە بتوانێت ئامرازەکانی خاوەن بکاتەوە.	عيّن كلمة مرور المالك حتى يتمكن آيباد المكتب من فتح أدوات المالك.
+Settings	ڕێکخستنەکان	الإعدادات
+Sign in on this page with your email and password. At least 6 characters.	لەم پەڕەیەدا بە ئیمەیڵ و وشەی نهێنی بچۆ ژوورەوە. لانیکەم 6 پیت.	سجّل الدخول في هذه الصفحة ببريدك وكلمة المرور. 6 أحرف على الأقل.
+Sign in with a password instead	لەجیاتی ئەوە بە وشەی نهێنی بچۆ ژوورەوە	الدخول بكلمة المرور بدلًا من ذلك
+Sign in with an email code instead	لەجیاتی ئەوە بە کۆدی ئیمەیڵ بچۆ ژوورەوە	الدخول برمز البريد الإلكتروني بدلًا من ذلك
+Sign in with the office account or your own.	بە هەژماری نووسینگە یان هەژماری خۆت بچۆ ژوورەوە.	سجّل الدخول بحساب المكتب أو بحسابك.
+Sign out	چوونەدەرەوە	تسجيل الخروج
+This page is for SRM CARS staff	ئەم پەڕەیە تایبەتە بە ستافی SRM CARS	هذه الصفحة لموظفي SRM CARS
+Type the owner password to open them on this iPad.	بۆ کردنەوەیان لەسەر ئەم ئایپادە، وشەی نهێنیی خاوەن بنووسە.	اكتب كلمة مرور المالك لفتحها على هذا الآيباد.
+Typing it on the staff page opens the owner tools for 4 hours.	نووسینی لە پەڕەی ستافدا ئامرازەکانی خاوەن بۆ 4 کاتژمێر دەکاتەوە.	كتابتها في صفحة الموظفين تفتح أدوات المالك لمدة 4 ساعات.
+Unlock	کردنەوە	فتح
+Unlock owner tools	کردنەوەی ئامرازەکانی خاوەن	فتح أدوات المالك
+reminders due	بیرخستنەوەی پێویست	تذكيرات مستحقة
+{email} is a customer account. Ask the owner to give it staff access (Owner tools → Staff & roles).	{email} هەژماری کڕیارە. داوا لە خاوەن بکە دەسەڵاتی ستافی پێ بدات (ئامرازەکانی خاوەن ← ستاف و ڕۆڵەکان).	{email} حساب عميل. اطلب من المالك منحه صلاحية الموظفين (أدوات المالك ← الموظفون والأدوار).
+Another car already has this plate. Look in Removed too.	ئۆتۆمبێلێکی تر هەمان ژمارەی تابلۆی هەیە. لە «لابراوەکان»یش بگەڕێ.	سيارة أخرى تحمل رقم اللوحة نفسه. ابحث في «المُزالة» أيضًا.
+This car is rented out right now. Mark it as returned first.	ئەم ئۆتۆمبێلە ئێستا بەکرێدراوە. سەرەتا وەک گەڕاوە دیاری بکە.	هذه السيارة مؤجرة الآن. سجّل إرجاعها أولًا.
+Wrong email or password.	ئیمەیڵ یان وشەی نهێنی هەڵەیە.	البريد الإلكتروني أو كلمة المرور غير صحيحة.
+Wrong owner password.	وشەی نهێنیی خاوەن هەڵەیە.	كلمة مرور المالك غير صحيحة.
+This needs a database update: run the newest supabase/schema-*.sql file in the Supabase SQL Editor.	ئەمە پێویستی بە نوێکردنەوەی داتابەیسە. پەیوەندی بە بەڕێوەبەری سیستەم بکە.	يتطلب هذا تحديث قاعدة البيانات. تواصل مع مسؤول النظام.
+Run supabase/schema-3.sql once to turn on 360° photos.	وێنەی 360° هێشتا چالاک نییە. پەیوەندی بە بەڕێوەبەری سیستەم بکە.	صور 360° غير مفعّلة بعد. تواصل مع مسؤول النظام.
+Add the name and phone number.	ناو و ژمارەی مۆبایل بنووسە.	أضف الاسم ورقم الهاتف.
+Only SRM CARS staff can rent out cars.	تەنها ستافی SRM CARS دەتوانن ئۆتۆمبێل بەکرێ بدەن.	موظفو SRM CARS فقط يمكنهم تأجير السيارات.
+Only managers can approve extensions.	تەنها بەڕێوەبەران دەتوانن درێژکردنەوە پەسەند بکەن.	المديرون فقط يمكنهم الموافقة على التمديد.
+Only managers can block customers.	تەنها بەڕێوەبەران دەتوانن کڕیار بلۆک بکەن.	المديرون فقط يمكنهم حظر العملاء.
+Only managers can change roles.	تەنها بەڕێوەبەران دەتوانن ڕۆڵەکان بگۆڕن.	المديرون فقط يمكنهم تغيير الأدوار.
+Only staff can verify documents.	تەنها ستاف دەتوانێت بەڵگەنامەکان پشتڕاست بکاتەوە.	الموظفون فقط يمكنهم التحقق من المستندات.
+Only the owner can add or change managers.	تەنها خاوەن دەتوانێت بەڕێوەبەر زیاد بکات یان بگۆڕێت.	المالك فقط يمكنه إضافة المديرين أو تغييرهم.
+Only the owner can set the owner password.	تەنها خاوەن دەتوانێت وشەی نهێنیی خاوەن دابنێت.	المالك فقط يمكنه تعيين كلمة مرور المالك.
+Sign in with a staff account first.	سەرەتا بە هەژماری ستاف بچۆ ژوورەوە.	سجّل الدخول بحساب موظف أولًا.
+Sign in first.	سەرەتا بچۆ ژوورەوە.	سجّل الدخول أولًا.
+That customer was not found.	ئەو کڕیارە نەدۆزرایەوە.	لم يتم العثور على هذا العميل.
+This request was already handled.	ئەم داواکارییە پێشتر وەڵام دراوەتەوە.	تمت معالجة هذا الطلب مسبقًا.
+Use at least 6 characters.	لانیکەم 6 پیت بەکاربهێنە.	استخدم 6 أحرف على الأقل.
+You cannot change your own role.	ناتوانیت ڕۆڵی خۆت بگۆڕیت.	لا يمكنك تغيير دورك.
+Package	پاکێج	الباقة
+Package price	نرخی پاکێج	سعر الباقة
+Bags	جانتاکان	الحقائب
+Driver’s languages	زمانەکانی شۆفێر	لغات السائق
+Decoration	ڕازاندنەوە	الزينة
+Hall	هۆڵ	القاعة
+Driving area	ناوچەی لێخوڕین	منطقة القيادة

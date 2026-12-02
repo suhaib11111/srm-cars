@@ -574,5 +574,14 @@ export default {
  "Where will you drive?": "کجا رانندگی می‌کنید؟",
  "Petrol + electric": "بنزین + برق",
  "30 days or more": "30 روز یا بیشتر",
- "This car is rented by the month. Pick a return day at least one month later.": "این ماشین ماهانه اجاره داده می‌شود. روز بازگشت را حداقل یک ماه بعد انتخاب کنید."
+ "This car is rented by the month. Pick a return day at least one month later.": "این ماشین ماهانه اجاره داده می‌شود. روز بازگشت را حداقل یک ماه بعد انتخاب کنید.",
+ "Hello {name}, about your booking {code} – SRM CARS": "سلام {name}، درباره رزرو شما {code} – SRM CARS",
+ "Hello {name}, your {car} is ready {time}. Bring your ID and licence. – SRM CARS": "سلام {name}، ماشین شما ({car}) آماده است: {time}. کارت شناسایی و گواهینامه را همراه بیاورید. – SRM CARS",
+ "Hello {name}, please return the {car} by {time}. Need more days? Reply here. – SRM CARS": "سلام {name}، لطفاً {car} را تا {time} برگردانید. روزهای بیشتری لازم دارید؟ همین‌جا پاسخ دهید. – SRM CARS",
+ "Hello {name}, 2 hours left: return the {car} by {time}. – SRM CARS": "سلام {name}، ۲ ساعت مانده: لطفاً {car} را تا {time} برگردانید. – SRM CARS",
+ "Hello {name}, the {car} was due at {time}. Please call us. – SRM CARS": "سلام {name}، زمان بازگرداندن {car} {time} بود. لطفاً با ما تماس بگیرید. – SRM CARS",
+ "Hello {name} – SRM CARS": "سلام {name} – SRM CARS",
+ "Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS": "سلام {name}، ماشین شما ({car}) تحویل داده شد. لطفاً تا {time} برگردانید. سفر خوش! – SRM CARS",
+ "{n} hp": "{n} اسب بخار",
+ "{n} km/h": "{n} کیلومتر/ساعت"
 }

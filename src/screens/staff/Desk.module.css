@@ -172,6 +172,7 @@ button.kpi:active { transform: scale(0.98); }
 .table td:first-child, .table th:first-child { padding-inline-start: 0; }
 
 /* ---------- customer step + customers list ---------- */
+[dir='rtl'] .personText small[dir='ltr'] { text-align: right; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(var(--fg-rgb), 0.06); }
 .modes button { height: 40px; border: 0; border-radius: 11px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .modes button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
