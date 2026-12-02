@@ -57,7 +57,7 @@ export default function CarDetails() {
   }
 
   const specs = [
-    { icon: Fuel, l: t('Fuel type'), v: t(c.fuel || 'Petrol') },
+    { icon: Fuel, l: c.fuel === 'Hybrid' ? t('Petrol + electric') : t('Fuel type'), v: t(c.fuel || 'Petrol') },
     { icon: Users, l: t('Seats'), v: t('{n} seats', { n: c.seats }) },
     sp.power && { icon: Zap, l: t('Power'), v: `${sp.power} hp` },
     sp.topSpeed && { icon: Gauge, l: t('Top speed'), v: `${sp.topSpeed} km/h` },
@@ -108,6 +108,14 @@ export default function CarDetails() {
         <span className="grow"><b>{t('Full insurance available')}</b><small>{t('Deposit drops from {a} to {b}', { a: money(DEPOSIT), b: money(DEPOSIT_INSURED) })}</small></span>
         <span className={s.insuredTag}><Check aria-hidden="true" />{t('Insured')}</span>
       </div>
+
+      {(sp.monthIn || sp.monthOut) && (
+        <section className={s.month} aria-label={t('Monthly rental')}>
+          <h2><CalendarDays aria-hidden="true" />{t('Monthly rental')}<small>{t('30 days or more')}</small></h2>
+          {sp.monthIn && <p><span>{t('Inside the city')}</span><bdi><b>{money(sp.monthIn)}</b> {t('/month')}</bdi></p>}
+          {sp.monthOut && <p><span>{t('Outside the city')}</span><bdi><b>{money(sp.monthOut)}</b> {t('/month')}</bdi></p>}
+        </section>
+      )}
 
       <Segmented
         label={t('Car information')}

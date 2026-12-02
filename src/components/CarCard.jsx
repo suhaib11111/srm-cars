@@ -108,7 +108,10 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
             <h3>{full}</h3>
             <p>{[car.year || n.year, car.rating && `★ ${car.rating}`].filter(Boolean).join(' · ')}</p>
           </div>
-          <p className={styles.price}><bdi><b>{price}</b></bdi><span>{t('/day')}</span></p>
+          <p className={styles.price}>
+            <bdi><b>{price}</b></bdi><span>{t('/day')}</span>
+            {car.specs?.monthIn && <bdi className={styles.month}>{t('from {p}', { p: money(car.specs.monthIn) })} {t('/month')}</bdi>}
+          </p>
         </div>
         <ul className={styles.facts}>
           {facts.map(({ icon: Icon, v }, i) => <li key={i}><Icon aria-hidden="true" /><bdi>{v}</bdi></li>)}

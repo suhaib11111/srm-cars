@@ -566,5 +566,12 @@ export default {
  "Phone notifications are not set up on the server yet.": "Handy-Mitteilungen sind auf dem Server noch nicht eingerichtet.",
  "Notifications are on": "Mitteilungen sind an",
  "You will get your SRM CARS reminders here.": "Deine SRM CARS-Erinnerungen kommen hier an.",
- "This browser can’t show notifications.": "Dieser Browser kann keine Mitteilungen zeigen."
+ "This browser can’t show notifications.": "Dieser Browser kann keine Mitteilungen zeigen.",
+ "Monthly rental": "Monatsmiete",
+ "Inside the city": "In der Stadt",
+ "Outside the city": "Außerhalb der Stadt",
+ "/month": "/Monat",
+ "Where will you drive?": "Wo fährst du?",
+ "Petrol + electric": "Benzin + Elektro",
+ "30 days or more": "Ab 30 Tagen"
 }

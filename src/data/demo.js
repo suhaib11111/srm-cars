@@ -4,7 +4,7 @@
 import { DAY, priceBooking, rentalDays } from '../lib/pricing'
 import { splitName } from '../lib/brands'
 
-const KEY = 'srm-demo-db-v4'
+const KEY = 'srm-demo-db-v5'
 const SESSION = 'srm-demo-session'
 const listeners = new Set()
 
@@ -94,7 +94,7 @@ function seed() {
 // The sample fleet (same as supabase/seed-fleet.sql). Photos: Wikimedia Commons, see src/lib/photoCredits.json
 export const FLEET = [
   [1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport'], 'toyota-camry'],
-  [2, 'Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, ['Self-drive', 'Airport'], 'toyota-corolla'],
+  [2, 'Toyota Corolla 2025', '12-A 7720', 'Sedan', 'Automatic', 5, 'Hybrid', 35, ['Self-drive', 'Airport'], 'toyota-corolla'],
   [3, 'Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, ['Airport', 'Self-drive'], 'hyundai-tucson'],
   [4, 'Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, ['Self-drive'], 'kia-sportage'],
   [5, 'Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, ['Wedding', 'With driver'], 'mercedes-e-class'],
@@ -110,9 +110,9 @@ export const FLEET = [
   [15, 'Nissan Patrol 2022', '12-G 6200', 'SUV', 'Automatic', 7, 'Petrol', 130, ['With driver', 'Airport'], 'nissan-patrol'],
 ]
 
-// horsepower, top speed (km/h), engine – shown on the car page
+// horsepower, top speed (km/h), engine, monthly price in / outside the city ($) – shown on the car page
 const SPECS = {
-  1: { power: 203, topSpeed: 210, engine: '2.5L 4-cylinder' }, 2: { power: 169, topSpeed: 180, engine: '2.0L 4-cylinder' },
+  1: { power: 203, topSpeed: 210, engine: '2.5L 4-cylinder' }, 2: { power: 121, topSpeed: 180, engine: '1.8L hybrid', monthIn: 550, monthOut: 650 },
   3: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' }, 4: { power: 187, topSpeed: 200, engine: '2.5L 4-cylinder' },
   5: { power: 255, topSpeed: 250, engine: '2.0L turbo' }, 6: { power: 409, topSpeed: 210, engine: '3.5L twin-turbo V6' },
   7: { power: 429, topSpeed: 250, engine: '3.0L turbo inline-6' }, 8: { power: 577, topSpeed: 220, engine: '4.0L twin-turbo V8' },
@@ -244,7 +244,7 @@ export async function createBooking(draft) {
   const clash = d.bookings.some((b) => b.car_id === car.id && ['pending', 'confirmed', 'active'].includes(b.status) && b.starts_at < draft.endsAt && b.ends_at > draft.startsAt)
   if (clash) throw new Error('This car is already booked for those dates.')
   const promo = draft.promoCode ? d.promos.find((p) => p.code === draft.promoCode && p.active) : null
-  const price = priceBooking({ pricePerDay: car.price_per_day, days: rentalDays(draft.startsAt, draft.endsAt), extras: d.extras, chosen: draft.extras, delivery: draft.delivery, promo: promo && promoOut(promo), freeDay: draft.freeDay })
+  const price = priceBooking({ pricePerDay: car.price_per_day, days: rentalDays(draft.startsAt, draft.endsAt), extras: d.extras, chosen: draft.extras, delivery: draft.delivery, promo: promo && promoOut(promo), freeDay: draft.freeDay, specs: car.specs, area: draft.details?.area })
   const b = {
     id: Math.max(...d.bookings.map((x) => x.id)) + 1, customer_id: me(), car_id: car.id, starts_at: draft.startsAt, ends_at: draft.endsAt,
     occasion: draft.occasion || 'Self-drive', pickup_place: draft.delivery ? 'Delivery' : 'Office', delivery: !!draft.delivery, address: draft.address || '',

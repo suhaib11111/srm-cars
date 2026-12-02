@@ -566,5 +566,12 @@ export default {
  "Phone notifications are not set up on the server yet.": "اعلان‌های گوشی هنوز روی سرور راه‌اندازی نشده است.",
  "Notifications are on": "اعلان‌ها روشن است",
  "You will get your SRM CARS reminders here.": "یادآوری‌های SRM CARS اینجا به دستتان می‌رسد.",
- "This browser can’t show notifications.": "این مرورگر نمی‌تواند اعلان نشان دهد."
+ "This browser can’t show notifications.": "این مرورگر نمی‌تواند اعلان نشان دهد.",
+ "Monthly rental": "اجاره ماهانه",
+ "Inside the city": "داخل شهر",
+ "Outside the city": "خارج از شهر",
+ "/month": "/ماه",
+ "Where will you drive?": "کجا رانندگی می‌کنید؟",
+ "Petrol + electric": "بنزین + برق",
+ "30 days or more": "30 روز یا بیشتر"
 }

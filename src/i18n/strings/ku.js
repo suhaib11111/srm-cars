@@ -566,5 +566,12 @@ export default {
  "Phone notifications are not set up on the server yet.": "ئاگادارکردنەوەی مۆبایل هێشتا لەسەر سێرڤەر ڕێک نەخراوە.",
  "Notifications are on": "ئاگادارکردنەوەکان چالاکن",
  "You will get your SRM CARS reminders here.": "بیرخستنەوەکانی SRM CARS لێرە پێت دەگات.",
- "This browser can’t show notifications.": "ئەم وێبگەڕە ناتوانێت ئاگادارکردنەوە پیشان بدات."
+ "This browser can’t show notifications.": "ئەم وێبگەڕە ناتوانێت ئاگادارکردنەوە پیشان بدات.",
+ "Monthly rental": "کرێی مانگانە",
+ "Inside the city": "ناو شار",
+ "Outside the city": "دەرەوەی شار",
+ "/month": "/مانگ",
+ "Where will you drive?": "لە کوێ لێدەخوڕیت؟",
+ "Petrol + electric": "بەنزین + کارەبا",
+ "30 days or more": "30 ڕۆژ یان زیاتر"
 }

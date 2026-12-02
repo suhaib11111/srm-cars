@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Building2, ChevronLeft, ChevronRight, Clock, Truck } from 'lucide-react'
+import { Building2, ChevronLeft, ChevronRight, Clock, MapPin, Route, Truck } from 'lucide-react'
 import { Button } from '../../components'
 import { BottomBar, ErrorNote, Field, Loading, Screen, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { DAY, DELIVERY_FEE } from '../../lib/pricing'
+import { DAY, DELIVERY_FEE, isMonthly, monthPrice, rentFor } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import { CarStrip, StepBar, TIMES, useBooking, ymd } from './shared'
 import s from './Booking.module.css'
@@ -55,7 +55,10 @@ export default function Dates() {
   }
   const move = (n) => { const d = new Date(month + 'T00:00'); d.setMonth(d.getMonth() + n); setMonth(ymd(d)) }
   const canPrev = month > ymd(new Date(new Date().setDate(1)))
-  const rent = days * car.pricePerDay + (delivery ? DELIVERY_FEE : 0)
+  const monthly = isMonthly(car.specs, days) // 30 days or more: inside or outside the city sets the price
+  const area = draft.details?.area || 'city'
+  const setArea = (v) => setDraft({ details: { ...draft.details, area: v } })
+  const rent = rentFor({ pricePerDay: car.pricePerDay, days, specs: car.specs, area }) + (delivery ? DELIVERY_FEE : 0)
   const ready = startsAt && endsAt && new Date(endsAt) > new Date(startsAt) && new Date(startsAt) > new Date()
 
   return (
@@ -112,6 +115,20 @@ export default function Dates() {
         </Field>
       </div>
 
+      {monthly && (
+        <>
+          <h2 className={s.h}>{t('Where will you drive?')}</h2>
+          <div className="grid-2">
+            {[['city', t('Inside the city'), MapPin], ['outside', t('Outside the city'), Route]].map(([v, l, Icon]) => (
+              <button key={v} type="button" className={`choice ${s.place}${area === v ? ' on' : ''}`} aria-pressed={area === v} onClick={() => setArea(v)}>
+                <span className="ico"><Icon /></span>
+                <span><b>{l}</b><small>{money(monthPrice(car.specs, v))} {t('/month')}</small></span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       <h2 className={s.h}>{t('Where do you want the car?')}</h2>
       <div className="grid-2">
         <button type="button" className={`choice ${s.place}${!delivery ? ' on' : ''}`} aria-pressed={!delivery} onClick={() => setDraft({ delivery: false })}>
@@ -137,7 +154,7 @@ export default function Dates() {
         </div>
         <Button
           disabled={!ready || (delivery && !(draft.address || '').trim())}
-          onClick={() => nav(`/book/${carId}/extras`)}
+          onClick={() => { setArea(monthly ? area : undefined); nav(`/book/${carId}/extras`) }}
         >{t('Continue')}</Button>
       </BottomBar>
     </Screen>

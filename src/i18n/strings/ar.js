@@ -566,5 +566,12 @@ export default {
  "Phone notifications are not set up on the server yet.": "إشعارات الهاتف لم تُجهّز على الخادم بعد.",
  "Notifications are on": "الإشعارات مفعّلة",
  "You will get your SRM CARS reminders here.": "ستصلك تذكيرات SRM CARS هنا.",
- "This browser can’t show notifications.": "لا يستطيع هذا المتصفح عرض الإشعارات."
+ "This browser can’t show notifications.": "لا يستطيع هذا المتصفح عرض الإشعارات.",
+ "Monthly rental": "إيجار شهري",
+ "Inside the city": "داخل المدينة",
+ "Outside the city": "خارج المدينة",
+ "/month": "/شهر",
+ "Where will you drive?": "أين ستقود السيارة؟",
+ "Petrol + electric": "بنزين + كهرباء",
+ "30 days or more": "30 يومًا أو أكثر"
 }

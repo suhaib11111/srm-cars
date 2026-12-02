@@ -5,7 +5,7 @@ import { Button } from '../../components'
 import { BottomBar, Loading, Screen, Toggle, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { loyalty, priceBooking, promoProblem } from '../../lib/pricing'
+import { isMonthly, loyalty, monthPrice, priceBooking, promoProblem } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import { StepBar, useBooking } from './shared'
 import s from './Booking.module.css'
@@ -35,7 +35,9 @@ export default function Extras() {
   const loyal = loyalty(mine.data || [])
   const canFree = settings.data?.loyalty !== false && loyal.freeDays > 0
   const useFree = canFree && !!draft.freeDay
-  const price = priceBooking({ pricePerDay: car.pricePerDay, days, extras: list, chosen, delivery: draft.delivery, promo, freeDay: useFree })
+  const price = priceBooking({ pricePerDay: car.pricePerDay, days, extras: list, chosen, delivery: draft.delivery, promo, freeDay: useFree, specs: car.specs, area: draft.details?.area })
+  const monthly = isMonthly(car.specs, days)
+  const where = draft.details?.area === 'outside' ? t('Outside the city') : t('Inside the city')
 
   async function apply(e) {
     e.preventDefault()
@@ -56,7 +58,7 @@ export default function Extras() {
   }
 
   const lines = [
-    [t('Rent · {n} days × {p}', { n: days, p: money(car.pricePerDay) }), money(price.rent)],
+    [monthly ? `${t('Monthly rental')} · ${where}` : t('Rent · {n} days × {p}', { n: days, p: money(car.pricePerDay) }), money(price.rent)],
     [t('Extras'), price.extrasTotal ? '+' + money(price.extrasTotal) : '—'],
   ]
   if (price.deliveryFee) lines.push([t('Delivery'), '+' + money(price.deliveryFee)])
@@ -67,7 +69,7 @@ export default function Extras() {
     <Screen bar glow="top">
       <TopBar title={t('Add extras')} back={`/book/${carId}/dates`} />
       <StepBar step={2} />
-      <p className="muted small" style={{ marginTop: -8 }}>{car.name} · {t('{n} days', { n: days })} · {money(car.pricePerDay)}{t('/day')}</p>
+      <p className="muted small" style={{ marginTop: -8 }}>{car.name} · {t('{n} days', { n: days })} · {monthly ? <>{money(monthPrice(car.specs, draft.details?.area))} {t('/month')}</> : <>{money(car.pricePerDay)}{t('/day')}</>}</p>
 
       <div className="stack">
         {list.map((x) => {

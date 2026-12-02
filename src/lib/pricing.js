@@ -12,9 +12,21 @@ export function rentalDays(start, end) {
   return Math.max(1, Math.ceil((new Date(end) - new Date(start)) / DAY - 1e-6))
 }
 
+/** Monthly price of a car (set in the car form), or 0. area: 'city' | 'outside' */
+export const monthPrice = (specs, area) => +((area === 'outside' ? specs?.monthOut || specs?.monthIn : specs?.monthIn || specs?.monthOut) || 0)
+export const isMonthly = (specs, days) => days >= 30 && !!monthPrice(specs)
+
+/** Rent for the days. From 30 days a car with a monthly price uses it: 30 or 31 days = one month,
+    days left over use the day price but never cost more than one more month. Same rule: rent_price in supabase/schema-8.sql */
+export function rentFor({ pricePerDay, days, specs, area }) {
+  if (!isMonthly(specs, days)) return days * pricePerDay
+  const m = monthPrice(specs, area), months = Math.floor(days / 30)
+  return months * m + Math.min(Math.max(0, days - months * 31) * pricePerDay, m)
+}
+
 /** promo: { kind: 'percent' | 'free_day', value } */
-export function priceBooking({ pricePerDay, days, extras = [], chosen = [], delivery = false, promo = null, freeDay = false }) {
-  const rent = days * pricePerDay
+export function priceBooking({ pricePerDay, days, extras = [], chosen = [], delivery = false, promo = null, freeDay = false, specs, area }) {
+  const rent = rentFor({ pricePerDay, days, specs, area })
   const extrasTotal = extras
     .filter((e) => chosen.includes(e.id))
     .reduce((t, e) => t + (e.per === 'day' ? e.price * days : e.price), 0)

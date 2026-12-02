@@ -23,6 +23,13 @@
 .shield svg { width: 20px; height: 20px; }
 .insuredTag { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--lime-soft); color: var(--accent); font-size: 11px; font-weight: 800; }
 .insuredTag svg { width: 12px; height: 12px; stroke-width: 3; }
+.month { padding: 14px 16px 6px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+.month h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 800; }
+.month h2 svg { width: 18px; height: 18px; color: var(--accent); }
+.month h2 small { margin-inline-start: auto; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.month p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px; color: var(--text-2); }
+.month p + p { border-top: 1px solid var(--glass-border); }
+.month p b { font-size: 19px; font-weight: 800; color: var(--accent); }
 .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .specs div { border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow); padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .specs span { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--lime-soft); color: var(--accent); }

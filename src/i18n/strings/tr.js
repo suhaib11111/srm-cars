@@ -566,5 +566,12 @@ export default {
  "Phone notifications are not set up on the server yet.": "Telefon bildirimleri sunucuda henüz kurulmadı.",
  "Notifications are on": "Bildirimler açık",
  "You will get your SRM CARS reminders here.": "SRM CARS hatırlatmaları buraya gelecek.",
- "This browser can’t show notifications.": "Bu tarayıcı bildirim gösteremiyor."
+ "This browser can’t show notifications.": "Bu tarayıcı bildirim gösteremiyor.",
+ "Monthly rental": "Aylık kiralama",
+ "Inside the city": "Şehir içi",
+ "Outside the city": "Şehir dışı",
+ "/month": "/ay",
+ "Where will you drive?": "Nerede kullanacaksın?",
+ "Petrol + electric": "Benzin + elektrik",
+ "30 days or more": "30 gün ve üzeri"
 }

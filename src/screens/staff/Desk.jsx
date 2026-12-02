@@ -15,7 +15,7 @@ import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
 import { telLink } from '../../lib/config'
-import { DAY, rentalDays } from '../../lib/pricing'
+import { DAY, isMonthly, rentalDays, rentFor } from '../../lib/pricing'
 import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
 import { useLoad } from '../../state/App'
 import { monthKey, salesOf } from '../admin/Admin'
@@ -259,6 +259,7 @@ function RentForm({ cars, active, now, go, reload }) {
   const [hour, setHour] = useState('10:00')
   const [ppd, setPpd] = useState('')
   const [total, setTotal] = useState('')
+  const [area, setArea] = useState('city')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -269,7 +270,8 @@ function RentForm({ cars, active, now, go, reload }) {
 
   const ends = new Date(`${date}T${hour || '10:00'}`)
   const days = ends - now > 0 ? rentalDays(new Date(now), ends) : 0
-  const auto = days * (+ppd || 0)
+  const monthly = isMonthly(car?.specs, days)
+  const auto = rentFor({ pricePerDay: +ppd || 0, days, specs: car?.specs, area })
 
   async function submit(e) {
     e.preventDefault()
@@ -394,6 +396,14 @@ function RentForm({ cars, active, now, go, reload }) {
             <input id="whour" className="input" type="time" step="900" value={hour} onChange={(e) => { setHour(e.target.value); setErr('') }} />
           </Field>
         </div>
+        {monthly && (
+          <Field label={t('Monthly price')} id="warea">
+            <select id="warea" className="input" value={area} onChange={(e) => setArea(e.target.value)}>
+              <option value="city">{t('Inside the city')}</option>
+              <option value="outside">{t('Outside the city')}</option>
+            </select>
+          </Field>
+        )}
         <div className={s.two}>
           <Field label={t('Price per day ($)')} id="wppd">
             <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />

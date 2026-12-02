@@ -2,7 +2,7 @@
 -- Run once in Supabase → SQL Editor if your cars table is empty. Replace with your real cars any time in Admin → Cars.
 insert into public.cars (name, plate, type, gearbox, seats, fuel, price_per_day, occasions, photos) values
   ('Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, array['Self-drive','Airport','Business','Birthday']::text[], array['/cars/toyota-camry.webp']::text[]),
-  ('Toyota Corolla 2023', '12-A 7720', 'Sedan', 'Automatic', 5, 'Petrol', 35, array['Self-drive','Airport','Business']::text[], array['/cars/toyota-corolla.webp']::text[]),
+  ('Toyota Corolla 2025', '12-A 7720', 'Sedan', 'Automatic', 5, 'Hybrid', 35, array['Self-drive','Airport','Business']::text[], array['/cars/toyota-corolla.webp']::text[]),
   ('Hyundai Tucson 2023', '12-B 1180', 'SUV', 'Automatic', 5, 'Petrol', 60, array['Road trip','Airport','Self-drive']::text[], array['/cars/hyundai-tucson.webp']::text[]),
   ('Kia Sportage 2023', '12-B 3307', 'SUV', 'Automatic', 5, 'Petrol', 55, array['Road trip','Self-drive']::text[], array['/cars/kia-sportage.webp']::text[]),
   ('Mercedes-Benz E-Class 2022', '12-C 0909', 'Luxury', 'Automatic', 5, 'Petrol', 95, array['Wedding','Business','Birthday','With driver']::text[], array['/cars/mercedes-e-class.webp']::text[]),

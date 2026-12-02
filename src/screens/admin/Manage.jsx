@@ -113,6 +113,8 @@ function CarForm({ initial, onDone }) {
       <Field label={t('Seats')} id="cs"><input id="cs" className="input" type="number" min="2" max="20" value={c.seats} onChange={set('seats')} /></Field>
       <Field label={t('Fuel')} id="cf"><select id="cf" className="input" value={c.fuel} onChange={set('fuel')}>{['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
       <Field label={t('Price per day ($)')} id="cpr"><input id="cpr" className="input" type="number" min="1" value={c.pricePerDay} onChange={set('pricePerDay')} /></Field>
+      <Field label={t('Per month, inside the city ($)')} id="cmi"><input id="cmi" className="input" type="number" min="0" value={sp.monthIn || ''} onChange={setSp('monthIn')} /></Field>
+      <Field label={t('Per month, outside the city ($)')} id="cmo"><input id="cmo" className="input" type="number" min="0" value={sp.monthOut || ''} onChange={setSp('monthOut')} /></Field>
       <Field label={t('Status')} id="cst"><select id="cst" className="input" value={c.status} onChange={set('status')} disabled={c.status === 'rented'}>{['available', 'maintenance', ...(c.status === 'rented' ? ['rented'] : [])].map((x) => <option key={x} value={x}>{t(x === 'available' ? 'Available' : x === 'maintenance' ? 'In the garage' : 'Rented')}</option>)}</select></Field>
       <Field label={t('Power (hp)')} id="chp"><input id="chp" className="input" type="number" min="0" value={sp.power || ''} onChange={setSp('power')} /></Field>
       <Field label={t('Top speed (km/h)')} id="cts"><input id="cts" className="input" type="number" min="0" value={sp.topSpeed || ''} onChange={setSp('topSpeed')} /></Field>
