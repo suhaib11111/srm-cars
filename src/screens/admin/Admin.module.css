@@ -17,7 +17,7 @@
   .phoneNav { display: none; }
 }
 
-.page { padding: calc(20px + env(safe-area-inset-top)) 20px var(--nav-space); display: flex; flex-direction: column; gap: 18px; max-width: 1180px; margin: 0 auto; }
+.page { width: 100%; padding: calc(20px + env(safe-area-inset-top)) 20px var(--nav-space); display: flex; flex-direction: column; gap: 18px; max-width: 1180px; margin: 0 auto; }
 @media (min-width: 900px) { .page { padding: 32px 36px 48px; gap: 22px; } }
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .head h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }

@@ -5,12 +5,14 @@ import {
   supabase as sb, signInWithGoogle as googleLogin, sendEmailCode as sendCode, verifyEmailCode as verifyCode,
   signOut as logOut, uploadDocument as upload, documentUrl,
 } from '../lib/supabase'
+import imageCompression from 'browser-image-compression'
 import { splitName } from '../lib/brands'
 
 const friendly = (e) => {
   if (!e) return new Error('Something went wrong. Try again.')
   if (e.code === '23P01') return new Error('This car is already booked for those dates.')
   if (/staff_rent_out|function .* does not exist|schema cache/i.test(e.message)) return new Error('This needs a database update: run the newest supabase/schema-*.sql file in the Supabase SQL Editor.')
+  if (e.code === '23505' && /plate/i.test(e.message)) return new Error('Another car already has this plate. Look in Removed too.')
   if (/rate limit/i.test(e.message)) return new Error('Too many tries. Wait a minute and try again.')
   if (/Failed to fetch|NetworkError/i.test(e.message)) return new Error('No internet connection. Try again.')
   return new Error(e.message)
@@ -30,7 +32,7 @@ function carOut(c, back = {}, ratings = {}) {
     brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: (c.photos || []).map(photoUrl),
     photoPaths: c.photos || [], back: back[c.id] || null,
-    spin: (c.spin || []).map(photoUrl), spinPaths: c.spin || [], specs: c.specs || {}, canSpin: 'spin' in c,
+    spin: (c.spin || []).map(photoUrl), spinPaths: c.spin || [], specs: c.specs || {}, canSpin: 'spin' in c, removed: !!c.specs?.removed,
     rating: r.length ? Math.round((r.reduce((t, x) => t + x, 0) / r.length) * 10) / 10 : null, reviewsCount: r.length,
   }
 }
@@ -105,11 +107,12 @@ export async function updateProfile(patch) {
 // ── Cars ──
 export async function listCars() {
   const [cars, [b, r]] = await Promise.all([sb.from('cars').select('*').neq('status', 'maintenance').order('price_per_day'), carExtras()])
-  return must(cars).map((c) => carOut(c, b, r))
+  return must(cars).filter((c) => !c.specs?.removed).map((c) => carOut(c, b, r))
 }
 export async function getCar(id) {
   const [car, [b, r]] = await Promise.all([sb.from('cars').select('*').eq('id', id).maybeSingle(), carExtras()])
-  return carOut(must(car), b, r)
+  const c = must(car)
+  return c?.specs?.removed ? null : carOut(c, b, r) // taken off the menu
 }
 export async function carReviews(carId) {
   return must(await sb.from('reviews').select('*').eq('car_id', carId).eq('hidden', false).order('created_at', { ascending: false }))
@@ -229,11 +232,17 @@ async function uploadAll(files, folder = '') {
   }
   return out
 }
-export async function saveCar(car, files = [], spinFiles = null) {
-  const paths = [...(car.photoPaths || []), ...(await uploadAll(files))]
+/** pics: all photos in order, { path } already saved or { file } new (made smaller first, so the menu loads fast) */
+export async function saveCar(car, pics = [], spinFiles = null) {
+  const paths = []
+  for (const p of pics) {
+    if (p.path) { paths.push(p.path); continue }
+    const small = await imageCompression(p.file, { maxSizeMB: 0.6, maxWidthOrHeight: 1600, useWebWorker: true }).catch(() => p.file)
+    paths.push((await uploadAll([new File([small], p.file.name, { type: small.type || p.file.type })]))[0])
+  }
   const row = {
     name: car.name, plate: car.plate || null, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel,
-    price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [], photos: paths,
+    price_per_day: +car.pricePerDay, occasions: car.occasions || [], photos: paths,
   }
   if (await spinColumns()) {
     row.specs = car.specs || {}
@@ -243,6 +252,12 @@ export async function saveCar(car, files = [], spinFiles = null) {
   }
   if (car.id) must(await sb.from('cars').update(row).eq('id', car.id))
   else must(await sb.from('cars').insert(row))
+  return true
+}
+/** Change only { status, specs }: to the garage, off the menu, back in the menu. Not while the car is rented out. */
+export async function patchCar(id, { status, specs }) {
+  const rows = must(await sb.from('cars').update({ status, ...(specs ? { specs } : {}) }).eq('id', id).neq('status', 'rented').select('id'))
+  if (!rows.length) throw new Error('This car is rented out right now. Mark it as returned first.')
   return true
 }
 export async function people() { return must(await sb.from('profiles').select('*').order('created_at', { ascending: false })).map(profileOut) }

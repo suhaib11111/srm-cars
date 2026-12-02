@@ -96,27 +96,27 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   ].filter((f) => f.v)
   return (
     <article className={`${styles.offer}${rentedUntil ? ' ' + styles.isRented : ''} ${className}`}>
-      <div className={styles.photo}>
+      <div className={styles.photo} data-part="photo">
         {sticker}
         {src ? <img {...imgProps(src, '(max-width: 480px) 92vw, 440px')} alt="" loading="lazy" /> : <CarSilhouette />}
         {to && <Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
         {rentedUntil
           ? <span className={styles.badge}><Clock aria-hidden="true" />{t('Rented · back {time}', { time: dayTime(rentedUntil) })}</span>
-          : car.type ? <span className={styles.badge}><ShieldCheck aria-hidden="true" />{t(car.type)}</span> : null}
+          : car.type ? <span className={styles.badge} data-part="type"><ShieldCheck aria-hidden="true" />{t(car.type)}</span> : null}
         <span className={styles.logo}><BrandLogo brand={brand} color size={26} /></span>
         {heart}
       </div>
       <div className={styles.body}>
         <div className={styles.head}>
-          <div className={styles.title}>
+          <div className={styles.title} data-part="name">
             <h3>{full}</h3>
             <p>{[car.year || n.year, car.rating && `★ ${car.rating}`].filter(Boolean).join(' · ')}</p>
           </div>
-          <p className={styles.price}>
+          <p className={styles.price} data-part="price">
             <bdi><b>{price}</b></bdi><span>{t(unit)}</span>
           </p>
         </div>
-        <ul className={styles.facts}>
+        <ul className={styles.facts} data-part="facts">
           {facts.map(({ icon: Icon, v }, i) => <li key={i}><Icon aria-hidden="true" /><bdi>{v}</bdi></li>)}
         </ul>
         <div className={styles.actions}>

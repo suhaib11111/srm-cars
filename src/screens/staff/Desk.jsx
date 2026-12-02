@@ -61,7 +61,7 @@ export default function Desk() {
   const all = bookings.data || []
   const active = all.filter((b) => b.status === 'active')
   const loading = (cars.loading && !cars.data) || (bookings.loading && !bookings.data)
-  const data = { cars: cars.data || [], all, active, now, go, reload, refreshed }
+  const data = { cars: (cars.data || []).filter((c) => !c.removed), all, active, now, go, reload, refreshed }
 
   return (
     <div className={s.page}>
@@ -145,7 +145,7 @@ function CarTile({ car, rental, state, now, go, reload }) {
           <span className={s.ppd}>{money(priceOf(car).amount)}<small>{t(priceOf(car).unit)}</small></span>
         </div>
         {state === 'free' && <p className={s.stateLine}><i className={s.dotFree} />{t('Available now')}</p>}
-        {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Admin → Cars)')}</p>}
+        {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Edit the car menu)')}</p>}
         {rental && <Renter b={rental} now={now} go={go} />}
         <div className={s.actions}>
           {state === 'free' && <Button size="md" full icon={<KeyRound />} onClick={() => go('rent', { car: String(car.id) })}>{t('Rent out')}</Button>}

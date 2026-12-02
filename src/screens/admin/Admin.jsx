@@ -69,7 +69,8 @@ export function Page({ title, sub, right, back = false, children }) {
 export function useAdminData() {
   const bookings = useLoad(() => api.allBookings(), [])
   const cars = useLoad(() => api.adminCars(), [])
-  return { bookings, cars, all: bookings.data || [], fleet: cars.data || [], reload: () => { bookings.reload(); cars.reload() } }
+  const everyCar = cars.data || [] // with the ones removed from the menu
+  return { bookings, cars, all: bookings.data || [], everyCar, fleet: everyCar.filter((c) => !c.removed), reload: () => { bookings.reload(); cars.reload() } }
 }
 
 export const monthKey = (d) => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}` }

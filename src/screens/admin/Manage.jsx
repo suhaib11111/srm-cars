@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ImagePlus, MessageCircle, Minus, Plus, Rotate3d, Search, X } from 'lucide-react'
+import { Check, MessageCircle, Minus, Plus, Search, X } from 'lucide-react'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading, StatusPill, Segmented, Stars, Toggle } from '../../components/ui'
 import api from '../../data/api'
@@ -81,111 +81,6 @@ export function Customers() {
           })}
         </div>
       ) : <Empty title={t('No customers found')} />}
-    </Page>
-  )
-}
-
-/* ───────── Cars ───────── */
-const EMPTY_CAR = { name: '', plate: '', type: 'Sedan', gearbox: 'Automatic', seats: 5, fuel: 'Petrol', pricePerDay: 40, occasions: ['Self-drive'], status: 'available' }
-
-function CarForm({ initial, onDone }) {
-  const { t } = useI18n()
-  const [c, setC] = useState({ ...EMPTY_CAR, ...initial })
-  const [files, setFiles] = useState([])
-  const [spin, setSpin] = useState(null)
-  const sp = c.specs || {}
-  const setSp = (k) => (e) => setC({ ...c, specs: { ...sp, [k]: k === 'engine' ? e.target.value : (e.target.value ? +e.target.value : undefined) } })
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState(null)
-  const set = (k) => (e) => setC({ ...c, [k]: e.target.value })
-  const valid = c.name.trim().length > 2 && +c.pricePerDay > 0 && +c.seats > 0
-
-  async function save(e) {
-    e.preventDefault(); setBusy(true); setError(null)
-    try { await api.saveCar({ ...c, name: c.name.trim() }, files, spin); onDone() } catch (err) { setError(err) } finally { setBusy(false) }
-  }
-  return (
-    <form className={`card ${s.form}`} onSubmit={save}>
-      <Field label={t('Name with model year')} id="cn"><input id="cn" className="input" placeholder="Toyota Camry 2024" value={c.name} onChange={set('name')} /></Field>
-      <Field label={t('Plate')} id="cp"><input id="cp" className="input" placeholder="12-A 4401" value={c.plate || ''} onChange={set('plate')} dir="ltr" /></Field>
-      <Field label={t('Type')} id="ct"><select id="ct" className="input" value={c.type} onChange={set('type')}>{['Economy', 'Sedan', 'SUV', 'Luxury', 'Van'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
-      <Field label={t('Gearbox')} id="cg"><select id="cg" className="input" value={c.gearbox} onChange={set('gearbox')}>{['Automatic', 'Manual'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
-      <Field label={t('Seats')} id="cs"><input id="cs" className="input" type="number" min="2" max="20" value={c.seats} onChange={set('seats')} /></Field>
-      <Field label={t('Fuel')} id="cf"><select id="cf" className="input" value={c.fuel} onChange={set('fuel')}>{['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((x) => <option key={x} value={x}>{t(x)}</option>)}</select></Field>
-      <Field label={sp.monthIn || sp.monthOut ? t('Extra day after the month ($)') : t('Price per day ($)')} id="cpr"><input id="cpr" className="input" type="number" min="1" value={c.pricePerDay} onChange={set('pricePerDay')} /></Field>
-      <Field label={t('Per month, inside the city ($)')} id="cmi"><input id="cmi" className="input" type="number" min="0" value={sp.monthIn || ''} onChange={setSp('monthIn')} /></Field>
-      <Field label={t('Per month, outside the city ($)')} id="cmo"><input id="cmo" className="input" type="number" min="0" value={sp.monthOut || ''} onChange={setSp('monthOut')} /></Field>
-      <Field label={t('Status')} id="cst"><select id="cst" className="input" value={c.status} onChange={set('status')} disabled={c.status === 'rented'}>{['available', 'maintenance', ...(c.status === 'rented' ? ['rented'] : [])].map((x) => <option key={x} value={x}>{t(x === 'available' ? 'Available' : x === 'maintenance' ? 'In the garage' : 'Rented')}</option>)}</select></Field>
-      <Field label={t('Power (hp)')} id="chp"><input id="chp" className="input" type="number" min="0" value={sp.power || ''} onChange={setSp('power')} /></Field>
-      <Field label={t('Top speed (km/h)')} id="cts"><input id="cts" className="input" type="number" min="0" value={sp.topSpeed || ''} onChange={setSp('topSpeed')} /></Field>
-      <Field label={t('Engine')} id="cen"><input id="cen" className="input" placeholder="3.0L turbo inline-6" value={sp.engine || ''} onChange={setSp('engine')} /></Field>
-      <div className={`${s.full} stack`} style={{ gap: 8 }}>
-        <span className="field-label">{t('Good for')}</span>
-        <div className="row" style={{ flexWrap: 'wrap' }}>
-          {OCCASION_TAGS.map((o) => { const on = c.occasions.includes(o); return <Chip key={o} tone="lime" selected={on} onClick={() => setC({ ...c, occasions: on ? c.occasions.filter((x) => x !== o) : [...c.occasions, o] })}>{t(o)}</Chip> })}
-        </div>
-      </div>
-      <label className={`${s.full} choice`} style={{ cursor: 'pointer' }}>
-        <span className="ico"><ImagePlus /></span>
-        <span className="grow"><b>{t('Add photos')}</b><small>{files.length ? t('{n} new photos ready', { n: files.length }) : t('{n} photos now. First photo shows in lists.', { n: (c.photos || []).length })}</small></span>
-        <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setFiles([...e.target.files])} />
-      </label>
-      {c.canSpin !== false && (
-        <label className={`${s.full} choice`} style={{ cursor: 'pointer' }}>
-          <span className="ico"><Rotate3d /></span>
-          <span className="grow"><b>{t('360° photos')}</b><small>{spin ? t('{n} angles ready, in file-name order', { n: spin.length }) : (c.spin || []).length ? t('{n} angles now. Choose new ones to replace them.', { n: c.spin.length }) : t('Walk around the car and take 24–36 photos at the same height, then choose them all.')}</small></span>
-          <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => setSpin([...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })))} />
-        </label>
-      )}
-      <ErrorNote error={error} />
-      <div className={`${s.full} ${s.actions}`}>
-        <Button variant="glass" onClick={onDone}>{t('Cancel')}</Button>
-        <Button type="submit" loading={busy} disabled={!valid}>{initial?.id ? t('Save car') : t('Add car')}</Button>
-      </div>
-    </form>
-  )
-}
-
-export function Cars() {
-  const { t, money, dayTime } = useI18n()
-  const { cars, fleet, reload } = useAdminData()
-  const [f, setF] = useState('all')
-  const [edit, setEdit] = useState(null) // car id, 'new' or null
-  const list = fleet.filter((c) => f === 'all' || c.status === f)
-  async function price(c, d) { await api.saveCar({ ...c, pricePerDay: Math.max(1, c.pricePerDay + d) }, []); reload() }
-  async function garage(c) { await api.saveCar({ ...c, status: c.status === 'maintenance' ? 'available' : 'maintenance' }, []); reload() }
-  return (
-    <Page title={t('Cars')} sub={t('Prices change the app straight away')} right={edit !== 'new' && <Button size="md" icon={<Plus />} onClick={() => setEdit('new')}>{t('Add a car')}</Button>}>
-      {edit === 'new' && <CarForm onDone={() => { setEdit(null); reload() }} />}
-      <div className="hscroll" style={{ marginInline: 0, padding: 0 }}>
-        {['all', 'available', 'rented', 'maintenance'].map((x) => <Chip key={x} tone="lime" selected={f === x} onClick={() => setF(x)}>{t(x === 'all' ? 'All' : x === 'maintenance' ? 'In the garage' : x[0].toUpperCase() + x.slice(1))} {x === 'all' ? fleet.length : fleet.filter((c) => c.status === x).length}</Chip>)}
-      </div>
-      <ErrorNote error={cars.error} onRetry={reload} />
-      {cars.loading && !cars.data ? <Loading rows={4} /> : list.length ? (
-        <div className={`${s.list} ${s.two}`}>
-          {list.map((c) => edit === c.id ? <CarForm key={c.id} initial={c} onDone={() => { setEdit(null); reload() }} /> : (
-            <article key={c.id} className={`card ${s.rowCard}`}>
-              <div className="between">
-                <span><b>{c.name}</b><small className="faint" style={{ display: 'block', fontSize: 12 }} dir="ltr">{c.plate || '—'}</small></span>
-                <StatusPill status={c.status} />
-              </div>
-              {c.back && <p className="small muted">{t('Back {time}', { time: dayTime(c.back) })}</p>}
-              <div className="between">
-                <span className="small muted">{c.specs?.monthIn || c.specs?.monthOut ? `${money(c.specs.monthIn || c.specs.monthOut)}${t('/month')} · ${t('extra day')}` : t('Price per day')}</span>
-                <div className="stepper">
-                  <button type="button" aria-label={t('Lower price')} onClick={() => price(c, -5)}><Minus /></button>
-                  <b>{money(c.pricePerDay)}</b>
-                  <button type="button" aria-label={t('Raise price')} onClick={() => price(c, 5)}><Plus /></button>
-                </div>
-              </div>
-              <div className={s.actions}>
-                {c.status !== 'rented' && <Button size="md" variant="glass" onClick={() => garage(c)}>{c.status === 'maintenance' ? t('Back from garage') : t('Send to garage')}</Button>}
-                <Button size="md" variant="glass" onClick={() => setEdit(c.id)}>{t('Edit')}</Button>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : <Empty title={t('No cars yet')} text={t('Add your first car to show it in the app.')} />}
     </Page>
   )
 }

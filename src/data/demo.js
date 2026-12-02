@@ -163,7 +163,7 @@ export function carOut(c, bookings = load().bookings) {
     id: c.id, name: c.name, model: n.full, modelOnly: n.model, year: n.year,
     brand: n.brand, plate: c.plate, type: c.type, gearbox: c.gearbox, seats: c.seats, fuel: c.fuel,
     pricePerDay: +c.price_per_day, status: c.status, occasions: c.occasions || [], photos: c.photos || [],
-    spin: spinCache[c.id] || c.spin || [], specs: c.specs || {}, canSpin: true,
+    spin: spinCache[c.id] || c.spin || [], specs: c.specs || {}, canSpin: true, removed: !!c.specs?.removed,
     back: active ? active.ends_at : null,
     rating: reviews.length ? Math.round((reviews.reduce((t, r) => t + r.rating, 0) / reviews.length) * 10) / 10 : null,
     reviewsCount: reviews.length,
@@ -228,8 +228,8 @@ export async function updateProfile(patch) {
 }
 
 // ── Cars ──
-export const listCars = () => wait(load().cars.filter((c) => c.status !== 'maintenance').map((c) => carOut(c)).sort((a, b) => a.pricePerDay - b.pricePerDay))
-export const getCar = (id) => wait(clone(carOut(load().cars.find((c) => c.id === +id) || null) || null))
+export const listCars = () => wait(load().cars.filter((c) => c.status !== 'maintenance' && !c.specs?.removed).map((c) => carOut(c)).sort((a, b) => a.pricePerDay - b.pricePerDay))
+export const getCar = (id) => wait(clone(carOut(load().cars.find((c) => c.id === +id && !c.specs?.removed) || null) || null))
 export async function carReviews(carId) {
   const d = load()
   return wait(d.reviews.filter((r) => r.car_id === +carId && !r.hidden).map((r) => ({ id: r.id, name: (d.profiles.find((p) => p.id === r.customer_id)?.full_name || '').split(' ')[0], rating: r.rating, tags: r.tags, comment: r.comment, reply: r.reply, createdAt: r.created_at })))
@@ -292,13 +292,13 @@ export async function myDocuments() {
   return wait(out)
 }
 // Demo keeps a small copy of the photo in this browser so staff can see it on the desk (the real app keeps it in Supabase)
-async function smallCopy(file) {
+async function smallCopy(file, type = 'image/jpeg', max = 900) {
   try {
     const img = await createImageBitmap(file)
-    const k = Math.min(1, 900 / Math.max(img.width, img.height))
+    const k = Math.min(1, max / Math.max(img.width, img.height))
     const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-    return c.toDataURL('image/jpeg', 0.7)
+    return c.toDataURL(type, 0.75)
   } catch { return null }
 }
 export async function uploadDocument(file, kind) {
@@ -368,16 +368,21 @@ export const closeReturn = (id, { fuelIn, kmIn, extraCharges, damageNotes }) => 
 
 // ── Admin ──
 export async function adminCars() { return wait(load().cars.map((c) => carOut(c)).sort((a, b) => a.name.localeCompare(b.name))) }
-export async function saveCar(car, files = [], spinFiles = null) {
+export async function saveCar(car, pics = [], spinFiles = null) {
+  const photos = []
+  for (const p of pics) photos.push(p.path || (await smallCopy(p.file, 'image/webp', 640)) || p.url)
   const d = load()
-  const row = { name: car.name, plate: car.plate, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel, price_per_day: +car.pricePerDay, status: car.status || 'available', occasions: car.occasions || [], specs: car.specs || {} }
+  const row = { name: car.name, plate: car.plate, type: car.type, gearbox: car.gearbox, seats: +car.seats, fuel: car.fuel, price_per_day: +car.pricePerDay, photos, occasions: car.occasions || [], specs: car.specs || {} }
   let id = car.id
   if (id) Object.assign(d.cars.find((c) => c.id === id), row)
-  else { id = Math.max(...d.cars.map((c) => c.id)) + 1; d.cars.push({ id, photos: [], spin: [], created_at: new Date().toISOString(), ...row }) }
-  const c = d.cars.find((x) => x.id === id)
-  if (files.length) c.photos = [...(c.photos || []), ...files.map((f) => URL.createObjectURL(f))]
+  else { id = Math.max(...d.cars.map((c) => c.id)) + 1; d.cars.push({ id, status: 'available', spin: [], created_at: new Date().toISOString(), ...row }) }
   if (spinFiles) spinCache[id] = spinFiles.map((f) => URL.createObjectURL(f))
   save(); return wait(true)
+}
+export async function patchCar(id, { status, specs }) {
+  const c = load().cars.find((x) => x.id === id)
+  if (c.status === 'rented') throw new Error('This car is rented out right now. Mark it as returned first.')
+  Object.assign(c, { status }, specs ? { specs } : {}); save(); return wait(true)
 }
 export async function people() { return wait(load().profiles.map(profileOut)) }
 export async function setBlocked(id, blocked) { load().profiles.find((p) => p.id === id).blocked = blocked; save(); return wait(true) }
