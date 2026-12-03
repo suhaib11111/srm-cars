@@ -3,6 +3,7 @@ export const OFFICE = {
   name: 'SRM CARS office',
   address: 'Erbil',                 // shown next to the map; add the street when the owner gives it
   phones: ['0750 471 0017', '0770 471 0017'], // both for calls and for WhatsApp
+  testWhatsApp: ['0750 407 9893'],  // TEST number, only in the WhatsApp list: make this [] before launch
   maps: 'https://maps.google.com/?q=36.2025510,43.9599641', // the office pin
   freeCancelHours: 24,              // free cancellation until this many hours before pick-up
 }

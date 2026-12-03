@@ -45,7 +45,7 @@ export default function WhatsAppSheet() {
           <button type="button" className={s.close} onClick={close} aria-label={t('Close')}><X aria-hidden="true" /></button>
         </header>
         {ask.order && <><OrderForm onChange={setExtra} /><p className={s.label}>{t('Choose a WhatsApp number')}</p></>}
-        {OFFICE.phones.map((p) => (
+        {[...OFFICE.phones, ...OFFICE.testWhatsApp].map((p) => (
           <a key={p} className={s.number} href={waLink([ask.text, ...extra].join('\n'), p)} target="_blank" rel="noreferrer" onClick={() => setTimeout(close)}>
             <span className={s.icon}><WhatsAppIcon /></span>
             <bdi dir="ltr">{p}</bdi>
