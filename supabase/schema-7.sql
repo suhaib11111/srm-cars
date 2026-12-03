@@ -45,6 +45,7 @@ select cron.schedule('srm-return-reminders', '*/30 * * * *', $job$
   select net.http_post(
     url     := 'https://ilpcfvgsfafkrdcqlfhn.supabase.co/functions/v1/push',
     headers := '{"Content-Type": "application/json"}'::jsonb,
-    body    := '{"type": "tick"}'::jsonb
+    body    := '{"type": "tick"}'::jsonb,
+    timeout_milliseconds := 30000 -- a slow start takes more than the usual 5 seconds
   )
 $job$);

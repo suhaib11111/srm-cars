@@ -16,19 +16,73 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type' }
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-type Words = { reminder: string; returnBy: string; late: string; message: string; testTitle: string; testBody: string }
+// [title, text] in every app language. {name} = first name, {car} = model, {time} = when it is due back
+// Kurdish, Arabic and Persian have no English inside: "your car" instead of the model (only SRM CARS stays)
+type Msg = [string, string]
+type Words = { hi: string; soon: Msg; last: Msg; late: Msg; message: string; test: Msg }
 const TEXT: Record<string, Words> = {
-  en: { reminder: 'Return reminder', returnBy: 'Please return the {car} by {time}.', late: 'The {car} was due back at {time}. Please bring it back or call us.', message: 'Message from SRM CARS', testTitle: 'Notifications are on', testBody: 'You will get your SRM CARS reminders here.' },
-  ku: { reminder: 'بیرخستنەوەی گەڕاندنەوە', returnBy: 'تکایە {car} تا {time} بگەڕێنەوە.', late: 'کاتی گەڕاندنەوەی {car} {time} بوو. تکایە بیگەڕێنەوە یان پەیوەندیمان پێوە بکە.', message: 'نامە لە SRM CARS', testTitle: 'ئاگادارکردنەوەکان چالاکن', testBody: 'بیرخستنەوەکانی SRM CARS لێرە پێت دەگات.' },
-  ar: { reminder: 'تذكير بالإرجاع', returnBy: 'يرجى إرجاع {car} قبل {time}.', late: 'كان موعد إرجاع {car} في {time}. يرجى إعادتها أو الاتصال بنا.', message: 'رسالة من SRM CARS', testTitle: 'الإشعارات مفعّلة', testBody: 'ستصلك تذكيرات SRM CARS هنا.' },
-  tr: { reminder: 'İade hatırlatması', returnBy: 'Lütfen {car} aracını {time} tarihine kadar iade edin.', late: '{car} aracının iade zamanı {time} idi. Lütfen aracı getirin veya bizi arayın.', message: "SRM CARS'tan mesaj", testTitle: 'Bildirimler açık', testBody: 'SRM CARS hatırlatmaları buraya gelecek.' },
-  fa: { reminder: 'یادآوری بازگرداندن', returnBy: 'لطفاً {car} را تا {time} برگردانید.', late: 'موعد بازگرداندن {car} ساعت {time} بود. لطفاً آن را برگردانید یا با ما تماس بگیرید.', message: 'پیام از SRM CARS', testTitle: 'اعلان‌ها روشن است', testBody: 'یادآوری‌های SRM CARS اینجا به دستتان می‌رسد.' },
-  de: { reminder: 'Rückgabe-Erinnerung', returnBy: 'Bitte gib {car} bis {time} zurück.', late: '{car} sollte um {time} zurück sein. Bitte bring das Auto zurück oder ruf uns an.', message: 'Nachricht von SRM CARS', testTitle: 'Mitteilungen sind an', testBody: 'Deine SRM CARS-Erinnerungen kommen hier an.' },
-  fr: { reminder: 'Rappel de retour', returnBy: 'Merci de rendre {car} avant {time}.', late: 'Le retour de {car} était prévu le {time}. Merci de rapporter le véhicule ou de nous appeler.', message: 'Message de SRM CARS', testTitle: 'Les notifications sont activées', testBody: 'Vos rappels SRM CARS arriveront ici.' },
+  en: {
+    hi: 'Hi {name}! ', message: 'Message from SRM CARS',
+    soon: ['Your {car} is due back soon 🚗', 'Please bring it back by {time}. Need more days? Tap to extend.'],
+    last: ['Less than 24 hours left ⏰', 'Please bring the {car} back by {time}. Need it longer? Tap to extend.'],
+    late: ['The {car} is past its return time ⚠️', 'It was due back {time}. Please bring it to the office or call us.'],
+    test: ['Notifications are on ✅', 'We’ll remind you here before your car is due back. Drive safely!'],
+  },
+  ku: {
+    hi: 'سڵاو {name}! ', message: 'نامە لە SRM CARS',
+    soon: ['کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت نزیکە 🚗', 'تکایە تا {time} بیگەڕێنەوە. ڕۆژی زیاترت پێویستە؟ بۆ درێژکردنەوە دایبگرە.'],
+    last: ['کەمتر لە 24 کاتژمێر ماوە ⏰', 'تکایە ئۆتۆمبێلەکە تا {time} بگەڕێنەوە. ماوەی زیاترت پێویستە؟ بۆ درێژکردنەوە دایبگرە.'],
+    late: ['کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت تێپەڕیوە ⚠️', 'کاتی گەڕاندنەوە: {time}. تکایە بیهێنەرەوە بۆ نووسینگە یان پەیوەندیمان پێوە بکە.'],
+    test: ['ئاگادارکردنەوەکان چالاکن ✅', 'پێش کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت، لێرە بیرت دەخەینەوە. ڕێگەیەکی سەلامەت!'],
+  },
+  ar: {
+    hi: 'مرحبًا {name}! ', message: 'رسالة من SRM CARS',
+    soon: ['اقترب موعد إرجاع سيارتك 🚗', 'يرجى إرجاعها قبل {time}. تحتاج أيامًا إضافية؟ اضغط للتمديد.'],
+    last: ['بقي أقل من 24 ساعة ⏰', 'يرجى إرجاع السيارة قبل {time}. تحتاجها لمدة أطول؟ اضغط للتمديد.'],
+    late: ['فات موعد إرجاع سيارتك ⚠️', 'موعد الإرجاع: {time}. يرجى إعادتها إلى المكتب أو الاتصال بنا.'],
+    test: ['الإشعارات مفعّلة ✅', 'سنذكّرك هنا قبل موعد إرجاع سيارتك. قيادة آمنة!'],
+  },
+  tr: {
+    hi: 'Merhaba {name}! ', message: "SRM CARS'tan mesaj",
+    soon: ['{car} için iade zamanı yaklaşıyor 🚗', 'Lütfen aracı şu zamana kadar getir: {time}. Daha fazla gün mü lazım? Uzatmak için dokun.'],
+    last: ['24 saatten az kaldı ⏰', 'Lütfen {car} aracını şu zamana kadar getir: {time}. Daha uzun mu lazım? Uzatmak için dokun.'],
+    late: ['{car} için iade zamanı geçti ⚠️', 'İade zamanı: {time}. Lütfen aracı ofise getir ya da bizi ara.'],
+    test: ['Bildirimler açık ✅', 'İade zamanı gelmeden sana buradan hatırlatacağız. İyi yolculuklar!'],
+  },
+  fa: {
+    hi: 'سلام {name}! ', message: 'پیام از SRM CARS',
+    soon: ['زمان بازگرداندن ماشین نزدیک است 🚗', 'لطفاً تا {time} آن را برگردانید. روزهای بیشتری لازم دارید؟ برای تمدید ضربه بزنید.'],
+    last: ['کمتر از 24 ساعت مانده ⏰', 'لطفاً ماشین را تا {time} برگردانید. زمان بیشتری لازم دارید؟ برای تمدید ضربه بزنید.'],
+    late: ['زمان بازگرداندن ماشین گذشته است ⚠️', 'زمان بازگرداندن: {time}. لطفاً آن را به دفتر بیاورید یا با ما تماس بگیرید.'],
+    test: ['اعلان‌ها روشن است ✅', 'پیش از زمان بازگرداندن ماشین، همین‌جا به شما یادآوری می‌کنیم. سفر بی‌خطر!'],
+  },
+  de: {
+    hi: 'Hallo {name}! ', message: 'Nachricht von SRM CARS',
+    soon: ['Rückgabe bald: {car} 🚗', 'Bitte bring das Auto bis {time} zurück. Brauchst du mehr Tage? Tippe zum Verlängern.'],
+    last: ['Weniger als 24 Stunden ⏰', 'Rückgabe {car}: bis {time}. Brauchst du das Auto länger? Tippe zum Verlängern.'],
+    late: ['Rückgabe überfällig: {car} ⚠️', 'Die Rückgabe war fällig: {time}. Bitte bring das Auto ins Büro oder ruf uns an.'],
+    test: ['Mitteilungen sind an ✅', 'Wir erinnern dich hier, bevor dein Auto zurück muss. Gute Fahrt!'],
+  },
+  fr: {
+    hi: 'Bonjour {name} ! ', message: 'Message de SRM CARS',
+    soon: ['Retour bientôt : {car} 🚗', 'Merci de rendre la voiture avant : {time}. Besoin de plus de jours ? Touchez pour prolonger.'],
+    last: ['Moins de 24 heures ⏰', 'Retour {car} avant : {time}. Besoin de plus de temps ? Touchez pour prolonger.'],
+    late: ['Retour dépassé : {car} ⚠️', 'Le retour était prévu : {time}. Merci de rapporter la voiture au bureau ou de nous appeler.'],
+    test: ['Les notifications sont activées ✅', 'Nous vous préviendrons ici avant le retour de votre voiture. Bonne route !'],
+  },
 }
 const LOCALE: Record<string, string> = { en: 'en-GB', ku: 'ckb-IQ', ar: 'ar-IQ', tr: 'tr-TR', fa: 'fa-IR', de: 'de-DE', fr: 'fr-FR' }
 const words = (lang?: string) => TEXT[lang || 'en'] || TEXT.en
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')
+const textDir = (lang?: string) => (['ku', 'ar', 'fa'].includes(lang || '') ? 'rtl' : 'ltr')
+/** "Hi Ahmed! " – in right-to-left languages a name in English letters is left out: "سڵاو! " */
+function hello(lang: string, name?: string | null) {
+  const first = name?.trim().split(/\s+/)[0] || ''
+  const ok = first && (textDir(lang) === 'ltr' || /\p{Script=Arabic}/u.test(first))
+  return fill(words(lang).hi, { name: ok ? first : '' }).replace(/\s+!/, ok ? '$&' : '!')
+}
+/** Right-to-left marks around the text, so it starts from the right even on a phone set to English */
+const side = (lang: string, s: string) => (textDir(lang) === 'rtl' ? `\u200F${s}\u200F` : s)
 const model = (name = '') => name.replace(/\s*(19|20)\d{2}$/, '')
 // the same Kurdish dates as the app (src/i18n/I18n.jsx)
 const KU_MONTHS = ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم']
@@ -47,12 +101,20 @@ function when(d: string, lang?: string) {
   }
   return new Date(d).toISOString()
 }
-const textDir = (lang?: string) => (['ku', 'ar', 'fa'].includes(lang || '') ? 'rtl' : 'ltr')
+/** Due soon · last 24 hours · late. Tapping it opens the booking (extend, call, directions) */
+function reminder(lang: string, name: string | null | undefined, car: string, endsAt: string, bookingId: number) {
+  const w = words(lang), left = new Date(endsAt).getTime() - Date.now()
+  const [title, body] = left < 0 ? w.late : left < DAY ? w.last : w.soon
+  const v = { car, time: when(endsAt, lang) }
+  return { title: side(lang, fill(title, v)), body: side(lang, hello(lang, name) + fill(body, v)), url: `bookings/${bookingId}`, tag: `return-${bookingId}`, lang: lang === 'ku' ? 'ckb' : lang, dir: textDir(lang) }
+}
 
-function reminder(lang: string, car: string, endsAt: string, bookingId: number) {
-  const w = words(lang)
-  const late = Date.now() > new Date(endsAt).getTime()
-  return { title: w.reminder, body: fill(late ? w.late : w.returnBy, { car, time: when(endsAt, lang) }), url: 'notifications', tag: `return-${bookingId}`, lang: lang === 'ku' ? 'ckb' : lang, dir: textDir(lang) }
+/** iPhones always put the title on the left and add "from SRM CARS" under it (Apple's code ignores dir). So for Kurdish,
+ *  Arabic and Persian the title there is only the emoji, and the headline is the first line of the text, which is right-to-left. */
+function forPhone(endpoint: string, p: Record<string, unknown>) {
+  if (p.dir !== 'rtl' || !new URL(endpoint).hostname.endsWith('push.apple.com')) return p
+  const [, head, emoji] = String(p.title).replace(/\u200F/g, '').match(/^(.*?)\s*(\p{Extended_Pictographic}\uFE0F?)?$/su)!
+  return { ...p, title: emoji || '💬', body: `\u200F${head}\u200F\n${p.body}` }
 }
 
 /** Send to every phone the person turned notifications on for; forget phones that unsubscribed */
@@ -63,7 +125,7 @@ async function pushTo(userId: string, payload: Record<string, unknown>) {
   let sent = 0
   for (const s of subs ?? []) {
     try {
-      const r = await sendWebPush(s, JSON.stringify(payload), { subject: SUBJECT, publicKey: PUBLIC_KEY, privateKey, topic: String(payload.tag || '').replace(/[^\w-]/g, '').slice(0, 32) || undefined })
+      const r = await sendWebPush(s, JSON.stringify(forPhone(s.endpoint, payload)), { subject: SUBJECT, publicKey: PUBLIC_KEY, privateKey, topic: String(payload.tag || '').replace(/[^\w-]/g, '').slice(0, 32) || undefined })
       if (r.ok) sent++
       else if (r.status === 404 || r.status === 410) await db.from('push_subscriptions').delete().eq('id', s.id)
       else console.error('push refused', r.status, r.text.slice(0, 200))
@@ -77,8 +139,8 @@ async function caller(req: Request) {
   if (!token) return null
   const { data } = await db.auth.getUser(token)
   if (!data?.user) return null
-  const { data: p } = await db.from('profiles').select('id, role, language').eq('id', data.user.id).maybeSingle()
-  return p as { id: string; role: string; language: string } | null
+  const { data: p } = await db.from('profiles').select('id, role, language, full_name').eq('id', data.user.id).maybeSingle()
+  return p as { id: string; role: string; language: string; full_name: string | null } | null
 }
 
 /** Every 30 minutes: app customers with a car due back within 7 days get a reminder every 3 hours (not at night) */
@@ -87,7 +149,7 @@ async function tick() {
   const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Baghdad' }).format(now))
   if (hour >= 23 || hour < 8) return { quiet: true }
   const { data, error } = await db.from('bookings')
-    .select('id, customer_id, ends_at, reminded_at, cars(name), profiles(language)')
+    .select('id, customer_id, ends_at, reminded_at, cars(name), profiles(language, full_name)')
     .eq('status', 'active').not('customer_id', 'is', null)
     .lte('ends_at', new Date(now + 7 * DAY).toISOString())
   if (error) throw error
@@ -98,7 +160,7 @@ async function tick() {
     await db.from('notices').insert({ customer_id: b.customer_id, booking_id: b.id, kind: 'return_reminder', data: { car, endsAt: b.ends_at } })
     await db.from('bookings').update({ reminded_at: new Date(now).toISOString() }).eq('id', b.id)
     reminded++
-    pushed += await pushTo(b.customer_id, reminder(lang, car, b.ends_at, b.id))
+    pushed += await pushTo(b.customer_id, reminder(lang, b.profiles?.full_name, car, b.ends_at, b.id))
   }
   return { reminded, pushed }
 }
@@ -113,19 +175,19 @@ Deno.serve(async (req) => {
     if (!me) return json({ error: 'Sign in first.' }, 401)
 
     if (type === 'test') {
-      const w = words(me.language)
-      return json({ sent: await pushTo(me.id, { title: w.testTitle, body: w.testBody, url: 'notifications', tag: 'test', dir: textDir(me.language) }) })
+      const lang = me.language || 'en', w = words(lang)
+      return json({ sent: await pushTo(me.id, { title: side(lang, w.test[0]), body: side(lang, hello(lang, me.full_name) + w.test[1]), url: 'notifications', tag: 'test', lang: lang === 'ku' ? 'ckb' : lang, dir: textDir(lang) }) })
     }
 
     if (type === 'notice') {
       if (!STAFF.includes(me.role)) return json({ error: 'Staff only.' }, 403)
       const { data: n } = await db.from('notices').select('*').eq('id', id).maybeSingle()
       if (!n) return json({ error: 'Message not found.' }, 404)
-      const { data: p } = await db.from('profiles').select('language').eq('id', n.customer_id).maybeSingle()
+      const { data: p } = await db.from('profiles').select('language, full_name').eq('id', n.customer_id).maybeSingle()
       const lang = p?.language || 'en', w = words(lang)
       const payload = n.kind === 'return_reminder'
-        ? reminder(lang, n.data?.car || '', n.data?.endsAt, n.booking_id)
-        : { title: n.title || w.message, body: n.body || '', url: 'notifications', tag: `msg-${n.id}`, dir: textDir(lang) }
+        ? reminder(lang, p?.full_name, n.data?.car || '', n.data?.endsAt, n.booking_id)
+        : { title: n.title || side(lang, w.message), body: n.body || '', url: 'notifications', tag: `msg-${n.id}`, dir: textDir(lang) }
       return json({ sent: await pushTo(n.customer_id, payload) })
     }
     return json({ error: 'Unknown request.' }, 400)

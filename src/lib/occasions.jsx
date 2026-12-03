@@ -12,7 +12,7 @@ export const OCCASIONS = [
     ],
     includes: ['Full wash and polish the same day', 'Decoration put on and taken off by us', 'Free delivery to the hall or your home'],
   },
-  { key: 'selfdrive', img: asset('/occasions/selfdrive.webp'), tag: 'Self-drive', label: 'Self-drive', line: 'Pick a car and drive it yourself', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
+  { key: 'selfdrive', img: asset('/occasions/self-drive.webp'), tag: 'Self-drive', label: 'Self-drive', line: 'Pick a car and drive it yourself', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 14.5V21M9.5 12H3M14.5 12H21' },
   {
     key: 'driver', img: asset('/occasions/driver.webp'), tag: 'With driver', label: 'With driver', name: 'Rent with a driver', line: 'By the hour or full day', from: 40,
     d: 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M8 6h8',
