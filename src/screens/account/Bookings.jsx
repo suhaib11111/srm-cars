@@ -49,7 +49,7 @@ export default function MyBookings() {
           {!groups[current].length && (
             <Empty
               title={current === 'past' ? t('No past trips yet') : current === 'active' ? t('No car with you right now') : t('No upcoming bookings')}
-              text={t('Pick a car and your dates. It takes two minutes.')}
+              text={t('When you rent a car from us, it shows up here.')}
               action={<Button size="md" to="/search">{t('Find a car')}</Button>}
             />
           )}

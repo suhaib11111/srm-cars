@@ -10,6 +10,8 @@ import { DEPOSIT, DEPOSIT_INSURED, priceOf } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './CarDetails.module.css'
 import { asset } from '../../lib/asset'
+import WhatsAppIcon from '../../components/WhatsAppIcon'
+import { askWhatsApp } from '../../lib/config'
 
 const ABOUT = {
   Sedan: 'Comfortable, fuel-saving sedan, great for city trips and airport pick-ups. Cleaned and checked before every rental.',
@@ -23,7 +25,7 @@ export default function CarDetails() {
   const { id } = useParams()
   const nav = useNavigate()
   const { t, money, dayTime, fmt } = useI18n()
-  const { user, saved, toggleSaved, setDraft, draft } = useApp()
+  const { user, saved, toggleSaved, draft } = useApp()
   const car = useLoad(() => api.getCar(id), [id], 60e3)
   const reviews = useLoad(() => api.carReviews(id), [id])
   const [tab, setTab] = useState('about')
@@ -48,13 +50,11 @@ export default function CarDetails() {
     } catch { /* closed the share sheet */ }
   }
 
+  // ordering is a WhatsApp chat: the car, and the package picked on an occasion page (if any)
   function book() {
-    if (draft.carId !== c.id) {
-      const keep = { occasion: draft.occasion, details: draft.details, startDate: draft.startDate, pickupTime: draft.pickupTime, delivery: draft.delivery }
-      setDraft(null)
-      setDraft({ ...keep, carId: c.id, occasion: keep.occasion || c.occasions[0] || 'Self-drive' })
-    }
-    nav(user ? `/book/${c.id}/dates` : '/login', { state: { from: `/book/${c.id}/dates` } })
+    const { package: pack, packagePrice, ...more } = draft.details || {}
+    const extra = pack ? [t(draft.occasion), t(pack), packagePrice && t(packagePrice), more.decoration && t(more.decoration), more.hall, more.passengers && `${t('Passengers')}: ${more.passengers}`].filter(Boolean).join(' · ') : ''
+    askWhatsApp([t('Hello SRM CARS, I would like to rent the {car}.', { car: c.name }), extra].filter(Boolean).join('\n'), null, true)
   }
 
   const specs = [
@@ -167,7 +167,7 @@ export default function CarDetails() {
           <small>{t('Price')}</small>
           <b>{money(amount)}</b> <span>{t(unit)}</span>
         </div>
-        <Button onClick={book}>{t('Book now')}</Button>
+        <Button onClick={book} icon={<WhatsAppIcon />}>{t('Book on WhatsApp')}</Button>
       </BottomBar>
 
       {spin && <Spin360 frames={frames} title={c.name} onClose={() => setSpin(false)} />}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Bell, CalendarDays, ChevronRight, Clock, Flame, LocateFixed, MapPin, Moon, Sun } from 'lucide-react'
+import { ArrowRight, Bell, ChevronRight, Clock, Flame, LocateFixed, Moon, Sun } from 'lucide-react'
 import { resolved, setTheme } from '../../lib/theme'
 import { BrandLogo, CarCard, Chip, IconButton } from '../../components'
 import { Empty, ErrorNote, Loading, Screen, SectionHead } from '../../components/ui'
@@ -9,7 +9,6 @@ import { useI18n } from '../../i18n/I18n'
 import { OFFICE } from '../../lib/config'
 import { OCCASIONS, PathIcon } from '../../lib/occasions'
 import { useApp, useLoad } from '../../state/App'
-import { ymd } from '../booking/shared'
 import HomeMap from './HomeMap'
 import s from './Home.module.css'
 import { asset } from '../../lib/asset'
@@ -18,12 +17,11 @@ import PushCard from '../../components/PushCard'
 
 const TYPES = ['SUV', 'Sedan', 'Luxury', 'Van']
 const MARQUEE = ['BMW', 'MERCEDES', 'TOYOTA', 'NISSAN', 'RANGE ROVER', 'BYD'] // sliding logos under "Available cars"
-const tomorrowAt10 = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); return d }
 
 export default function Home() {
   const { t, dayTime } = useI18n()
   const nav = useNavigate()
-  const { user, profile, saved, toggleSaved, draft, setDraft } = useApp()
+  const { user, profile, saved, toggleSaved } = useApp()
   const [type, setType] = useState('All')
   const [sort, setSort] = useState('rec')
   const [fuel, setFuel] = useState('All')
@@ -38,11 +36,6 @@ export default function Home() {
   const all = cars.data || []
   const first = profile?.fullName?.split(' ')[0]
 
-  // pick-up card: where + when, kept in the booking draft so the dates screen starts from it
-  const when = draft.startDate ? new Date(`${draft.startDate}T${draft.pickupTime || '10:00'}`) : tomorrowAt10()
-  const delivery = !!draft.delivery
-  const local = `${ymd(when)}T${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`
-
   const hour = new Date().getHours()
   const hello = hour < 12 ? 'Good morning, {name}' : hour < 18 ? 'Good afternoon, {name}' : 'Good evening, {name}'
 
@@ -54,12 +47,6 @@ export default function Home() {
     .sort((a, b) => (sort === 'low' ? a.pricePerDay - b.pricePerDay : (popular.has(b.id) - popular.has(a.id)) || (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay))
   const offer = (promos.data || [])[0]
   const offerCar = all.find((c) => c.type === 'Luxury' && c.photos?.length) || all.find((c) => c.photos?.length)
-
-  function pickWhen(v) {
-    if (!v) return
-    const [d, tm] = v.split('T')
-    setDraft({ startDate: d, pickupTime: tm, endDate: null })
-  }
 
   return (
     <Screen nav wide glow="none" className={s.home}>
@@ -78,24 +65,6 @@ export default function Home() {
         <Link to={user ? '/profile' : '/login'} className={s.avatar} aria-label={user ? t('Profile') : t('Sign in')}>{(first || '?')[0].toUpperCase()}</Link>
       </header>
       <IconButton className={s.locate} label={t('Locate office')} icon={<LocateFixed />} onClick={() => window.open(OFFICE.maps, '_blank')} />
-
-      <section className={s.pickup} aria-label={t('Pick-up')}>
-        <label className={s.prow}>
-          <span className={s.pico}><MapPin /></span>
-          <span className="grow"><small>{t('Pick-up location')}</small><b>{delivery ? t('Deliver to me') : t('SRM CARS office')}</b></span>
-          <select className={s.cover} value={delivery ? 'd' : 'o'} onChange={(e) => setDraft({ delivery: e.target.value === 'd' })} aria-label={t('Pick-up location')}>
-            <option value="o">{t('SRM CARS office')}</option>
-            <option value="d">{t('Deliver to me')}</option>
-          </select>
-        </label>
-        <hr className={s.sep} />
-        <label className={s.prow}>
-          <span className={s.pico}><CalendarDays /></span>
-          <span className="grow"><small>{t('Pick-up date & time')}</small><b>{dayTime(when)}</b></span>
-          <input className={s.cover} type="datetime-local" value={local} min={`${ymd(new Date())}T00:00`} step="1800" onChange={(e) => pickWhen(e.target.value)} aria-label={t('Pick-up date & time')} />
-        </label>
-        <button type="button" className={s.pgo} aria-label={t('Search cars')} onClick={() => { if (!draft.startDate) pickWhen(local); nav('/search') }}><ArrowRight className="flip-rtl" /></button>
-      </section>
 
       {active && (
         <Link to="/notifications" className={s.returnBanner}>

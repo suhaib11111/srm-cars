@@ -52,6 +52,9 @@ h1.title-md { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-h
 .topbar { display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: 8px; min-height: 46px; }
 .topbar-title { text-align: center; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-right { display: flex; justify-content: flex-end; gap: 8px; }
+/* no title (car page): the icons sit in the far corner */
+.topbar:not(:has(.topbar-title)) { display: flex; justify-content: space-between; }
+.topbar:not(:has(.topbar-title)) .topbar-right { width: auto; margin-inline-start: auto; }
 
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .section-head h2 { font-size: 19px; font-weight: 700; }

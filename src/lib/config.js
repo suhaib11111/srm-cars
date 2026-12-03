@@ -15,8 +15,9 @@ export const waLink = (text = '', number = OFFICE.phones[0]) =>
 export const telLink = (phone = OFFICE.phones[0]) => `tel:${phone.replace(/[^\d+]/g, '').replace(/^0(?=7)/, '+964')}`
 
 /** A customer taps WhatsApp: show the list with the office numbers (components/WhatsAppSheet.jsx).
- *  On a link, pass the click too, so the link itself stays as a fallback. */
-export function askWhatsApp(text = '', e) {
+ *  On a link, pass the click too, so the link itself stays as a fallback.
+ *  order: renting a car → the list also asks where they want it (office / delivery + location) and anything else. */
+export function askWhatsApp(text = '', e, order = false) {
   e?.preventDefault()
-  window.dispatchEvent(new CustomEvent('srm-whatsapp', { detail: text }))
+  window.dispatchEvent(new CustomEvent('srm-whatsapp', { detail: { text, order } }))
 }

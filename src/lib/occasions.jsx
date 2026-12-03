@@ -25,15 +25,14 @@ export const OCCASIONS = [
     includes: ['Driver, fuel and parking included', 'Waiting between stops is free', 'Clean car, water bottles inside'],
   },
   {
-    key: 'airport', img: asset('/occasions/airport.webp'), tag: 'Airport', label: 'Airport', name: 'Airport transfer', line: 'To or from Erbil Airport', from: 25,
+    key: 'airport', img: asset('/occasions/airport.webp'), tag: 'Airport', label: 'Airport', name: 'Explore Erbil', line: 'Land and get a car, with or without a driver',
     d: 'M2 16l20-7-2-2-7 2-5-5H6l3 6-4 1-2-2H2l1 4z',
-    intro: 'Fixed price between Erbil International Airport and anywhere in the city. No surprises.',
-    packages: [
-      ['Sedan', '$25', 'Up to 3 people and 2 large bags.'],
-      ['SUV', '$35', 'Up to 5 people and 4 large bags.'],
-      ['Van', '$45', 'Up to 10 people, families and groups.'],
+    intro: 'Just landed in Erbil? Ask for a car and explore the city, with a driver or driving yourself.',
+    packages: [ // no prices here: self-drive = the car's own price, the driver's price is agreed on WhatsApp
+      ['Self-drive', '', 'Take the car and explore Erbil on your own.'],
+      ['With driver', '', 'A driver takes you around the city. You just sit back.'],
     ],
-    includes: ['Driver waits at arrivals with your name', 'Flight tracking, free waiting if late', 'Help with luggage'],
+    includes: ['Clean car', 'Pick it up at the office or have it delivered'],
   },
 ]
 

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { CalendarDays, House, Search as SearchIcon, UserRound } from 'lucide-react'
 import { GlassNavbar } from './components'
 import { Loading } from './components/ui'
@@ -15,10 +15,7 @@ import Home from './screens/customer/Home'
 import Search from './screens/customer/Search'
 import CarDetails from './screens/customer/CarDetails'
 import { OccasionDetail, OccasionsHub } from './screens/customer/Occasions'
-import Dates from './screens/booking/Dates'
-import Extras from './screens/booking/Extras'
-import Documents, { MyDocuments } from './screens/booking/Documents'
-import Sent from './screens/booking/Sent'
+import { MyDocuments } from './screens/booking/Documents'
 import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
 import Profile, { Credits } from './screens/account/Profile'
@@ -44,6 +41,9 @@ function RequireAuth() {
   if (!session) return <Navigate to="/login" replace state={{ from: loc.pathname + loc.search }} />
   return <Outlet />
 }
+
+/** Ordering is on WhatsApp now: old booking links open the car */
+function OldBooking() { return <Navigate to={`/cars/${useParams().carId}`} replace /> }
 
 /** Old links to /staff… and /admin…: the staff tools are their own page now (staff.html) */
 function ToStaffPage() {
@@ -83,6 +83,7 @@ export default function App() {
           {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
 
           <Route path="/cars/:id" element={<CarDetails />} />
+          <Route path="/book/:carId/*" element={<OldBooking />} />
           <Route path="/occasions" element={<OccasionsHub />} />
           <Route path="/occasions/:key" element={<OccasionDetail />} />
 
@@ -97,10 +98,6 @@ export default function App() {
 
           <Route element={<RequireAuth />}>
             <Route path="/about-you" element={<AboutYou />} />
-            <Route path="/book/:carId/dates" element={<Dates />} />
-            <Route path="/book/:carId/extras" element={<Extras />} />
-            <Route path="/book/:carId/documents" element={<Documents />} />
-            <Route path="/booking-sent/:id" element={<Sent />} />
             <Route path="/bookings/:id" element={<BookingDetails />} />
             <Route path="/bookings/:id/extend" element={<Extend />} />
             <Route path="/bookings/:id/review" element={<Review />} />

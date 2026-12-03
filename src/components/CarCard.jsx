@@ -123,7 +123,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
         </ul>
         <div className={styles.actions}>
           {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
-          <a className={styles.wa} href={waLink(hello)} onClick={(e) => askWhatsApp(hello, e)} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
+          <a className={styles.wa} href={waLink(hello)} onClick={(e) => askWhatsApp(hello, e, true)} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
             <WhatsAppIcon />
           </a>
         </div>
