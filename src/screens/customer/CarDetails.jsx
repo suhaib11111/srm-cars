@@ -24,8 +24,8 @@ const ABOUT = {
 export default function CarDetails() {
   const { id } = useParams()
   const nav = useNavigate()
-  const { t, money, dayTime, fmt } = useI18n()
-  const { user, saved, toggleSaved, draft } = useApp()
+  const { t, money, fmt } = useI18n()
+  const { user, saved, toggleSaved } = useApp()
   const car = useLoad(() => api.getCar(id), [id], 60e3)
   const reviews = useLoad(() => api.carReviews(id), [id])
   const [tab, setTab] = useState('about')
@@ -48,13 +48,6 @@ export default function CarDetails() {
       if (navigator.share) await navigator.share({ title: c.name, text: `${c.name} · ${money(amount)}${t(unit)}`, url })
       else { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800) }
     } catch { /* closed the share sheet */ }
-  }
-
-  // ordering is a WhatsApp chat: the car, and the package picked on an occasion page (if any)
-  function book() {
-    const { package: pack, packagePrice, ...more } = draft.details || {}
-    const extra = pack ? [t(draft.occasion), t(pack), packagePrice && t(packagePrice), more.decoration && t(more.decoration), more.hall, more.passengers && `${t('Passengers')}: ${more.passengers}`].filter(Boolean).join(' · ') : ''
-    askWhatsApp([t('Hello SRM CARS, I would like to rent the {car}.', { car: c.name }), extra].filter(Boolean).join('\n'), null, true)
   }
 
   const specs = [
@@ -103,7 +96,7 @@ export default function CarDetails() {
           ))}
         </div>
       )}
-      {c.back && <p className={s.rented}><Clock aria-hidden="true" />{t('Rented now · back {time}. You can book it for later dates.', { time: dayTime(c.back) })}</p>}
+      {c.back && <p className={s.rented}><Clock aria-hidden="true" />{t('Rented now. You can book it for later dates.')}</p>}
 
       <div className={s.insured}>
         <span className={s.shield}><ShieldCheck aria-hidden="true" /></span>
@@ -167,7 +160,7 @@ export default function CarDetails() {
           <small>{t('Price')}</small>
           <b>{money(amount)}</b> <span>{t(unit)}</span>
         </div>
-        <Button onClick={book} icon={<WhatsAppIcon />}>{t('Book on WhatsApp')}</Button>
+        <Button onClick={askWhatsApp} icon={<WhatsAppIcon />}>{t('Book on WhatsApp')}</Button>
       </BottomBar>
 
       {spin && <Spin360 frames={frames} title={c.name} onClose={() => setSpin(false)} />}

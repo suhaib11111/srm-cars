@@ -19,6 +19,9 @@ export const MIN_MONTH = 28 // shortest month: 3 Feb to 3 Mar
 /** The price to show for a car: by the month when it has a monthly price, else by the day. Use t(unit). */
 export const priceOf = (car) => (isMonthly(car.specs) ? { amount: monthPrice(car.specs), unit: '/month' } : { amount: car.pricePerDay, unit: '/day' })
 
+/** One month of a car, to compare prices in Search and Home: its monthly price, or 30 days of its daily price */
+export const monthCost = (car) => monthPrice(car.specs) || car.pricePerDay * 30
+
 /** Rent for the days. A car with a monthly price is rented by the month: up to 31 days = one month,
     extra days after that use the day price but never cost more than one more month. Same rule: rent_price in supabase/schema-9.sql */
 export function rentFor({ pricePerDay, days, specs, area }) {

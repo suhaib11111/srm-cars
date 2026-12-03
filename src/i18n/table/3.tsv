@@ -5,7 +5,7 @@ Drag the photo to turn the car	وێنەکە ڕابکێشە بۆ سووڕاندن
 Photo {n}	وێنەی {n}	الصورة {n}	Fotoğraf {n}	عکس {n}	Foto {n}	Photo {n}
 {n} trips	{n} گەشت	رحلة واحدة|رحلتان|{n} رحلات|{n} رحلة|{n} رحلة	{n} yolculuk	{n} سفر	{n} Fahrten	{n} trajets
 New car	ئۆتۆمبێلی نوێ	سيارة جديدة	Yeni araç	ماشین جدید	Neues Auto	Nouvelle voiture
-Rented now · back {time}. You can book it for later dates.	ئێستا بەکرێدراوە · دەگەڕێتەوە {time}. دەتوانیت بۆ ڕێکەوتی دواتر حیجزی بکەیت.	مؤجرة الآن · تعود {time}. يمكنك حجزها لتواريخ لاحقة.	Şu an kirada · dönüş {time}. Daha sonraki tarihler için rezerve edebilirsin.	الان اجاره است · برمی‌گردد {time}. می‌توانید برای تاریخ‌های بعد رزرو کنید.	Gerade vermietet · zurück {time}. Du kannst spätere Daten buchen.	Louée actuellement · retour {time}. Vous pouvez la réserver plus tard.
+Rented now. You can book it for later dates.	ئێستا بەکرێدراوە. دەتوانیت بۆ ڕێکەوتی دواتر حیجزی بکەیت.	مؤجرة الآن. يمكنك حجزها لتواريخ لاحقة.	Şu an kirada. Daha sonraki tarihler için rezerve edebilirsin.	الان اجاره است. می‌توانید برای تاریخ‌های بعد رزرو کنید.	Gerade vermietet. Du kannst spätere Daten buchen.	Louée actuellement. Vous pouvez la réserver plus tard.
 Car information	زانیاری ئۆتۆمبێل	معلومات السيارة	Araç bilgisi	اطلاعات ماشین	Infos zum Auto	Infos sur la voiture
 About	دەربارە	نبذة	Hakkında	درباره	Info	À propos
 Gallery	وێنەکان	المعرض	Galeri	گالری	Galerie	Galerie
@@ -57,9 +57,10 @@ e.g. Rotana Hall, Erbil	بۆ نموونە هۆڵی ڕۆتانا، هەولێر	�
 Included	لەخۆدەگرێت	مشمول	Dahil olanlar	شامل	Inklusive	Inclus
 Choose a car	ئۆتۆمبێلێک هەڵبژێرە	اختر سيارة	Araç seç	انتخاب ماشین	Auto wählen	Choisir une voiture
 Reset	سڕینەوە	إعادة تعيين	Sıfırla	بازنشانی	Zurücksetzen	Réinitialiser
-Budget per day	بودجە بۆ هەر ڕۆژێک	الميزانية لليوم	Günlük bütçe	بودجه روزانه	Budget pro Tag	Budget par jour
-Minimum price per day	کەمترین نرخ بۆ ڕۆژێک	أقل سعر لليوم	Günlük en düşük fiyat	حداقل قیمت روزانه	Mindestpreis pro Tag	Prix minimum par jour
-Maximum price per day	زۆرترین نرخ بۆ ڕۆژێک	أعلى سعر لليوم	Günlük en yüksek fiyat	حداکثر قیمت روزانه	Höchstpreis pro Tag	Prix maximum par jour
+Budget per month	بودجە بۆ هەر مانگێک	الميزانية للشهر	Aylık bütçe	بودجه ماهانه	Budget pro Monat	Budget par mois
+Minimum price per month	کەمترین نرخ بۆ مانگێک	أقل سعر للشهر	Aylık en düşük fiyat	حداقل قیمت ماهانه	Mindestpreis pro Monat	Prix minimum par mois
+Maximum price per month	زۆرترین نرخ بۆ مانگێک	أعلى سعر للشهر	Aylık en yüksek fiyat	حداکثر قیمت ماهانه	Höchstpreis pro Monat	Prix maximum par mois
+Cars with a daily price are counted as 30 days.	ئۆتۆمبێلە ڕۆژانەکان بە 30 ڕۆژ هەژمار دەکرێن.	السيارات ذات السعر اليومي محسوبة على 30 يومًا.	Günlük fiyatlı araçlar 30 gün olarak hesaplanır.	ماشین‌هایی که قیمت روزانه دارند، 30 روز حساب می‌شوند.	Autos mit Tagespreis sind mit 30 Tagen berechnet.	Les voitures au tarif journalier sont comptées pour 30 jours.
 Minimum	کەمترین	الأدنى	En az	حداقل	Minimum	Minimum
 Maximum	زۆرترین	الأعلى	En çok	حداکثر	Maximum	Maximum
 {n} cars in your budget	{n} ئۆتۆمبێل لە بودجەکەتدا	السيارات ضمن ميزانيتك: {n}	Bütçende {n} araç	{n} ماشین در بودجه شما	{n} Autos in deinem Budget	{n} voitures dans votre budget

@@ -18,7 +18,7 @@ import { OccasionDetail, OccasionsHub } from './screens/customer/Occasions'
 import { MyDocuments } from './screens/booking/Documents'
 import MyBookings, { BookingDetails } from './screens/account/Bookings'
 import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
-import Profile, { Credits } from './screens/account/Profile'
+import Profile from './screens/account/Profile'
 import { staffPage } from './lib/asset'
 
 const ComponentsPreview = lazy(() => import('./dev/ComponentsPreview'))
@@ -105,7 +105,6 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/rewards" element={<Rewards />} />
             <Route path="/documents" element={<MyDocuments />} />
-            <Route path="/credits" element={<Credits />} />
           </Route>
 
           <Route path="/staff/*" element={<ToStaffPage />} />

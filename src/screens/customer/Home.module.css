@@ -77,18 +77,6 @@
 .typeOn small { color: rgba(255, 255, 255, 0.6); }
 .typeOn .typeAll { background: rgba(255, 255, 255, 0.12); }
 
-/* Special offer (dark banner) */
-.offer { position: relative; isolation: isolate; overflow: hidden; height: 176px; border-radius: 26px; padding: 18px; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; background: #0a0d14; }
-.offer img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.offer::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 75%); }
-[dir='rtl'] .offer::after { background: linear-gradient(-100deg, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.35) 75%); }
-.offerTag { position: absolute; top: 16px; inset-inline-start: 18px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: #7fa2f0; }
-.limited { position: absolute; top: 12px; inset-inline-end: 14px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; }
-.offer b { font-size: 28px; font-weight: 800; line-height: 1.02; max-width: 62%; letter-spacing: -0.01em; }
-.offer small { font-size: 12px; color: rgba(255, 255, 255, 0.75); max-width: 75%; }
-.offerGo { position: absolute; inset-inline-end: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--on-accent); display: grid; place-items: center; }
-.offerGo svg { width: 18px; height: 18px; }
-
 /* Available cars: big cards scrolling sideways */
 .cars { gap: 14px; padding-bottom: 10px; }
 

@@ -6,12 +6,13 @@ import { Empty, ErrorNote, Loading, Screen, SectionHead } from '../../components
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
 import { OCCASION_TAGS } from '../../lib/occasions'
+import { isMonthly, monthCost } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import { carSub } from './Home'
 import s from './Search.module.css'
 
-const STEP = 10
-const DEF = { min: 0, max: 200 }
+const STEP = 100 // one bar of the little chart
+const DEF = { min: 0, max: 1000 } // per month
 
 /** Budget & filters: only cars inside the price range show. Settings live in the address, so Back keeps them. */
 export default function Search() {
@@ -20,7 +21,7 @@ export default function Search() {
   // quiet refresh: a car rented out at the office gets its sticker here too
   const cars = useLoad(() => api.listCars(), [], 60e3)
   const all = cars.data || []
-  const top = Math.max(DEF.max, Math.ceil(Math.max(0, ...all.map((c) => c.pricePerDay)) / STEP) * STEP)
+  const top = Math.max(DEF.max, Math.ceil(Math.max(0, ...all.map(monthCost)) / STEP) * STEP)
 
   const min = +(params.get('min') ?? DEF.min)
   const max = +(params.get('max') ?? top)
@@ -35,15 +36,16 @@ export default function Search() {
   }
 
   const results = all.filter((c) =>
-    c.pricePerDay >= min && c.pricePerDay <= max &&
+    monthCost(c) >= min && monthCost(c) <= max &&
     (gear === 'Any' || c.gearbox === gear) &&
     (occ === 'Any' || c.occasions.includes(occ)) &&
     (!q || c.name.toLowerCase().includes(q) || c.type?.toLowerCase().includes(q)))
+    .sort((a, b) => monthCost(a) - monthCost(b))
 
   // Little bar chart of how many cars sit at each price
   const bars = useMemo(() => {
     const n = Math.max(1, top / STEP)
-    const counts = Array.from({ length: n }, (_, i) => all.filter((c) => c.pricePerDay > i * STEP && c.pricePerDay <= (i + 1) * STEP).length)
+    const counts = Array.from({ length: n }, (_, i) => all.filter((c) => monthCost(c) > i * STEP && monthCost(c) <= (i + 1) * STEP).length)
     const peak = Math.max(1, ...counts)
     return counts.map((k, i) => ({ h: 6 + (k / peak) * 40, on: (i + 1) * STEP > min && i * STEP < max, k }))
   }, [all, top, min, max])
@@ -72,24 +74,25 @@ export default function Search() {
 
       <section className="card" aria-labelledby="budget">
         <div className="between">
-          <h2 id="budget" className={s.h}>{t('Budget per day')}</h2>
+          <h2 id="budget" className={s.h}>{t('Budget per month')}</h2>
           <b className="lime-text">{money(min)} – {money(max)}</b>
         </div>
         <div className={s.bars} aria-hidden="true">
           {bars.map((b, i) => <span key={i} style={{ height: b.h }} className={b.on ? s.on : ''} />)}
         </div>
         <div className={s.range} style={{ '--a': pct(min) + '%', '--b': pct(max) + '%' }}>
-          <label htmlFor="minR" className="sr-only">{t('Minimum price per day')}</label>
-          <input id="minR" type="range" min={0} max={top} step={5} value={min}
-            onChange={(e) => set({ min: Math.min(+e.target.value, max - 5) || null })} />
-          <label htmlFor="maxR" className="sr-only">{t('Maximum price per day')}</label>
-          <input id="maxR" type="range" min={0} max={top} step={5} value={max}
-            onChange={(e) => set({ max: Math.max(+e.target.value, min + 5) === top ? null : Math.max(+e.target.value, min + 5) })} />
+          <label htmlFor="minR" className="sr-only">{t('Minimum price per month')}</label>
+          <input id="minR" type="range" min={0} max={top} step={50} value={min}
+            onChange={(e) => set({ min: Math.max(0, Math.min(+e.target.value, max - 50)) || null })} />
+          <label htmlFor="maxR" className="sr-only">{t('Maximum price per month')}</label>
+          <input id="maxR" type="range" min={0} max={top} step={50} value={max}
+            onChange={(e) => { const v = Math.max(+e.target.value, min + 50); set({ max: v >= top ? null : v }) }} />
         </div>
         <div className={s.minmax}>
           <div><small>{t('Minimum')}</small><b>{money(min)}</b></div>
           <div><small>{t('Maximum')}</small><b>{money(max)}</b></div>
         </div>
+        {all.some((c) => !isMonthly(c.specs)) && <p className="tiny faint" style={{ marginTop: 10 }}>{t('Cars with a daily price are counted as 30 days.')}</p>}
       </section>
 
       <SectionHead title={t('Gearbox')} />
@@ -107,7 +110,7 @@ export default function Search() {
       {cars.loading && !cars.data ? <Loading rows={4} height={100} /> : (
         <div className="stack grid-cards">
           {results.map((c) => (
-            <CarCard key={c.id} variant="row" car={{ ...c, subtitle: `${t(c.type || '')} · ${carSub(c, t)}` }} to={`/cars/${c.id}`} rentedUntil={c.back} />
+            <CarCard key={c.id} variant="row" car={{ ...c, subtitle: `${t(c.type || '')} · ${carSub(c, t)}` }} to={`/cars/${c.id}`} rented={!!c.back} />
           ))}
           {!results.length && (
             <Empty

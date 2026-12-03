@@ -155,7 +155,11 @@ export async function createBooking(d) {
   }).select('id').single())
   return getBooking(row.id)
 }
-export async function cancelBooking(id) { must(await sb.from('bookings').update({ status: 'cancelled' }).eq('id', id)); return getBooking(id) }
+export async function cancelBooking(id) {
+  const rows = must(await sb.from('bookings').update({ status: 'cancelled' }).eq('id', id).select('id'))
+  if (!rows.length) throw new Error('Something went wrong. Try again.') // not allowed any more, e.g. the office just confirmed it
+  return getBooking(id)
+}
 export async function requestExtension(bookingId, days) {
   // new_ends_at and price are worked out by the database
   must(await sb.from('extensions').insert({ booking_id: +bookingId, days, new_ends_at: new Date().toISOString(), price: 0 }))

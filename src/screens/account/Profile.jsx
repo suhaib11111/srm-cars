@@ -1,16 +1,15 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, Camera, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, MapPin, Phone, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
-import { LanguageMenu, Loading, Screen, Segmented, TopBar } from '../../components/ui'
+import { Bell, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, MapPin, Phone, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { LanguageMenu, Loading, Screen, Segmented } from '../../components/ui'
 import { useState } from 'react'
 import { getTheme, setTheme } from '../../lib/theme'
-import CREDITS from '../../lib/photoCredits.json'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { askWhatsApp, OFFICE, telLink } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
-import { asset, staffPage } from '../../lib/asset'
+import { staffPage } from '../../lib/asset'
 
 export default function Profile() {
   const { t, lang } = useI18n()
@@ -83,10 +82,9 @@ export default function Profile() {
               options={[{ value: 'light', label: t('Light') }, { value: 'dark', label: t('Dark') }, { value: 'auto', label: t('System') }]} />
           </div>
         </div>
-        <Row onClick={() => askWhatsApp(t('Hello SRM CARS, I need help.'))} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
+        <Row onClick={askWhatsApp} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
         {OFFICE.phones.map((p) => <Row key={p} href={telLink(p)} icon={Phone} label={t('Call office')} value={<bdi dir="ltr">{p}</bdi>} />)}
         <Row href={OFFICE.maps} icon={MapPin} label={t('SRM CARS office')} value={t('Get directions')} />
-        <Row to="/credits" icon={Camera} label={t('Photo credits')} />
       </nav>
 
       {(isStaff || isManager) && (
@@ -99,25 +97,6 @@ export default function Profile() {
         <Row icon={LogOut} label={t('Log out')} onClick={logout} danger />
       </nav>
       {isDemo && <p className="tiny faint center">{t('Demo mode: data is saved only in this browser.')}</p>}
-    </Screen>
-  )
-}
-
-/** Photos from Wikimedia Commons need the photographer's name and licence shown */
-export function Credits() {
-  const { t } = useI18n()
-  return (
-    <Screen glow="top">
-      <TopBar title={t('Photo credits')} back="/profile" />
-      <p className="muted small">{t('Sample photos from Wikimedia Commons. The office replaces them with photos of its own cars.')}</p>
-      <div className="list">
-        {CREDITS.map((c) => (
-          <a key={c.file} href={c.source} target="_blank" rel="noreferrer" className="list-row">
-            <img src={asset(c.file)} alt="" style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 10, flex: 'none' }} loading="lazy" />
-            <span className="grow" style={{ minWidth: 0 }}><b style={{ fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title.replace(/\.[a-z]+$/i, '')}</b><small>{c.artist} · {c.license}</small></span>
-          </a>
-        ))}
-      </div>
     </Screen>
   )
 }

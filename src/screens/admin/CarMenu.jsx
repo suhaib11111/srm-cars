@@ -272,7 +272,7 @@ function Editor({ initial, onCancel, onSaved }) {
         <aside className={s.side} aria-label={t('What customers see')}>
           <h2>{t('What customers see')}</h2>
           <div ref={card} className={s.card} onClick={fromCard}>
-            <div inert><CarCard car={preview} onToggleSave={() => {}} to="/" rentedUntil={initial?.back} /></div>
+            <div inert><CarCard car={preview} onToggleSave={() => {}} to="/" rented={!!initial?.back} /></div>
           </div>
         </aside>
 

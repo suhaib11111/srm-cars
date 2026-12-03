@@ -63,10 +63,11 @@ function BookingCard({ b, onChange }) {
   const { t, day, money } = useI18n()
   const nav = useNavigate()
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
   async function cancel() {
     if (!window.confirm(t('Cancel this booking?'))) return
-    setBusy(true)
-    try { await api.cancelBooking(b.id); onChange() } finally { setBusy(false) }
+    setBusy(true); setError(null)
+    try { await api.cancelBooking(b.id); onChange() } catch (err) { setError(err) } finally { setBusy(false) }
   }
   return (
     <article className={`card ${s.bcard}`}>
@@ -82,6 +83,7 @@ function BookingCard({ b, onChange }) {
         <span className="row small muted"><MapPin size={16} className="lime-text" aria-hidden="true" />{placeLabel(b, t)}</span>
         <b>{money(b.total)}</b>
       </div>
+      <ErrorNote error={error} />
       <div className="grid-2">
         {b.status === 'pending' && <Button size="md" variant="glass" loading={busy} onClick={cancel}>{t('Cancel')}</Button>}
         {b.status === 'confirmed' && <Button size="md" variant="glass" to={`/bookings/${b.id}`}>{t('Get directions')}</Button>}
@@ -100,6 +102,7 @@ export function BookingDetails() {
   const { t, money, day, dayTime } = useI18n()
   const q = useLoad(() => api.getBooking(id), [id])
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
   const b = q.data
   if (q.loading && !b) return <Screen><TopBar /><Loading rows={3} height={140} /></Screen>
   if (!b) return <Screen><TopBar /><ErrorNote error={q.error || new Error('Booking not found.')} /></Screen>
@@ -117,14 +120,14 @@ export function BookingDetails() {
 
   async function cancel() {
     if (!window.confirm(t('Cancel this booking?'))) return
-    setBusy(true)
-    try { await api.cancelBooking(b.id); q.reload() } finally { setBusy(false) }
+    setBusy(true); setError(null)
+    try { await api.cancelBooking(b.id); q.reload() } catch (err) { setError(err) } finally { setBusy(false) }
   }
 
   return (
     <Screen glow="top">
       <TopBar title={t('Booking {code}', { code })} back="/bookings" right={
-        <IconButton label={t('Message the office')} icon={<MoreHorizontal />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))} />
+        <IconButton label={t('Message the office')} icon={<MoreHorizontal />} onClick={askWhatsApp} />
       } />
 
       <section className={`card ${s.hero}`}>
@@ -170,7 +173,7 @@ export function BookingDetails() {
         {OFFICE.phones.map((p) => <Button key={p} size="md" variant="glass" icon={<Phone />} aria-label={`${t('Call office')} ${p}`} onClick={() => (window.location.href = telLink(p))}><bdi dir="ltr">{p}</bdi></Button>)}
       </div>
       <div>
-        <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={() => askWhatsApp(t('Hello, about my booking {code}', { code }))}>{t('WhatsApp')}</Button>
+        <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={askWhatsApp}>{t('WhatsApp')}</Button>
       </div>
 
       {b.status === 'active' && <Button full to={`/bookings/${b.id}/extend`}>{t('Need it longer?')}</Button>}
@@ -178,6 +181,7 @@ export function BookingDetails() {
 
       {b.status === 'pending' && (
         <div className="stack center">
+          <ErrorNote error={error} />
           <button type="button" className={s.cancel} disabled={busy} onClick={cancel}>{t('Cancel booking')}</button>
           {freeUntil > now && <small className="faint">{t('Free cancellation until {time}', { time: dayTime(freeUntil) })}</small>}
         </div>

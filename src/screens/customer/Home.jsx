@@ -11,7 +11,8 @@ import { OCCASIONS, PathIcon } from '../../lib/occasions'
 import { useApp, useLoad } from '../../state/App'
 import HomeMap from './HomeMap'
 import s from './Home.module.css'
-import { asset } from '../../lib/asset'
+import { imgProps } from '../../lib/brands'
+import { monthCost } from '../../lib/pricing'
 import { unseenReminder } from '../../lib/reminders'
 import PushCard from '../../components/PushCard'
 
@@ -31,7 +32,6 @@ export default function Home() {
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
   const notices = useLoad(() => (user ? api.myNotices() : []), [user?.id])
   const newNote = unseenReminder(mine.data || []) || (notices.data || []).some((n) => !n.read_at)
-  const promos = useLoad(() => api.listPromos(), [])
   const active = (mine.data || []).find((b) => b.status === 'active')
   const all = cars.data || []
   const first = profile?.fullName?.split(' ')[0]
@@ -44,9 +44,7 @@ export default function Home() {
   const popular = useMemo(() => new Set([...all].sort((a, b) => (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay).slice(0, 3).map((c) => c.id)), [all])
   const list = all
     .filter((c) => (type === 'All' || c.type === type) && (fuel === 'All' || c.fuel === fuel))
-    .sort((a, b) => (sort === 'low' ? a.pricePerDay - b.pricePerDay : (popular.has(b.id) - popular.has(a.id)) || (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay))
-  const offer = (promos.data || [])[0]
-  const offerCar = all.find((c) => c.type === 'Luxury' && c.photos?.length) || all.find((c) => c.photos?.length)
+    .sort((a, b) => (sort === 'low' ? monthCost(a) - monthCost(b) : (popular.has(b.id) - popular.has(a.id)) || (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay))
 
   return (
     <Screen nav wide glow="none" className={s.home}>
@@ -82,24 +80,13 @@ export default function Home() {
           const pic = x === 'All' ? null : all.find((c) => c.type === x && c.photos?.length)?.photos[0]
           return (
             <button key={x} type="button" aria-pressed={type === x} className={`${s.type}${type === x ? ' ' + s.typeOn : ''}`} onClick={() => setType(x)}>
-              {pic ? <img src={asset(pic.replace(/\.webp$/, '-sm.webp'))} alt="" loading="lazy" /> : <span className={s.typeAll}>▦</span>}
+              {pic ? <img src={imgProps(pic).src} alt="" loading="lazy" /> : <span className={s.typeAll}>▦</span>}
               <b>{t(x === 'All' ? 'All cars' : x)}</b>
               <small>{t('{n} cars', { n: x === 'All' ? all.length : all.filter((c) => c.type === x).length })}</small>
             </button>
           )
         })}
       </div>
-
-      {offer && offerCar && (
-        <Link to={`/cars/${offerCar.id}`} className={`${s.offer} dark-zone`}>
-          <img src={asset('/occasions/offer.webp')} alt="" loading="lazy" />
-          <span className={s.offerTag}>{t('SPECIAL OFFER')}</span>
-          <span className={s.limited}>{t('Limited time')}</span>
-          <b>{t('Drive more for less')}</b>
-          <small>{t(offer.title)} · {t('Use code {code} when you book', { code: offer.code })}</small>
-          <span className={s.offerGo} aria-hidden="true"><ArrowRight className="flip-rtl" /></span>
-        </Link>
-      )}
 
       {(mine.data || []).some((b) => ['active', 'confirmed', 'pending'].includes(b.status)) && <PushCard compact />}
 
@@ -141,7 +128,7 @@ export default function Home() {
               to={`/cars/${c.id}`}
               saved={saved.includes(c.id)}
               onToggleSave={user ? () => toggleSaved(c.id) : () => nav('/login')}
-              rentedUntil={c.back}
+              rented={!!c.back}
             />
           ))}
         </div>

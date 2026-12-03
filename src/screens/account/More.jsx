@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, Bell, Car, Check, CheckCircle2, Clock, Copy, Gift, Heart, Navigation, Star } from 'lucide-react'
+import { ArrowUpRight, Bell, Car, Check, CheckCircle2, Clock, Gift, Heart, Navigation, Star } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
@@ -171,7 +171,10 @@ export function Extend() {
     setSending(true); setError(null)
     try { await api.requestExtension(b.id, n); q.reload() } catch (err) { setError(err) } finally { setSending(false) }
   }
-  async function cancel() { await api.cancelExtension(b.extension.id); q.reload() }
+  async function cancel() {
+    setError(null)
+    try { await api.cancelExtension(b.extension.id); q.reload() } catch (err) { setError(err) }
+  }
 
   return (
     <Screen glow="top">
@@ -186,6 +189,7 @@ export function Extend() {
           <div className="between"><b style={{ fontSize: 18 }}>{t('Request sent')}</b><span className="status status-confirmed"><Check size={12} /></span></div>
           <p className="small muted">{t('+{n} day(s) · new return {time} · {p}', { n: b.extension.days, time: dayTime(b.extension.newEndsAt), p: money(b.extension.price) })}</p>
           <p className="small">{t("Waiting for approval · usually under 30 min. You'll get a WhatsApp message. Keep the car until then; your return time stays the same until it's approved.")}</p>
+          <ErrorNote error={error} />
           <Button variant="glass" onClick={cancel}>{t('Cancel request')}</Button>
         </section>
       ) : (
@@ -216,18 +220,11 @@ export function Extend() {
 
 /* ───────── Rewards ───────── */
 export function Rewards() {
-  const { t, fmt } = useI18n()
+  const { t } = useI18n()
   const list = useLoad(() => api.myBookings(), [])
-  const promos = useLoad(() => api.listPromos(), [])
   const settings = useLoad(() => api.getSettings(), [])
-  const [copied, setCopied] = useState(null)
   const l = loyalty(list.data || [])
   const on = settings.data?.loyalty !== false
-
-  async function copy(code) {
-    try { await navigator.clipboard.writeText(code) } catch { /* old browser */ }
-    setCopied(code); setTimeout(() => setCopied(null), 1600)
-  }
 
   return (
     <Screen glow="top">
@@ -250,22 +247,6 @@ export function Rewards() {
           </div>
         </section>
       )}
-
-      <h2 style={{ fontSize: 17 }}>{t('Promo codes')}</h2>
-      {promos.loading && !promos.data ? <Loading rows={2} /> : (promos.data || []).length ? (
-        <div className="stack">
-          {promos.data.map((p) => (
-            <article key={p.code} className="card stack" style={{ gap: 8 }}>
-              <div className="between"><b>{t(p.title)}</b><span className={s.code} dir="ltr">{p.code}</span></div>
-              <p className="small muted">{t(p.description)}</p>
-              <div className="between">
-                <small className="faint">{p.validUntil ? t('Until {date}', { date: fmt(p.validUntil, { day: 'numeric', month: 'short' }) }) : t('No end date')}</small>
-                <Button size="md" variant={copied === p.code ? 'primary' : 'glass'} icon={copied === p.code ? <Check /> : <Copy />} onClick={() => copy(p.code)}>{copied === p.code ? t('Copied') : t('Copy')}</Button>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : <Empty title={t('No promo codes right now')} text={t('New offers show up here.')} />}
 
       <a className="card between" href={waLink(t('Rent a car in Erbil with SRM CARS: {url}', { url: appUrl() }), '')} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
         <span><b>{t('Invite a friend, you both get $10')}</b><small className="muted" style={{ display: 'block', fontSize: 12 }}>{t('When they finish their first rental')}</small></span>

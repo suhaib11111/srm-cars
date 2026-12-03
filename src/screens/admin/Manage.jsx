@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { Check, Minus, Plus, Search, X } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
-import { Empty, ErrorNote, Field, Loading, StatusPill, Segmented, Stars, Toggle } from '../../components/ui'
+import { Empty, ErrorNote, Loading, StatusPill, Segmented, Stars, Toggle } from '../../components/ui'
 import api from '../../data/api'
 import { translateIn, useI18n } from '../../i18n/I18n'
 import { waLink } from '../../lib/config'
-import { OCCASION_TAGS } from '../../lib/occasions'
 import { bookingCode, rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import { Page, useAdminData } from './Admin'
@@ -160,32 +159,29 @@ export function Staff() {
   )
 }
 
-/* ───────── Extras & promos ───────── */
+/* ───────── Extras & reviews ───────── */
 export function Promos() {
-  const { t, money, dayTime, fmt } = useI18n()
+  const { t, money, dayTime } = useI18n()
   const [tab, setTab] = useState('ext')
   const ext = useLoad(() => api.extensions(), [])
   const extras = useLoad(() => api.allExtras(), [])
-  const promos = useLoad(() => api.allPromos(), [])
   const settings = useLoad(() => api.getSettings(), [])
   const reviews = useLoad(() => api.allReviews(), [])
   const { all } = useAdminData()
-  const [draft, setDraft] = useState(null)
   const [reply, setReply] = useState({})
   const [error, setError] = useState(null)
 
   const now = new Date()
   const thisMonth = all.filter((b) => ['active', 'completed', 'confirmed'].includes(b.status) && new Date(b.startsAt).getMonth() === now.getMonth() && new Date(b.startsAt).getFullYear() === now.getFullYear())
   const earned = thisMonth.reduce((x, b) => x + (extras.data || []).filter((e) => b.extras.includes(e.id)).reduce((y, e) => y + (e.per === 'day' ? e.price * rentalDays(b.startsAt, b.endsAt) : e.price), 0), 0)
-  const used = (code) => all.filter((b) => b.promoCode === code && b.status !== 'cancelled').length
   const picked = (id) => thisMonth.filter((b) => b.extras.includes(id)).length
   const run = async (fn) => { setError(null); try { await fn() } catch (err) { setError(err) } }
 
   return (
-    <Page title={t('Extras & promos')} sub={t('Extras earned this month: {m}', { m: money(earned) })}>
+    <Page title={t('Extras & reviews')} sub={t('Extras earned this month: {m}', { m: money(earned) })}>
       <Segmented label={t('Section')} value={tab} onChange={setTab} options={[
         { value: 'ext', label: t('Extensions'), badge: (ext.data || []).filter((e) => e.status === 'pending').length || null },
-        { value: 'add', label: t('Add-ons') }, { value: 'codes', label: t('Codes') }, { value: 'rev', label: t('Reviews') },
+        { value: 'add', label: t('Add-ons') }, { value: 'loyalty', label: t('Loyalty') }, { value: 'rev', label: t('Reviews') },
       ]} />
       <ErrorNote error={error} />
 
@@ -220,30 +216,11 @@ export function Promos() {
         </div>
       ))}
 
-      {tab === 'codes' && (
-        <>
+      {tab === 'loyalty' && (
           <section className="card between">
             <span><b>{t('Loyalty: every 5th day free')}</b><small className="faint" style={{ display: 'block', fontSize: 12 }}>{t('{n} free days used', { n: all.filter((b) => b.freeDay && b.status !== 'cancelled').length })}</small></span>
             <Toggle label={t('Loyalty on or off')} on={settings.data?.loyalty !== false} onChange={(v) => run(async () => { await api.setSetting('loyalty', v); settings.reload() })} />
           </section>
-          {(promos.data || []).map((p) => (
-            <section key={p.code} className="card between">
-              <span><b dir="ltr">{p.code}</b><small className="faint" style={{ display: 'block', fontSize: 12 }}>{t(p.title)} · {t('used {n}×', { n: used(p.code) })}{p.validUntil ? ' · ' + t('Until {date}', { date: fmt(p.validUntil, { day: 'numeric', month: 'short' }) }) : ''}</small></span>
-              <Toggle label={t('Turn {code} on or off', { code: p.code })} on={p.active} onChange={(v) => run(async () => { await api.savePromo({ ...p, active: v }); promos.reload() })} />
-            </section>
-          ))}
-          {draft ? (
-            <form className={`card ${s.form}`} onSubmit={(e) => { e.preventDefault(); run(async () => { await api.savePromo(draft); setDraft(null); promos.reload() }) }}>
-              <Field label={t('Code')} id="pc"><input id="pc" className="input" value={draft.code} onChange={(e) => setDraft({ ...draft, code: e.target.value.toUpperCase().replace(/\s/g, '') })} dir="ltr" placeholder="EID20" /></Field>
-              <Field label={t('Title customers see')} id="pt"><input id="pt" className="input" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder={t('20% off for Eid')} /></Field>
-              <Field label={t('Type')} id="pk"><select id="pk" className="input" value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value })}><option value="percent">{t('% off')}</option><option value="free_day">{t('Free days')}</option></select></Field>
-              <Field label={draft.kind === 'percent' ? t('Percent off') : t('Free days')} id="pv"><input id="pv" className="input" type="number" min="1" value={draft.value} onChange={(e) => setDraft({ ...draft, value: e.target.value })} /></Field>
-              <Field label={t('Only for occasion')} id="po"><select id="po" className="input" value={draft.occasion || ''} onChange={(e) => setDraft({ ...draft, occasion: e.target.value || null })}><option value="">{t('Any')}</option>{OCCASION_TAGS.map((o) => <option key={o} value={o}>{t(o)}</option>)}</select></Field>
-              <Field label={t('Valid until')} id="pu"><input id="pu" className="input" type="date" value={draft.validUntil || ''} onChange={(e) => setDraft({ ...draft, validUntil: e.target.value || null })} /></Field>
-              <div className={`${s.full} ${s.actions}`}><Button variant="glass" onClick={() => setDraft(null)}>{t('Cancel')}</Button><Button type="submit" disabled={!draft.code || !draft.title || !(+draft.value > 0)}>{t('Save code')}</Button></div>
-            </form>
-          ) : <Button variant="glass" icon={<Plus />} onClick={() => setDraft({ code: '', title: '', kind: 'percent', value: 10, occasion: null, validUntil: null, active: true })}>{t('New promo code')}</Button>}
-        </>
       )}
 
       {tab === 'rev' && (reviews.loading && !reviews.data ? <Loading rows={3} /> : (reviews.data || []).length ? (

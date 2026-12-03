@@ -13,7 +13,8 @@ import { useI18n } from '../../i18n/I18n'
 import { carMenu } from '../../lib/asset'
 import { staffReminder } from '../../lib/reminders'
 import { STAFF_ROLES, useApp, useLoad } from '../../state/App'
-import { AdminBookings, AdminCalendar, Dashboard } from '../admin/Admin'
+import { AdminBookings, Dashboard } from '../admin/Admin'
+import AdminCalendar from '../admin/Calendar'
 import { Cars } from '../admin/CarMenu'
 import { Customers, Promos, Staff as StaffRoles } from '../admin/Manage'
 import Desk from './Desk'
@@ -37,7 +38,7 @@ const OWNER = [
   { to: '/admin/calendar', label: 'Calendar', icon: CalendarDays },
   { to: '/admin/customers', label: 'Customer accounts', icon: Users },
   { to: '/admin/staff', label: 'Staff & roles', icon: UserCog },
-  { to: '/admin/promos', label: 'Extras & promos', icon: Tag },
+  { to: '/admin/promos', label: 'Extras & reviews', icon: Tag },
 ]
 
 export default function StaffApp() {
@@ -189,7 +190,7 @@ function UnlockDialog({ onClose }) {
   return (
     <Dialog title={t('Unlock owner tools')} onClose={onClose}>
       <form className={s.form} onSubmit={submit}>
-        <p className={s.muted}>{t('Sales, the dashboard, staff accounts and promos open for 4 hours on this iPad, or until you tap Lock.')}</p>
+        <p className={s.muted}>{t('Sales, the dashboard, staff accounts and extras open for 4 hours on this iPad, or until you tap Lock.')}</p>
         <Field label={t('Owner password')} id="opw">
           <input id="opw" className="input" type="password" autoComplete="current-password" value={pw} onChange={(e) => { setPw(e.target.value); setErr('') }} />
         </Field>

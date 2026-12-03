@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft, Bell, CalendarDays, Car, ChartColumn, Download, LayoutDashboard, ListChecks, Search, Tag, Users, UserCog,
@@ -22,7 +22,7 @@ export const PAGES = [
   { to: '/admin/customers', label: 'Customers', icon: Users },
   { to: '/admin/cars', label: 'Cars', icon: Car },
   { to: '/admin/staff', label: 'Staff', icon: UserCog },
-  { to: '/admin/promos', label: 'Extras & promos', icon: Tag },
+  { to: '/admin/promos', label: 'Extras & reviews', icon: Tag },
 ]
 
 export function AdminLayout() {
@@ -227,53 +227,6 @@ export function AdminBookings() {
           })}
         </div>
       ) : <Empty title={t('No bookings here')} />}
-    </Page>
-  )
-}
-
-/* ───────── Fleet calendar ───────── */
-export function AdminCalendar() {
-  const { t, fmt, time, day } = useI18n()
-  const { bookings, all, fleet } = useAdminData()
-  const days = useMemo(() => Array.from({ length: 21 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - 3 + i); return d }), [])
-  const [sel, setSel] = useState(3)
-  const d0 = new Date(days[sel]); d0.setHours(0, 0, 0, 0)
-  const d1 = new Date(d0.getTime() + DAY)
-  const rows = fleet.map((c) => {
-    const b = all.find((x) => x.carId === c.id && ['pending', 'confirmed', 'active'].includes(x.status) && new Date(x.startsAt) < d1 && new Date(x.endsAt) > d0)
-    const state = c.status === 'maintenance' ? 'garage' : b ? (b.status === 'pending' ? 'wait' : 'out') : 'free'
-    return { c, b, state }
-  })
-  const n = (k) => rows.filter((r) => r.state === k).length
-  const label = { out: t('Out'), free: t('Available'), garage: t('Garage'), wait: t('Waiting') }
-  return (
-    <Page title={t('Fleet calendar')} sub={t('Tap a day to see every car')}>
-      <div className={s.days} role="tablist" aria-label={t('Day')}>
-        {days.map((d, i) => (
-          <button key={i} type="button" role="tab" aria-selected={sel === i} className={sel === i ? s.on : ''} onClick={() => setSel(i)}>
-            <small>{fmt(d, { weekday: 'short' })}</small><b>{d.getDate()}</b>
-          </button>
-        ))}
-      </div>
-      <div className="tiles">
-        <div className="tile"><b>{n('out') + n('wait')}</b><small>{t('OUT')}</small></div>
-        <div className="tile"><b className="lime-text">{n('free')}</b><small>{t('Available')}</small></div>
-        <div className="tile"><b>{n('garage')}</b><small>{t('GARAGE')}</small></div>
-      </div>
-      {bookings.loading && !bookings.data ? <Loading rows={4} height={60} /> : (
-        <section className="card">
-          <p className="small muted" style={{ marginBottom: 6 }}>{day(days[sel])}</p>
-          {rows.map(({ c, b, state }) => (
-            <div key={c.id} className={s.carRow}>
-              <span className={`${s.dot}${state === 'free' ? ' ' + s.on : ''}`} aria-hidden="true" />
-              <span className="grow"><b className="small">{c.name}</b><small className="faint" style={{ display: 'block', fontSize: 12 }}>
-                {state === 'free' ? t('Available all day') : state === 'garage' ? t('In the garage') : t('{who} · {from} → {to}', { who: b.customer?.name || '', from: fmt(b.startsAt, { day: 'numeric', month: 'short' }) + ' ' + time(b.startsAt), to: fmt(b.endsAt, { day: 'numeric', month: 'short' }) + ' ' + time(b.endsAt) })}
-              </small></span>
-              <span className={`status status-${state === 'free' ? 'available' : state === 'garage' ? 'maintenance' : state === 'wait' ? 'pending' : 'rented'}`}>{label[state]}</span>
-            </div>
-          ))}
-        </section>
-      )}
     </Page>
   )
 }

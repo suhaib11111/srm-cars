@@ -12,7 +12,6 @@ const CARS = [
   { id: 2, name: 'Mercedes E-Class', subtitle: '2022 · Wedding favourite', pricePerDay: 95 },
 ]
 const BRANDS = ['ALL', 'TOYOTA', 'HYUNDAI', 'KIA', 'NISSAN', 'MERCEDES']
-const backTomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); return d })()
 
 export default function ComponentsPreview() {
   const [rtl, setRtl] = useState(false)
@@ -111,7 +110,7 @@ export default function ComponentsPreview() {
           />
         ))}
         <CarCard variant="row" car={CARS[0]} to="/home" />
-        <CarCard variant="row" car={{ ...CARS[1], name: 'Hyundai Tucson', subtitle: '2023 · Automatic · 5 seats', pricePerDay: 60 }} to="/home" rentedUntil={backTomorrow} />
+        <CarCard variant="row" car={{ ...CARS[1], name: 'Hyundai Tucson', subtitle: '2023 · Automatic · 5 seats', pricePerDay: 60 }} to="/home" rented />
       </Section>
 
       <Section title="GlassNavbar">

@@ -100,11 +100,6 @@
 .saved svg { fill: currentColor; }
 
 /* ---------- Rented label ---------- */
-.rented {
-  display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 9px; border-radius: var(--r-pill);
-  background: var(--lime-soft); font-size: 10px; font-weight: 700; color: var(--text); white-space: nowrap;
-}
-.rented svg { width: 12px; height: 12px; color: var(--accent); stroke-width: 2.4; }
 
 /* ---------- Row (search results) ---------- */
 .row {
@@ -119,7 +114,6 @@
 [dir='rtl'] .rowBrand { letter-spacing: 0; }
 .rowName { font-size: 16px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rowSub { font-size: 11px; font-weight: 500; color: rgba(var(--fg-rgb), 0.55); }
-.row .rented { background: rgba(var(--fg-rgb), 0.1); }
 .rowPrice { margin-top: 4px; }
 .rowPrice b { font-size: 19px; font-weight: 800; color: var(--text); }
 .rowPrice span { font-size: 11px; font-weight: 600; color: rgba(var(--fg-rgb), 0.5); margin-inline-start: 2px; }
@@ -148,7 +142,6 @@
 .tile .heart { top: 12px; }
 
 /* ---------- Rented right now: stays in the list with its photo + a RENTED sticker ---------- */
-.isRented .badge { height: auto; min-height: 32px; padding-block: 6px; border-radius: 16px; line-height: 1.35; white-space: normal; } /* long dates (Kurdish) take two lines */
 .sticker {
   position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-9deg);
   padding: 9px 20px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.9);

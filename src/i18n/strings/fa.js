@@ -9,7 +9,6 @@ export default {
  "Profile": "پروفایل",
  "Main": "اصلی",
  "{n} seats": "{n} صندلی",
- "Rented · back {time}": "اجاره داده شده · برمی‌گردد {time}",
  "{car}, {price} per day": "{car}، روزانه {price}",
  "/day": "/روز",
  "Remove {car} from saved": "حذف {car} از ذخیره‌شده‌ها",
@@ -261,7 +260,7 @@ export default {
  "Photo {n}": "عکس {n}",
  "{n} trips": "{n} سفر",
  "New car": "ماشین جدید",
- "Rented now · back {time}. You can book it for later dates.": "الان اجاره است · برمی‌گردد {time}. می‌توانید برای تاریخ‌های بعد رزرو کنید.",
+ "Rented now. You can book it for later dates.": "الان اجاره است. می‌توانید برای تاریخ‌های بعد رزرو کنید.",
  "Car information": "اطلاعات ماشین",
  "About": "درباره",
  "Gallery": "گالری",
@@ -313,9 +312,10 @@ export default {
  "Included": "شامل",
  "Choose a car": "انتخاب ماشین",
  "Reset": "بازنشانی",
- "Budget per day": "بودجه روزانه",
- "Minimum price per day": "حداقل قیمت روزانه",
- "Maximum price per day": "حداکثر قیمت روزانه",
+ "Budget per month": "بودجه ماهانه",
+ "Minimum price per month": "حداقل قیمت ماهانه",
+ "Maximum price per month": "حداکثر قیمت ماهانه",
+ "Cars with a daily price are counted as 30 days.": "ماشین‌هایی که قیمت روزانه دارند، 30 روز حساب می‌شوند.",
  "Minimum": "حداقل",
  "Maximum": "حداکثر",
  "{n} cars in your budget": "{n} ماشین در بودجه شما",
@@ -604,5 +604,6 @@ export default {
  "Anything else?": "چیز دیگری هست؟",
  "Dates, number of days, questions…": "تاریخ‌ها، تعداد روزها، سؤال‌ها…",
  "We could not get your location. Type the address, or send it in the chat.": "نتوانستیم موقعیت شما را پیدا کنیم. آدرس را بنویسید یا در گفتگو بفرستید.",
- "When you rent a car from us, it shows up here.": "وقتی از ما ماشین اجاره کنید، اینجا نمایش داده می‌شود."
+ "When you rent a car from us, it shows up here.": "وقتی از ما ماشین اجاره کنید، اینجا نمایش داده می‌شود.",
+ "Packages": "بسته‌ها"
 }

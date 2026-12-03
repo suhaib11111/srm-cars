@@ -91,7 +91,7 @@ function seed() {
   }
 }
 
-// The sample fleet (same as supabase/seed-fleet.sql). Photos: Wikimedia Commons, see src/lib/photoCredits.json
+// The sample fleet (same as supabase/seed-fleet.sql). Photos: the client's own
 export const FLEET = [
   [1, 'Toyota Camry 2024', '12-A 4401', 'Sedan', 'Automatic', 5, 'Petrol', 45, ['Self-drive', 'Airport'], 'toyota-camry'],
   [2, 'Toyota Corolla 2025', '12-A 7720', 'Sedan', 'Automatic', 5, 'Hybrid', 35, ['Self-drive', 'Airport'], 'toyota-corolla'],

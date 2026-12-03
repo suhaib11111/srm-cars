@@ -9,7 +9,6 @@ export default {
  "Profile": "Profil",
  "Main": "Ana menü",
  "{n} seats": "{n} koltuk",
- "Rented · back {time}": "Kirada · dönüş {time}",
  "{car}, {price} per day": "{car}, günlük {price}",
  "/day": "/gün",
  "Remove {car} from saved": "{car} kaydedilenlerden çıkar",
@@ -261,7 +260,7 @@ export default {
  "Photo {n}": "Fotoğraf {n}",
  "{n} trips": "{n} yolculuk",
  "New car": "Yeni araç",
- "Rented now · back {time}. You can book it for later dates.": "Şu an kirada · dönüş {time}. Daha sonraki tarihler için rezerve edebilirsin.",
+ "Rented now. You can book it for later dates.": "Şu an kirada. Daha sonraki tarihler için rezerve edebilirsin.",
  "Car information": "Araç bilgisi",
  "About": "Hakkında",
  "Gallery": "Galeri",
@@ -313,9 +312,10 @@ export default {
  "Included": "Dahil olanlar",
  "Choose a car": "Araç seç",
  "Reset": "Sıfırla",
- "Budget per day": "Günlük bütçe",
- "Minimum price per day": "Günlük en düşük fiyat",
- "Maximum price per day": "Günlük en yüksek fiyat",
+ "Budget per month": "Aylık bütçe",
+ "Minimum price per month": "Aylık en düşük fiyat",
+ "Maximum price per month": "Aylık en yüksek fiyat",
+ "Cars with a daily price are counted as 30 days.": "Günlük fiyatlı araçlar 30 gün olarak hesaplanır.",
  "Minimum": "En az",
  "Maximum": "En çok",
  "{n} cars in your budget": "Bütçende {n} araç",
@@ -604,5 +604,6 @@ export default {
  "Anything else?": "Başka bir şey var mı?",
  "Dates, number of days, questions…": "Tarihler, gün sayısı, sorular…",
  "We could not get your location. Type the address, or send it in the chat.": "Konumunu alamadık. Adresi yaz ya da sohbette gönder.",
- "When you rent a car from us, it shows up here.": "Bizden araç kiraladığında burada görünür."
+ "When you rent a car from us, it shows up here.": "Bizden araç kiraladığında burada görünür.",
+ "Packages": "Paketler"
 }

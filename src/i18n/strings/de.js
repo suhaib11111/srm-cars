@@ -9,7 +9,6 @@ export default {
  "Profile": "Profil",
  "Main": "Hauptmenü",
  "{n} seats": "{n} Sitze",
- "Rented · back {time}": "Vermietet · zurück {time}",
  "{car}, {price} per day": "{car}, {price} pro Tag",
  "/day": "/Tag",
  "Remove {car} from saved": "{car} aus Gemerkt entfernen",
@@ -261,7 +260,7 @@ export default {
  "Photo {n}": "Foto {n}",
  "{n} trips": "{n} Fahrten",
  "New car": "Neues Auto",
- "Rented now · back {time}. You can book it for later dates.": "Gerade vermietet · zurück {time}. Du kannst spätere Daten buchen.",
+ "Rented now. You can book it for later dates.": "Gerade vermietet. Du kannst spätere Daten buchen.",
  "Car information": "Infos zum Auto",
  "About": "Info",
  "Gallery": "Galerie",
@@ -313,9 +312,10 @@ export default {
  "Included": "Inklusive",
  "Choose a car": "Auto wählen",
  "Reset": "Zurücksetzen",
- "Budget per day": "Budget pro Tag",
- "Minimum price per day": "Mindestpreis pro Tag",
- "Maximum price per day": "Höchstpreis pro Tag",
+ "Budget per month": "Budget pro Monat",
+ "Minimum price per month": "Mindestpreis pro Monat",
+ "Maximum price per month": "Höchstpreis pro Monat",
+ "Cars with a daily price are counted as 30 days.": "Autos mit Tagespreis sind mit 30 Tagen berechnet.",
  "Minimum": "Minimum",
  "Maximum": "Maximum",
  "{n} cars in your budget": "{n} Autos in deinem Budget",
@@ -604,5 +604,6 @@ export default {
  "Anything else?": "Noch etwas?",
  "Dates, number of days, questions…": "Daten, Anzahl der Tage, Fragen…",
  "We could not get your location. Type the address, or send it in the chat.": "Wir konnten deinen Standort nicht finden. Gib die Adresse ein oder sende sie im Chat.",
- "When you rent a car from us, it shows up here.": "Wenn du ein Auto bei uns mietest, erscheint es hier."
+ "When you rent a car from us, it shows up here.": "Wenn du ein Auto bei uns mietest, erscheint es hier.",
+ "Packages": "Pakete"
 }
