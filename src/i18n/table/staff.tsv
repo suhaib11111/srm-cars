@@ -156,7 +156,6 @@ Cars this month	ئۆتۆمبێلەکانی ئەم مانگە	سيارات هذا
 Check returned car	پشکنینی ئۆتۆمبێلی گەڕاوە	فحص السيارة المُعادة
 Choose the car first.	سەرەتا ئۆتۆمبێلەکە هەڵبژێرە.	اختر السيارة أولًا.
 Coming back within 7 days	لە ماوەی 7 ڕۆژدا دەگەڕێنەوە	تعود خلال 7 أيام
-Could not save. Try again.	پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.	تعذر الحفظ. حاول مجددًا.
 Days	ڕۆژەکان	الأيام
 Deposit, ID kept, fuel level…	بارمتە، ناسنامەی هێڵراوە، ئاستی سووتەمەنی…	التأمين، الهوية المحفوظة، مستوى الوقود…
 Done at {time}	تەواو بوو لە {time}	اكتمل في {time}
@@ -251,7 +250,6 @@ vs last month	بەراورد بە مانگی پێشوو	مقارنةً بالش�
 {car} · until {time} · {total}	{car} · تا {time} · {total}	{car} · حتى {time} · {total}
 {name} · back {time}	{name} · گەڕاندنەوە: {time}	{name} · الإرجاع: {time}
 {n} available	{n} بەردەستە	متاحة: {n}
-{n} of 4 photos	{n} لە 4 وێنە	{n} من 4 صور
 {n} people have an account. Type 2 letters to search.	{n} کەس هەژماریان هەیە. بۆ گەڕان 2 پیت بنووسە.	عدد الحسابات: {n}. اكتب حرفين للبحث.
 {t} late	{t} دواکەوتووە	متأخرة {t}
 {d}d {h}h	{d} ڕۆژ و {h} کاتژمێر	{d} ي {h} س
@@ -504,3 +502,90 @@ Booked	حیجزکراوە	محجوزة
 Returned	گەڕاوەتەوە	أُعيدت
 {a} of {b} cars out	{a} لە {b} ئۆتۆمبێل بەکرێدراون	{a} من {b} سيارات مؤجرة
 This month	ئەم مانگە	هذا الشهر
+Add a scanned paper contract	گرێبەستی کاغەزی سکانکراو زیاد بکە	أضف عقدًا ورقيًا ممسوحًا
+Approve is possible when all 4 photos are in.	پەسەندکردن کاتێک دەکرێت کە هەر 4 وێنەکە هاتبن.	يمكن الموافقة عندما تصل الصور الأربع.
+Call	پەیوەندی	اتصال
+Check each ID and licence by eye. Nothing is approved automatically.	هەر ناسنامە و مۆڵەتێک بە چاو بپشکنە. هیچ شتێک خۆکارانە پەسەند ناکرێت.	تحقّق من كل هوية ورخصة بعينك. لا تتم الموافقة على أي شيء تلقائيًا.
+Choose a PDF or photos	PDF یان وێنە هەڵبژێرە	اختر ملف PDF أو صورًا
+Choose a file first.	سەرەتا فایلێک هەڵبژێرە.	اختر ملفًا أولًا.
+Choose other files	فایلی تر هەڵبژێرە	اختر ملفات أخرى
+Clear	پاککردنەوە	مسح
+Company contract	گرێبەستی کۆمپانیا	عقد الشركة
+Contract	گرێبەست	العقد
+Contract and signature	گرێبەست و واژۆ	العقد والتوقيع
+Contracts	گرێبەستەکان	العقود
+Customer signature	واژۆی کڕیار	توقيع العميل
+Finishing…	تەواو دەکرێت…	جارٍ الإنهاء…
+First the ID and licence photos must be verified.	سەرەتا دەبێت وێنەی ناسنامە و مۆڵەت پشتڕاست بکرێنەوە.	يجب أولًا التحقق من صور الهوية والرخصة.
+Fuel / km out	سووتەمەنی / کیلۆمەتر لە کاتی دەرچوون	الوقود / العداد عند الخروج
+Fuel when it leaves	سووتەمەنی لە کاتی دەرچوون	الوقود عند الخروج
+I checked the real card matches the photos	پشکنیم کە کارتە ڕاستەقینەکە وەک وێنەکانە	تحققت من أن البطاقة الأصلية تطابق الصور
+I have read and agree	خوێندمەوە و ڕازیم	قرأتُ وأوافق
+Km when it leaves	کیلۆمەتر لە کاتی دەرچوون	العداد (كم) عند الخروج
+Last page (filled in for you)	لاپەڕەی کۆتایی (خۆکارانە پڕکراوەتەوە)	الصفحة الأخيرة (تُملأ تلقائيًا)
+Last page of the contract	لاپەڕەی کۆتایی گرێبەست	الصفحة الأخيرة من العقد
+Last upload {time}	دوایین بارکردن {time}	آخر رفع {time}
+Loading…	بار دەکرێت…	جارٍ التحميل…
+Locked until the ID and licence are verified	داخراوە تا ناسنامە و مۆڵەت پشتڕاست دەکرێنەوە	مقفل حتى يتم التحقق من الهوية والرخصة
+Locked until you tick that the real card matches	داخراوە تا نیشانە دەکەیت کە کارتە ڕاستەقینەکە وەک وێنەکانە	مقفل حتى تؤكد أن البطاقة الأصلية مطابقة
+Make active	بیکە بە چالاک	اجعله فعّالًا
+New ID and licence photos from customers show up here.	وێنە نوێیەکانی ناسنامە و مۆڵەتی کڕیاران لێرە دەردەکەون.	تظهر هنا صور الهوية والرخصة الجديدة من العملاء.
+No company contract is uploaded yet, so only the last page below is signed. The manager or owner can add it in Contracts.	هێشتا گرێبەستی کۆمپانیا بار نەکراوە، بۆیە تەنها لاپەڕەی کۆتایی خوارەوە واژۆ دەکرێت. بەڕێوەبەر یان خاوەن دەتوانن لە گرێبەستەکان زیادی بکەن.	لم يتم رفع عقد الشركة بعد، لذا يتم توقيع الصفحة الأخيرة أدناه فقط. يمكن للمدير أو المالك إضافته من العقود.
+No contract saved for this rental yet.	هێشتا هیچ گرێبەستێک بۆ ئەم بەکرێدانە پاشەکەوت نەکراوە.	لم يُحفظ عقد لهذا الإيجار بعد.
+No contract saved for this rental.	هیچ گرێبەستێک بۆ ئەم بەکرێدانە پاشەکەوت نەکراوە.	لا يوجد عقد محفوظ لهذا الإيجار.
+No contract yet	هێشتا گرێبەست نییە	لا يوجد عقد بعد
+No one here	کەس لێرە نییە	لا أحد هنا
+No photos for this rental.	هیچ وێنەیەک بۆ ئەم بەکرێدانە نییە.	لا توجد صور لهذا الإيجار.
+Not uploaded	بار نەکراوە	لم يُرفع
+Not verified yet. Check them in Verifications, or photograph the real cards here.	هێشتا پشتڕاست نەکراوەتەوە. لە پشکنینەکان بیانپشکنە، یان لێرە وێنەی کارتە ڕاستەقینەکان بگرە.	لم يتم التحقق بعد. تحقّق منها في التحقق، أو صوّر البطاقات الأصلية هنا.
+Nothing to check	هیچ شتێک نییە بۆ پشکنین	لا يوجد ما يُتحقق منه
+Open the full contract	هەموو گرێبەستەکە بکەرەوە	افتح العقد كاملًا
+Open the rental	بەکرێدانەکە بکەرەوە	افتح الإيجار
+Photograph the cards here	لێرە وێنەی کارتەکان بگرە	صوّر البطاقات هنا
+Photograph the front and back of the national ID and the driving licence.	وێنەی ڕووی پێشەوە و پشتەوەی ناسنامەی نیشتمانی و مۆڵەتی شۆفێری بگرە.	صوّر الوجه الأمامي والخلفي للهوية الوطنية ورخصة القيادة.
+Photographed at the desk	لە نووسینگە وێنەی گیراوە	صُوّرت في المكتب
+Photos rejected	وێنەکان ڕەتکرانەوە	الصور مرفوضة
+Reason	هۆکار	السبب
+Reject photos	وێنەکان ڕەت بکەرەوە	ارفض الصور
+Rejected: {reason}	ڕەتکرایەوە: {reason}	مرفوض: {reason}
+Renting out the car…	ئۆتۆمبێلەکە بەکرێ دەدرێت…	جارٍ تأجير السيارة…
+Retake {doc}	{doc} دووبارە بگرەوە	أعد تصوير {doc}
+Saving the contract…	گرێبەستەکە پاشەکەوت دەکرێت…	جارٍ حفظ العقد…
+Sign again (new version)	دووبارە واژۆ بکە (وەشانی نوێ)	وقّع مجددًا (إصدار جديد)
+Sign and hand over	واژۆ بکە و ئۆتۆمبێلەکە ڕادەست بکە	وقّع وسلّم السيارة
+Sign and rent out	واژۆ بکە و بەکرێی بدە	وقّع وأجّر السيارة
+Sign and save	واژۆ بکە و پاشەکەوت بکە	وقّع واحفظ
+Sign here with your finger	لێرە بە پەنجەکەت واژۆ بکە	وقّع هنا بإصبعك
+Signature	واژۆ	التوقيع
+Signed contracts are locked. Signing again or adding a scan makes a new version; the old ones stay.	گرێبەستە واژۆکراوەکان داخراون. دووبارە واژۆکردن یان زیادکردنی سکان وەشانێکی نوێ دروست دەکات؛ کۆنەکان دەمێننەوە.	العقود الموقّعة مقفلة. التوقيع مجددًا أو إضافة مسح ضوئي يُنشئ إصدارًا جديدًا، وتبقى الإصدارات القديمة.
+Take the other {n} photos	{n} وێنەکەی تر بگرە	التقط الصور الأخرى ({n})
+Take the photos again	دووبارە وێنەکان بگرەوە	أعد التقاط الصور
+The ID and licence must be verified first.	سەرەتا دەبێت ناسنامە و مۆڵەت پشتڕاست بکرێنەوە.	يجب التحقق من الهوية والرخصة أولًا.
+The contract customers sign at hand-over. Upload a new version any time; old versions are kept.	ئەو گرێبەستەی کڕیاران لە کاتی ڕادەستکردن واژۆی دەکەن. هەر کاتێک وەشانێکی نوێ بار بکە؛ وەشانە کۆنەکان دەمێننەوە.	العقد الذي يوقّعه العملاء عند التسليم. ارفع إصدارًا جديدًا في أي وقت، وتُحفظ الإصدارات القديمة.
+The contract is not signed yet. Open the rental to sign it.	گرێبەستەکە هێشتا واژۆ نەکراوە. بەکرێدانەکە بکەرەوە بۆ واژۆکردنی.	لم يُوقَّع العقد بعد. افتح الإيجار لتوقيعه.
+The customer signs above	کڕیار لە سەرەوە واژۆ دەکات	يوقّع العميل في الأعلى
+The pages are put together in this order.	لاپەڕەکان بەم ڕیزبەندییە کۆدەکرێنەوە.	تُجمع الصفحات بهذا الترتيب.
+Tick that the real card matches the photos.	نیشانە بکە کە کارتە ڕاستەقینەکە وەک وێنەکانە.	أكّد أن البطاقة الأصلية تطابق الصور.
+Tick “I have read and agree” first	سەرەتا «خوێندمەوە و ڕازیم» نیشانە بکە	ضع علامة على «قرأتُ وأوافق» أولًا
+To check	بۆ پشکنین	للتحقق
+to check	بۆ پشکنین	للتحقق
+Upload	بارکردن	رفع
+Upload a contract	گرێبەستێک بار بکە	ارفع عقدًا
+Upload the company’s contract. Until then only the filled-in last page is signed at hand-over.	گرێبەستی کۆمپانیا بار بکە. تا ئەو کاتە تەنها لاپەڕەی کۆتایی پڕکراوە لە کاتی ڕادەستکردن واژۆ دەکرێت.	ارفع عقد الشركة. حتى ذلك الحين تُوقَّع الصفحة الأخيرة المعبأة فقط عند التسليم.
+Uploaded {day}	بارکرا {day}	رُفع {day}
+Use this version from now on	لە ئێستاوە ئەم وەشانە بەکاربهێنە	استخدم هذا الإصدار من الآن
+Verifications	پشکنینەکان	التحقق
+Version {v} is uploaded and used from now on.	وەشانی {v} بارکرا و لە ئێستاوە بەکاردێت.	تم رفع الإصدار {v} وسيُستخدم من الآن.
+Version {v} is uploaded.	وەشانی {v} بارکرا.	تم رفع الإصدار {v}.
+Versions	وەشانەکان	الإصدارات
+Which photos	کام وێنانە	أي الصور
+Why? The customer sees this.	بۆچی؟ کڕیار ئەمە دەبینێت.	لماذا؟ سيرى العميل هذا.
+{n} pages	{n} لاپەڕە	صفحة واحدة|صفحتان|{n} صفحات|{n} صفحة|{n} صفحة
+Photo is blurry	وێنەکە ناڕوونە	الصورة غير واضحة
+Part of the card is cut off	بەشێک لە کارتەکە بڕاوە	جزء من البطاقة مقطوع
+The card has expired	ماوەی کارتەکە بەسەرچووە	البطاقة منتهية الصلاحية
+Name does not match the account	ناوەکە وەک ناوی هەژمارەکە نییە	الاسم لا يطابق الحساب
+Wrong card	کارتی هەڵە	بطاقة خاطئة
+Write why the photos are rejected.	بنووسە بۆچی وێنەکان ڕەت دەکرێنەوە.	اكتب سبب رفض الصور.
+Use a PDF or a photo (JPG or PNG).	PDF یان وێنە (JPG یان PNG) بەکاربهێنە.	استخدم ملف PDF أو صورة (JPG أو PNG).
+This PDF could not be opened. Try another file.	ئەم PDFـە نەکرایەوە. فایلێکی تر تاقی بکەرەوە.	تعذّر فتح ملف PDF هذا. جرّب ملفًا آخر.

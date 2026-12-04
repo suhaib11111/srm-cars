@@ -190,6 +190,7 @@ button.kpi:active { transform: scale(0.98); }
 .doc_ok { background: rgba(76, 195, 138, 0.14); color: var(--success); }
 .doc_check { background: rgba(var(--lime-rgb), 0.14); color: var(--accent); }
 .doc_some, .doc_none { background: rgba(var(--fg-rgb), 0.07); color: var(--text-3); }
+.doc_rejected { background: rgba(229, 118, 122, 0.14); color: var(--danger); }
 .docsBox { padding: 12px; border-radius: 16px; background: rgba(var(--fg-rgb), 0.04); }
 .roleTag { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(var(--fg-rgb), 0.08); color: var(--text-2); font-size: 11px; font-weight: 700; text-transform: capitalize; vertical-align: 2px; }
 

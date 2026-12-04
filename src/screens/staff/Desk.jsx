@@ -6,9 +6,10 @@
 //   Customers     everyone who signed up, with their ID and licence photos
 //   App bookings  pick-ups and returns booked in the app (hand-over / return checks)
 //   Monthly sales owner and managers only
-import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, IdCard, KeyRound, Mail, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileSignature, FileText, IdCard, KeyRound, Lock, Mail, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import ContractFiles from '../../components/ContractFiles'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading } from '../../components/ui'
@@ -16,14 +17,19 @@ import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
 import { telLink, waLink } from '../../lib/config'
-import { DAY, isMonthly, priceOf, rentalDays, rentFor } from '../../lib/pricing'
+import { DOC_KINDS } from '../../lib/cardPhoto'
+import { DAY, DEPOSIT, isMonthly, priceOf, rentalDays, rentFor } from '../../lib/pricing'
 import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
 import { useLoad } from '../../state/App'
 import { monthKey, salesOf } from '../admin/Admin'
 import { ymd } from '../booking/shared'
 import { useOwner } from './owner'
-import { buildJobs, DocsCheck } from './Staff'
+import ContractSign from './ContractSign'
+import { buildJobs, CardMatch, DeskPhotos, DocsCheck } from './Staff'
 import s from './Desk.module.css'
+import cs from './Contracts.module.css'
+
+const FUELS = ['¼', '½', '¾', 'Full']
 
 const SECTIONS = [
   { key: 'cars', label: 'Cars', icon: Car },
@@ -166,6 +172,7 @@ function Renter({ b, now, go }) {
       <p className={s.who}>
         <b>{b.customer?.name || t('Customer')}</b><span className={s.src}>{b.hasApp ? t('Has the app') : t('Walk-in')}</span>
         {b.hasApp && go && <button type="button" className={s.docLink} onClick={() => go('people', { q: b.customer?.name || '' })}><FileText aria-hidden="true" />{t('ID & licence')}</button>}
+        <Link className={s.docLink} to={`/staff/rental/${b.id}`}><FileSignature aria-hidden="true" />{t('Contract')}</Link>
       </p>
       {b.customer?.phone && <a href={telLink(b.customer.phone)} className={s.phone} dir="ltr"><Phone aria-hidden="true" />{b.customer.phone}</a>}
       <p className={s.back}>
@@ -264,9 +271,17 @@ function RentForm({ cars, active, now, go, reload }) {
   const [total, setTotal] = useState('')
   const [area, setArea] = useState('city')
   const [note, setNote] = useState('')
-  const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [done, setDone] = useState(null)
+  // hand-over lock: the ID and licence verified (or photographed here now) + staff tick that the real card matches
+  const [docState, setDocState] = useState('none')
+  const [desk, setDesk] = useState({})
+  const [cardOk, setCardOk] = useState(false)
+  const [fuel, setFuel] = useState('')
+  const [km, setKm] = useState('')
+  const [signing, setSigning] = useState(false)
+  const made = useRef({}) // what is already saved, so trying again never rents the car out twice
+  useEffect(() => { setDocState('none'); setDesk({}); setCardOk(false) }, [who?.id, mode])
   const car = free.find((c) => c.id === carId)
 
   useEffect(() => { if (car) { setPpd(String(car.pricePerDay)); setTotal('') } }, [carId]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -276,23 +291,45 @@ function RentForm({ cars, active, now, go, reload }) {
   const monthly = isMonthly(car?.specs)
   const auto = rentFor({ pricePerDay: +ppd || 0, days, specs: car?.specs, area })
 
-  async function submit(e) {
+  const app = mode === 'app'
+  const deskReady = DOC_KINDS.every((k) => desk[k])
+  const docsOk = (app && docState === 'verified') || deskReady
+  const kmOut = km.replace(/\D/g, '') ? +km.replace(/\D/g, '') : null
+  const price = total !== '' ? +total : auto
+
+  function submit(e) {
     e.preventDefault()
-    const app = mode === 'app'
     const digits = (app ? who?.phone || '' : phone).replace(/\D/g, '')
     if (!car) return setErr(t('Choose the car first.'))
     if (app && !who) return setErr(t('Search and pick the customer, or choose New walk-in.'))
     if (!app && !name.trim()) return setErr(t('Add the customer’s name.'))
     if (digits.length < 9) return setErr(app ? t('This customer has no phone number in the app yet.') : t('Add a phone number, like 0750 123 4567.'))
     if (!(ends - Date.now() > 30 * 60e3)) return setErr(t('Pick a return time later than now.'))
-    setBusy(true); setErr('')
-    try {
-      const b = await api.rentOut({
-        carId: car.id, endsAt: ends.toISOString(), total: total !== '' ? +total : auto, note,
+    if (!docsOk) return setErr(t('The ID and licence must be verified first.'))
+    if (!cardOk) return setErr(t('Tick that the real card matches the photos.'))
+    setErr(''); setSigning(true)
+  }
+
+  // runs when the customer has signed: rent the car out, fuel + km, the desk photos; the contract is saved after this
+  async function prepare() {
+    const m = made.current
+    if (!m.b) {
+      m.b = await api.rentOut({
+        carId: car.id, endsAt: ends.toISOString(), total: price, note,
         ...(app ? { customerId: who.id, name: who.fullName, phone: who.phone, lang: who.language || 'en' } : { name: name.trim(), phone: phone.trim(), lang }),
       })
-      setDone(b); reload()
-    } catch (x) { setErr(t(x.message || 'Could not save. Try again.')) } finally { setBusy(false) }
+    }
+    if (!m.info && (fuel || kmOut)) { await api.setHandoverInfo(m.b.id, { fuelOut: fuel, kmOut }); m.info = true }
+    if (!m.docs && deskReady && !(app && docState === 'verified')) {
+      await api.deskSaveDocs(app ? { customerId: who.id, photos: desk } : { bookingId: m.b.id, photos: desk })
+      m.docs = true
+    }
+    return { ...m.b, fuelOut: fuel || m.b.fuelOut, kmOut: kmOut ?? m.b.kmOut }
+  }
+  const draftInfo = car && {
+    customerName: app ? who?.fullName : name.trim(), customerPhone: app ? who?.phone : phone.trim(),
+    car: car.model || car.name, plate: car.plate || '', startsAt: new Date(now).toISOString(), endsAt: ends.toISOString(),
+    price, deposit: DEPOSIT, addons: '', fuelOut: fuel ? t(fuel) : '', kmOut,
   }
 
   if (done) {
@@ -304,7 +341,9 @@ function RentForm({ cars, active, now, go, reload }) {
         <p className="faint small">{done.hasApp
           ? t('It shows as RENTED in the app and in their bookings. Reminders arrive in their app from a week before the return.')
           : t('It shows as RENTED in the app. WhatsApp reminders start a week before the return (Returns & reminders).')}</p>
+        <div style={{ width: '100%' }}><ContractFiles bookingId={done.id} phone={done.customer?.phone} emptyText={t('The contract is not signed yet. Open the rental to sign it.')} /></div>
         <div className={s.row}>
+          <Button size="md" variant="glass" icon={<FileSignature />} to={`/staff/rental/${done.id}`}>{t('Open the rental')}</Button>
           <Button size="md" onClick={() => go('rent', { n: String(Date.now()) })}>{t('Rent out another car')}</Button>
           <Button size="md" variant="glass" onClick={() => go('cars')}>{t('See all cars')}</Button>
         </div>
@@ -350,7 +389,14 @@ function RentForm({ cars, active, now, go, reload }) {
             <p className={s.appNote}><Bell aria-hidden="true" />{t('Reminders go to their app automatically. WhatsApp is optional.')}</p>
             <div className={s.personDocs}>
               <p className={s.docsTitle}>{t('ID and licence')}</p>
-              <DocsCheck customerId={who.id} startOpen />
+              <DocsCheck customerId={who.id} startOpen onState={setDocState} />
+              {docState !== 'verified' && (
+                <div className={cs.gate}>
+                  <p className="small">{t('Not verified yet. Check them in Verifications, or photograph the real cards here.')}</p>
+                  <DeskPhotos photos={desk} setPhotos={setDesk} />
+                </div>
+              )}
+              <CardMatch on={cardOk && docsOk} disabled={!docsOk} onChange={setCardOk} />
             </div>
           </div>
         ) : (
@@ -391,6 +437,16 @@ function RentForm({ cars, active, now, go, reload }) {
             </Field>
           </div>
         )}
+        {mode === 'walkin' && (
+          <div className={s.personDocs}>
+            <p className={s.docsTitle}>{t('ID and licence')}</p>
+            <div className={cs.gate}>
+              <p className="small">{t('Photograph the front and back of the national ID and the driving licence.')}</p>
+              <DeskPhotos photos={desk} setPhotos={setDesk} />
+            </div>
+            <CardMatch on={cardOk && docsOk} disabled={!docsOk} onChange={setCardOk} />
+          </div>
+        )}
         <hr className={s.stepSep} />
         <header className={s.stepHead}><Step n={2} done={ends - Date.now() > 30 * 60e3} id="ret">{t('Return and price')}</Step></header>
         <div className={s.fieldsRow}>
@@ -413,6 +469,17 @@ function RentForm({ cars, active, now, go, reload }) {
           </Field>
           <Field label={t('Total ($)')} hint={days ? t('{n} days', { n: days }) : ''} id="wtotal">
             <input id="wtotal" className="input" type="number" inputMode="decimal" min="0" value={total} placeholder={String(auto)} onChange={(e) => setTotal(e.target.value)} />
+          </Field>
+        </div>
+        <div className={s.fieldsRow}>
+          <Field label={t('Fuel when it leaves')} id="wfuel">
+            <select id="wfuel" className="input" value={fuel} onChange={(e) => setFuel(e.target.value)}>
+              <option value="">—</option>
+              {FUELS.map((f) => <option key={f} value={f}>{t(f)}</option>)}
+            </select>
+          </Field>
+          <Field label={t('Km when it leaves')} id="wkm">
+            <input id="wkm" className="input" inputMode="numeric" dir="ltr" value={km} onChange={(e) => setKm(e.target.value)} placeholder={t('e.g. 24310')} />
           </Field>
         </div>
         <Field label={t('Note')} hint={t('(optional)')} id="wnote">
@@ -439,11 +506,17 @@ function RentForm({ cars, active, now, go, reload }) {
         <span className={s.barText}>
           <b>{car ? car.model || car.name : t('Choose the car first.')}</b>
           <small>{[pickedName, car && days ? t('until {time}', { time: dayTime(ends) }) : null].filter(Boolean).join(' · ') || t('Pick the car and the return time.')}</small>
-          {err && <em className={s.err} role="alert">{err}</em>}
+          {err ? <em className={s.err} role="alert">{err}</em>
+            : step1 && (!docsOk || !cardOk) && <em className={cs.locked}><Lock aria-hidden="true" />{!docsOk ? t('Locked until the ID and licence are verified') : t('Locked until you tick that the real card matches')}</em>}
         </span>
-        {car && days > 0 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(total !== '' ? +total : auto)}</b></span>}
-        <Button type="submit" loading={busy} icon={<KeyRound />}>{t('Rent out')}</Button>
+        {car && days > 0 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(price)}</b></span>}
+        <Button type="submit" icon={docsOk && cardOk ? <KeyRound /> : <Lock />} disabled={step1 && (!docsOk || !cardOk)}>{t('Rent out')}</Button>
       </div>
+      {signing && draftInfo && (
+        <ContractSign info={draftInfo} prepare={prepare} action={t('Sign and rent out')}
+          onSigned={async (b) => { setSigning(false); setDone(b); reload() }}
+          onClose={(b) => { setSigning(false); if (b) { setDone(b); reload() } }} />
+      )}
     </form>
   )
 }
@@ -522,13 +595,13 @@ function People({ all, go, refreshed }) {
   const [f, setF] = useState('all')
   const [open, setOpen] = useState(() => (params.get('q') ? 'first' : null))
   const docsOf = (id) => (docs.data || []).filter((d) => d.customerId === id)
-  const stateOf = (id) => { const d = docsOf(id); return d.length === 4 && d.every((x) => x.verified) ? 'ok' : d.length === 4 ? 'check' : d.length ? 'some' : 'none' }
+  const stateOf = (id) => { const d = docsOf(id); return d.length === 4 && d.every((x) => x.verified) ? 'ok' : d.some((x) => x.status === 'pending') ? 'check' : d.some((x) => x.status === 'rejected') ? 'rejected' : d.length ? 'some' : 'none' }
   const list = (people.data || [])
     .filter((p) => !q.trim() || `${p.fullName} ${p.phone} ${p.email}`.toLowerCase().includes(q.trim().toLowerCase()))
     .filter((p) => f === 'all' || (f === 'check' ? stateOf(p.id) === 'check' : stateOf(p.id) === 'ok'))
     .sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt)))
   const openId = open === 'first' ? list[0]?.id : open
-  const label = { ok: t('ID & licence verified'), check: t('4 photos – check them'), some: t('{n} of 4 photos'), none: t('No photos yet') }
+  const label = { ok: t('ID & licence verified'), check: t('Photos to check'), rejected: t('Photos rejected'), some: t('{n} of 4 photos'), none: t('No photos yet') }
   const rentalsOf = (id) => all.filter((b) => b.customerId === id && ['active', 'completed'].includes(b.status)).sort((a, z) => z.startsAt.localeCompare(a.startsAt))
 
   return (

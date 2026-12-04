@@ -183,19 +183,79 @@ export async function submitReview(bookingId, { rating, tags, comment }) {
   return true
 }
 
-// ── Documents ──
+// ── Documents: pending → verified / rejected by staff (schema-10.sql). select('*') so it still works before that file runs. ──
+const docState = (x) => x.status || (x.verified ? 'verified' : 'pending')
+const docOut = (x, url) => ({
+  kind: x.kind, status: docState(x), verified: docState(x) === 'verified', reason: x.reject_reason || '',
+  uploadedAt: x.uploaded_at, verifiedAt: x.verified_at || null, customerId: x.customer_id, bookingId: x.booking_id || null, ...(url !== undefined ? { url } : {}),
+})
+async function withUrls(rows) {
+  if (!rows.length) return []
+  const { data } = await sb.storage.from('documents').createSignedUrls(rows.map((x) => x.path), 600)
+  return rows.map((x, i) => docOut(x, data?.[i]?.signedUrl || null))
+}
 export async function myDocuments() {
   const out = {}
-  must(await sb.from('documents').select('kind, verified, uploaded_at').eq('customer_id', await uid()))
-    .forEach((x) => { out[x.kind] = { verified: x.verified, uploadedAt: x.uploaded_at } })
+  must(await sb.from('documents').select('*').eq('customer_id', await uid())).forEach((x) => { out[x.kind] = docOut(x) })
   return out
 }
 export async function uploadDocument(file, kind) { await upload(file, kind); return true }
-export async function customerDocs(customerId) {
-  const rows = must(await sb.from('documents').select('*').eq('customer_id', customerId))
-  return Promise.all(rows.map(async (x) => ({ kind: x.kind, verified: x.verified, url: await documentUrl(x.path) })))
+export async function customerDocs(customerId) { return withUrls(must(await sb.from('documents').select('*').eq('customer_id', customerId))) }
+/** Photos staff took at the desk for one rental (walk-ins) */
+export async function bookingDocs(bookingId) { return withUrls(must(await sb.from('documents').select('*').eq('booking_id', bookingId))) }
+/** Approve all of a customer's photos, or reject some (kinds) or all with a reason the customer sees */
+export async function reviewDocs(customerId, approve, reason = null, kinds = null) {
+  must(await sb.rpc('review_documents', { p_customer: customerId, p_approve: approve, p_reason: reason, p_kinds: kinds }))
+  return true
 }
-export async function verifyDocs(customerId) { must(await sb.rpc('verify_documents', { p_customer: customerId })); return true }
+export const verifyDocs = (customerId) => reviewDocs(customerId, true)
+/** Everyone's photos with links, for the Verifications list */
+export async function verificationList() {
+  const [docs, ppl] = await Promise.all([sb.from('documents').select('*').not('customer_id', 'is', null).order('uploaded_at', { ascending: false }), people()])
+  return { docs: await withUrls(must(docs)), people: ppl }
+}
+/** Staff photographed the real cards: photos = { kind: Blob }. On the customer's account, or on the rental for walk-ins. */
+export async function deskSaveDocs({ customerId = null, bookingId = null, photos }) {
+  for (const [kind, blob] of Object.entries(photos)) {
+    const path = customerId ? `${customerId}/${kind}-desk-${Date.now()}.jpg` : `walkin/${bookingId}/${kind}-${Date.now()}.jpg`
+    must(await sb.storage.from('documents').upload(path, blob, { contentType: 'image/jpeg' }))
+    must(await sb.rpc('desk_save_document', { p_kind: kind, p_path: path, p_customer: customerId, p_booking: customerId ? null : bookingId }))
+  }
+  return true
+}
+
+// ── Contracts (schema-10.sql): the company's contract (templates) and one signed PDF per hand-over ──
+const tplOut = (x) => x && ({ id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at })
+const contractOut = (x) => ({ id: x.id, bookingId: x.booking_id, version: x.version, kind: x.kind, templateVersion: x.template_version, path: x.pdf_path, signedAt: x.signed_at, staffName: x.staff_name || '' })
+export async function contractTemplates() { return must(await sb.from('contract_templates').select('*').order('version', { ascending: false })).map(tplOut) }
+export async function activeContract() { return tplOut(must(await sb.from('contract_templates').select('*').eq('active', true).maybeSingle())) }
+export async function addContractTemplate({ title, bytes, pages, makeActive }) {
+  const path = `templates/${Date.now()}.pdf`
+  must(await sb.storage.from('contracts').upload(path, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
+  const row = must(await sb.from('contract_templates').insert({ title, path, pages, version: 0 }).select().single())
+  if (makeActive) await setActiveContract(row.id)
+  return tplOut(row)
+}
+export async function setActiveContract(id) { must(await sb.rpc('set_active_contract', { p_id: id })); return true }
+export async function bookingContracts(bookingId) {
+  return must(await sb.from('contracts').select('*').eq('booking_id', bookingId).order('version', { ascending: false })).map(contractOut)
+}
+/** A new, locked version: kind 'signed' (signed on the iPad) or 'scan' (paper contract uploaded as a backup) */
+export async function saveContract(bookingId, bytes, { kind = 'signed', templateVersion = null } = {}) {
+  const path = `${bookingId}/${kind}-${Date.now()}.pdf`
+  must(await sb.storage.from('contracts').upload(path, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
+  return contractOut(must(await sb.from('contracts').insert({ booking_id: +bookingId, pdf_path: path, kind, template_version: templateVersion, version: 0 }).select().single()))
+}
+/** A private file for a while: to view, to download (name), or to send on WhatsApp */
+export async function contractLink(path, { seconds = 600, download } = {}) {
+  return must(await sb.storage.from('contracts').createSignedUrl(path, seconds, download ? { download } : undefined)).signedUrl
+}
+export async function contractFile(path) { return must(await sb.storage.from('contracts').download(path)) }
+/** Fuel and km when the car left (the desk's New rental) */
+export async function setHandoverInfo(id, { fuelOut, kmOut }) {
+  must(await sb.from('bookings').update({ fuel_out: fuelOut || null, km_out: kmOut ?? null }).eq('id', id))
+  return true
+}
 
 // ── Staff ──
 export async function allBookings() {
@@ -282,7 +342,7 @@ export async function findPerson(email) {
   return profileOut(must(await sb.from('profiles').select('*').ilike('email', email.trim()).maybeSingle()))
 }
 export async function allDocuments() {
-  return must(await sb.from('documents').select('customer_id, kind, verified')).map((x) => ({ customerId: x.customer_id, kind: x.kind, verified: x.verified }))
+  return must(await sb.from('documents').select('*').not('customer_id', 'is', null)).map((x) => docOut(x))
 }
 export async function extensions() {
   return must(await sb.from('extensions').select(`*, bookings(${BOOKING.replace(', extensions(*)', '')})`).order('created_at', { ascending: false }))

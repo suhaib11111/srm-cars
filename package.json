@@ -14,9 +14,11 @@
     "@supabase/supabase-js": "^2.119.2",
     "browser-image-compression": "^2.0.2",
     "lucide-react": "^1.81.0",
+    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "signature_pad": "^5.1.8"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",

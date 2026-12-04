@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Check, MapPin, MoreHorizontal, Navigation, Phone, Star, Timer } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
+import ContractFiles from '../../components/ContractFiles'
 import { Button, IconButton } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, Segmented, StatusPill, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -96,6 +97,19 @@ function BookingCard({ b, onChange }) {
   )
 }
 
+/** The signed contract, when there is one: View / Download / Share */
+function ContractCard({ bookingId }) {
+  const { t } = useI18n()
+  const list = useLoad(() => api.bookingContracts(bookingId).catch(() => []), [bookingId])
+  if (!list.data?.length) return null
+  return (
+    <section className="card">
+      <h2 className={s.h}>{t('Your contract')}</h2>
+      <ContractFiles bookingId={bookingId} />
+    </section>
+  )
+}
+
 /** Booking details: status timeline, map, call / WhatsApp, cancel */
 export function BookingDetails() {
   const { id } = useParams()
@@ -175,6 +189,8 @@ export function BookingDetails() {
       <div>
         <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={askWhatsApp}>{t('WhatsApp')}</Button>
       </div>
+
+      <ContractCard bookingId={b.id} />
 
       {b.status === 'active' && <Button full to={`/bookings/${b.id}/extend`}>{t('Need it longer?')}</Button>}
       {b.status === 'completed' && !b.review && <Button full icon={<Star />} to={`/bookings/${b.id}/review`}>{t('Rate your trip')}</Button>}

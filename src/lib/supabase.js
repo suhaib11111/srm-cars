@@ -77,14 +77,15 @@ export const myBookings = () =>
 export const setBookingStatus = (id, status, extra = {}) =>
   supabase.from('bookings').update({ status, ...extra }).eq('id', id)
 
-// ── Documents: compress to ~200 KB, then upload ──────────
+// ── Documents: ~300 KB (the card camera already made it that size), then upload. Always "pending" until staff check it. ──
 export async function uploadDocument(file, kind) {   // kind: id_front | id_back | licence_front | licence_back
   const { data: { user } } = await supabase.auth.getUser()
-  const small = await imageCompression(file, { maxSizeMB: 0.2, maxWidthOrHeight: 1600, useWebWorker: true })
+  const small = file.size <= 400 * 1024 ? file : await imageCompression(file, { maxSizeMB: 0.3, maxWidthOrHeight: 1600, useWebWorker: true })
   const path = `${user.id}/${kind}.jpg`
   const { error } = await supabase.storage.from('documents').upload(path, small, { upsert: true, contentType: 'image/jpeg' })
   if (error) throw error
-  await supabase.from('documents').upsert({ customer_id: user.id, kind, path }, { onConflict: 'customer_id,kind' })
+  const r = await supabase.from('documents').upsert({ customer_id: user.id, kind, path }, { onConflict: 'customer_id,kind' })
+  if (r.error) throw r.error
   return path
 }
 

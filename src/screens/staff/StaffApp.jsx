@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import {
-  BellRing, CalendarCheck, CalendarDays, Car, ChartColumn, ExternalLink, KeyRound, LayoutDashboard, ListChecks,
+  BellRing, CalendarCheck, CalendarDays, Car, ChartColumn, ExternalLink, FileSignature, IdCard, KeyRound, LayoutDashboard, ListChecks,
   LogOut, PencilLine, Settings, Tag, UserCog, Users, X,
 } from 'lucide-react'
 import { BrandMark, Button, GoogleIcon } from '../../components'
@@ -19,7 +19,10 @@ import { Cars } from '../admin/CarMenu'
 import { Customers, Promos, Staff as StaffRoles } from '../admin/Manage'
 import Desk from './Desk'
 import { OwnerProvider, useOwner } from './owner'
+import Contracts from './Contracts'
+import Rental from './Rental'
 import { Handover, ReturnCheck, StaffToday } from './Staff'
+import Verifications from './Verifications'
 import s from './StaffApp.module.css'
 
 const STAFF_LANGS = ['en', 'ku', 'ar'] // the staff page is translated into these (src/i18n/table/staff.tsv)
@@ -29,8 +32,12 @@ const OFFICE = [
   { to: '/staff?tab=returns', tab: 'returns', label: 'Returns & reminders', icon: BellRing },
   { to: '/staff?tab=people', tab: 'people', label: 'Customers', icon: Users },
   { to: '/staff?tab=app', tab: 'app', label: 'App bookings', icon: CalendarCheck },
+  { to: '/staff/verify', label: 'Verifications', icon: IdCard, desk: true },
   { to: '/admin/cars', label: 'Edit the car menu', icon: PencilLine },
+  { to: '/admin/contracts', label: 'Contracts', icon: FileSignature, managers: true },
 ]
+const DESK_ROLES = ['staff', 'manager', 'owner'] // check ID photos and sign contracts (not drivers)
+const isManagerRole = (p) => ['manager', 'owner'].includes(p?.role)
 const OWNER = [
   { to: '/admin', end: true, label: 'Dashboard', icon: LayoutDashboard },
   { to: '/staff?tab=sales', tab: 'sales', label: 'Monthly sales', icon: ChartColumn },
@@ -59,6 +66,8 @@ function Shell() {
   const [dialog, setDialog] = useState(null) // 'settings'
   const bookings = useLoad(() => api.allBookings(), [loc.pathname, tab])
   const due = (bookings.data || []).filter((b) => b.status === 'active' && staffReminder(b).due).length
+  const docs = useLoad(() => api.allDocuments(), [loc.pathname], 30e3)
+  const toCheck = new Set((docs.data || []).filter((d) => d.status === 'pending').map((d) => d.customerId)).size
   const isOn = (it) => (it.tab ? loc.pathname === '/staff' && tab === it.tab : it.end ? loc.pathname === it.to : loc.pathname.startsWith(it.to))
 
   async function shift(on) { setProfile(await api.updateProfile({ onShift: on })) }
@@ -67,6 +76,7 @@ function Shell() {
     <Link key={it.to} to={it.to} className={isOn(it) ? s.on : ''} aria-current={isOn(it) ? 'page' : undefined}>
       <it.icon aria-hidden="true" /><span>{t(it.label)}</span>
       {it.tab === 'returns' && due > 0 && <b className={s.count}>{due}<span className="sr-only"> {t('reminders due')}</span></b>}
+      {it.to === '/staff/verify' && toCheck > 0 && <b className={s.count}>{toCheck}<span className="sr-only"> {t('to check')}</span></b>}
     </Link>
   )
 
@@ -81,7 +91,7 @@ function Shell() {
         </div>
         <nav className={s.nav} aria-label={t('Sections')}>
           <p className={s.group}>{t('Office')}</p>
-          {OFFICE.map(item)}
+          {OFFICE.filter((it) => (!it.desk || DESK_ROLES.includes(profile.role)) && (!it.managers || isManagerRole(profile))).map(item)}
           {o.owner && <>
             <p className={s.group}>{t('Owner')}</p>
             {OWNER.map(item)}
@@ -104,6 +114,9 @@ function Shell() {
           <Route path="/staff/today" element={<StaffToday />} />
           <Route path="/staff/handover/:id" element={<Handover />} />
           <Route path="/staff/return/:id" element={<ReturnCheck />} />
+          <Route path="/staff/rental/:id" element={<Rental />} />
+          <Route path="/staff/verify" element={<Verifications />} />
+          <Route path="/admin/contracts" element={isManagerRole(profile) ? <Contracts /> : <Navigate to="/staff" replace />} />
           <Route path="/admin/cars" element={<Cars />} />
           <Route element={<OwnerOnly />}>
             <Route path="/admin" element={<Dashboard />} />

@@ -1,0 +1,79 @@
+/* Contract signing sheet, Contracts page, Verifications page, rental page */
+.sheetWrap { position: fixed; inset: 0; z-index: 200; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 16px; background: rgba(10, 13, 20, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.sheet { width: min(760px, 100%); display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 24px; background: var(--surface); color: var(--text); box-shadow: 0 24px 60px rgba(10, 13, 20, 0.35); margin: auto 0; }
+.sheetHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheetHead h2 { font-size: 22px; font-weight: 800; }
+.close { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--glass-strong); color: var(--text); }
+.close svg { width: 20px; height: 20px; }
+.block { display: flex; flex-direction: column; gap: 10px; }
+.block h3 { font-size: 15px; font-weight: 800; }
+.pdf { width: 100%; height: min(60vh, 620px); border: 1px solid var(--glass-border); border-radius: 14px; background: #fff; }
+.page { width: 100%; max-width: 520px; aspect-ratio: 1240 / 1754; align-self: center; border-radius: 10px; border: 1px solid var(--glass-border); box-shadow: var(--shadow); background: #fff; }
+.sheetFoot { position: sticky; bottom: -22px; margin: 0 -22px -22px; padding: 14px 22px 22px; background: var(--surface); border-radius: 0 0 24px 24px; }
+.faint { color: var(--text-3); font-size: 13px; }
+.err { color: var(--danger); font-size: 14px; font-weight: 700; }
+.warn { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(229, 118, 122, 0.12); font-size: 14px; line-height: 1.45; }
+.warn svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--danger); }
+
+/* status badges for ID and licence photos */
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.badge svg { width: 14px; height: 14px; }
+.b_verified { background: rgba(76, 195, 138, 0.16); color: #1f8a5b; }
+.b_pending { background: rgba(var(--lime-rgb), 0.14); color: var(--accent); }
+.b_rejected { background: rgba(229, 118, 122, 0.16); color: #c4454b; }
+.b_none { background: rgba(var(--fg-rgb), 0.08); color: var(--text-3); }
+:global(.dark-zone) .b_verified, :global([data-theme='dark']) .b_verified { color: #4cc38a; }
+:global([data-theme='dark']) .b_rejected { color: #e5767a; }
+
+/* the four photos */
+.docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 1000px) { .docsWide { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.doc { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.doc a, .docEmpty { display: block; aspect-ratio: 1.586; border-radius: 12px; overflow: hidden; background: rgba(var(--fg-rgb), 0.06); }
+.doc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.docEmpty { display: grid; place-items: center; font-size: 12px; color: var(--text-3); text-align: center; padding: 6px; }
+.doc figcaption { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.doc figcaption i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.d_verified { background: #4cc38a; }
+.d_pending { background: var(--lime); }
+.d_rejected { background: var(--danger); }
+.reason { font-size: 13px; line-height: 1.45; color: var(--danger); font-weight: 600; }
+
+/* review actions */
+.review { display: flex; flex-direction: column; gap: 10px; }
+.review textarea { min-height: 70px; resize: vertical; padding-top: 12px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick button { height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px; font-weight: 700; background: var(--glass-strong); color: var(--text); border: 1px solid var(--glass-border); }
+.which { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; }
+.which label { display: inline-flex; align-items: center; gap: 6px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* lists */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
+.person { display: flex; flex-direction: column; gap: 14px; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who > span:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.who b { font-size: 16px; font-weight: 800; }
+.who small { font-size: 13px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.versions { display: flex; flex-direction: column; gap: 10px; }
+.version { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.version > span { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
+.version small { color: var(--text-3); font-size: 13px; }
+.files { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-2); }
+.upload { display: flex; flex-direction: column; gap: 12px; max-width: 620px; }
+.fileBtn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 23px; font-weight: 800; background: var(--glass-strong); border: 1px solid var(--glass-border); cursor: pointer; align-self: flex-start; }
+.fileBtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fileBtn svg { width: 18px; height: 18px; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.summary div { display: flex; flex-direction: column; gap: 2px; }
+.summary small { font-size: 12px; color: var(--text-3); font-weight: 700; }
+.summary b { font-size: 15px; }
+
+/* the hand-over lock on New rental */
+.gate { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: rgba(var(--fg-rgb), 0.04); }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.thumbs img, .thumbs span { width: 100%; aspect-ratio: 1.586; object-fit: cover; border-radius: 10px; display: grid; place-items: center; font-size: 11px; color: var(--text-3); background: rgba(var(--fg-rgb), 0.06); }
+.locked { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.locked svg { width: 16px; height: 16px; flex: none; }

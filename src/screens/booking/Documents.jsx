@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Check, CreditCard, IdCard, Lock, Upload } from 'lucide-react'
+import { Camera, Check, CircleAlert, Clock, CreditCard, IdCard, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '../../components'
+import CardCamera from '../../components/CardCamera'
 import { BottomBar, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
@@ -15,53 +16,80 @@ const GROUPS = [
 ]
 const ALL = ['id_front', 'id_back', 'licence_front', 'licence_back']
 
-/** The four photo boxes. Used inside the booking and from Profile → My documents. */
+/** Overall state of my photos: none | missing | pending | rejected | verified */
+export function myDocsState(have = {}) {
+  const list = Object.values(have)
+  if (list.some((x) => x.status === 'rejected')) return 'rejected'
+  if (ALL.every((k) => have[k]?.status === 'verified')) return 'verified'
+  if (ALL.every((k) => have[k])) return 'pending'
+  return list.length ? 'missing' : 'none'
+}
+
+/** The four photos, taken with the card camera. Used inside the booking and from Profile → My documents. */
 export function DocumentBoxes({ onReady }) {
   const { t } = useI18n()
   const docs = useLoad(() => api.myDocuments(), [])
   const [have, setHave] = useState({})
-  const [busy, setBusy] = useState({})
   const [preview, setPreview] = useState({})
+  const [cam, setCam] = useState(null) // the photos to take now
   const [error, setError] = useState(null)
 
   useEffect(() => { if (docs.data) setHave(docs.data) }, [docs.data])
   useEffect(() => { onReady?.(ALL.every((k) => have[k])) }, [have, onReady])
 
-  async function upload(kind, file) {
-    if (!file) return
-    if (!file.type.startsWith('image/')) { setError(new Error('Please choose a photo.')); return }
-    setError(null)
-    setPreview((p) => ({ ...p, [kind]: URL.createObjectURL(file) }))
-    setBusy((b) => ({ ...b, [kind]: true }))
-    try {
-      await api.uploadDocument(file, kind)
-      setHave((h) => ({ ...h, [kind]: { verified: false, uploadedAt: new Date().toISOString() } }))
-    } catch (err) { setError(err) } finally { setBusy((b) => ({ ...b, [kind]: false })) }
+  async function save(kind, blob) {
+    await api.uploadDocument(blob, kind) // always "pending": the office checks it by eye
+    setPreview((p) => ({ ...p, [kind]: URL.createObjectURL(blob) }))
+    setHave((h) => ({ ...h, [kind]: { kind, status: 'pending', verified: false, reason: '', uploadedAt: new Date().toISOString() } }))
+  }
+  const open = (kinds) => {
+    if (kinds.some((k) => have[k]?.status === 'verified') && !window.confirm(t('New photos must be checked again by the office. Continue?'))) return
+    setError(null); setCam(kinds)
   }
 
   if (docs.loading && !docs.data) return <Loading rows={2} height={160} />
+  const state = myDocsState(have)
+  const todo = ALL.filter((k) => !have[k] || have[k].status === 'rejected')
+  const reason = Object.values(have).find((x) => x.status === 'rejected' && x.reason)?.reason
+  const word = { verified: t('Verified'), pending: t('Pending check'), rejected: t('Rejected') }
+  const head = {
+    none: [t('Add your ID and licence'), t('4 photos: the front and back of your national ID and of your driving licence.')],
+    missing: [t('{n} of 4 photos', { n: ALL.length - todo.length }), t('Take the missing photos so the office can check them.')],
+    pending: [t('Pending check'), t('The office checks your photos by eye. You can still replace them.')],
+    rejected: [t('Rejected'), reason ? t('Reason: {reason}', { reason }) : t('Some photos were not accepted. Take them again.')],
+    verified: [t('Verified'), t('Your ID and licence are checked. You are ready to rent.')],
+  }[state]
+
   return (
     <>
+      <section className={`card ${s.docGroup}${state === 'rejected' ? ' danger-edge' : state === 'verified' ? ' lime-edge' : ''}`} aria-live="polite">
+        <div className={s.docHead}>
+          <span className="ico">{state === 'verified' ? <ShieldCheck /> : state === 'rejected' ? <CircleAlert /> : <Clock />}</span>
+          <span className="grow"><b>{head[0]}</b><small>{head[1]}</small></span>
+          {['pending', 'rejected', 'verified'].includes(state) && <span className={`status ${state === 'verified' ? 'status-confirmed' : state === 'rejected' ? 'status-cancelled' : 'status-pending'}`}>{word[state]}</span>}
+        </div>
+        {todo.length > 0
+          ? <Button full icon={<Camera />} onClick={() => open(todo)}>{todo.length === 4 ? t('Take the 4 photos') : t('Take {n} photos', { n: todo.length })}</Button>
+          : <Button full variant="glass" icon={<Camera />} onClick={() => open(ALL)}>{t('Replace all photos')}</Button>}
+      </section>
       {GROUPS.map((g) => (
         <section key={g.title} className={`card ${s.docGroup}`}>
           <div className={s.docHead}>
             <span className="ico"><g.icon /></span>
             <span className="grow"><b>{t(g.title)}</b><small>{t(g.note)}</small></span>
-            {g.kinds.every(([k]) => have[k]?.verified) && <span className="status status-confirmed">{t('Verified')}</span>}
           </div>
           <div className="grid-2">
             {g.kinds.map(([kind, side]) => {
-              const done = !!have[kind]
+              const x = have[kind]
               return (
-                <label key={kind} className={`${s.box}${done ? ' ' + s.done : ''}`}>
+                <button key={kind} type="button" className={`${s.box}${x?.status === 'verified' ? ' ' + s.done : ''}${x?.status === 'rejected' ? ' ' + s.bad : ''}`}
+                  onClick={() => open([kind])} aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })}>
                   {preview[kind] && <img src={preview[kind]} alt="" />}
                   <span>
-                    {busy[kind] ? <span className="skeleton" style={{ width: 30, height: 30, borderRadius: 15 }} />
-                      : done ? <span className={s.tick}><Check /></span> : <Upload />}
-                    {done ? t('{side} · Uploaded', { side: t(side) }) : t('Upload {side}', { side: t(side).toLowerCase() })}
+                    {x?.status === 'verified' ? <span className={s.tick}><Check /></span> : x?.status === 'rejected' ? <CircleAlert /> : x ? <Clock /> : <Camera />}
+                    {x ? `${t(side)} · ${word[x.status]}` : t('Take {side}', { side: t(side).toLowerCase() })}
                   </span>
-                  <input type="file" accept="image/*" aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })} onChange={(e) => upload(kind, e.target.files?.[0])} />
-                </label>
+                </button>
               )
             })}
           </div>
@@ -69,6 +97,7 @@ export function DocumentBoxes({ onReady }) {
       ))}
       <ErrorNote error={error} />
       <p className="notice plain"><Lock size={16} aria-hidden="true" style={{ flex: 'none' }} /><span className="grow">{t('Encrypted. Only the rental team can see them.')}</span></p>
+      {cam && <CardCamera kinds={cam} onPhoto={save} onClose={() => { setCam(null); docs.reload() }} />}
     </>
   )
 }

@@ -27,6 +27,7 @@ export default function Profile() {
   const kinds = ['id_front', 'id_back', 'licence_front', 'licence_back']
   const allVerified = kinds.every((k) => d[k]?.verified)
   const uploaded = kinds.filter((k) => d[k]).length
+  const rejected = kinds.some((k) => d[k]?.status === 'rejected')
 
   async function logout() { await api.signOut(); nav('/', { replace: true }) }
 
@@ -51,7 +52,8 @@ export default function Profile() {
         <div>
           {allVerified
             ? <span className={s.verified}><ShieldCheck />{t('Documents verified')}</span>
-            : <Link to="/documents" className={s.verified}><FileText />{uploaded === 4 ? t('Documents being checked') : t('Add your ID and licence')}</Link>}
+            : <Link to="/documents" className={s.verified} style={rejected ? { background: 'rgba(229, 118, 122, .14)', color: '#c4454b' } : undefined}>
+              <FileText />{rejected ? t('Photos rejected – take them again') : uploaded === 4 ? t('Pending check') : t('Add your ID and licence')}</Link>}
         </div>
       </div>
 

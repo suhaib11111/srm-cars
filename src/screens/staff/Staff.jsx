@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Check, FileText, Phone, ShieldCheck } from 'lucide-react'
+import { Camera, Check, FileText, Phone } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
+import CardCamera from '../../components/CardCamera'
 import { Button } from '../../components'
 import { Empty, ErrorNote, Field, Loading, Screen, Segmented, Toggle, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -9,8 +10,15 @@ import { translateIn, useI18n } from '../../i18n/I18n'
 import { telLink, waLink } from '../../lib/config'
 import { bookingCode, LATE_FEE } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
+import { DOC_KINDS } from '../../lib/cardPhoto'
 import { placeLabel } from '../account/Bookings'
+import ContractFiles from '../../components/ContractFiles'
+import ContractSign from './ContractSign'
+import { DOC_LABEL, DocBadge, DocGrid, docsState, ReviewActions } from './Verifications'
 import s from './Staff.module.css'
+import c from './Contracts.module.css'
+
+const EXTRA_NAMES = { deco: 'Wedding decoration', seat: 'Child seat', driver: 'Extra driver', ins: 'Full insurance' }
 
 const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString()
 const FUEL = ['¼', '½', '¾', 'Full']
@@ -99,37 +107,72 @@ export function StaffToday() {
   )
 }
 
-const DOC_ORDER = ['licence_front', 'licence_back', 'id_front', 'id_back']
-const DOC_LABEL = { licence_front: 'Licence – front', licence_back: 'Licence – back', id_front: 'ID – front', id_back: 'ID – back' }
-
-/** ID + licence photos with a Verify button (staff desk, hand-over) */
-export function DocsCheck({ customerId, startOpen = false }) {
+/** A customer's ID + licence photos: status, the photos, Approve / Reject. onState(state) tells the page (the hand-over lock). */
+export function DocsCheck({ customerId, startOpen = false, onState, refresh = 0 }) {
   const { t } = useI18n()
-  const docs = useLoad(() => api.customerDocs(customerId), [customerId])
+  const docs = useLoad(() => api.customerDocs(customerId), [customerId, refresh])
   const [open, setOpen] = useState(startOpen)
   const all = docs.data || []
-  const verified = all.length === 4 && all.every((d) => d.verified)
-  async function verify() { await api.verifyDocs(customerId); docs.reload() }
+  const state = docsState(all)
+  useEffect(() => { if (docs.data) onState?.(state) }, [docs.data, state]) // eslint-disable-line react-hooks/exhaustive-deps
+  const why = all.find((d) => d.status === 'rejected' && d.reason)
   return (
-    <div className="stack" style={{ gap: 8 }}>
-      <div className="row small">
-        {verified ? <span className="row lime-text"><ShieldCheck size={16} />{t('Verified')}</span> : <span className="faint">{t('{n} of 4 photos uploaded', { n: all.length })}</span>}
+    <div className="stack" style={{ gap: 10 }}>
+      <div className="row small" style={{ alignItems: 'center' }}>
+        <DocBadge state={state} count={all.length} />
         <span className="grow" />
         {all.length > 0 && <button type="button" className="link" onClick={() => setOpen((o) => !o)}><FileText size={14} style={{ display: 'inline', verticalAlign: -2 }} /> {open ? t('Hide photos') : t('See photos')}</button>}
       </div>
-      {open && (
-        <div className="grid-2">
-          {[...all].sort((a, z) => DOC_ORDER.indexOf(a.kind) - DOC_ORDER.indexOf(z.kind)).map((d) => (
-            <figure key={d.kind} className={s.docFig}>
-              {d.url ? <a href={d.url} target="_blank" rel="noreferrer"><img src={d.url} alt={DOC_LABEL[d.kind] || d.kind} className={s.doc} /></a> : <div className={s.docEmpty}>{t('Demo photo')}</div>}
-              <figcaption>{DOC_LABEL[d.kind] || d.kind}{d.verified ? ' ✓' : ''}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-      {!verified && all.length === 4 && <Button size="md" variant="glass" onClick={verify}>{t('Mark documents verified')}</Button>}
+      {why && <p className="small danger-text">{t('Rejected: {reason}', { reason: why.reason })}</p>}
+      {open && all.length > 0 && <DocGrid docs={all} />}
+      {open && <ReviewActions customerId={customerId} docs={all} onDone={docs.reload} />}
     </div>
   )
+}
+
+/** Staff photograph the four real cards at the desk (walk-ins, or app customers who never uploaded) */
+export function DeskPhotos({ photos, setPhotos }) {
+  const { t } = useI18n()
+  const [cam, setCam] = useState(null)
+  const urls = useMemo(() => Object.fromEntries(Object.entries(photos).map(([k, b]) => [k, URL.createObjectURL(b)])), [photos])
+  useEffect(() => () => Object.values(urls).forEach((u) => URL.revokeObjectURL(u)), [urls])
+  const have = DOC_KINDS.filter((k) => photos[k]).length
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      {have > 0 && (
+        <div className={c.thumbs}>
+          {DOC_KINDS.map((k) => (photos[k]
+            ? <button key={k} type="button" onClick={() => setCam([k])} aria-label={t('Retake {doc}', { doc: t(DOC_LABEL[k]) })} style={{ padding: 0 }}><img src={urls[k]} alt="" /></button>
+            : <span key={k}>{t(DOC_LABEL[k])}</span>))}
+        </div>
+      )}
+      <Button size="md" variant={have === 4 ? 'glass' : 'primary'} icon={<Camera />} onClick={() => setCam(have === 4 ? DOC_KINDS : DOC_KINDS.filter((k) => !photos[k]))}>
+        {have === 4 ? t('Take the photos again') : have ? t('Take the other {n} photos', { n: 4 - have }) : t('Photograph the cards here')}
+      </Button>
+      {cam && <CardCamera kinds={cam} onPhoto={async (k, blob) => setPhotos((p) => ({ ...p, [k]: blob }))} onClose={() => setCam(null)} />}
+    </div>
+  )
+}
+
+/** Hand-over is locked until the photos are verified (or taken at the desk now) AND staff tick that the real card matches */
+export function CardMatch({ on, onChange, disabled }) {
+  const { t } = useI18n()
+  return (
+    <button type="button" className={`choice${on ? ' on' : ''}`} aria-pressed={on} disabled={disabled} onClick={() => onChange(!on)} style={disabled ? { opacity: 0.55 } : undefined}>
+      <span className="grow"><b>{t('I checked the real card matches the photos')}</b>
+        {disabled && <small className="faint" style={{ display: 'block', fontSize: 12 }}>{t('First the ID and licence photos must be verified.')}</small>}</span>
+      <span className={`check${on ? ' on' : ''}`}><Check /></span>
+    </button>
+  )
+}
+
+/** What the last page of the contract shows, from a booking */
+export function contractInfo(b, extra = {}) {
+  return {
+    code: bookingCode(b.id), customerName: b.customer?.name || '', customerPhone: b.customer?.phone || '',
+    car: b.car?.model || b.car?.name || '', plate: b.car?.plate || '', startsAt: b.startsAt, endsAt: b.endsAt,
+    price: b.total, deposit: b.deposit, addons: (b.extras || []).map((x) => EXTRA_NAMES[x] || x).join(', '), fuelOut: b.fuelOut || '', kmOut: b.kmOut || '', ...extra,
+  }
 }
 
 function Check6({ n, title, sub, done, onToggle, children }) {
@@ -159,26 +202,29 @@ export function Handover() {
   const [sides, setSides] = useState([false, false, false, false])
   const [noDamage, setNoDamage] = useState(false)
   const [paid, setPaid] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState(null)
+  const [docState, setDocState] = useState('none')
+  const [desk, setDesk] = useState({}) // photos of the real cards taken here, when the app photos are not verified
+  const [signing, setSigning] = useState(false)
+  const [signed, setSigned] = useState(0)
 
   if (q.loading && !b) return <Screen><TopBar title={t('Hand over car')} /><Loading /></Screen>
   if (!b) return <Screen><TopBar title={t('Hand over car')} back="/staff" /><ErrorNote error={q.error || new Error('Booking not found.')} /></Screen>
 
   const SIDES = ['Front', 'Rear', 'Left side', 'Right side']
   const damageMarked = sides.some(Boolean)
-  const checks = [car, ids, photos.every(Boolean), !!fuel && /^\d+$/.test(km.replace(/\s/g, '')), damageMarked || noDamage, paid]
+  const docsOk = docState === 'verified' || DOC_KINDS.every((k) => desk[k])
+  const checks = [car, ids && docsOk, photos.every(Boolean), !!fuel && /^\d+$/.test(km.replace(/\s/g, '')), damageMarked || noDamage, paid]
   const doneCount = checks.filter(Boolean).length
   const finished = b.status === 'active' || b.status === 'completed'
   const tr = translateIn(b.customer?.lang || 'ku') // the customer's language
   const msg = tr.t('Hello {name}, your {car} is handed over. Return by {time}. Have a good trip! – SRM CARS', { name: b.customer?.name?.split(' ')[0] || '', car: b.car?.model, time: tr.dayTime(b.endsAt) })
 
+  const kmOut = +km.replace(/\s/g, '')
+  // after the customer signed: the desk photos (if any) go on their account as verified, then the car is handed over
   async function finish() {
-    setBusy(true); setError(null)
-    try {
-      await api.handOver(b.id, { fuelOut: fuel, kmOut: +km.replace(/\s/g, ''), damageNotes: damageMarked ? t('Existing damage: {s}', { s: SIDES.filter((_, i) => sides[i]).map((x) => t(x)).join(', ') }) : '' })
-      q.reload()
-    } catch (err) { setError(err) } finally { setBusy(false) }
+    if (docState !== 'verified' && DOC_KINDS.every((k) => desk[k])) await api.deskSaveDocs({ customerId: b.customerId, photos: desk })
+    await api.handOver(b.id, { fuelOut: fuel, kmOut, damageNotes: damageMarked ? t('Existing damage: {s}', { s: SIDES.filter((_, i) => sides[i]).map((x) => t(x)).join(', ') }) : '' })
+    setSigning(false); setSigned((n) => n + 1); q.reload()
   }
 
   return (
@@ -188,8 +234,15 @@ export function Handover() {
       <div className="between"><b>{t('Checklist')}</b><span className="lime-text small" style={{ fontWeight: 700 }}>{t('{a} / {b} done', { a: finished ? 6 : doneCount, b: 6 })}</span></div>
 
       <Check6 n={1} title={t('Car')} sub={`${b.car?.name} · ${b.car?.plate || ''}`} done={car} onToggle={() => setCar(!car)} />
-      <Check6 n={2} title={t('ID and licence match the customer')} done={ids} onToggle={() => setIds(!ids)}>
-        <DocsCheck customerId={b.customerId} />
+      <Check6 n={2} title={t('ID and licence')} done={ids && docsOk}>
+        <DocsCheck customerId={b.customerId} onState={setDocState} />
+        {docState !== 'verified' && !finished && (
+          <div className={c.gate}>
+            <p className="small">{t('Not verified yet. Check them in Verifications, or photograph the real cards here.')}</p>
+            <DeskPhotos photos={desk} setPhotos={setDesk} />
+          </div>
+        )}
+        {!finished && <CardMatch on={ids && docsOk} disabled={!docsOk} onChange={setIds} />}
       </Check6>
       <Check6 n={3} title={t('Photos of the car')} sub={t('Take them with your phone, then tick each side')} done={photos.every(Boolean)}>
         <div className={s.four}>
@@ -216,15 +269,20 @@ export function Handover() {
       </Check6>
       <Check6 n={6} title={t('Payment received in cash')} sub={t('{r} rent + {d} refundable deposit', { r: money(b.total), d: money(b.deposit) })} done={paid} onToggle={() => setPaid(!paid)} />
 
-      <ErrorNote error={error} />
       {finished ? (
         <div className="stack">
           <p className="notice">✓ {t('Handed over')}</p>
+          <section className="card"><ContractFiles bookingId={b.id} phone={b.customer?.phone} refresh={signed} emptyText={t('No contract saved for this rental.')} /></section>
+          <Button full variant="glass" to={`/staff/rental/${b.id}`}>{t('Open the rental')}</Button>
           {b.customer?.phone && <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={() => window.open(waLink(msg, b.customer.phone), '_blank')}>{t('Send WhatsApp to customer')}</Button>}
           <Button full onClick={() => nav('/staff')}>{t('Back to jobs')}</Button>
         </div>
       ) : (
-        <Button full loading={busy} disabled={doneCount < 6 || b.status !== 'confirmed'} onClick={finish}>{b.status === 'pending' ? t('Waiting for the office to confirm') : doneCount < 6 ? t('{n} steps left', { n: 6 - doneCount }) : t('Hand over the car')}</Button>
+        <Button full disabled={doneCount < 6 || b.status !== 'confirmed'} onClick={() => setSigning(true)}>{b.status === 'pending' ? t('Waiting for the office to confirm') : doneCount < 6 ? t('{n} steps left', { n: 6 - doneCount }) : t('Contract and signature')}</Button>
+      )}
+      {signing && (
+        <ContractSign booking={b} info={contractInfo(b, { fuelOut: fuel ? t(fuel) : '', kmOut })} action={t('Sign and hand over')}
+          onSigned={finish} onClose={() => setSigning(false)} />
       )}
     </Screen>
   )

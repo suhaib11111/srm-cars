@@ -50,3 +50,5 @@
 .ticketHead { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed rgba(var(--fg-rgb), 0.18); }
 .ticketHead small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-3); }
 .ticketHead b { font-size: 22px; font-weight: 800; }
+button.box { width: 100%; font: inherit; }
+.box.bad { border: 1.5px solid rgba(229, 118, 122, 0.8); background: rgba(229, 118, 122, 0.08); color: var(--danger); }

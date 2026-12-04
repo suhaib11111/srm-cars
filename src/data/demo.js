@@ -299,10 +299,15 @@ export async function submitReview(bookingId, { rating, tags, comment }) {
   save(); return wait(true)
 }
 
-// ── Documents ──
+// ── Documents: pending → verified / rejected by staff ──
+const docState = (x) => x.status || (x.verified ? 'verified' : 'pending')
+const docOut = (x) => ({
+  kind: x.kind, status: docState(x), verified: docState(x) === 'verified', reason: x.reject_reason || '', uploadedAt: x.uploaded_at,
+  verifiedAt: x.verified_at || null, customerId: x.customer_id || null, bookingId: x.booking_id || null, url: x.data_url || null,
+})
 export async function myDocuments() {
   const out = {}
-  load().documents.filter((x) => x.customer_id === me()).forEach((x) => { out[x.kind] = { verified: x.verified, uploadedAt: x.uploaded_at } })
+  load().documents.filter((x) => x.customer_id === me()).forEach((x) => { out[x.kind] = docOut(x) })
   return wait(out)
 }
 // Demo keeps a small copy of the photo in this browser so staff can see it on the desk (the real app keeps it in Supabase)
@@ -318,15 +323,80 @@ async function smallCopy(file, type = 'image/jpeg', max = 900) {
 export async function uploadDocument(file, kind) {
   const url = await smallCopy(file)
   const d = load(); d.documents = d.documents.filter((x) => !(x.customer_id === me() && x.kind === kind))
-  d.documents.push({ customer_id: me(), kind, path: 'demo/' + file.name, data_url: url, verified: false, uploaded_at: new Date().toISOString() })
+  d.documents.push({ customer_id: me(), kind, path: 'demo/' + kind, data_url: url, status: 'pending', verified: false, uploaded_at: new Date().toISOString() })
   let ok = true; try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { ok = false }
   if (!ok) { d.documents.at(-1).data_url = null; save() } // browser storage full: keep the record without the picture
   return wait(true)
 }
-export async function customerDocs(customerId) {
-  return wait(load().documents.filter((x) => x.customer_id === customerId).map((x) => ({ kind: x.kind, verified: x.verified, url: x.data_url || null })))
+export async function customerDocs(customerId) { return wait(load().documents.filter((x) => x.customer_id === customerId).map(docOut)) }
+export async function bookingDocs(bookingId) { return wait(load().documents.filter((x) => x.booking_id === +bookingId).map(docOut)) }
+const isDesk = () => ['staff', 'manager', 'owner'].includes(load().profiles.find((p) => p.id === me())?.role)
+export async function reviewDocs(customerId, approve, reason = null, kinds = null) {
+  if (!isDesk()) throw new Error('Only staff can check documents.')
+  if (!approve && !reason?.trim()) throw new Error('Write why the photos are rejected.')
+  const now = new Date().toISOString()
+  load().documents.forEach((x) => {
+    if (x.customer_id !== customerId || (kinds && !kinds.includes(x.kind))) return
+    Object.assign(x, { status: approve ? 'verified' : 'rejected', verified: approve, reject_reason: approve ? null : reason.trim(), verified_by: me(), verified_at: now })
+  })
+  save(); return wait(true)
 }
-export async function verifyDocs(customerId) { load().documents.forEach((x) => { if (x.customer_id === customerId) x.verified = true }); save(); return wait(true) }
+export const verifyDocs = (customerId) => reviewDocs(customerId, true)
+export async function verificationList() {
+  const d = load()
+  return wait({ docs: d.documents.filter((x) => x.customer_id).map(docOut).sort((a, z) => String(z.uploadedAt).localeCompare(String(a.uploadedAt))), people: d.profiles.map(profileOut) })
+}
+export async function deskSaveDocs({ customerId = null, bookingId = null, photos }) {
+  const d = load(), now = new Date().toISOString()
+  for (const [kind, blob] of Object.entries(photos)) {
+    d.documents = d.documents.filter((x) => !(customerId ? x.customer_id === customerId && x.kind === kind : x.booking_id === +bookingId && x.kind === kind))
+    d.documents.push({ customer_id: customerId, booking_id: customerId ? null : +bookingId, kind, path: 'demo/desk', data_url: await smallCopy(blob), status: 'verified', verified: true, verified_by: me(), verified_at: now, uploaded_at: now })
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { d.documents.forEach((x) => { if (x.path === 'demo/desk') x.data_url = null }); save() }
+  return wait(true)
+}
+
+// ── Contracts: the PDFs live in this browser (IndexedDB), the list in the demo data ──
+function idb() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open('srm-demo-files', 1)
+    r.onupgradeneeded = () => r.result.createObjectStore('files')
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error)
+  })
+}
+// stored as plain bytes: some browsers can't keep a Blob in IndexedDB
+async function filePut(key, blob) { const bytes = await blob.arrayBuffer(); const x = await idb(); await new Promise((ok, no) => { const tx = x.transaction('files', 'readwrite'); tx.objectStore('files').put(bytes, key); tx.oncomplete = ok; tx.onerror = () => no(tx.error) }) }
+async function fileGet(key) { const x = await idb(); return new Promise((ok, no) => { const r = x.transaction('files').objectStore('files').get(key); r.onsuccess = () => ok(r.result ? new Blob([r.result], { type: 'application/pdf' }) : null); r.onerror = () => no(r.error) }) }
+const lists = () => { const d = load(); d.templates ||= []; d.contracts ||= []; return d }
+const tplOut = (x) => x && ({ id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at })
+const contractOut = (x) => ({ id: x.id, bookingId: x.booking_id, version: x.version, kind: x.kind, templateVersion: x.template_version, path: x.pdf_path, signedAt: x.signed_at, staffName: x.staff_name })
+export async function contractTemplates() { return wait(lists().templates.slice().sort((a, z) => z.version - a.version).map(tplOut)) }
+export async function activeContract() { return wait(tplOut(lists().templates.find((x) => x.active) || null)) }
+export async function addContractTemplate({ title, bytes, pages, makeActive }) {
+  const d = lists(), path = `templates/${Date.now()}.pdf`
+  await filePut(path, new Blob([bytes], { type: 'application/pdf' }))
+  const row = { id: Math.max(0, ...d.templates.map((x) => x.id)) + 1, version: Math.max(0, ...d.templates.map((x) => x.version)) + 1, title, path, pages, active: false, created_at: new Date().toISOString() }
+  d.templates.push(row); save()
+  if (makeActive) await setActiveContract(row.id)
+  return tplOut(row)
+}
+export async function setActiveContract(id) { lists().templates.forEach((x) => { x.active = x.id === id }); save(); return wait(true) }
+export async function bookingContracts(bookingId) { return wait(lists().contracts.filter((x) => x.booking_id === +bookingId).sort((a, z) => z.version - a.version).map(contractOut)) }
+export async function saveContract(bookingId, bytes, { kind = 'signed', templateVersion = null } = {}) {
+  const d = lists(), path = `${bookingId}/${kind}-${Date.now()}.pdf`
+  await filePut(path, new Blob([bytes], { type: 'application/pdf' }))
+  const p = d.profiles.find((x) => x.id === me())
+  const row = {
+    id: Math.max(0, ...d.contracts.map((x) => x.id)) + 1, booking_id: +bookingId, kind, template_version: templateVersion, pdf_path: path,
+    version: Math.max(0, ...d.contracts.filter((x) => x.booking_id === +bookingId).map((x) => x.version)) + 1,
+    signed_at: new Date().toISOString(), signed_by_staff: me(), staff_name: p?.full_name || p?.email || '',
+  }
+  d.contracts.push(row); save()
+  return contractOut(row)
+}
+export async function contractFile(path) { const b = await fileGet(path); if (!b) throw new Error('This file is not in this browser (demo).'); return b }
+export async function contractLink(path) { return URL.createObjectURL(await contractFile(path)) }
+export async function setHandoverInfo(id, { fuelOut, kmOut }) { Object.assign(load().bookings.find((x) => x.id === +id), { fuel_out: fuelOut || null, km_out: kmOut ?? null }); save(); return wait(true) }
 
 // ── Staff ──
 export async function allBookings() { return wait(load().bookings.map(bookingOut).sort((a, b) => b.startsAt.localeCompare(a.startsAt))) }
@@ -402,7 +472,7 @@ export async function people() { return wait(load().profiles.map(profileOut)) }
 export async function setBlocked(id, blocked) { load().profiles.find((p) => p.id === id).blocked = blocked; save(); return wait(true) }
 export async function setRole(id, role) { load().profiles.find((p) => p.id === id).role = role; save(); return wait(true) }
 export async function findPerson(email) { return wait(profileOut(load().profiles.find((p) => p.email?.toLowerCase() === email.trim().toLowerCase())) || null) }
-export async function allDocuments() { return wait(load().documents.map((x) => ({ customerId: x.customer_id, kind: x.kind, verified: x.verified }))) }
+export async function allDocuments() { return wait(load().documents.filter((x) => x.customer_id).map(docOut)) }
 export async function extensions() {
   const d = load()
   return wait(d.extensions.map((e) => ({ id: e.id, days: e.days, newEndsAt: e.new_ends_at, price: +e.price, status: e.status, createdAt: e.created_at, booking: bookingOut(d.bookings.find((b) => b.id === e.booking_id)) })))
