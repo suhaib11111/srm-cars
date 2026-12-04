@@ -8,9 +8,9 @@ Each part takes about 10 minutes.
 ## 1. Database: Supabase
 
 1. In your Supabase project, open **SQL Editor → New query**.
-   - Paste all of `supabase/schema.sql`, then click **Run**.
-   - Do the same with `supabase/schema-2.sql`.
-   - Order matters: run `schema.sql` first, then `schema-2.sql`.
+   - Paste all of `supabase/setup.sql`, then click **Run**. That one file is the whole database
+     (`schema.sql`, `schema-2.sql` … in the right order), for a new, empty project only.
+   - The separate `schema-*.sql` files are the steps the live project got one by one; new ones are also added to `setup.sql`.
 2. Go to **Project Settings → API** and copy two things:
    - the **Project URL**
    - the **anon / publishable key** (never the `service_role` key)

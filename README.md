@@ -35,7 +35,7 @@ npm run preview  # check the built site locally
 | `src/data` | `real.js` (Supabase) and `demo.js` (fake data). Both have the same functions. |
 | `src/lib` | Prices (`pricing.js`), office details (`config.js`), occasions, Supabase client |
 | `src/i18n` | Languages. Edit the tables in `src/i18n/table/*.tsv`, then run `python scripts/build-i18n.py` |
-| `supabase/` | `schema.sql` then `schema-2.sql`: tables, security rules, server-side prices |
+| `supabase/` | `setup.sql`: the whole database in one file (new project); `schema-*.sql`: the same, step by step |
 
 ## Languages
 

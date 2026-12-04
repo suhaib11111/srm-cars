@@ -81,11 +81,14 @@ export const setBookingStatus = (id, status, extra = {}) =>
 export async function uploadDocument(file, kind) {   // kind: id_front | id_back | licence_front | licence_back
   const { data: { user } } = await supabase.auth.getUser()
   const small = file.size <= 400 * 1024 ? file : await imageCompression(file, { maxSizeMB: 0.3, maxWidthOrHeight: 1600, useWebWorker: true })
-  const path = `${user.id}/${kind}.jpg`
-  const { error } = await supabase.storage.from('documents').upload(path, small, { upsert: true, contentType: 'image/jpeg' })
+  // a new file name every time: files are never overwritten, so a photo the office approved can't be swapped (schema-12.sql)
+  const path = `${user.id}/${kind}-${Date.now()}.jpg`
+  const { data: old } = await supabase.from('documents').select('path').eq('customer_id', user.id).eq('kind', kind).maybeSingle()
+  const { error } = await supabase.storage.from('documents').upload(path, small, { contentType: 'image/jpeg' })
   if (error) throw error
   const r = await supabase.from('documents').upsert({ customer_id: user.id, kind, path }, { onConflict: 'customer_id,kind' })
-  if (r.error) throw r.error
+  if (r.error) { await supabase.storage.from('documents').remove([path]); throw r.error }
+  if (old?.path && old.path !== path) await supabase.storage.from('documents').remove([old.path]) // the replaced photo is deleted
   return path
 }
 
