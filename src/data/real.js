@@ -227,7 +227,13 @@ export async function deskSaveDocs({ customerId = null, bookingId = null, photos
 // ── Contracts (schema-10.sql): the company's contract (templates) and one signed PDF per hand-over ──
 const tplOut = (x) => x && ({ id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at })
 const contractOut = (x) => ({ id: x.id, bookingId: x.booking_id, version: x.version, kind: x.kind, templateVersion: x.template_version, path: x.pdf_path, signedAt: x.signed_at, staffName: x.staff_name || '' })
-export async function contractTemplates() { return must(await sb.from('contract_templates').select('*').order('version', { ascending: false })).map(tplOut) }
+export async function contractTemplates() {
+  const rows = must(await sb.from('contract_templates').select('*').order('version', { ascending: false }))
+  const ids = [...new Set(rows.map((x) => x.uploaded_by).filter(Boolean))]
+  const names = {}
+  if (ids.length) { const { data } = await sb.from('profiles').select('id, full_name, email').in('id', ids); (data || []).forEach((p) => { names[p.id] = p.full_name || p.email || '' }) }
+  return rows.map((x) => ({ ...tplOut(x), uploadedBy: names[x.uploaded_by] || '' }))
+}
 export async function activeContract() { return tplOut(must(await sb.from('contract_templates').select('*').eq('active', true).maybeSingle())) }
 export async function addContractTemplate({ title, bytes, pages, makeActive }) {
   const path = `templates/${Date.now()}.pdf`

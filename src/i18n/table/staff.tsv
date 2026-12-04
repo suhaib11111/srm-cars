@@ -589,3 +589,34 @@ Wrong card	کارتی هەڵە	بطاقة خاطئة
 Write why the photos are rejected.	بنووسە بۆچی وێنەکان ڕەت دەکرێنەوە.	اكتب سبب رفض الصور.
 Use a PDF or a photo (JPG or PNG).	PDF یان وێنە (JPG یان PNG) بەکاربهێنە.	استخدم ملف PDF أو صورة (JPG أو PNG).
 This PDF could not be opened. Try another file.	ئەم PDFـە نەکرایەوە. فایلێکی تر تاقی بکەرەوە.	تعذّر فتح ملف PDF هذا. جرّب ملفًا آخر.
+Upload new version	وەشانێکی نوێ باربکە	رفع نسخة جديدة
+Active contract	گرێبەستی چالاک	العقد الفعّال
+Preview	پێشبینین	معاينة
+Replace	گۆڕین	استبدال
+Drop PDF or photos here	PDF یان وێنەکان لێرە دابنێ	أفلت ملف PDF أو الصور هنا
+or browse	یان لە ئامێرەکە هەڵیبژێرە	أو اختر من الجهاز
+PDF, JPG, PNG · max 10 MB	PDF، JPG، PNG · زۆرترین 10 MB	PDF، JPG، PNG · الحد الأقصى 10 MB
+Remove {name}	{name} لاببە	إزالة {name}
+{name} is bigger than 10 MB.	{name} لە 10 MB گەورەترە.	{name} أكبر من 10 MB.
+Only PDF, JPG or PNG files.	تەنها فایلی PDF، JPG یان PNG.	ملفات PDF أو JPG أو PNG فقط.
+New hand-overs are signed with this version.	ڕادەستکردنە نوێیەکان بەم وەشانە واژۆ دەکرێن.	تُوقَّع عمليات التسليم الجديدة بهذه النسخة.
+Version {v} uploaded and active	وەشانی {v} بارکرا و چالاکە	تم رفع النسخة {v} وأصبحت فعّالة
+Version {v} uploaded	وەشانی {v} بارکرا	تم رفع النسخة {v}
+Version {v} is active now	وەشانی {v} ئێستا چالاکە	النسخة {v} فعّالة الآن
+Version history	مێژووی وەشانەکان	سجل النسخ
+Old	کۆن	قديمة
+More actions	کرداری زیاتر	إجراءات أخرى
+Make version {v} active?	وەشانی {v} چالاک بکرێت؟	تفعيل النسخة {v}؟
+New hand-overs will use this version. Contracts already signed keep theirs.	ڕادەستکردنە نوێیەکان ئەم وەشانە بەکاردەهێنن. گرێبەستە واژۆکراوەکان وەک خۆیان دەمێننەوە.	ستستخدم عمليات التسليم الجديدة هذه النسخة. العقود الموقعة تبقى كما هي.
+Pages	لاپەڕەکان	الصفحات
+Uploaded	بارکراوە	تاريخ الرفع
+Uploaded by	بارکراوە لەلایەن	رفعه
+1 page	1 لاپەڕە	صفحة واحدة
+Page {n}	لاپەڕەی {n}	الصفحة {n}
+Previous page	لاپەڕەی پێشوو	الصفحة السابقة
+Next page	لاپەڕەی دواتر	الصفحة التالية
+Zoom in	گەورەکردن	تكبير
+Zoom out	بچووککردن	تصغير
+Could not show the preview.	پێشبینین نیشان نەدرا.	تعذر عرض المعاينة.
+Could not load the contracts.	گرێبەستەکان نەهێنران.	تعذر تحميل العقود.
+Check the internet connection and try again.	هێڵی ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەوە.	تحقق من الاتصال بالإنترنت وحاول مرة أخرى.
