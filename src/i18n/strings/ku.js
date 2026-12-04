@@ -1033,7 +1033,7 @@ export default {
  "6-digit code from the email": "کۆدی 6 ژمارەیی ناو ئیمەیڵەکە",
  "Change the owner password": "گۆڕینی وشەی نهێنیی خاوەن",
  "Current owner password": "وشەی نهێنیی ئێستای خاوەن",
- "Demo: any email and any password of 6+ letters. The owner password is 123456.": "نموونە: هەر ئیمەیڵێک و هەر وشەیەکی نهێنی کە 6 پیت یان زیاتر بێت. وشەی نهێنیی خاوەن: 123456",
+ "Demo: any email and any password of 6+ letters. Sign in as ahmed@example.com to see the owner sections.": "نموونە: هەر ئیمەیڵێک و هەر وشەیەکی نهێنی کە 6 پیت یان زیاتر بێت. بۆ بینینی بەشەکانی خاوەن بە ahmed@example.com بچۆ ژوورەوە.",
  "Demo: the owner password is 123456": "نموونە: وشەی نهێنیی خاوەن: 123456",
  "Email me a code": "کۆدێکم بە ئیمەیڵ بۆ بنێرە",
  "First time here?": "یەکەم جارتە لێرە؟",

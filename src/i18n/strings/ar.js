@@ -1033,7 +1033,7 @@ export default {
  "6-digit code from the email": "الرمز المكون من 6 أرقام من البريد الإلكتروني",
  "Change the owner password": "تغيير كلمة مرور المالك",
  "Current owner password": "كلمة مرور المالك الحالية",
- "Demo: any email and any password of 6+ letters. The owner password is 123456.": "تجريبي: أي بريد إلكتروني وأي كلمة مرور من 6 أحرف أو أكثر. كلمة مرور المالك: 123456",
+ "Demo: any email and any password of 6+ letters. Sign in as ahmed@example.com to see the owner sections.": "تجريبي: أي بريد إلكتروني وأي كلمة مرور من 6 أحرف أو أكثر. سجّل الدخول بـ ahmed@example.com لرؤية أقسام المالك.",
  "Demo: the owner password is 123456": "تجريبي: كلمة مرور المالك: 123456",
  "Email me a code": "أرسل لي رمزًا بالبريد الإلكتروني",
  "First time here?": "أول مرة هنا؟",

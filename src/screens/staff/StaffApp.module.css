@@ -17,29 +17,35 @@
 
 .nav { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px; }
 .nav::-webkit-scrollbar { display: none; }
-.nav a, .unlock {
+.nav a {
   flex: none; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; border: 0;
   background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
   transition: background-color var(--fast), color var(--fast);
 }
-.nav a svg, .unlock svg { width: 18px; height: 18px; flex: none; }
-.nav a:hover, .unlock:hover { background: var(--glass); color: var(--text); }
+.nav a svg { width: 18px; height: 18px; flex: none; }
+.nav a:hover { background: var(--glass); color: var(--text); }
 .nav a.on { background: var(--lime); color: var(--on-accent); font-weight: 800; }
-.nav a:focus-visible, .unlock:focus-visible, .footLink:focus-visible, .lockBtn:focus-visible { outline: 2px solid #7fa2f0; outline-offset: 2px; }
-.unlock { border: 1px dashed var(--line); color: var(--text); }
+.nav a:focus-visible, .footLink:focus-visible { outline: 2px solid #7fa2f0; outline-offset: 2px; }
 .group { display: none; }
 .count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #e5767a; color: #fff; font-size: 12px; display: grid; place-items: center; }
 .foot { display: none; }
 
 @media (min-width: 900px) {
   .shell { flex-direction: row; }
+  /* the dark menu colour runs down the whole menu side of the page, so nothing light shows under the menu
+     when you scroll, and when an iPad bounces past the top or the end */
+  .shell { background: linear-gradient(to right, var(--nav-bg) 268px, var(--bg) 268px); }
+  :global(html[dir='ltr']):has(.shell) { background: linear-gradient(to right, var(--nav-bg) 268px, var(--bg) 268px); }
+  :global(html[dir='rtl']) .shell { background: linear-gradient(to left, var(--nav-bg) 268px, var(--bg) 268px); }
+  :global(html[dir='rtl']):has(.shell) { background: linear-gradient(to left, var(--nav-bg) 268px, var(--bg) 268px); }
+  :global(body):has(.shell) { background: transparent; }
   .side { width: 268px; flex: none; height: 100dvh; overflow-y: auto; padding: 28px 18px 18px; gap: 4px; }
   .brand { flex-direction: column; align-items: center; gap: 4px; padding-bottom: 18px; }
   .logo img { height: 104px !important; }
   .topSettings { display: none; }
   .langTop { margin: 10px 0 0; }
   .nav { flex-direction: column; overflow: visible; margin: 0; padding: 0; gap: 2px; }
-  .nav a, .unlock { width: 100%; height: 44px; }
+  .nav a { width: 100%; height: 44px; }
   .count { margin-inline-start: auto; }
   .group {
     display: flex; align-items: center; justify-content: space-between; margin: 18px 14px 6px;
@@ -48,8 +54,6 @@
   .group:first-child { margin-top: 0; }
   .foot { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 16px; }
 }
-.lockBtn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 999px; border: 0; background: rgba(229, 118, 122, 0.16); color: #f0a3a6; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; }
-.lockBtn svg { width: 12px; height: 12px; }
 .shift { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; margin-bottom: 6px; border-radius: 14px; background: var(--glass); }
 .shift span { display: flex; flex-direction: column; min-width: 0; }
 .shift b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -58,16 +62,7 @@
 .footLink svg { width: 17px; height: 17px; }
 .footLink:hover { background: var(--glass); color: var(--text); }
 
-.banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 20px 0; padding: 12px 16px; border-radius: 16px; background: var(--lime-soft); font-size: 14px; font-weight: 600; }
-.banner svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
-.banner span { flex: 1; min-width: 200px; }
-@media (min-width: 900px) { .banner { margin: 28px 36px 0; } }
 
-.locked { margin: 12vh auto; max-width: 420px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.locked h1 { font-size: 24px; font-weight: 800; }
-.locked p { color: var(--text-2); }
-.lockedIcon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--lime-soft); color: var(--accent); }
-.lockedIcon svg { width: 28px; height: 28px; }
 
 /* dialogs */
 .backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(10, 13, 20, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }

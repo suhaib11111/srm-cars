@@ -31,7 +31,7 @@ const SECTIONS = [
   { key: 'returns', label: 'Returns & reminders', icon: BellRing },
   { key: 'people', label: 'Customers', icon: Users },
   { key: 'app', label: 'App bookings', icon: CalendarCheck },
-  { key: 'sales', label: 'Monthly sales', icon: ChartColumn, managers: true },
+  { key: 'sales', label: 'Monthly sales', icon: ChartColumn, owner: true },
 ]
 
 function useNow(ms = 60e3) {
@@ -50,7 +50,7 @@ export default function Desk() {
   const { t, fmt } = useI18n()
   const { owner } = useOwner()
   const [params, setParams] = useSearchParams()
-  const tab = SECTIONS.some((x) => x.key === params.get('tab')) ? params.get('tab') : 'cars'
+  const tab = SECTIONS.some((x) => x.key === params.get('tab') && (!x.owner || owner)) ? params.get('tab') : 'cars'
   const cur = SECTIONS.find((x) => x.key === tab)
   const go = (key, extra) => { setParams({ tab: key, ...(extra || {}) }); window.scrollTo({ top: 0 }) }
 
@@ -81,7 +81,7 @@ export default function Desk() {
           {tab === 'returns' && <Returns {...data} />}
           {tab === 'people' && <People key={params.get('q') || ''} {...data} />}
           {tab === 'app' && <AppJobs {...data} />}
-          {tab === 'sales' && (owner ? <Sales {...data} /> : <Empty title={t('Owner tools are locked')} text={t('Tap “Unlock owner tools” in the menu and type the owner password.')} />)}
+          {tab === 'sales' && <Sales {...data} />}
         </>
       )}
     </div>

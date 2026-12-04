@@ -1,10 +1,10 @@
 // The staff page (staff.html) – one page for all staff and the owner, on the office iPad or a laptop.
-// Office tools for every staff account; owner tools open with the owner password (or for manager/owner accounts).
+// Staff accounts see the office sections; the owner, signed in with their own account, also sees the owner sections (see owner.jsx).
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import {
   BellRing, CalendarCheck, CalendarDays, Car, ChartColumn, ExternalLink, KeyRound, LayoutDashboard, ListChecks,
-  Lock, LockOpen, LogOut, PencilLine, Settings, ShieldCheck, Tag, UserCog, Users, X,
+  LogOut, PencilLine, Settings, Tag, UserCog, Users, X,
 } from 'lucide-react'
 import { BrandMark, Button, GoogleIcon } from '../../components'
 import { Field, LanguageMenu, Loading, Toggle } from '../../components/ui'
@@ -51,12 +51,12 @@ export default function StaffApp() {
 
 /* ───────── the page: sidebar + content ───────── */
 function Shell() {
-  const { t, time } = useI18n()
+  const { t } = useI18n()
   const { profile, setProfile } = useApp()
   const o = useOwner()
   const loc = useLocation()
   const tab = new URLSearchParams(loc.search).get('tab') || 'cars'
-  const [dialog, setDialog] = useState(null) // 'unlock' | 'settings'
+  const [dialog, setDialog] = useState(null) // 'settings'
   const bookings = useLoad(() => api.allBookings(), [loc.pathname, tab])
   const due = (bookings.data || []).filter((b) => b.status === 'active' && staffReminder(b).due).length
   const isOn = (it) => (it.tab ? loc.pathname === '/staff' && tab === it.tab : it.end ? loc.pathname === it.to : loc.pathname.startsWith(it.to))
@@ -82,19 +82,10 @@ function Shell() {
         <nav className={s.nav} aria-label={t('Sections')}>
           <p className={s.group}>{t('Office')}</p>
           {OFFICE.map(item)}
-          <p className={s.group}>
-            {t('Owner')}
-            {o.unlocked && !o.byRole && (
-              <button type="button" className={s.lockBtn} onClick={o.lock} title={t('Open until {time}', { time: time(o.until) })}>
-                <Lock aria-hidden="true" />{t('Lock')}
-              </button>
-            )}
-          </p>
-          {o.owner ? OWNER.map(item) : (
-            <button type="button" className={s.unlock} onClick={() => setDialog('unlock')}>
-              <Lock aria-hidden="true" /><span>{t('Unlock owner tools')}</span>
-            </button>
-          )}
+          {o.owner && <>
+            <p className={s.group}>{t('Owner')}</p>
+            {OWNER.map(item)}
+          </>}
         </nav>
         <div className={s.foot}>
           <div className={s.shift}>
@@ -107,13 +98,6 @@ function Shell() {
       </aside>
 
       <div className={s.main}>
-        {o.ownerAccount && !o.hasPassword && !o.missing && (
-          <div className={s.banner}>
-            <ShieldCheck aria-hidden="true" />
-            <span>{t('Set the owner password, so the office iPad can open the owner tools.')}</span>
-            <Button size="md" onClick={() => setDialog('settings')}>{t('Set it')}</Button>
-          </div>
-        )}
         <Routes>
           <Route path="/" element={<Navigate to="/staff" replace />} />
           <Route path="/staff" element={<Desk />} />
@@ -121,7 +105,7 @@ function Shell() {
           <Route path="/staff/handover/:id" element={<Handover />} />
           <Route path="/staff/return/:id" element={<ReturnCheck />} />
           <Route path="/admin/cars" element={<Cars />} />
-          <Route element={<OwnerOnly onUnlock={() => setDialog('unlock')} />}>
+          <Route element={<OwnerOnly />}>
             <Route path="/admin" element={<Dashboard />} />
             <Route path="/admin/bookings" element={<AdminBookings />} />
             <Route path="/admin/calendar" element={<AdminCalendar />} />
@@ -134,24 +118,15 @@ function Shell() {
         </Routes>
       </div>
 
-      {dialog === 'unlock' && <UnlockDialog onClose={() => setDialog(null)} />}
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(null)} />}
     </div>
   )
 }
 
-function OwnerOnly({ onUnlock }) {
-  const { t } = useI18n()
+/** Owner sections: only for the owner's own account. Staff who open such a link land on Cars. */
+function OwnerOnly() {
   const o = useOwner()
-  if (o.owner) return <Outlet />
-  return (
-    <div className={s.locked}>
-      <span className={s.lockedIcon}><Lock aria-hidden="true" /></span>
-      <h1>{t('Owner tools are locked')}</h1>
-      <p>{t('Type the owner password to open them on this iPad.')}</p>
-      <Button onClick={onUnlock} icon={<LockOpen />}>{t('Unlock')}</Button>
-    </div>
-  )
+  return o.owner ? <Outlet /> : <Navigate to="/staff" replace />
 }
 
 /* ───────── dialogs ───────── */
@@ -175,52 +150,16 @@ function Dialog({ title, onClose, children }) {
   )
 }
 
-function UnlockDialog({ onClose }) {
-  const { t } = useI18n()
-  const o = useOwner()
-  const nav = useNavigate()
-  const [pw, setPw] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState('')
-  async function submit(e) {
-    e.preventDefault()
-    setBusy(true); setErr('')
-    try { await o.unlock(pw); onClose(); nav('/admin') } catch (x) { setErr(t(x.message)); setBusy(false) }
-  }
-  return (
-    <Dialog title={t('Unlock owner tools')} onClose={onClose}>
-      <form className={s.form} onSubmit={submit}>
-        <p className={s.muted}>{t('Sales, the dashboard, staff accounts and extras open for 4 hours on this iPad, or until you tap Lock.')}</p>
-        <Field label={t('Owner password')} id="opw">
-          <input id="opw" className="input" type="password" autoComplete="current-password" value={pw} onChange={(e) => { setPw(e.target.value); setErr('') }} />
-        </Field>
-        {isDemo && <p className={s.hint}>{t('Demo: the owner password is 123456')}</p>}
-        {err && <p className={s.err} role="alert">{err}</p>}
-        <Button type="submit" full loading={busy} disabled={!pw} icon={<LockOpen />}>{t('Unlock')}</Button>
-      </form>
-    </Dialog>
-  )
-}
-
 function SettingsDialog({ onClose }) {
   const { t } = useI18n()
   const { profile } = useApp()
-  const o = useOwner()
   const [mine, setMine] = useState('')
   const [mineMsg, setMineMsg] = useState('')
-  const [next, setNext] = useState('')
-  const [old, setOld] = useState('')
-  const [ownMsg, setOwnMsg] = useState('')
   const [busy, setBusy] = useState('')
   async function saveMine(e) {
     e.preventDefault(); setBusy('mine'); setMineMsg('')
     try { await api.setMyPassword(mine); setMine(''); setMineMsg(t('Saved. Next time sign in with your email and this password.')) } catch (x) { setMineMsg(t(x.message)) } finally { setBusy('') }
   }
-  async function saveOwner(e) {
-    e.preventDefault(); setBusy('owner'); setOwnMsg('')
-    try { await o.setPassword(next, old); setNext(''); setOld(''); setOwnMsg(t('Owner password saved.')) } catch (x) { setOwnMsg(t(x.message)) } finally { setBusy('') }
-  }
-  const canOwner = o.ownerAccount || o.unlocked
   return (
     <Dialog title={t('Settings')} onClose={onClose}>
       <div className={s.account}>
@@ -234,16 +173,6 @@ function SettingsDialog({ onClose }) {
         {mineMsg && <p className={s.note} role="status">{mineMsg}</p>}
         <Button type="submit" size="md" variant="glass" loading={busy === 'mine'} disabled={mine.length < 6}>{t('Save my password')}</Button>
       </form>
-      {canOwner && (
-        <form className={s.form} onSubmit={saveOwner}>
-          <h3>{o.hasPassword ? t('Change the owner password') : t('Set the owner password')}</h3>
-          <p className={s.muted}>{t('Typing it on the staff page opens the owner tools for 4 hours.')}</p>
-          {!o.ownerAccount && <input className="input" type="password" autoComplete="current-password" aria-label={t('Current owner password')} placeholder={t('Current owner password')} value={old} onChange={(e) => setOld(e.target.value)} />}
-          <input className="input" type="password" autoComplete="new-password" aria-label={t('New owner password')} placeholder={t('New owner password')} value={next} onChange={(e) => setNext(e.target.value)} />
-          {ownMsg && <p className={s.note} role="status">{ownMsg}</p>}
-          <Button type="submit" size="md" variant="glass" loading={busy === 'owner'} disabled={next.length < 6} icon={<ShieldCheck />}>{t('Save owner password')}</Button>
-        </form>
-      )}
       <Button variant="glass" full icon={<ExternalLink />} onClick={() => window.open(carMenu(), '_blank', 'noopener')}>{t('Open the car menu')}</Button>
       <Button variant="glass" full icon={<LogOut />} onClick={() => api.signOut()}>{t('Sign out')}</Button>
     </Dialog>
@@ -290,7 +219,7 @@ function StaffLogin() {
             <input id="scode" className="input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} dir="ltr" value={code} onChange={(e) => { setCode(e.target.value.replace(/\D/g, '')); setErr('') }} />
           </Field>
         )}
-        {isDemo && <p className={s.hint}>{t('Demo: any email and any password of 6+ letters. The owner password is 123456.')}</p>}
+        {isDemo && <p className={s.hint}>{t('Demo: any email and any password of 6+ letters. Sign in as ahmed@example.com to see the owner sections.')}</p>}
         {err && <p className={s.err} role="alert">{err}</p>}
         <Button type="submit" full loading={busy}>{mode === 'password' ? t('Sign in') : sent ? t('Sign in') : t('Email me a code')}</Button>
         <div className={s.or}>{t('First time here?')}</div>
