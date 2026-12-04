@@ -656,5 +656,11 @@ export default {
  "Too bright. Move away from direct light, then retake.": "خیلی روشن است. از نور مستقیم دور شوید، سپس دوباره بگیرید.",
  "Too blurry. Hold the phone still and let it focus, then retake.": "خیلی تار است. گوشی را ثابت نگه دارید تا فوکوس کند، سپس دوباره بگیرید.",
  "The card is too small. Move closer so it fills the frame.": "کارت خیلی کوچک است. نزدیک‌تر بیایید تا کادر را پر کند.",
- "This photo could not be opened. Try another one.": "این عکس باز نشد. عکس دیگری را امتحان کنید."
+ "This photo could not be opened. Try another one.": "این عکس باز نشد. عکس دیگری را امتحان کنید.",
+ "Remove {doc}, {side}": "حذف {doc}، {side}",
+ "Remove this photo? You can take a new one any time.": "این عکس حذف شود؟ هر وقت بخواهید می‌توانید عکس جدیدی بگیرید.",
+ "The office already checked this photo. Take a new one to replace it.": "دفتر این عکس را قبلاً بررسی کرده است. برای تعویض، عکس جدیدی بگیرید.",
+ "Choose a number to call": "یک شماره برای تماس انتخاب کنید",
+ "Photos not accepted": "عکس‌ها پذیرفته نشدند",
+ "Reason: {reason}. Tap to take new ones.": "دلیل: {reason}. برای گرفتن عکس‌های جدید ضربه بزنید."
 }

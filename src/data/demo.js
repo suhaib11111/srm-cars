@@ -328,6 +328,13 @@ export async function uploadDocument(file, kind) {
   if (!ok) { d.documents.at(-1).data_url = null; save() } // browser storage full: keep the record without the picture
   return wait(true)
 }
+export async function removeDocument(kind) {
+  const d = load()
+  const x = d.documents.find((y) => y.customer_id === me() && y.kind === kind)
+  if (x?.status === 'verified') throw new Error('The office already checked this photo. Take a new one to replace it.')
+  d.documents = d.documents.filter((y) => y !== x)
+  save(); return wait(true)
+}
 export async function customerDocs(customerId) { return wait(load().documents.filter((x) => x.customer_id === customerId).map(docOut)) }
 export async function bookingDocs(bookingId) { return wait(load().documents.filter((x) => x.booking_id === +bookingId).map(docOut)) }
 const isDesk = () => ['staff', 'manager', 'owner'].includes(load().profiles.find((p) => p.id === me())?.role)
@@ -339,7 +346,9 @@ export async function reviewDocs(customerId, approve, reason = null, kinds = nul
     if (x.customer_id !== customerId || (kinds && !kinds.includes(x.kind))) return
     Object.assign(x, { status: approve ? 'verified' : 'rejected', verified: approve, reject_reason: approve ? null : reason.trim(), verified_by: me(), verified_at: now })
   })
-  save(); return wait(true)
+  save()
+  if (!approve) await sendNotice({ customerId, kind: 'docs_rejected', data: { reason: reason.trim(), kinds } })
+  return wait(true)
 }
 export const verifyDocs = (customerId) => reviewDocs(customerId, true)
 export async function verificationList() {

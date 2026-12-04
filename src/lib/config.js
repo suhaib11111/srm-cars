@@ -30,3 +30,9 @@ export function askWhatsApp(e) {
   e?.preventDefault()
   window.dispatchEvent(new Event('srm-whatsapp'))
 }
+
+/** A customer taps Call office: the same small list, with both office numbers to call */
+export function askCall(e) {
+  e?.preventDefault()
+  window.dispatchEvent(new Event('srm-call'))
+}

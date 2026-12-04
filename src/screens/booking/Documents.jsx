@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Camera, Check, CircleAlert, Clock, CreditCard, IdCard, Lock, ShieldCheck } from 'lucide-react'
+import { Camera, Check, CircleAlert, Clock, CreditCard, IdCard, Lock, ShieldCheck, Trash2 } from 'lucide-react'
 import { Button } from '../../components'
 import CardCamera from '../../components/CardCamera'
 import { BottomBar, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
@@ -33,6 +33,7 @@ export function DocumentBoxes({ onReady }) {
   const [preview, setPreview] = useState({})
   const [cam, setCam] = useState(null) // the photos to take now
   const [error, setError] = useState(null)
+  const [removing, setRemoving] = useState(null)
 
   useEffect(() => { if (docs.data) setHave(docs.data) }, [docs.data])
   useEffect(() => { onReady?.(ALL.every((k) => have[k])) }, [have, onReady])
@@ -45,6 +46,16 @@ export function DocumentBoxes({ onReady }) {
   const open = (kinds) => {
     if (kinds.some((k) => have[k]?.status === 'verified') && !window.confirm(t('New photos must be checked again by the office. Continue?'))) return
     setError(null); setCam(kinds)
+  }
+  // a wrong photo (not one the office approved) can be taken back
+  async function remove(kind) {
+    if (!window.confirm(t('Remove this photo? You can take a new one any time.'))) return
+    setRemoving(kind); setError(null)
+    try {
+      await api.removeDocument(kind)
+      const without = (o) => { const n = { ...o }; delete n[kind]; return n }
+      setHave(without); setPreview(without)
+    } catch (x) { setError(x) } finally { setRemoving(null) }
   }
 
   if (docs.loading && !docs.data) return <Loading rows={2} height={160} />
@@ -81,15 +92,24 @@ export function DocumentBoxes({ onReady }) {
           <div className="grid-2">
             {g.kinds.map(([kind, side]) => {
               const x = have[kind]
+              const pic = preview[kind] || x?.url
               return (
-                <button key={kind} type="button" className={`${s.box}${x?.status === 'verified' ? ' ' + s.done : ''}${x?.status === 'rejected' ? ' ' + s.bad : ''}`}
-                  onClick={() => open([kind])} aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })}>
-                  {preview[kind] && <img src={preview[kind]} alt="" />}
-                  <span>
-                    {x?.status === 'verified' ? <span className={s.tick}><Check /></span> : x?.status === 'rejected' ? <CircleAlert /> : x ? <Clock /> : <Camera />}
-                    {x ? `${t(side)} · ${word[x.status]}` : t('Take {side}', { side: t(side).toLowerCase() })}
-                  </span>
-                </button>
+                <div key={kind} className={s.slot}>
+                  <button type="button" className={`${s.box}${x?.status === 'verified' ? ' ' + s.done : ''}${x?.status === 'rejected' ? ' ' + s.bad : ''}`}
+                    onClick={() => open([kind])} aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })}>
+                    {pic && <img src={pic} alt="" />}
+                    <span>
+                      {x?.status === 'verified' ? <span className={s.tick}><Check /></span> : x?.status === 'rejected' ? <CircleAlert /> : x ? <Clock /> : <Camera />}
+                      {x ? `${t(side)} · ${word[x.status]}` : t('Take {side}', { side: t(side).toLowerCase() })}
+                    </span>
+                  </button>
+                  {x && x.status !== 'verified' && (
+                    <button type="button" className={s.remove} disabled={removing === kind} onClick={() => remove(kind)}
+                      aria-label={t('Remove {doc}, {side}', { doc: t(g.title), side: t(side) })}>
+                      <Trash2 aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               )
             })}
           </div>

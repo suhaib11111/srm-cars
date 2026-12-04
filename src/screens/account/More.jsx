@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, Bell, Car, Check, CheckCircle2, Clock, Gift, Heart, Navigation, Star } from 'lucide-react'
+import { ArrowUpRight, Bell, Camera, Car, Check, CheckCircle2, Clock, Gift, Heart, Navigation, Star } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
@@ -88,7 +88,9 @@ export function Notifications() {
     for (const n of sent.data || []) {
       out.push(n.kind === 'return_reminder'
         ? { at: n.created_at, icon: Clock, title: t('Return reminder'), body: t('Please return the {car} by {time}.', { car: n.data?.car || '', time: dayTime(n.data?.endsAt) }), warn: Date.now() > new Date(n.data?.endsAt).getTime() }
-        : { at: n.created_at, icon: Bell, title: n.title || t('Message from SRM CARS'), body: n.body || '' })
+        : n.kind === 'docs_rejected'
+          ? { at: n.created_at, icon: Camera, title: t('Photos not accepted'), body: t('Reason: {reason}. Tap to take new ones.', { reason: n.data?.reason || '' }), to: '/documents', warn: true }
+          : { at: n.created_at, icon: Bell, title: n.title || t('Message from SRM CARS'), body: n.body || '' })
     }
     return out.filter((n) => new Date(n.at).getTime() <= Date.now()).sort((a, b) => b.at.localeCompare(a.at))
   }, [all, sent.data, t, money, dayTime])
@@ -293,7 +295,6 @@ export function Review() {
         <h1 className="title-md">{t('Thanks, {name}!', { name: profile?.fullName?.split(' ')[0] || '' })}</h1>
         <p className="muted">{t('Your {n}-star review is now on the {car} page.', { n: r, car: b.car.model })}</p>
         <div className="stack" style={{ marginTop: 'auto' }}>
-          <Button full to="/rewards">{t('See my rewards')}</Button>
           <Button full variant="glass" onClick={() => setDone(false)}>{t('Edit my review')}</Button>
           <Button full variant="glass" onClick={() => nav('/home')}>{t('Back to home')}</Button>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Check, MapPin, MoreHorizontal, Navigation, Phone, Star, Timer } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import ContractFiles from '../../components/ContractFiles'
@@ -7,7 +7,7 @@ import { Button, IconButton } from '../../components'
 import { CarImage, Empty, ErrorNote, Loading, Screen, Segmented, StatusPill, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
-import { askWhatsApp, OFFICE, telLink } from '../../lib/config'
+import { askCall, askWhatsApp, OFFICE } from '../../lib/config'
 import { bookingCode, rentalDays } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import s from './Account.module.css'
@@ -184,10 +184,8 @@ export function BookingDetails() {
       </section>
 
       <div className="grid-2">
-        {OFFICE.phones.map((p) => <Button key={p} size="md" variant="glass" icon={<Phone />} aria-label={`${t('Call office')} ${p}`} onClick={() => (window.location.href = telLink(p))}><bdi dir="ltr">{p}</bdi></Button>)}
-      </div>
-      <div>
-        <Button full variant="glass" icon={<WhatsAppIcon green />} onClick={askWhatsApp}>{t('WhatsApp')}</Button>
+        <Button size="md" variant="glass" icon={<Phone />} onClick={askCall}>{t('Call office')}</Button>
+        <Button size="md" variant="glass" icon={<WhatsAppIcon green />} onClick={askWhatsApp}>{t('WhatsApp')}</Button>
       </div>
 
       <ContractCard bookingId={b.id} />
@@ -204,7 +202,7 @@ export function BookingDetails() {
       )}
       {b.status === 'confirmed' && <p className="small faint center">{t('To cancel a confirmed booking, message the office on WhatsApp.')}</p>}
       {b.status === 'cancelled' && <p className="notice danger">{t('Booking cancelled. No charge was made.')}</p>}
-      {b.status === 'completed' && <p className="small faint center">{t('Returned {time}', { time: dayTime(b.returnedAt || b.endsAt) })} · <Link to="/rewards">{t('See my rewards')}</Link></p>}
+      {b.status === 'completed' && <p className="small faint center">{t('Returned {time}', { time: dayTime(b.returnedAt || b.endsAt) })}</p>}
     </Screen>
   )
 }

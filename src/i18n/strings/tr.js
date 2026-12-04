@@ -656,5 +656,11 @@ export default {
  "Too bright. Move away from direct light, then retake.": "Çok parlak. Doğrudan ışıktan uzaklaş, sonra tekrar çek.",
  "Too blurry. Hold the phone still and let it focus, then retake.": "Çok bulanık. Telefonu sabit tut ve odaklanmasını bekle, sonra tekrar çek.",
  "The card is too small. Move closer so it fills the frame.": "Kart çok küçük. Çerçeveyi doldurması için yaklaş.",
- "This photo could not be opened. Try another one.": "Bu fotoğraf açılamadı. Başka bir tane dene."
+ "This photo could not be opened. Try another one.": "Bu fotoğraf açılamadı. Başka bir tane dene.",
+ "Remove {doc}, {side}": "Sil: {doc}, {side}",
+ "Remove this photo? You can take a new one any time.": "Bu fotoğraf silinsin mi? İstediğin zaman yenisini çekebilirsin.",
+ "The office already checked this photo. Take a new one to replace it.": "Ofis bu fotoğrafı zaten kontrol etti. Değiştirmek için yenisini çek.",
+ "Choose a number to call": "Aramak için bir numara seç",
+ "Photos not accepted": "Fotoğraflar kabul edilmedi",
+ "Reason: {reason}. Tap to take new ones.": "Neden: {reason}. Yenilerini çekmek için dokun."
 }

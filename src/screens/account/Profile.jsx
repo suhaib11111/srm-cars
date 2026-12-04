@@ -1,11 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Bell, ChevronRight, Palette, CreditCard, FileText, Gift, Heart, LayoutDashboard, LifeBuoy, LogOut, MapPin, Phone, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
+import { Bell, ChevronRight, Palette, CreditCard, FileText, Heart, LayoutDashboard, LifeBuoy, LogOut, MapPin, Phone, ShieldCheck, Truck, UserPen, Globe } from 'lucide-react'
 import { LanguageMenu, Loading, Screen, Segmented } from '../../components/ui'
 import { useState } from 'react'
 import { getTheme, setTheme } from '../../lib/theme'
 import api, { isDemo } from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
-import { askWhatsApp, OFFICE, telLink } from '../../lib/config'
+import { askCall, askWhatsApp, OFFICE } from '../../lib/config'
 import { rentalDays } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './Account.module.css'
@@ -66,7 +66,6 @@ export default function Profile() {
       <nav className="list" aria-label={t('Account')}>
         <Row to="/documents" icon={FileText} label={t('My documents')} value={t('ID · Licence')} />
         <Row to="/saved" icon={Heart} label={t('Saved cars')} />
-        <Row to="/rewards" icon={Gift} label={t('Rewards')} />
         <Row to="/notifications" icon={Bell} label={t('Notifications')} value={t('WhatsApp & app')} />
         <div className="list-row"><span className="ico"><CreditCard /></span><b className="grow">{t('Payment')}</b><span className={s.rowValue}>{t('Cash at pick-up')}</span></div>
         <Row to="/about-you" icon={UserPen} label={t('Name and phone')} />
@@ -85,7 +84,7 @@ export default function Profile() {
           </div>
         </div>
         <Row onClick={askWhatsApp} icon={LifeBuoy} label={t('Help & support')} value={t('Chat on WhatsApp')} />
-        {OFFICE.phones.map((p) => <Row key={p} href={telLink(p)} icon={Phone} label={t('Call office')} value={<bdi dir="ltr">{p}</bdi>} />)}
+        <Row onClick={askCall} icon={Phone} label={t('Call office')} />
         <Row href={OFFICE.maps} icon={MapPin} label={t('SRM CARS office')} value={t('Get directions')} />
       </nav>
 

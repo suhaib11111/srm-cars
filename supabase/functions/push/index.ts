@@ -1,7 +1,7 @@
 // SRM CARS – "push": notifications on the customer's phone (Web Push), even when the app is closed.
 //   { type: 'tick' }        the timer (pg_cron, schema-7.sql) every 30 min: return reminders every 3 hours in the
 //                           last week before the return – never at night (23:00–08:00 Erbil time)
-//   { type: 'notice', id }  staff tapped "Send in the app now": that message goes to the customer's phones too
+//   { type: 'notice', id }  staff tapped "Send in the app now", or rejected ID / licence photos: that message goes to the customer's phones too
 //   { type: 'test' }        a signed-in customer checks that notifications reach their phone
 // Secret: VAPID_PRIVATE_KEY (Supabase → Edge Functions → Secrets). The public key below is public on purpose.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -19,13 +19,14 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 // [title, text] in every app language. {name} = first name, {car} = model, {time} = when it is due back
 // Kurdish, Arabic and Persian have no English inside: "your car" instead of the model (only SRM CARS stays)
 type Msg = [string, string]
-type Words = { hi: string; soon: Msg; last: Msg; late: Msg; message: string; test: Msg }
+type Words = { hi: string; soon: Msg; last: Msg; late: Msg; message: string; test: Msg; rejected: Msg }
 const TEXT: Record<string, Words> = {
   en: {
     hi: 'Hi {name}! ', message: 'Message from SRM CARS',
     soon: ['Your {car} is due back soon 🚗', 'Please bring it back by {time}. Need more days? Tap to extend.'],
     last: ['Less than 24 hours left ⏰', 'Please bring the {car} back by {time}. Need it longer? Tap to extend.'],
     late: ['The {car} is past its return time ⚠️', 'It was due back {time}. Please bring it to the office or call us.'],
+    rejected: ['Photos not accepted 📸', 'Reason: {reason}. Tap to take new ones.'],
     test: ['Notifications are on ✅', 'We’ll remind you here before your car is due back. Drive safely!'],
   },
   ku: {
@@ -33,6 +34,7 @@ const TEXT: Record<string, Words> = {
     soon: ['کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت نزیکە 🚗', 'تکایە تا {time} بیگەڕێنەوە. ڕۆژی زیاترت پێویستە؟ بۆ درێژکردنەوە دایبگرە.'],
     last: ['کەمتر لە 24 کاتژمێر ماوە ⏰', 'تکایە ئۆتۆمبێلەکە تا {time} بگەڕێنەوە. ماوەی زیاترت پێویستە؟ بۆ درێژکردنەوە دایبگرە.'],
     late: ['کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت تێپەڕیوە ⚠️', 'کاتی گەڕاندنەوە: {time}. تکایە بیهێنەرەوە بۆ نووسینگە یان پەیوەندیمان پێوە بکە.'],
+    rejected: ['وێنەکان قبوڵ نەکران 📸', 'هۆکار: {reason}. بۆ گرتنی وێنەی نوێ دایبگرە.'],
     test: ['ئاگادارکردنەوەکان چالاکن ✅', 'پێش کاتی گەڕاندنەوەی ئۆتۆمبێلەکەت، لێرە بیرت دەخەینەوە. ڕێگەیەکی سەلامەت!'],
   },
   ar: {
@@ -40,6 +42,7 @@ const TEXT: Record<string, Words> = {
     soon: ['اقترب موعد إرجاع سيارتك 🚗', 'يرجى إرجاعها قبل {time}. تحتاج أيامًا إضافية؟ اضغط للتمديد.'],
     last: ['بقي أقل من 24 ساعة ⏰', 'يرجى إرجاع السيارة قبل {time}. تحتاجها لمدة أطول؟ اضغط للتمديد.'],
     late: ['فات موعد إرجاع سيارتك ⚠️', 'موعد الإرجاع: {time}. يرجى إعادتها إلى المكتب أو الاتصال بنا.'],
+    rejected: ['لم تُقبل الصور 📸', 'السبب: {reason}. اضغط لالتقاط صور جديدة.'],
     test: ['الإشعارات مفعّلة ✅', 'سنذكّرك هنا قبل موعد إرجاع سيارتك. قيادة آمنة!'],
   },
   tr: {
@@ -47,6 +50,7 @@ const TEXT: Record<string, Words> = {
     soon: ['{car} için iade zamanı yaklaşıyor 🚗', 'Lütfen aracı şu zamana kadar getir: {time}. Daha fazla gün mü lazım? Uzatmak için dokun.'],
     last: ['24 saatten az kaldı ⏰', 'Lütfen {car} aracını şu zamana kadar getir: {time}. Daha uzun mu lazım? Uzatmak için dokun.'],
     late: ['{car} için iade zamanı geçti ⚠️', 'İade zamanı: {time}. Lütfen aracı ofise getir ya da bizi ara.'],
+    rejected: ['Fotoğraflar kabul edilmedi 📸', 'Neden: {reason}. Yenilerini çekmek için dokun.'],
     test: ['Bildirimler açık ✅', 'İade zamanı gelmeden sana buradan hatırlatacağız. İyi yolculuklar!'],
   },
   fa: {
@@ -54,6 +58,7 @@ const TEXT: Record<string, Words> = {
     soon: ['زمان بازگرداندن ماشین نزدیک است 🚗', 'لطفاً تا {time} آن را برگردانید. روزهای بیشتری لازم دارید؟ برای تمدید ضربه بزنید.'],
     last: ['کمتر از 24 ساعت مانده ⏰', 'لطفاً ماشین را تا {time} برگردانید. زمان بیشتری لازم دارید؟ برای تمدید ضربه بزنید.'],
     late: ['زمان بازگرداندن ماشین گذشته است ⚠️', 'زمان بازگرداندن: {time}. لطفاً آن را به دفتر بیاورید یا با ما تماس بگیرید.'],
+    rejected: ['عکس‌ها پذیرفته نشدند 📸', 'دلیل: {reason}. برای گرفتن عکس‌های جدید ضربه بزنید.'],
     test: ['اعلان‌ها روشن است ✅', 'پیش از زمان بازگرداندن ماشین، همین‌جا به شما یادآوری می‌کنیم. سفر بی‌خطر!'],
   },
   de: {
@@ -61,6 +66,7 @@ const TEXT: Record<string, Words> = {
     soon: ['Rückgabe bald: {car} 🚗', 'Bitte bring das Auto bis {time} zurück. Brauchst du mehr Tage? Tippe zum Verlängern.'],
     last: ['Weniger als 24 Stunden ⏰', 'Rückgabe {car}: bis {time}. Brauchst du das Auto länger? Tippe zum Verlängern.'],
     late: ['Rückgabe überfällig: {car} ⚠️', 'Die Rückgabe war fällig: {time}. Bitte bring das Auto ins Büro oder ruf uns an.'],
+    rejected: ['Fotos nicht angenommen 📸', 'Grund: {reason}. Tippe, um neue aufzunehmen.'],
     test: ['Mitteilungen sind an ✅', 'Wir erinnern dich hier, bevor dein Auto zurück muss. Gute Fahrt!'],
   },
   fr: {
@@ -68,6 +74,7 @@ const TEXT: Record<string, Words> = {
     soon: ['Retour bientôt : {car} 🚗', 'Merci de rendre la voiture avant : {time}. Besoin de plus de jours ? Touchez pour prolonger.'],
     last: ['Moins de 24 heures ⏰', 'Retour {car} avant : {time}. Besoin de plus de temps ? Touchez pour prolonger.'],
     late: ['Retour dépassé : {car} ⚠️', 'Le retour était prévu : {time}. Merci de rapporter la voiture au bureau ou de nous appeler.'],
+    rejected: ['Photos refusées 📸', 'Motif : {reason}. Touchez pour en prendre de nouvelles.'],
     test: ['Les notifications sont activées ✅', 'Nous vous préviendrons ici avant le retour de votre voiture. Bonne route !'],
   },
 }
@@ -187,7 +194,9 @@ Deno.serve(async (req) => {
       const lang = p?.language || 'en', w = words(lang)
       const payload = n.kind === 'return_reminder'
         ? reminder(lang, p?.full_name, n.data?.car || '', n.data?.endsAt, n.booking_id)
-        : { title: n.title || side(lang, w.message), body: n.body || '', url: 'notifications', tag: `msg-${n.id}`, dir: textDir(lang) }
+        : n.kind === 'docs_rejected' // short: what was wrong, and a tap opens the photos
+          ? { title: side(lang, w.rejected[0]), body: side(lang, fill(w.rejected[1], { reason: n.data?.reason || '' })), url: 'documents', tag: 'docs-rejected', lang: lang === 'ku' ? 'ckb' : lang, dir: textDir(lang) }
+          : { title: n.title || side(lang, w.message), body: n.body || '', url: 'notifications', tag: `msg-${n.id}`, dir: textDir(lang) }
       return json({ sent: await pushTo(n.customer_id, payload) })
     }
     return json({ error: 'Unknown request.' }, 400)

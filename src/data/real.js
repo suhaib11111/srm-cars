@@ -196,16 +196,31 @@ async function withUrls(rows) {
 }
 export async function myDocuments() {
   const out = {}
-  must(await sb.from('documents').select('*').eq('customer_id', await uid())).forEach((x) => { out[x.kind] = docOut(x) })
+  ;(await withUrls(must(await sb.from('documents').select('*').eq('customer_id', await uid())))).forEach((x) => { out[x.kind] = x })
   return out
 }
 export async function uploadDocument(file, kind) { await upload(file, kind); return true }
+/** Take back a wrong photo, file and row (schema-11.sql). Not one the office already approved: that one is replaced instead. */
+export async function removeDocument(kind) {
+  const me = await uid()
+  const row = must(await sb.from('documents').select('path, status').eq('customer_id', me).eq('kind', kind).maybeSingle())
+  if (!row) return true
+  if (row.status === 'verified') throw new Error('The office already checked this photo. Take a new one to replace it.')
+  must(await sb.storage.from('documents').remove([row.path]))
+  const gone = must(await sb.from('documents').delete().eq('customer_id', me).eq('kind', kind).select('kind'))
+  if (!gone.length) throw new Error('This needs a database update: run the newest supabase/schema-*.sql file in the Supabase SQL Editor.')
+  return true
+}
 export async function customerDocs(customerId) { return withUrls(must(await sb.from('documents').select('*').eq('customer_id', customerId))) }
 /** Photos staff took at the desk for one rental (walk-ins) */
 export async function bookingDocs(bookingId) { return withUrls(must(await sb.from('documents').select('*').eq('booking_id', bookingId))) }
 /** Approve all of a customer's photos, or reject some (kinds) or all with a reason the customer sees */
 export async function reviewDocs(customerId, approve, reason = null, kinds = null) {
   must(await sb.rpc('review_documents', { p_customer: customerId, p_approve: approve, p_reason: reason, p_kinds: kinds }))
+  // rejected: a short message in the customer's Notifications and on their phone (schema-11.sql allows the kind)
+  if (!approve) {
+    try { pushNotice(await sendNotice({ customerId, kind: 'docs_rejected', data: { reason: reason?.trim() || '', kinds } })) } catch { /* the rejection is saved; only the message failed */ }
+  }
   return true
 }
 export const verifyDocs = (customerId) => reviewDocs(customerId, true)

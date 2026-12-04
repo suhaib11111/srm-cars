@@ -656,5 +656,11 @@ export default {
  "Too bright. Move away from direct light, then retake.": "Trop lumineux. Éloignez-vous de la lumière directe, puis reprenez.",
  "Too blurry. Hold the phone still and let it focus, then retake.": "Trop flou. Tenez le téléphone immobile et laissez-le faire la mise au point, puis reprenez.",
  "The card is too small. Move closer so it fills the frame.": "La carte est trop petite. Rapprochez-vous pour qu'elle remplisse le cadre.",
- "This photo could not be opened. Try another one.": "Impossible d'ouvrir cette photo. Essayez-en une autre."
+ "This photo could not be opened. Try another one.": "Impossible d'ouvrir cette photo. Essayez-en une autre.",
+ "Remove {doc}, {side}": "Supprimer {doc}, {side}",
+ "Remove this photo? You can take a new one any time.": "Supprimer cette photo ? Vous pourrez en prendre une nouvelle à tout moment.",
+ "The office already checked this photo. Take a new one to replace it.": "L'agence a déjà vérifié cette photo. Prenez-en une nouvelle pour la remplacer.",
+ "Choose a number to call": "Choisissez un numéro à appeler",
+ "Photos not accepted": "Photos refusées",
+ "Reason: {reason}. Tap to take new ones.": "Motif : {reason}. Touchez pour en prendre de nouvelles."
 }
