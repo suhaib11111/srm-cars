@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Camera, Check, CircleAlert, Clock, CreditCard, IdCard, Lock, ShieldCheck, Trash2 } from 'lucide-react'
-import { Button } from '../../components'
+import { Camera, Check, CircleAlert, Clock, CreditCard, IdCard, Lock, ShieldCheck, Trash2, X } from 'lucide-react'
+import { Button, IconButton } from '../../components'
 import CardCamera from '../../components/CardCamera'
 import { BottomBar, ErrorNote, Loading, Screen, TopBar } from '../../components/ui'
 import api from '../../data/api'
@@ -26,17 +26,22 @@ export function myDocsState(have = {}) {
 }
 
 /** The four photos, taken with the card camera. Used inside the booking and from Profile → My documents. */
-export function DocumentBoxes({ onReady }) {
+export function DocumentBoxes({ onReady, selecting = false, onSelectDone, onDeletable }) {
   const { t } = useI18n()
   const docs = useLoad(() => api.myDocuments(), [])
   const [have, setHave] = useState({})
   const [preview, setPreview] = useState({})
   const [cam, setCam] = useState(null) // the photos to take now
   const [error, setError] = useState(null)
-  const [removing, setRemoving] = useState(null)
+  const [picked, setPicked] = useState([]) // photos ticked to delete
+  const [deleting, setDeleting] = useState(false)
 
+  // a wrong photo can be deleted; the ones the office approved stay (they can still be replaced)
+  const deletable = ALL.filter((k) => have[k] && have[k].status !== 'verified')
   useEffect(() => { if (docs.data) setHave(docs.data) }, [docs.data])
   useEffect(() => { onReady?.(ALL.every((k) => have[k])) }, [have, onReady])
+  useEffect(() => { onDeletable?.(deletable.length) }, [deletable.length, onDeletable])
+  useEffect(() => { if (!selecting) setPicked([]) }, [selecting])
 
   async function save(kind, blob) {
     await api.uploadDocument(blob, kind) // always "pending": the office checks it by eye
@@ -47,15 +52,18 @@ export function DocumentBoxes({ onReady }) {
     if (kinds.some((k) => have[k]?.status === 'verified') && !window.confirm(t('New photos must be checked again by the office. Continue?'))) return
     setError(null); setCam(kinds)
   }
-  // a wrong photo (not one the office approved) can be taken back
-  async function remove(kind) {
-    if (!window.confirm(t('Remove this photo? You can take a new one any time.'))) return
-    setRemoving(kind); setError(null)
+  const pick = (kind) => setPicked((p) => (p.includes(kind) ? p.filter((k) => k !== kind) : [...p, kind]))
+  const allPicked = deletable.length > 0 && deletable.every((k) => picked.includes(k))
+  async function deletePicked() {
+    setDeleting(true); setError(null)
+    const without = (kind) => (o) => { const n = { ...o }; delete n[kind]; return n }
     try {
-      await api.removeDocument(kind)
-      const without = (o) => { const n = { ...o }; delete n[kind]; return n }
-      setHave(without); setPreview(without)
-    } catch (x) { setError(x) } finally { setRemoving(null) }
+      for (const kind of picked) {
+        await api.removeDocument(kind)
+        setHave(without(kind)); setPreview(without(kind)); setPicked((p) => p.filter((k) => k !== kind))
+      }
+      onSelectDone?.()
+    } catch (x) { setError(x) } finally { setDeleting(false) }
   }
 
   if (docs.loading && !docs.data) return <Loading rows={2} height={160} />
@@ -79,9 +87,11 @@ export function DocumentBoxes({ onReady }) {
           <span className="grow"><b>{head[0]}</b><small>{head[1]}</small></span>
           {['pending', 'rejected', 'verified'].includes(state) && <span className={`status ${state === 'verified' ? 'status-confirmed' : state === 'rejected' ? 'status-cancelled' : 'status-pending'}`}>{word[state]}</span>}
         </div>
-        {todo.length > 0
-          ? <Button full icon={<Camera />} onClick={() => open(todo)}>{todo.length === 4 ? t('Take the 4 photos') : t('Take {n} photos', { n: todo.length })}</Button>
-          : <Button full variant="glass" icon={<Camera />} onClick={() => open(ALL)}>{t('Replace all photos')}</Button>}
+        {selecting
+          ? <p className={s.pickHint}>{t("Tap the photos to delete. Photos the office approved can't be deleted.")}</p>
+          : todo.length > 0
+            ? <Button full icon={<Camera />} onClick={() => open(todo)}>{todo.length === 4 ? t('Take the 4 photos') : t('Take {n} photos', { n: todo.length })}</Button>
+            : <Button full variant="glass" icon={<Camera />} onClick={() => open(ALL)}>{t('Replace all photos')}</Button>}
       </section>
       {GROUPS.map((g) => (
         <section key={g.title} className={`card ${s.docGroup}`}>
@@ -93,23 +103,19 @@ export function DocumentBoxes({ onReady }) {
             {g.kinds.map(([kind, side]) => {
               const x = have[kind]
               const pic = preview[kind] || x?.url
+              const canPick = deletable.includes(kind), on = picked.includes(kind)
               return (
-                <div key={kind} className={s.slot}>
-                  <button type="button" className={`${s.box}${x?.status === 'verified' ? ' ' + s.done : ''}${x?.status === 'rejected' ? ' ' + s.bad : ''}`}
-                    onClick={() => open([kind])} aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })}>
-                    {pic && <img src={pic} alt="" />}
-                    <span>
-                      {x?.status === 'verified' ? <span className={s.tick}><Check /></span> : x?.status === 'rejected' ? <CircleAlert /> : x ? <Clock /> : <Camera />}
-                      {x ? `${t(side)} · ${word[x.status]}` : t('Take {side}', { side: t(side).toLowerCase() })}
-                    </span>
-                  </button>
-                  {x && x.status !== 'verified' && (
-                    <button type="button" className={s.remove} disabled={removing === kind} onClick={() => remove(kind)}
-                      aria-label={t('Remove {doc}, {side}', { doc: t(g.title), side: t(side) })}>
-                      <Trash2 aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
+                <button key={kind} type="button"
+                  className={`${s.box}${x?.status === 'verified' ? ' ' + s.done : ''}${x?.status === 'rejected' ? ' ' + s.bad : ''}${selecting ? ' ' + s.picking : ''}${on ? ' ' + s.picked : ''}`}
+                  disabled={selecting && !canPick} aria-pressed={selecting && canPick ? on : undefined}
+                  onClick={() => (selecting ? pick(kind) : open([kind]))} aria-label={t('{doc}, {side}', { doc: t(g.title), side: t(side) })}>
+                  {pic && <img src={pic} alt="" />}
+                  {selecting && canPick && <i className={s.check} aria-hidden="true">{on && <Check />}</i>}
+                  <span>
+                    {x?.status === 'verified' ? <span className={s.tick}><Check /></span> : x?.status === 'rejected' ? <CircleAlert /> : x ? <Clock /> : <Camera />}
+                    {x ? `${t(side)} · ${word[x.status]}` : t('Take {side}', { side: t(side).toLowerCase() })}
+                  </span>
+                </button>
               )
             })}
           </div>
@@ -118,6 +124,16 @@ export function DocumentBoxes({ onReady }) {
       <ErrorNote error={error} />
       <p className="notice plain"><Lock size={16} aria-hidden="true" style={{ flex: 'none' }} /><span className="grow">{t('Encrypted. Only the rental team can see them.')}</span></p>
       {cam && <CardCamera kinds={cam} onPhoto={save} onClose={() => { setCam(null); docs.reload() }} />}
+      {selecting && (
+        <BottomBar>
+          <button type="button" className="link grow" style={{ textAlign: 'start' }} onClick={() => setPicked(allPicked ? [] : deletable)}>
+            {allPicked ? t('Deselect all') : t('Select all')}
+          </button>
+          <Button size="md" icon={<Trash2 />} loading={deleting} disabled={!picked.length} onClick={deletePicked} className={s.deleteBtn}>
+            {t('Delete ({n})', { n: picked.length })}
+          </Button>
+        </BottomBar>
+      )}
     </>
   )
 }
@@ -165,11 +181,16 @@ export default function Documents() {
 /** Profile → My documents */
 export function MyDocuments() {
   const { t } = useI18n()
+  const [selecting, setSelecting] = useState(false)
+  const [deletable, setDeletable] = useState(0)
+  useEffect(() => { if (!deletable) setSelecting(false) }, [deletable])
   return (
-    <Screen glow="top">
-      <TopBar title={t('My documents')} back="/profile" />
+    <Screen glow="top" bar={selecting}>
+      <TopBar title={t('My documents')} back="/profile" right={selecting
+        ? <IconButton label={t('Cancel')} icon={<X />} onClick={() => setSelecting(false)} />
+        : deletable > 0 && <IconButton label={t('Delete photos')} icon={<Trash2 />} onClick={() => setSelecting(true)} />} />
       <p className="muted small">{t('Upload once. We use them for every booking.')}</p>
-      <DocumentBoxes />
+      <DocumentBoxes selecting={selecting} onSelectDone={() => setSelecting(false)} onDeletable={setDeletable} />
     </Screen>
   )
 }

@@ -35,17 +35,7 @@
 .box span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .box.done { border: 1.5px solid rgba(var(--lime-rgb), 0.7); background: rgba(var(--lime-rgb), 0.08); color: var(--accent); }
 .box.done .tick { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--on-accent); display: grid; place-items: center; }
-.box:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
-/* one photo + its remove button (the button sits in the top corner, outside the photo button) */
-.slot { position: relative; }
-.remove {
-  position: absolute; top: 6px; inset-inline-end: 6px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; border: 0;
-  display: grid; place-items: center; background: rgba(10, 13, 20, 0.72); color: #fff; cursor: pointer; transition: background-color 0.15s;
-}
-.remove svg { width: 16px; height: 16px; }
-.remove:hover { background: var(--danger); }
-.remove:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.remove:disabled { opacity: 0.5; cursor: default; }
+.box:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
 
 /* Booking sent */
 .sent { align-items: center; text-align: center; }
@@ -62,3 +52,17 @@
 .ticketHead b { font-size: 22px; font-weight: 800; }
 button.box { width: 100%; font: inherit; }
 .box.bad { border: 1.5px solid rgba(229, 118, 122, 0.8); background: rgba(229, 118, 122, 0.08); color: var(--danger); }
+
+/* My documents → trash icon: tick photos, then Delete */
+.box.picking img { opacity: 0.6; }
+.box.picking:disabled { opacity: 0.4; cursor: default; }
+.box.picked { border: 2px solid var(--lime); background: rgba(var(--lime-rgb), 0.1); }
+.box .check {
+  position: absolute; top: 8px; inset-inline-end: 8px; z-index: 1; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; border: 2px solid rgba(255, 255, 255, 0.95); background: rgba(10, 13, 20, 0.28);
+  box-shadow: 0 1px 4px rgba(10, 13, 20, 0.25); transition: background-color 0.15s, border-color 0.15s;
+}
+.box.picked .check { background: var(--lime); border-color: var(--lime); color: var(--on-accent); }
+.box .check svg { width: 15px; height: 15px; stroke-width: 3; }
+.pickHint { font-size: 13px; color: var(--text-2); }
+button.deleteBtn { background: var(--danger); border-color: var(--danger); color: #fff; padding: 0 20px; }

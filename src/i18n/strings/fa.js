@@ -657,10 +657,13 @@ export default {
  "Too blurry. Hold the phone still and let it focus, then retake.": "خیلی تار است. گوشی را ثابت نگه دارید تا فوکوس کند، سپس دوباره بگیرید.",
  "The card is too small. Move closer so it fills the frame.": "کارت خیلی کوچک است. نزدیک‌تر بیایید تا کادر را پر کند.",
  "This photo could not be opened. Try another one.": "این عکس باز نشد. عکس دیگری را امتحان کنید.",
- "Remove {doc}, {side}": "حذف {doc}، {side}",
- "Remove this photo? You can take a new one any time.": "این عکس حذف شود؟ هر وقت بخواهید می‌توانید عکس جدیدی بگیرید.",
  "The office already checked this photo. Take a new one to replace it.": "دفتر این عکس را قبلاً بررسی کرده است. برای تعویض، عکس جدیدی بگیرید.",
  "Choose a number to call": "یک شماره برای تماس انتخاب کنید",
  "Photos not accepted": "عکس‌ها پذیرفته نشدند",
- "Reason: {reason}. Tap to take new ones.": "دلیل: {reason}. برای گرفتن عکس‌های جدید ضربه بزنید."
+ "Reason: {reason}. Tap to take new ones.": "دلیل: {reason}. برای گرفتن عکس‌های جدید ضربه بزنید.",
+ "Delete photos": "حذف عکس‌ها",
+ "Select all": "انتخاب همه",
+ "Deselect all": "لغو انتخاب همه",
+ "Delete ({n})": "حذف ({n})",
+ "Tap the photos to delete. Photos the office approved can't be deleted.": "روی عکس‌هایی که می‌خواهید حذف کنید ضربه بزنید. عکس‌هایی که دفتر تأیید کرده حذف نمی‌شوند."
 }

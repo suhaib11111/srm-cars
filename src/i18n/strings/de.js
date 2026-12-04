@@ -657,10 +657,13 @@ export default {
  "Too blurry. Hold the phone still and let it focus, then retake.": "Zu unscharf. Halte das Handy ruhig, lass es scharf stellen und nimm neu auf.",
  "The card is too small. Move closer so it fills the frame.": "Die Karte ist zu klein. Geh näher ran, bis sie den Rahmen füllt.",
  "This photo could not be opened. Try another one.": "Dieses Foto ließ sich nicht öffnen. Versuch ein anderes.",
- "Remove {doc}, {side}": "{doc}, {side} entfernen",
- "Remove this photo? You can take a new one any time.": "Dieses Foto entfernen? Du kannst jederzeit ein neues aufnehmen.",
  "The office already checked this photo. Take a new one to replace it.": "Das Büro hat dieses Foto schon geprüft. Nimm ein neues auf, um es zu ersetzen.",
  "Choose a number to call": "Nummer zum Anrufen wählen",
  "Photos not accepted": "Fotos nicht angenommen",
- "Reason: {reason}. Tap to take new ones.": "Grund: {reason}. Tippe, um neue aufzunehmen."
+ "Reason: {reason}. Tap to take new ones.": "Grund: {reason}. Tippe, um neue aufzunehmen.",
+ "Delete photos": "Fotos löschen",
+ "Select all": "Alle auswählen",
+ "Deselect all": "Auswahl aufheben",
+ "Delete ({n})": "Löschen ({n})",
+ "Tap the photos to delete. Photos the office approved can't be deleted.": "Tippe auf die Fotos, die du löschen willst. Vom Büro bestätigte Fotos lassen sich nicht löschen."
 }
