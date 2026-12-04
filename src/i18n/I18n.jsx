@@ -89,6 +89,7 @@ export function I18nProvider({ children }) {
   const value = useMemo(() => ({
     ...translator(lang), lang, setLang, dir: info.dir, rtl: info.dir === 'rtl',
     money: (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US'),
+    to: info.dir === 'rtl' ? '←' : '→', // between two dates: Fri 4 Dec → Mon 7 Dec
     num: (n) => (Number(n) || 0).toLocaleString('en-US'),
   }), [lang, info, setLang])
 

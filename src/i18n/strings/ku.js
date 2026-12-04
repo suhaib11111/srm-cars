@@ -606,6 +606,14 @@ export default {
  "We could not get your location. Type the address, or send it in the chat.": "نەمانتوانی شوێنەکەت بزانین. ناونیشانەکە بنووسە، یان لە چاتەکەدا بینێرە.",
  "When you rent a car from us, it shows up here.": "کاتێک ئۆتۆمبێلێکمان لێ بەکرێ دەگریت، لێرە دەردەکەوێت.",
  "Packages": "پاکێجەکان",
+ "Sign in with your phone number or Google.": "بە ژمارەی مۆبایلەکەت یان بە Google بچۆ ژوورەوە.",
+ "Sign in with your Google account.": "بە هەژماری Google ـەکەت بچۆ ژوورەوە.",
+ "Phone number": "ژمارەی مۆبایل",
+ "Send code by SMS": "ناردنی کۆد بە SMS",
+ "Enter a mobile number, like 0750 123 4567.": "ژمارەیەکی مۆبایل بنووسە، وەک 0750 123 4567.",
+ "Sign-in with a phone number is not turned on yet. Use Google.": "چوونەژوورەوە بە ژمارەی مۆبایل هێشتا چالاک نەکراوە. Google بەکاربهێنە.",
+ "Wrong code. Check the SMS and try again.": "کۆدەکە هەڵەیە. SMS ـەکە بپشکنە و دووبارە هەوڵ بدەرەوە.",
+ "Google sign-in did not work. Try again.": "چوونەژوورەوە بە Google سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.",
  "1 free day": "1 ڕۆژی بەخۆڕایی",
  "Admin": "بەڕێوەبردن",
  "All": "هەموو",
@@ -1109,5 +1117,7 @@ export default {
  "Coming back today": "ئەمڕۆ دەگەڕێنەوە",
  "Timeline": "هێڵی کات",
  "Booked": "حیجزکراوە",
- "Returned": "گەڕاوەتەوە"
+ "Returned": "گەڕاوەتەوە",
+ "{a} of {b} cars out": "{a} لە {b} ئۆتۆمبێل بەکرێدراون",
+ "This month": "ئەم مانگە"
 }

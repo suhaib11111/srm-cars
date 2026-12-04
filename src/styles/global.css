@@ -73,6 +73,12 @@ svg {
   max-width: none;
 }
 
+/* Kurdish, Arabic and Persian: Arabic letters need more room between lines in big titles,
+   and phone numbers, emails, prices and dates (always written left to right) still sit on the right like the rest */
+:root[dir='rtl'] :is(h1, h2, h3) { line-height: 1.35; }
+[dir='rtl'] :is(input[dir='ltr'], input[type='tel'], input[type='email'], input[type='number'], input[type='date'], input[type='time'])::placeholder { text-align: right; }
+[dir='rtl'] :is(input[dir='ltr'], input[type='tel'], input[type='email'], input[type='number'], input[type='date'], input[type='time']) { text-align: right; }
+
 /* Icons that point a direction (arrows, chevrons) turn around in Kurdish, Arabic and Persian */
 [dir='rtl'] .flip-rtl {
   transform: scaleX(-1);

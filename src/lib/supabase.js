@@ -22,6 +22,17 @@ export const sendEmailCode = (email) =>
 export const verifyEmailCode = (email, token) => supabase.auth.verifyOtp({ email, token, type: 'email' })
 export const signOut = () => supabase.auth.signOut()
 
+// Phone number + a 6-digit SMS code. Works once Supabase → Authentication → Sign In / Providers → Phone is on
+// (with an SMS provider such as Twilio). Until then the login screen shows Google only.
+export const sendPhoneCode = (phone) => supabase.auth.signInWithOtp({ phone })
+export const verifyPhoneCode = (phone, token) => supabase.auth.verifyOtp({ phone, token, type: 'sms' })
+export async function phoneLoginOn() {
+  try {
+    const r = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY } })
+    return !!(await r.json()).external?.phone
+  } catch { return false }
+}
+
 // ── Cars: budget range + filters (Budget & filters screen) ──
 export async function getCars({ min = 0, max = 10000, occasion, gearbox, type } = {}) {
   let q = supabase.from('cars').select('*')

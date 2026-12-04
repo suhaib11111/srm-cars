@@ -157,3 +157,8 @@
   .photo { height: auto; aspect-ratio: 4 / 3; }
   .thumb { width: 140px; height: 104px; }
 }
+
+/* side by side on iPads and laptops: every card as tall as its neighbours, buttons on one line at the bottom */
+.offer { display: flex; flex-direction: column; }
+.offer .body { flex: 1; display: flex; flex-direction: column; }
+.offer .actions { margin-top: auto; padding-top: 16px; }

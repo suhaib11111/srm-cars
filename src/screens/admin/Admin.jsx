@@ -240,7 +240,7 @@ const RULES = [
 ]
 
 export function AdminSales() {
-  const { t, money, fmt, day, dayTime } = useI18n()
+  const { t, money, fmt, day, dayTime, to } = useI18n()
   const { bookings, all } = useAdminData()
   const sent = useLoad(() => api.sentReminders(), [])
   const now = new Date()
@@ -315,7 +315,7 @@ export function AdminSales() {
                 <table className={s.table}>
                   <thead><tr><th>{t('Car')}</th><th>{t('Customer')}</th><th>{t('Dates')}</th><th>{t('Total')}</th></tr></thead>
                   <tbody>{rows.map((b) => (
-                    <tr key={b.id}><td><b>{b.car?.name}</b><br /><span className="faint">{bookingCode(b.id)}</span></td><td>{b.customer?.name}<br /><span className="faint">{t(b.occasion || '')}</span></td><td>{day(b.startsAt)} → {day(b.endsAt)}<br /><span className="faint">{t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })} × {money(b.car?.pricePerDay)}</span></td><td><b className="lime-text">{money(b.total)}</b><br /><StatusPill status={b.status} /></td></tr>
+                    <tr key={b.id}><td><b>{b.car?.name}</b><br /><span className="faint">{bookingCode(b.id)}</span></td><td>{b.customer?.name}<br /><span className="faint">{t(b.occasion || '')}</span></td><td>{day(b.startsAt)} {to} {day(b.endsAt)}<br /><span className="faint">{t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })} × {money(b.car?.pricePerDay)}</span></td><td><b className="lime-text">{money(b.total)}</b><br /><StatusPill status={b.status} /></td></tr>
                   ))}</tbody>
                 </table>
               </div>

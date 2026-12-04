@@ -60,7 +60,7 @@ export default function MyBookings() {
 }
 
 function BookingCard({ b, onChange }) {
-  const { t, day, money } = useI18n()
+  const { t, day, money, to } = useI18n()
   const nav = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
@@ -76,7 +76,7 @@ function BookingCard({ b, onChange }) {
         <div className="grow">
           <StatusPill status={b.status} />
           <b className={s.bName}>{b.car?.name}</b>
-          <small className="muted">{day(b.startsAt)} → {day(b.endsAt)} · {t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })}</small>
+          <small className="muted">{day(b.startsAt)} {to} {day(b.endsAt)} · {t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })}</small>
         </div>
       </div>
       <div className="between">
@@ -99,7 +99,7 @@ function BookingCard({ b, onChange }) {
 /** Booking details: status timeline, map, call / WhatsApp, cancel */
 export function BookingDetails() {
   const { id } = useParams()
-  const { t, money, day, dayTime } = useI18n()
+  const { t, money, day, dayTime, to } = useI18n()
   const q = useLoad(() => api.getBooking(id), [id])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
@@ -134,7 +134,7 @@ export function BookingDetails() {
         <div className="grow">
           <StatusPill status={b.status} />
           <b className={s.bName} style={{ fontSize: 20 }}>{b.car?.name}</b>
-          <small className="muted">{day(b.startsAt)} → {day(b.endsAt)} · {t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })}</small>
+          <small className="muted">{day(b.startsAt)} {to} {day(b.endsAt)} · {t('{n} days', { n: rentalDays(b.startsAt, b.endsAt) })}</small>
           <p className={s.heroPrice}><b>{money(b.total)}</b> {t('pay at pick-up')}{b.occasion ? ' · ' + t(b.occasion) : ''}</p>
         </div>
         <CarImage car={b.car} className={s.heroImg} />

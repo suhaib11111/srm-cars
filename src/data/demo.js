@@ -216,6 +216,20 @@ export async function verifyEmailCode(email, code) {
   return wait(getSessionSync())
 }
 export async function signInWithGoogle() { return verifyEmailCode('google.demo@gmail.com', '000000') }
+// Demo: any phone number + any 6 digits. The same number is the same account.
+export const phoneLoginOn = () => wait(true)
+export const sendPhoneCode = (phone) => wait({ phone })
+export async function verifyPhoneCode(phone, code) {
+  if (!/^\d{6}$/.test(code)) throw new Error('Wrong code. Check the SMS and try again.')
+  const d = load(), digits = (x) => (x || '').replace(/\D/g, '').replace(/^0(?=7)/, '964')
+  let p = d.profiles.find((x) => x.phone && digits(x.phone) === digits(phone))
+  if (!p) {
+    p = { id: 'u-' + Date.now().toString(36), full_name: '', phone, email: '', role: 'owner', language: 'en', blocked: false, on_shift: false, created_at: new Date().toISOString() }
+    d.profiles.push(p); save()
+  }
+  localStorage.setItem(SESSION, JSON.stringify({ user: { id: p.id, phone } })); emit()
+  return wait(getSessionSync())
+}
 export async function signOut() { localStorage.removeItem(SESSION); emit(); return wait(true) }
 export async function getProfile() { return wait(profileOut(load().profiles.find((p) => p.id === me()))) }
 export async function updateProfile(patch) {

@@ -605,5 +605,13 @@ export default {
  "Dates, number of days, questions…": "Tarihler, gün sayısı, sorular…",
  "We could not get your location. Type the address, or send it in the chat.": "Konumunu alamadık. Adresi yaz ya da sohbette gönder.",
  "When you rent a car from us, it shows up here.": "Bizden araç kiraladığında burada görünür.",
- "Packages": "Paketler"
+ "Packages": "Paketler",
+ "Sign in with your phone number or Google.": "Telefon numaran veya Google ile giriş yap.",
+ "Sign in with your Google account.": "Google hesabınla giriş yap.",
+ "Phone number": "Telefon numarası",
+ "Send code by SMS": "Kodu SMS ile gönder",
+ "Enter a mobile number, like 0750 123 4567.": "Bir cep numarası gir, ör. 0750 123 4567.",
+ "Sign-in with a phone number is not turned on yet. Use Google.": "Telefonla giriş henüz açık değil. Google ile giriş yap.",
+ "Wrong code. Check the SMS and try again.": "Kod yanlış. SMS'i kontrol edip tekrar dene.",
+ "Google sign-in did not work. Try again.": "Google ile giriş olmadı. Tekrar dene."
 }

@@ -605,5 +605,13 @@ export default {
  "Dates, number of days, questions…": "تاریخ‌ها، تعداد روزها، سؤال‌ها…",
  "We could not get your location. Type the address, or send it in the chat.": "نتوانستیم موقعیت شما را پیدا کنیم. آدرس را بنویسید یا در گفتگو بفرستید.",
  "When you rent a car from us, it shows up here.": "وقتی از ما ماشین اجاره کنید، اینجا نمایش داده می‌شود.",
- "Packages": "بسته‌ها"
+ "Packages": "بسته‌ها",
+ "Sign in with your phone number or Google.": "با شماره موبایل یا Google وارد شوید.",
+ "Sign in with your Google account.": "با حساب Google خود وارد شوید.",
+ "Phone number": "شماره موبایل",
+ "Send code by SMS": "ارسال کد با پیامک",
+ "Enter a mobile number, like 0750 123 4567.": "یک شماره موبایل وارد کنید، مثل 0750 123 4567.",
+ "Sign-in with a phone number is not turned on yet. Use Google.": "ورود با شماره موبایل هنوز فعال نیست. از Google استفاده کنید.",
+ "Wrong code. Check the SMS and try again.": "کد اشتباه است. پیامک را بررسی کنید و دوباره امتحان کنید.",
+ "Google sign-in did not work. Try again.": "ورود با Google انجام نشد. دوباره امتحان کنید."
 }

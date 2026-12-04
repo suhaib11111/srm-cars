@@ -11,6 +11,16 @@ export const OFFICE = {
 export const waLink = (text = '', number = OFFICE.phones[0]) =>
   `https://wa.me/${number.replace(/\D/g, '').replace(/^0(?=7)/, '964')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
+/** What a customer types → the international form for SMS: 0750 123 4567 → +9647501234567. null when it isn't a mobile number. */
+export function toE164(input = '') {
+  let d = input.replace(/[^\d+]/g, '')
+  if (d.startsWith('+')) d = d.slice(1)
+  else if (d.startsWith('00')) d = d.slice(2)
+  else if (d.startsWith('0')) d = '964' + d.slice(1)
+  else if (/^7\d{9}$/.test(d)) d = '964' + d
+  return /^\d{10,15}$/.test(d) ? '+' + d : null
+}
+
 // 0750… → +964750…, so the call also works from a foreign SIM
 export const telLink = (phone = OFFICE.phones[0]) => `tel:${phone.replace(/[^\d+]/g, '').replace(/^0(?=7)/, '+964')}`
 

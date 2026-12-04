@@ -606,6 +606,14 @@ export default {
  "We could not get your location. Type the address, or send it in the chat.": "تعذر تحديد موقعك. اكتب العنوان أو أرسله في المحادثة.",
  "When you rent a car from us, it shows up here.": "عندما تستأجر سيارة منا، ستظهر هنا.",
  "Packages": "الباقات",
+ "Sign in with your phone number or Google.": "سجّل الدخول برقم هاتفك أو بحساب Google.",
+ "Sign in with your Google account.": "سجّل الدخول بحساب Google الخاص بك.",
+ "Phone number": "رقم الهاتف",
+ "Send code by SMS": "إرسال الرمز عبر SMS",
+ "Enter a mobile number, like 0750 123 4567.": "اكتب رقم هاتف محمول، مثل 0750 123 4567.",
+ "Sign-in with a phone number is not turned on yet. Use Google.": "تسجيل الدخول برقم الهاتف غير مفعّل بعد. استخدم Google.",
+ "Wrong code. Check the SMS and try again.": "الرمز غير صحيح. تحقق من الرسالة وحاول مجددًا.",
+ "Google sign-in did not work. Try again.": "لم ينجح تسجيل الدخول بـ Google. حاول مرة أخرى.",
  "1 free day": "يوم واحد مجاني",
  "Admin": "الإدارة",
  "All": "الكل",
@@ -1109,5 +1117,7 @@ export default {
  "Coming back today": "تعود اليوم",
  "Timeline": "الخط الزمني",
  "Booked": "محجوزة",
- "Returned": "أُعيدت"
+ "Returned": "أُعيدت",
+ "{a} of {b} cars out": "{a} من {b} سيارات مؤجرة",
+ "This month": "هذا الشهر"
 }

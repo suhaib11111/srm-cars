@@ -247,7 +247,7 @@ button.kpi:active { transform: scale(0.98); }
 [data-theme='dark'] .avatar { color: color-mix(in srgb, var(--c) 50%, #fff); background: color-mix(in srgb, var(--c) 30%, var(--surface)); }
 
 /* ---------- customers: one card per person ---------- */
-.peopleGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.peopleGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: stretch; }
 .pcard { display: flex; flex-direction: column; border-radius: 20px; background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow); transition: border-color var(--fast); }
 .pcardOpen { grid-column: 1 / -1; border-color: rgba(var(--lime-rgb), 0.45); }
 .pHead { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; }

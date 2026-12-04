@@ -13,6 +13,18 @@ import s from './Calendar.module.css'
 
 const SHOWN = 3 // cars inside one day box; the rest is "+2"
 const noon = (key) => new Date(key + 'T12:00')
+const weekend = (key) => [5, 6].includes(noon(key).getDay()) // Friday and Saturday
+
+/** For each day of the month: the cars that are out (booked requests not counted until the office confirms them) */
+function carsOutByDay(rentals, keys) {
+  const map = Object.fromEntries(keys.map((k) => [k, new Set()]))
+  for (const r of rentals) {
+    if (r.b.status === 'pending') continue
+    const a = r.out, e = ymd(r.until)
+    for (const k of keys) if (k >= a && k <= e) map[k].add(r.b.carId)
+  }
+  return map
+}
 
 /** One rental with the days the calendar needs. A car that is late stays out until it is really back. */
 function rentalOf(b, cars, now) {
@@ -29,7 +41,7 @@ function Photo({ car, className, sizes = '120px' }) {
 }
 
 export default function AdminCalendar() {
-  const { t, fmt, monthYear, day } = useI18n()
+  const { t, fmt, monthYear, day, to } = useI18n()
   const { bookings, cars, all, everyCar, fleet, reload } = useAdminData()
   const today = ymd(new Date())
   const [sel, setSel] = useState(today)
@@ -59,6 +71,8 @@ export default function AdminCalendar() {
   const first = new Date(y, m - 1, 1)
   const cells = [...Array(first.getDay()).fill(null), ...Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => ymd(new Date(y, m - 1, i + 1)))]
   const weekdays = Array.from({ length: 7 }, (_, i) => ['short', 'narrow'].map((weekday) => fmt(new Date(2026, 10, 1 + i), { weekday }))) // 1 Nov 2026 is a Sunday
+  const keys = cells.filter(Boolean)
+  const busy = useMemo(() => carsOutByDay(rentals, keys), [rentals, month]) // eslint-disable-line react-hooks/exhaustive-deps
   const move = (n) => setMonth(ymd(new Date(y, m - 1 + n, 1)).slice(0, 7))
   const show = (key) => { setSel(key); setMonth(key.slice(0, 7)) }
   const span = rentals.find((r) => r.b.id === picked)
@@ -69,7 +83,7 @@ export default function AdminCalendar() {
   const rank = (r) => (r.late ? 0 : r.ret === sel ? 1 : r.out === sel ? 2 : 3)
   const out = rentals
     .filter((r) => (r.from < d1 && r.until >= d0) || r.out === sel || r.ret === sel)
-    .sort((a, z) => rank(a) - rank(z) || a.back - z.back)
+    .sort((a, z) => (z.b.id === picked) - (a.b.id === picked) || rank(a) - rank(z) || a.back - z.back)
   // a car that already came back today is free again
   const taken = new Set(out.filter((r) => !(sel === today && r.b.status === 'completed')).map((r) => r.b.carId))
   const garage = fleet.filter((c) => c.status === 'maintenance')
@@ -99,13 +113,13 @@ export default function AdminCalendar() {
           <section className={s.month} aria-label={monthYear(first)}>
             <header className={s.bar}>
               <h2 aria-live="polite">{monthYear(first)}</h2>
+              <div className={s.view}>
+                <Segmented label={t('Show')} value={view} onChange={setView} options={[{ value: 'month', label: t('Month') }, { value: 'timeline', label: t('Timeline') }]} />
+              </div>
               <button type="button" className={s.today} onClick={() => show(today)}>{t('Today')}</button>
               <button type="button" className={s.arrow} aria-label={t('Previous month')} onClick={() => move(-1)}><ChevronLeft className="flip-rtl" /></button>
               <button type="button" className={s.arrow} aria-label={t('Next month')} onClick={() => move(1)}><ChevronRight className="flip-rtl" /></button>
             </header>
-            <div className={s.view}>
-              <Segmented label={t('Show')} value={view} onChange={setView} options={[{ value: 'month', label: t('Month') }, { value: 'timeline', label: t('Timeline') }]} />
-            </div>
             {view === 'month' ? (
               <ul className={s.legend}>
                 <li className={s.out}><i><KeyRound /></i>{t('Rented day')}</li>
@@ -121,7 +135,7 @@ export default function AdminCalendar() {
               </ul>
             )}
             {view === 'timeline' ? (
-              <Timeline y={y} m={m} fleet={fleet} rentals={rentals} today={today} sel={sel} picked={picked}
+              <Timeline y={y} m={m} fleet={fleet} rentals={rentals} busy={busy} today={today} sel={sel} picked={picked}
                 onDay={(key) => { setSel(key); setTab('out') }}
                 onBar={(r, key) => { setPicked(r.b.id); setSel(key); setTab('out') }} />
             ) : (
@@ -131,11 +145,13 @@ export default function AdminCalendar() {
                 if (!key) return <span key={'e' + i} />
                 const list = events[key] || []
                 const inside = span && key >= span.out && key <= ymd(span.until)
+                const nOut = busy[key]?.size || 0
                 return (
                   <button
                     key={key} type="button" aria-pressed={sel === key} aria-current={key === today ? 'date' : undefined}
-                    aria-label={[day(noon(key)), ...list.map((e) => `${label[e.kind]}: ${e.r.car.model || e.r.car.name || ''}`)].join(', ')}
-                    className={`${s.day}${sel === key ? ' ' + s.sel : ''}${key === today ? ' ' + s.now : ''}${inside ? ' ' + s.inside : ''}`}
+                    aria-label={[day(noon(key)), ...list.map((e) => `${label[e.kind]}: ${e.r.car.model || e.r.car.name || ''}`), t('{a} of {b} cars out', { a: nOut, b: fleet.length })].join(', ')}
+                    title={t('{a} of {b} cars out', { a: nOut, b: fleet.length })}
+                    className={`${s.day}${sel === key ? ' ' + s.sel : ''}${key === today ? ' ' + s.now : ''}${inside ? ' ' + s.inside : ''}${weekend(key) ? ' ' + s.wknd : ''}`}
                     onClick={() => { setSel(key); setTab('out') }}
                   >
                     <b>{+key.slice(8)}</b>
@@ -146,6 +162,7 @@ export default function AdminCalendar() {
                       </span>
                     ))}
                     {list.length > SHOWN && <small>+{list.length - SHOWN}</small>}
+                    <span className={s.occ} aria-hidden="true"><i style={{ width: `${fleet.length ? Math.round((nOut / fleet.length) * 100) : 0}%` }} /></span>
                   </button>
                 )
               })}
@@ -207,8 +224,8 @@ function Rental({ r, on, onPick, onDay }) {
 }
 
 /** One line per car: a bar from the rented day to the return day. Tap a bar to see that rental; tap a day to see that day. */
-function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
-  const { t, fmt, day } = useI18n()
+function Timeline({ y, m, fleet, rentals, busy, today, sel, picked, onBar, onDay }) {
+  const { t, fmt, day, to } = useI18n()
   const n = new Date(y, m, 0).getDate()
   const keys = Array.from({ length: n }, (_, i) => ymd(new Date(y, m - 1, i + 1)))
   const first = keys[0], last = keys[n - 1]
@@ -226,7 +243,8 @@ function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
       })
     return { car, placed, lanes: Math.max(1, lanes.length) }
   })
-  const cols = (k) => `${k === today ? s.tlToday : ''}${k === sel ? ' ' + s.tlSel : ''}`
+  const cols = (k) => `${k === today ? s.tlToday : ''}${k === sel ? ' ' + s.tlSel : ''}${weekend(k) ? ' ' + s.tlWknd : ''}`
+  const daysOf = (id) => keys.filter((k) => busy[k]?.has(id)).length
   return (
     <div className={s.tlWrap}>
       <div className={s.tl} style={{ '--n': n }}>
@@ -244,7 +262,11 @@ function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
           <div key={car.id} className={s.tlRow}>
             <div className={s.tlCar}>
               <Photo car={car} className={s.tlPic} sizes="80px" />
-              <span><b>{car.model || car.name}</b>{car.plate && <small dir="ltr">{car.plate}</small>}</span>
+              <span>
+                <b>{car.model || car.name}</b>
+                {car.plate && <small dir="ltr">{car.plate}</small>}
+                <em className={s.tlUse} title={t('This month')}><span aria-hidden="true"><i style={{ width: `${Math.round((daysOf(car.id) / n) * 100)}%` }} /></span>{t('{n} days', { n: daysOf(car.id) })}</em>
+              </span>
             </div>
             <div className={s.tlTrack} style={{ '--lanes': lanes }}>
               {keys.map((k, i) => <i key={k} className={cols(k)} style={{ gridColumn: i + 1 }} />)}
@@ -254,8 +276,8 @@ function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
                   key={r.b.id} type="button"
                   className={`${s.tlBar} ${s['tl_' + kind(r)]}${r.out < first ? ' ' + s.cutStart : ''}${ymd(r.until) > last ? ' ' + s.cutEnd : ''}${picked === r.b.id ? ' ' + s.tlOn : ''}`}
                   style={{ gridColumn: `${+a.slice(8)} / ${+e.slice(8) + 1}`, gridRow: lane + 2 }}
-                  title={`${r.b.customer?.name || ''} · ${day(r.from)} → ${day(r.back)}`}
-                  aria-label={`${car.model || car.name}: ${r.b.customer?.name || ''}, ${day(r.from)} → ${day(r.back)}`}
+                  title={`${r.b.customer?.name || ''} · ${day(r.from)} ${to} ${day(r.back)}`}
+                  aria-label={`${car.model || car.name}: ${r.b.customer?.name || ''}, ${day(r.from)} ${to} ${day(r.back)}`}
                   onClick={() => onBar(r, a)}
                 >
                   <span>{r.b.customer?.name || t('Customer')}</span>
@@ -264,6 +286,12 @@ function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
             </div>
           </div>
         ))}
+        <div className={`${s.tlRow} ${s.tlFoot}`}>
+          <div className={s.tlCar}><b>{t('Rented out')}</b></div>
+          <div className={s.tlDays}>
+            {keys.map((k) => <span key={k} className={cols(k)} title={t('{a} of {b} cars out', { a: busy[k]?.size || 0, b: fleet.length })}>{busy[k]?.size || 0}</span>)}
+          </div>
+        </div>
       </div>
     </div>
   )

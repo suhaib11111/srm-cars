@@ -3,7 +3,7 @@
 // customers only see their own bookings, and roles can only be changed by managers.
 import {
   supabase as sb, signInWithGoogle as googleLogin, sendEmailCode as sendCode, verifyEmailCode as verifyCode,
-  signOut as logOut, uploadDocument as upload, documentUrl,
+  signOut as logOut, uploadDocument as upload, documentUrl, sendPhoneCode as sendSms, verifyPhoneCode as verifySms, phoneLoginOn as smsOn,
 } from '../lib/supabase'
 import imageCompression from 'browser-image-compression'
 import { splitName } from '../lib/brands'
@@ -86,6 +86,17 @@ export async function sendEmailCode(email) { const { error } = await sendCode(em
 export async function verifyEmailCode(email, code) {
   const { data, error } = await verifyCode(email, code)
   if (error) throw new Error(/expired/i.test(error.message) ? 'That code has expired. Send a new one.' : 'Wrong code. Check the email and try again.')
+  return data.session
+}
+export const phoneLoginOn = () => smsOn()
+export async function sendPhoneCode(phone) {
+  const { error } = await sendSms(phone)
+  if (error) throw /provider|unsupported|disabled/i.test(error.message) ? new Error('Sign-in with a phone number is not turned on yet. Use Google.')
+    : /invalid/i.test(error.message) ? new Error('Enter a mobile number, like 0750 123 4567.') : friendly(error)
+}
+export async function verifyPhoneCode(phone, code) {
+  const { data, error } = await verifySms(phone, code)
+  if (error) throw new Error(/expired/i.test(error.message) ? 'That code has expired. Send a new one.' : 'Wrong code. Check the SMS and try again.')
   return data.session
 }
 // The browser now leaves for Google and comes back signed in on `next`, so the caller must not move on by itself

@@ -12,9 +12,9 @@ export default function AboutYou() {
   const { t } = useI18n()
   const nav = useNavigate()
   const next = useLocation().state?.next || '/home'
-  const { profile, setProfile } = useApp()
+  const { profile, setProfile, user } = useApp()
   const [name, setName] = useState(profile?.fullName || '')
-  const [phone, setPhone] = useState(profile?.phone || '+964 ')
+  const [phone, setPhone] = useState(profile?.phone || (user?.phone ? '+' + user.phone.replace(/^\+/, '') : '+964 '))
   const welcome = !profile?.fullName
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

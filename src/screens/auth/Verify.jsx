@@ -13,6 +13,8 @@ export default function Verify() {
   const nav = useNavigate()
   const { state } = useLocation()
   const email = state?.email
+  const phone = state?.phone // signed in with a phone number: the code came by SMS
+  const to = phone || email
   const [digits, setDigits] = useState(Array(LEN).fill(''))
   const [left, setLeft] = useState(60)
   const [busy, setBusy] = useState(false)
@@ -26,7 +28,7 @@ export default function Verify() {
     return () => clearTimeout(id)
   }, [left])
 
-  if (!email) return <Navigate to="/login" replace />
+  if (!to) return <Navigate to="/login" replace />
   const code = digits.join('')
 
   function put(i, value) {
@@ -51,26 +53,26 @@ export default function Verify() {
     if (value.length !== LEN || busy) return
     setBusy(true); setError('')
     try {
-      await api.verifyEmailCode(email, value)
+      await (phone ? api.verifyPhoneCode(phone, value) : api.verifyEmailCode(email, value))
       const p = await api.getProfile().catch(() => null)
       const next = state?.from || '/home'
       nav(p && (!p.fullName || !p.phone) ? '/about-you' : next, { replace: true, state: { next } })
     } catch (err) {
-      setError(t(err.message || 'Wrong code. Check the email and try again.'))
+      setError(t(err.message || (phone ? 'Wrong code. Check the SMS and try again.' : 'Wrong code. Check the email and try again.')))
       setDigits(Array(LEN).fill('')); refs.current[0]?.focus()
     } finally { setBusy(false) }
   }
 
   async function resend() {
     setLeft(60); setError('')
-    try { await api.sendEmailCode(email) } catch (err) { setError(t(err.message)) }
+    try { await (phone ? api.sendPhoneCode(phone) : api.sendEmailCode(email)) } catch (err) { setError(t(err.message)) }
   }
 
   return (
     <Screen glow="bottom" className={s.auth}>
       <TopBar back="/login" />
       <h1>{t('Enter the code')}</h1>
-      <p>{t('We sent a 6-digit code to')}<br /><b dir="ltr">{email}</b></p>
+      <p>{t('We sent a 6-digit code to')}<br /><b dir="ltr">{to}</b></p>
       <div className={s.codeBoxes} role="group" aria-label={t('6-digit code')}>
         {digits.map((d, i) => (
           <input

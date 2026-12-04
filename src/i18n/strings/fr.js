@@ -605,5 +605,13 @@ export default {
  "Dates, number of days, questions…": "Dates, nombre de jours, questions…",
  "We could not get your location. Type the address, or send it in the chat.": "Impossible d'obtenir votre position. Écrivez l'adresse ou envoyez-la dans la discussion.",
  "When you rent a car from us, it shows up here.": "Quand vous louez une voiture chez nous, elle apparaît ici.",
- "Packages": "Forfaits"
+ "Packages": "Forfaits",
+ "Sign in with your phone number or Google.": "Connectez-vous avec votre numéro de téléphone ou Google.",
+ "Sign in with your Google account.": "Connectez-vous avec votre compte Google.",
+ "Phone number": "Numéro de téléphone",
+ "Send code by SMS": "Envoyer le code par SMS",
+ "Enter a mobile number, like 0750 123 4567.": "Saisissez un numéro de mobile, par ex. 0750 123 4567.",
+ "Sign-in with a phone number is not turned on yet. Use Google.": "La connexion par téléphone n'est pas encore activée. Utilisez Google.",
+ "Wrong code. Check the SMS and try again.": "Code incorrect. Vérifiez le SMS et réessayez.",
+ "Google sign-in did not work. Try again.": "La connexion Google n'a pas fonctionné. Réessayez."
 }
