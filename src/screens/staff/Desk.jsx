@@ -8,14 +8,14 @@
 //   Monthly sales owner and managers only
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, KeyRound, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileText, IdCard, KeyRound, Mail, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading } from '../../components/ui'
 import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
-import { telLink } from '../../lib/config'
+import { telLink, waLink } from '../../lib/config'
 import { DAY, isMonthly, priceOf, rentalDays, rentFor } from '../../lib/pricing'
 import { inReminderWindow, REMIND_WINDOW, reminderLink, staffReminder } from '../../lib/reminders'
 import { useLoad } from '../../state/App'
@@ -312,55 +312,47 @@ function RentForm({ cars, active, now, go, reload }) {
     )
   }
 
-  return (
-    <form className={s.rent} onSubmit={submit} noValidate>
-      <section className={s.pick} aria-labelledby="pick-car">
-        <h2 id="pick-car" className={s.h2}>{t('1. Choose the car')} <small>{t('{n} available', { n: free.length })}</small></h2>
-        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
-        {free.length + out.length > 0 && (
-          <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>
-            {free.map((c) => (
-              <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}`} onClick={() => setCarId(c.id)}>
-                <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}</span>
-                <b>{c.model || c.name}</b>
-                <small>{c.plate && <><bdi dir="ltr">{c.plate}</bdi> · </>}<bdi>{money(priceOf(c).amount)}</bdi>{t(priceOf(c).unit)}</small>
-                {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
-              </button>
-            ))}
-            {out.map((c) => (
-              <button key={c.id} type="button" role="radio" aria-checked="false" disabled className={`${s.pickTile} ${s.pickOut}`}>
-                <span className={s.pickPhoto}>{c.photos?.[0] && <img {...imgProps(c.photos[0], '180px')} alt="" loading="lazy" />}<span className={s.sticker}>{t('RENTED')}</span></span>
-                <b>{c.model || c.name}</b>
-                <small>{c.back ? t('Back {time}', { time: dayTime(c.back) }) : c.plate}</small>
-              </button>
-            ))}
-          </div>
-        )}
-      </section>
+  const step1 = mode === 'app' ? !!who : !!name.trim() && phone.replace(/\D/g, '').length >= 9
+  const step3 = !!car && ends - Date.now() > 30 * 60e3
+  const pickedName = mode === 'app' ? who?.fullName : name.trim()
+  const shown = (find.trim().length < 2 ? [...customers].sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt))) : matches).slice(0, 6)
+  const carTile = (c, isOut) => (
+    <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} disabled={isOut}
+      className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}${isOut ? ' ' + s.pickOut : ''}`} onClick={() => { setCarId(c.id); setErr('') }}>
+      <span className={s.pickPhoto}>
+        {c.photos?.[0] && <img {...imgProps(c.photos[0], '200px')} alt="" loading="lazy" />}
+        {isOut && <span className={s.sticker}>{t('RENTED')}</span>}
+        {c.plate && <span className={s.pickPlate}>{c.plate}</span>}
+      </span>
+      <b>{c.model || c.name}</b>
+      <small>{isOut ? (c.back ? t('Back {time}', { time: dayTime(c.back) }) : '') : <><bdi>{money(priceOf(c).amount)}</bdi>{t(priceOf(c).unit)}</>}</small>
+      {carId === c.id && <span className={s.tick}><Check aria-hidden="true" /></span>}
+    </button>
+  )
 
-      <section className={`${s.card} ${s.formCard}`} aria-labelledby="who">
-        <h2 id="who" className={s.h2}>{t('2. Customer and return')}</h2>
-        {car && (
-          <div className={s.chosen}>
-            <span className={s.chosenPhoto}>{car.photos?.[0] && <img {...imgProps(car.photos[0], '120px')} alt="" />}</span>
-            <span><b>{car.model || car.name}</b><small>{car.plate}</small></span>
+  return (
+    <form className={s.rentFlow} onSubmit={submit} noValidate>
+      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="who">
+        <header className={s.stepHead}>
+          <Step n={1} done={step1} id="who">{t('Customer')}</Step>
+          <div className={s.modes} role="radiogroup" aria-label={t('Customer')}>
+            {[['app', 'Has the app'], ['walkin', 'New walk-in']].map(([v, l]) => (
+              <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? s.on : ''} onClick={() => { setMode(v); setErr('') }}>{t(l)}</button>
+            ))}
           </div>
-        )}
-        <div className={s.modes} role="radiogroup" aria-label={t('Customer')}>
-          {[['app', 'Has the app'], ['walkin', 'New walk-in']].map(([v, l]) => (
-            <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? s.on : ''} onClick={() => { setMode(v); setErr('') }}>{t(l)}</button>
-          ))}
-        </div>
+        </header>
         {mode === 'app' ? (who ? (
           <div className={s.person}>
             <div className={s.personHead}>
-              <span className={s.initial} aria-hidden="true">{(who.fullName || '?')[0]}</span>
+              <Avatar name={who.fullName} />
               <span className={s.personText}><b>{who.fullName || t('No name yet')}</b><small dir="ltr">{who.phone || t('No phone')}{who.email ? ' · ' + who.email : ''}</small></span>
-              <button type="button" className={s.clear} aria-label={t('Pick someone else')} onClick={() => setWho(null)}><X aria-hidden="true" /></button>
+              <button type="button" className={s.clear} aria-label={t('Pick someone else')} title={t('Pick someone else')} onClick={() => setWho(null)}><X aria-hidden="true" /></button>
             </div>
             <p className={s.appNote}><Bell aria-hidden="true" />{t('Reminders go to their app automatically. WhatsApp is optional.')}</p>
-            <p className={s.docsTitle}>{t('ID and licence')}</p>
-            <DocsCheck customerId={who.id} startOpen />
+            <div className={s.personDocs}>
+              <p className={s.docsTitle}>{t('ID and licence')}</p>
+              <DocsCheck customerId={who.id} startOpen />
+            </div>
           </div>
         ) : (
           <div className={s.finder}>
@@ -369,53 +361,70 @@ function RentForm({ cars, active, now, go, reload }) {
               <span className="sr-only">{t('Find a customer')}</span>
               <input value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('Name, phone or email')} autoComplete="off" />
             </label>
-            {people.loading && !people.data ? <p className={s.faint}>{t('Loading customers…')}</p>
-              : find.trim().length < 2 ? <p className={s.faint}>{t('{n} people have an account. Type 2 letters to search.', { n: customers.length })}</p>
-              : matches.length ? (
-                <ul className={s.results}>
-                  {matches.map((p) => (
-                    <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
-                      <span className={s.initial} aria-hidden="true">{(p.fullName || '?')[0]}</span>
-                      <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
-                    </button></li>
-                  ))}
-                </ul>
-              ) : <p className={s.faint}>{t('No one found. Choose New walk-in to type their details.')}</p>}
+            {people.loading && !people.data ? <p className={s.faint}>{t('Loading customers…')}</p> : (
+              <>
+                <p className={s.faint}>{find.trim().length < 2 ? t('{n} people have an account. Type 2 letters to search.', { n: customers.length }) : !matches.length ? t('No one found. Choose New walk-in to type their details.') : null}</p>
+                {shown.length > 0 && (
+                  <ul className={s.results}>
+                    {shown.map((p) => (
+                      <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
+                        <Avatar name={p.fullName} />
+                        <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
+                      </button></li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
           </div>
         )) : (
-          <>
+          <div className={s.fieldsRow}>
             <Field label={t('Full name')} id="wname">
               <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
             </Field>
-            <div className={s.two}>
-              <Field label={t('Phone (WhatsApp)')} id="wphone">
-                <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
-              </Field>
-              <Field label={t('Reminder language')} id="wlang">
-                <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
-                  {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
-                </select>
-              </Field>
-            </div>
+            <Field label={t('Phone (WhatsApp)')} id="wphone">
+              <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
+            </Field>
+            <Field label={t('Reminder language')} id="wlang">
+              <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
+                {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+              </select>
+            </Field>
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="pick-car">
+        <header className={s.stepHead}>
+          <Step n={2} done={!!car} id="pick-car">{t('Choose the car')} <small>{t('{n} available', { n: free.length })}</small></Step>
+        </header>
+        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+        {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
+        {out.length > 0 && (
+          <>
+            <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
+            <div className={s.pickGrid}>{out.map((c) => carTile(c, true))}</div>
           </>
         )}
-        <div className={s.two}>
+      </section>
+
+      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="ret">
+        <header className={s.stepHead}><Step n={3} done={step3} id="ret">{t('Return and price')}</Step></header>
+        <div className={s.fieldsRow}>
           <Field label={t('Return date')} id="wdate">
             <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
           </Field>
           <Field label={t('Return time')} id="whour">
             <input id="whour" className="input" type="time" step="900" value={hour} onChange={(e) => { setHour(e.target.value); setErr('') }} />
           </Field>
-        </div>
-        {monthly && (
-          <Field label={t('Monthly price')} id="warea">
-            <select id="warea" className="input" value={area} onChange={(e) => setArea(e.target.value)}>
-              <option value="city">{t('Inside the city')}</option>
-              <option value="outside">{t('Outside the city')}</option>
-            </select>
-          </Field>
-        )}
-        <div className={s.two}>
+          {monthly && (
+            <Field label={t('Monthly price')} id="warea">
+              <select id="warea" className="input" value={area} onChange={(e) => setArea(e.target.value)}>
+                <option value="city">{t('Inside the city')}</option>
+                <option value="outside">{t('Outside the city')}</option>
+              </select>
+            </Field>
+          )}
           <Field label={monthly ? t('Extra day after the month ($)') : t('Price per day ($)')} id="wppd">
             <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />
           </Field>
@@ -426,14 +435,34 @@ function RentForm({ cars, active, now, go, reload }) {
         <Field label={t('Note')} hint={t('(optional)')} id="wnote">
           <input id="wnote" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Deposit, ID kept, fuel level…')} />
         </Field>
-        <p className={s.summary}>
-          {car && days ? t('{car} · until {time} · {total}', { car: car.model || car.name, time: dayTime(ends), total: money(total !== '' ? +total : auto) }) : t('Pick the car and the return time.')}
-        </p>
-        {err && <p className={s.err} role="alert">{err}</p>}
-        <Button type="submit" full loading={busy} icon={<KeyRound />}>{car ? t('Rent out {car}', { car: car.model || car.name }) : t('Rent out the car')}</Button>
       </section>
+
+      <div className={s.actionBar}>
+        <span className={s.barCar}>{car?.photos?.[0] ? <img {...imgProps(car.photos[0], '120px')} alt="" /> : <Car aria-hidden="true" />}</span>
+        <span className={s.barText}>
+          <b>{car ? car.model || car.name : t('Choose the car first.')}</b>
+          <small>{[pickedName, car && days ? t('until {time}', { time: dayTime(ends) }) : null].filter(Boolean).join(' · ') || t('Pick the car and the return time.')}</small>
+          {err && <em className={s.err} role="alert">{err}</em>}
+        </span>
+        {car && days > 0 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(total !== '' ? +total : auto)}</b></span>}
+        <Button type="submit" loading={busy} icon={<KeyRound />}>{t('Rent out')}</Button>
+      </div>
     </form>
   )
+}
+
+/** Numbered step heading; the number turns into a tick when the step is done */
+function Step({ n, done, id, children }) {
+  return <h2 id={id} className={s.stepTitle}><span className={`${s.stepNo}${done ? ' ' + s.stepDone : ''}`} aria-hidden="true">{done ? <Check /> : n}</span>{children}</h2>
+}
+
+/** Round photo stand-in: the first letters of the name on a soft colour that stays the same for each person */
+const TINTS = ['#2f5fd0', '#1f8a5b', '#b7791f', '#b8466e', '#6b4fc4', '#13808f']
+function Avatar({ name = '', size }) {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  const letters = (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || '?').slice(0, 2)).toUpperCase()
+  const c = TINTS[[...name].reduce((x, ch) => x + ch.charCodeAt(0), 0) % TINTS.length]
+  return <span className={s.avatar} style={{ '--c': c, ...(size ? { '--s': size + 'px' } : {}) }} aria-hidden="true">{letters}</span>
 }
 
 /* ───────── Returns & reminders ───────── */
@@ -485,9 +514,9 @@ function ReturnRow({ b, now, reload, go }) {
   )
 }
 
-/* ───────── Customers: everyone who signed up, with their ID and licence ───────── */
+/* ───────── Customers: everyone who signed up, with their details, ID and licence ───────── */
 function People({ all, go, refreshed }) {
-  const { t, day } = useI18n()
+  const { t, day, dayTime } = useI18n()
   const [params] = useSearchParams()
   // new accounts show up by themselves within seconds, newest first
   const people = useLoad(() => api.people(), [refreshed], 10e3)
@@ -503,7 +532,7 @@ function People({ all, go, refreshed }) {
     .sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt)))
   const openId = open === 'first' ? list[0]?.id : open
   const label = { ok: t('ID & licence verified'), check: t('4 photos – check them'), some: t('{n} of 4 photos'), none: t('No photos yet') }
-  const out = (id) => all.find((b) => b.customerId === id && b.status === 'active')
+  const rentalsOf = (id) => all.filter((b) => b.customerId === id && ['active', 'completed'].includes(b.status)).sort((a, z) => z.startsAt.localeCompare(a.startsAt))
 
   return (
     <>
@@ -519,26 +548,35 @@ function People({ all, go, refreshed }) {
       </div>
       <ErrorNote error={people.error} onRetry={people.reload} />
       {people.loading && !people.data ? <Loading rows={3} /> : list.length ? (
-        <div className={s.rows}>
+        <div className={s.peopleGrid}>
           {list.map((p) => {
-            const st = stateOf(p.id), b = out(p.id)
+            const st = stateOf(p.id), rentals = rentalsOf(p.id), b = rentals.find((x) => x.status === 'active'), isOpen = openId === p.id
+            const late = b && new Date(b.endsAt) < new Date()
             return (
-              <article key={p.id} className={`${s.card} ${s.personRow}`}>
-                <div className={s.personLine}>
-                  <span className={s.initial} aria-hidden="true">{(p.fullName || '?')[0]}</span>
-                  <span className={s.personText}>
-                    <b>{p.fullName || t('No name yet')}{p.role !== 'customer' && <span className={s.roleTag}>{t(p.role)}</span>}</b>
-                    <small dir="ltr">{[p.phone, p.email].filter(Boolean).join(' · ')}</small>
+              <article key={p.id} className={`${s.pcard}${isOpen ? ' ' + s.pcardOpen : ''}`}>
+                <header className={s.pHead}>
+                  <Avatar name={p.fullName} size={48} />
+                  <span className={s.pName}>
+                    <b>{p.fullName || t('No name yet')}</b>
+                    <small>{t('Signed up {day}', { day: day(p.createdAt) })}</small>
                   </span>
-                  <span className={`${s.docState} ${s['doc_' + st]}`}>{label[st].replace('{n}', docsOf(p.id).length)}</span>
-                  {b && <span className={s.src}>{t('Has {car}', { car: b.car?.model || b.car?.name })}</span>}
-                  <span className={s.personActions}>
-                    <Button size="md" variant="glass" icon={<FileText />} onClick={() => setOpen(openId === p.id ? null : p.id)} aria-expanded={openId === p.id}>{openId === p.id ? t('Hide') : t('ID & licence')}</Button>
-                    {!b && <Button size="md" icon={<KeyRound />} onClick={() => go('rent', { cust: p.id })}>{t('Rent a car')}</Button>}
-                  </span>
-                </div>
-                {openId === p.id && <div className={s.docsBox}><DocsCheck key={p.id} customerId={p.id} startOpen /></div>}
-                <p className={s.faint}>{t('Signed up {day}', { day: day(p.createdAt) })}</p>
+                  {p.role !== 'customer' && <span className={s.roleTag}>{t(p.role)}</span>}
+                </header>
+                <ul className={s.pInfo}>
+                  <li><Phone aria-hidden="true" />{p.phone ? <a href={telLink(p.phone)} dir="ltr">{p.phone}</a> : <span className={s.faint}>{t('No phone')}</span>}</li>
+                  {p.email && <li><Mail aria-hidden="true" /><span dir="ltr" className={s.ellipsis}>{p.email}</span></li>}
+                  <li><IdCard aria-hidden="true" /><span className={`${s.docState} ${s['doc_' + st]}`}>{label[st].replace('{n}', docsOf(p.id).length)}</span></li>
+                  <li><Car aria-hidden="true" />{b
+                    ? <span className={late ? s.lateText : s.outText}>{t('Has {car}', { car: b.car?.model || b.car?.name })} · {t('Back {time}', { time: dayTime(b.endsAt) })}</span>
+                    : rentals.length ? <span>{t('Rentals: {n}', { n: rentals.length })} · {t('Last rental {day}', { day: day(rentals[0].startsAt) })}</span>
+                      : <span className={s.faint}>{t('No rentals yet')}</span>}</li>
+                </ul>
+                <footer className={s.pActions}>
+                  <button type="button" className={s.act} aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : p.id)}><IdCard aria-hidden="true" />{isOpen ? t('Hide') : t('ID & licence')}</button>
+                  {p.phone && <a className={s.act} href={waLink('', p.phone)} target="_blank" rel="noreferrer"><WhatsAppIcon green />{t('WhatsApp')}</a>}
+                  {!b && <button type="button" className={`${s.act} ${s.actMain}`} onClick={() => go('rent', { cust: p.id })}><KeyRound aria-hidden="true" />{t('Rent a car')}</button>}
+                </footer>
+                {isOpen && <div className={s.docsBox}><DocsCheck key={p.id} customerId={p.id} startOpen /></div>}
               </article>
             )
           })}

@@ -91,3 +91,83 @@
 .dates button > span { font-size: 13px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .len { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
 .len svg { width: 16px; height: 16px; }
+.plain { --c: var(--text-2); --tint: rgba(var(--fg-rgb), 0.07); --ink-c: var(--text); }
+
+/* ---------- today's numbers ---------- */
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpi {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--glass-border);
+  background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer;
+  transition: border-color var(--fast), transform var(--fast) var(--ease-out);
+}
+@media (hover: hover) { .kpi:hover { border-color: rgba(var(--lime-rgb), 0.5); } }
+.kpi:active { transform: scale(0.98); }
+.kpi i { width: 42px; height: 42px; flex: none; border-radius: 13px; display: grid; place-items: center; background: var(--tint); color: var(--ink-c); }
+.kpi i svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.kpi span { display: flex; flex-direction: column; min-width: 0; }
+.kpi b { font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi small { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.kpiAlert { border-color: rgba(201, 68, 75, 0.45); }
+.kpiAlert b { color: var(--ink-c); }
+
+/* ---------- month / timeline switch ---------- */
+.view { margin-top: 12px; max-width: 280px; }
+@media (min-width: 1200px) { .colsWide { grid-template-columns: minmax(0, 1fr); } .colsWide .month { position: static; } }
+
+/* timeline legend: little bars in the same colours */
+.lgOut, .lgSoon, .lgLate, .lgDone { display: flex; align-items: center; gap: 7px; }
+.legend .lgOut i, .legend .lgSoon i, .legend .lgLate i, .legend .lgDone i { width: 26px; height: 12px; border-radius: 4px; }
+.legend .lgOut i { background: var(--lime); }
+.legend .lgSoon i { background: rgba(var(--lime-rgb), 0.12); border: 1.5px dashed rgba(var(--lime-rgb), 0.75); }
+.legend .lgLate i { background: #c9444b; }
+.legend .lgDone i { background: rgba(var(--fg-rgb), 0.14); }
+
+/* ---------- timeline: one line per car ---------- */
+.tlWrap { overflow-x: auto; margin-inline: -16px; padding: 0 16px 6px; }
+.tl { --car: 200px; min-width: calc(var(--car) + var(--n) * 30px); }
+.tlHead, .tlRow { display: grid; grid-template-columns: var(--car) minmax(0, 1fr); }
+.tlDays, .tlTrack { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.tlCorner { position: sticky; inset-inline-start: 0; z-index: 2; align-self: end; padding-bottom: 8px; background: var(--surface); font-size: 11px; font-weight: 800; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.tlDays button { height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.tlDays small { font-size: 10px; font-weight: 700; color: var(--text-3); }
+.tlDays b { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tlDays .tlToday b { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; }
+[data-theme='dark'] .tlDays .tlToday b { background: #e8edf6; color: var(--ink); }
+.tlDays .tlSel { background: var(--lime-soft); }
+.tlRow { border-top: 1px solid var(--glass-border); }
+.tlCar { position: sticky; inset-inline-start: 0; z-index: 2; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 0; padding-inline-end: 10px; background: var(--surface); }
+.tlPic { width: 60px; height: 42px; flex: none; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--studio); }
+.tlPic img, .tlPic svg { width: 100%; height: 100%; object-fit: contain; }
+.tlCar > span { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tlCar b { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tlCar small { width: fit-content; font-size: 11px; font-weight: 700; color: var(--text-3); }
+[dir='rtl'] .tlCar small { margin-inline-end: auto; }
+.tlTrack { grid-template-rows: 3px repeat(var(--lanes), 30px) 3px; row-gap: 4px; }
+.tlTrack > i { grid-row: 1 / -1; border-inline-start: 1px solid rgba(var(--fg-rgb), 0.05); }
+.tlTrack > .tlToday { background: rgba(var(--lime-rgb), 0.07); }
+.tlTrack > .tlSel { background: rgba(var(--lime-rgb), 0.13); }
+.tlGarage { grid-column: 1 / -1; grid-row: 2; align-self: center; z-index: 1; padding-inline-start: 8px; font-size: 12px; font-weight: 700; color: var(--text-3); }
+.tlBar {
+  z-index: 1; min-width: 0; height: 30px; margin-inline: 2px; padding: 0 8px; border: 0; border-radius: 9px;
+  display: flex; align-items: center; font: inherit; font-size: 12px; font-weight: 700; text-align: start; cursor: pointer;
+  transition: transform var(--fast) var(--ease-out), box-shadow var(--fast);
+}
+.tlBar span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tlBar:active { transform: scale(0.98); }
+.tlBar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tl_out { background: var(--lime); color: var(--on-accent); }
+.tl_late { background: #c9444b; color: #fff; }
+.tl_soon { background: rgba(var(--lime-rgb), 0.12); color: var(--accent); border: 1.5px dashed rgba(var(--lime-rgb), 0.75); }
+.tl_done { background: rgba(var(--fg-rgb), 0.1); color: var(--text-2); }
+.cutStart { margin-inline-start: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
+.cutEnd { margin-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.tlOn { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* English names inside Kurdish / Arabic: cut at the end of the name, not the start */
+.tlCar b, .tlBar span, .name b, .name small { unicode-bidi: plaintext; }
+[dir='rtl'] .tlCar b, [dir='rtl'] .name b, [dir='rtl'] .name small { text-align: right; }
+@media (max-width: 600px) {
+  .tl { --car: 136px; }
+  .tlPic { width: 44px; height: 30px; }
+  .tlCar small { display: none; }
+}

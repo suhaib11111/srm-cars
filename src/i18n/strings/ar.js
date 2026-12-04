@@ -1098,5 +1098,16 @@ export default {
  "See when each car was rented and when it comes back": "اعرف متى تم تأجير كل سيارة ومتى تعود",
  "Rented day": "يوم التأجير",
  "Return day": "يوم الإرجاع",
- "No cars rented on this day": "لا توجد سيارات مؤجرة في هذا اليوم"
+ "No cars rented on this day": "لا توجد سيارات مؤجرة في هذا اليوم",
+ "Choose the car": "اختر السيارة",
+ "Return and price": "الإرجاع والسعر",
+ "until {time}": "حتى {time}",
+ "Rentals: {n}": "عدد الإيجارات: {n}",
+ "Last rental {day}": "آخر إيجار: {day}",
+ "No rentals yet": "لا توجد إيجارات بعد",
+ "Going out today": "تخرج اليوم",
+ "Coming back today": "تعود اليوم",
+ "Timeline": "الخط الزمني",
+ "Booked": "محجوزة",
+ "Returned": "أُعيدت"
 }

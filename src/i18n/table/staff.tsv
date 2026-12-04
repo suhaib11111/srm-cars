@@ -491,3 +491,14 @@ See when each car was rented and when it comes back	ببینە هەر ئۆتۆم
 Rented day	ڕۆژی بەکرێدان	يوم التأجير
 Return day	ڕۆژی گەڕاندنەوە	يوم الإرجاع
 No cars rented on this day	لەم ڕۆژەدا هیچ ئۆتۆمبێلێک بەکرێ نەدراوە	لا توجد سيارات مؤجرة في هذا اليوم
+Choose the car	ئۆتۆمبێلەکە هەڵبژێرە	اختر السيارة
+Return and price	گەڕاندنەوە و نرخ	الإرجاع والسعر
+until {time}	تا {time}	حتى {time}
+Rentals: {n}	بەکرێدانەکان: {n}	عدد الإيجارات: {n}
+Last rental {day}	دوایین بەکرێدان: {day}	آخر إيجار: {day}
+No rentals yet	هێشتا هیچ بەکرێدانێکی نییە	لا توجد إيجارات بعد
+Going out today	ئەمڕۆ دەڕۆن	تخرج اليوم
+Coming back today	ئەمڕۆ دەگەڕێنەوە	تعود اليوم
+Timeline	هێڵی کات	الخط الزمني
+Booked	حیجزکراوە	محجوزة
+Returned	گەڕاوەتەوە	أُعيدت

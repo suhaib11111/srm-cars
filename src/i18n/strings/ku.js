@@ -1098,5 +1098,16 @@ export default {
  "See when each car was rented and when it comes back": "ببینە هەر ئۆتۆمبێلێک کەی بەکرێدراوە و کەی دەگەڕێتەوە",
  "Rented day": "ڕۆژی بەکرێدان",
  "Return day": "ڕۆژی گەڕاندنەوە",
- "No cars rented on this day": "لەم ڕۆژەدا هیچ ئۆتۆمبێلێک بەکرێ نەدراوە"
+ "No cars rented on this day": "لەم ڕۆژەدا هیچ ئۆتۆمبێلێک بەکرێ نەدراوە",
+ "Choose the car": "ئۆتۆمبێلەکە هەڵبژێرە",
+ "Return and price": "گەڕاندنەوە و نرخ",
+ "until {time}": "تا {time}",
+ "Rentals: {n}": "بەکرێدانەکان: {n}",
+ "Last rental {day}": "دوایین بەکرێدان: {day}",
+ "No rentals yet": "هێشتا هیچ بەکرێدانێکی نییە",
+ "Going out today": "ئەمڕۆ دەڕۆن",
+ "Coming back today": "ئەمڕۆ دەگەڕێنەوە",
+ "Timeline": "هێڵی کات",
+ "Booked": "حیجزکراوە",
+ "Returned": "گەڕاوەتەوە"
 }

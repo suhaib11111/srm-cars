@@ -1,7 +1,7 @@
 // Staff page → Calendar: a month with the cars' photos on the day they were rented and the day they come back,
 // and below / beside it every car on the day you tap.
 import { useMemo, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, KeyRound, Undo2 } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Car, ChevronLeft, ChevronRight, KeyRound, Undo2 } from 'lucide-react'
 import { CarSilhouette } from '../../components'
 import { Empty, ErrorNote, Loading, Segmented, StatusPill } from '../../components/ui'
 import { useI18n } from '../../i18n/I18n'
@@ -36,6 +36,7 @@ export default function AdminCalendar() {
   const [month, setMonth] = useState(today.slice(0, 7)) // "2026-12"
   const [tab, setTab] = useState('out')
   const [picked, setPicked] = useState(null) // the rental whose days are coloured in the month
+  const [view, setView] = useState('month') // 'month' | 'timeline'
 
   const rentals = useMemo(() => {
     const now = new Date()
@@ -75,12 +76,26 @@ export default function AdminCalendar() {
   const free = fleet.filter((c) => c.status !== 'maintenance' && !taken.has(c.id))
   const idle = tab === 'free' ? free : garage
   const label = { out: t('Rented'), ret: t('Return'), late: t('Late') }
+  const kpis = [
+    ['plain', Car, t('Cars out now'), rentals.filter((r) => r.b.status === 'active').length],
+    ['out', KeyRound, t('Going out today'), rentals.filter((r) => r.out === today && r.b.status !== 'completed').length],
+    ['ret', Undo2, t('Coming back today'), rentals.filter((r) => r.ret === today && !r.late).length],
+    ['late', AlertTriangle, t('Late'), rentals.filter((r) => r.late).length],
+  ]
 
   return (
     <Page title={t('Fleet calendar')} sub={t('See when each car was rented and when it comes back')}>
       <ErrorNote error={bookings.error || cars.error} onRetry={reload} />
       {(bookings.loading && !bookings.data) || (cars.loading && !cars.data) ? <Loading rows={2} height={260} /> : (
-        <div className={s.cols}>
+        <>
+        <div className={s.kpis}>
+          {kpis.map(([k, Icon, l, v]) => (
+            <button key={l} type="button" className={`${s.kpi} ${s[k]}${k === 'late' && v ? ' ' + s.kpiAlert : ''}`} onClick={() => { show(today); setTab('out') }}>
+              <i><Icon aria-hidden="true" /></i><span><b>{v}</b><small>{l}</small></span>
+            </button>
+          ))}
+        </div>
+        <div className={`${s.cols}${view === 'timeline' ? ' ' + s.colsWide : ''}`}>
           <section className={s.month} aria-label={monthYear(first)}>
             <header className={s.bar}>
               <h2 aria-live="polite">{monthYear(first)}</h2>
@@ -88,11 +103,28 @@ export default function AdminCalendar() {
               <button type="button" className={s.arrow} aria-label={t('Previous month')} onClick={() => move(-1)}><ChevronLeft className="flip-rtl" /></button>
               <button type="button" className={s.arrow} aria-label={t('Next month')} onClick={() => move(1)}><ChevronRight className="flip-rtl" /></button>
             </header>
-            <ul className={s.legend}>
-              <li className={s.out}><i><KeyRound /></i>{t('Rented day')}</li>
-              <li className={s.ret}><i><Undo2 /></i>{t('Return day')}</li>
-              <li className={s.late}><i><Undo2 /></i>{t('Late')}</li>
-            </ul>
+            <div className={s.view}>
+              <Segmented label={t('Show')} value={view} onChange={setView} options={[{ value: 'month', label: t('Month') }, { value: 'timeline', label: t('Timeline') }]} />
+            </div>
+            {view === 'month' ? (
+              <ul className={s.legend}>
+                <li className={s.out}><i><KeyRound /></i>{t('Rented day')}</li>
+                <li className={s.ret}><i><Undo2 /></i>{t('Return day')}</li>
+                <li className={s.late}><i><Undo2 /></i>{t('Late')}</li>
+              </ul>
+            ) : (
+              <ul className={s.legend}>
+                <li className={s.lgOut}><i />{t('Rented')}</li>
+                <li className={s.lgSoon}><i />{t('Booked')}</li>
+                <li className={s.lgLate}><i />{t('Late')}</li>
+                <li className={s.lgDone}><i />{t('Returned')}</li>
+              </ul>
+            )}
+            {view === 'timeline' ? (
+              <Timeline y={y} m={m} fleet={fleet} rentals={rentals} today={today} sel={sel} picked={picked}
+                onDay={(key) => { setSel(key); setTab('out') }}
+                onBar={(r, key) => { setPicked(r.b.id); setSel(key); setTab('out') }} />
+            ) : (
             <div className={s.grid}>
               {weekdays.map(([w, letter]) => <span key={w} className={s.wd} aria-hidden="true"><i>{letter}</i><b>{w}</b></span>)}
               {cells.map((key, i) => {
@@ -118,6 +150,7 @@ export default function AdminCalendar() {
                 )
               })}
             </div>
+            )}
           </section>
 
           <section className={s.side} aria-label={day(noon(sel))}>
@@ -143,6 +176,7 @@ export default function AdminCalendar() {
             ) : <Empty title={t('No cars here')} />}
           </section>
         </div>
+        </>
       )}
     </Page>
   )
@@ -169,5 +203,68 @@ function Rental({ r, on, onPick, onDay }) {
         <button type="button" className={r.late ? s.late : s.ret} onClick={() => onDay(r.ret)}><small><Undo2 aria-hidden="true" />{t('Return day')}</small><b>{day(r.back)}</b><span>{time(r.back)}</span></button>
       </div>
     </article>
+  )
+}
+
+/** One line per car: a bar from the rented day to the return day. Tap a bar to see that rental; tap a day to see that day. */
+function Timeline({ y, m, fleet, rentals, today, sel, picked, onBar, onDay }) {
+  const { t, fmt, day } = useI18n()
+  const n = new Date(y, m, 0).getDate()
+  const keys = Array.from({ length: n }, (_, i) => ymd(new Date(y, m - 1, i + 1)))
+  const first = keys[0], last = keys[n - 1]
+  const kind = (r) => (r.late ? 'late' : r.b.status === 'completed' ? 'done' : r.b.status === 'active' ? 'out' : 'soon')
+  const rows = fleet.map((car) => {
+    const lanes = [] // a second line when two rentals of the same car share days
+    const placed = rentals
+      .filter((r) => r.b.carId === car.id && r.out <= last && ymd(r.until) >= first)
+      .sort((a, z) => a.from - z.from)
+      .map((r) => {
+        const a = r.out < first ? first : r.out, e = ymd(r.until) > last ? last : ymd(r.until)
+        let lane = lanes.findIndex((end) => end < a)
+        if (lane < 0) { lane = lanes.length; lanes.push(e) } else lanes[lane] = e
+        return { r, a, e, lane }
+      })
+    return { car, placed, lanes: Math.max(1, lanes.length) }
+  })
+  const cols = (k) => `${k === today ? s.tlToday : ''}${k === sel ? ' ' + s.tlSel : ''}`
+  return (
+    <div className={s.tlWrap}>
+      <div className={s.tl} style={{ '--n': n }}>
+        <div className={s.tlHead}>
+          <span className={s.tlCorner}>{t('Car')}</span>
+          <div className={s.tlDays}>
+            {keys.map((k) => (
+              <button key={k} type="button" className={cols(k)} aria-pressed={sel === k} aria-label={day(noon(k))} onClick={() => onDay(k)}>
+                <small>{fmt(noon(k), { weekday: 'narrow' })}</small><b>{+k.slice(8)}</b>
+              </button>
+            ))}
+          </div>
+        </div>
+        {rows.map(({ car, placed, lanes }) => (
+          <div key={car.id} className={s.tlRow}>
+            <div className={s.tlCar}>
+              <Photo car={car} className={s.tlPic} sizes="80px" />
+              <span><b>{car.model || car.name}</b>{car.plate && <small dir="ltr">{car.plate}</small>}</span>
+            </div>
+            <div className={s.tlTrack} style={{ '--lanes': lanes }}>
+              {keys.map((k, i) => <i key={k} className={cols(k)} style={{ gridColumn: i + 1 }} />)}
+              {car.status === 'maintenance' && !placed.length && <span className={s.tlGarage}>{t('In the garage')}</span>}
+              {placed.map(({ r, a, e, lane }) => (
+                <button
+                  key={r.b.id} type="button"
+                  className={`${s.tlBar} ${s['tl_' + kind(r)]}${r.out < first ? ' ' + s.cutStart : ''}${ymd(r.until) > last ? ' ' + s.cutEnd : ''}${picked === r.b.id ? ' ' + s.tlOn : ''}`}
+                  style={{ gridColumn: `${+a.slice(8)} / ${+e.slice(8) + 1}`, gridRow: lane + 2 }}
+                  title={`${r.b.customer?.name || ''} · ${day(r.from)} → ${day(r.back)}`}
+                  aria-label={`${car.model || car.name}: ${r.b.customer?.name || ''}, ${day(r.from)} → ${day(r.back)}`}
+                  onClick={() => onBar(r, a)}
+                >
+                  <span>{r.b.customer?.name || t('Customer')}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
