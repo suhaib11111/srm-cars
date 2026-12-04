@@ -313,7 +313,6 @@ function RentForm({ cars, active, now, go, reload }) {
   }
 
   const step1 = mode === 'app' ? !!who : !!name.trim() && phone.replace(/\D/g, '').length >= 9
-  const step3 = !!car && ends - Date.now() > 30 * 60e3
   const pickedName = mode === 'app' ? who?.fullName : name.trim()
   const shown = (find.trim().length < 2 ? [...customers].sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt))) : matches).slice(0, 6)
   const carTile = (c, isOut) => (
@@ -332,7 +331,7 @@ function RentForm({ cars, active, now, go, reload }) {
 
   return (
     <form className={s.rentFlow} onSubmit={submit} noValidate>
-      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="who">
+      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="who ret">
         <header className={s.stepHead}>
           <Step n={1} done={step1} id="who">{t('Customer')}</Step>
           <div className={s.modes} role="radiogroup" aria-label={t('Customer')}>
@@ -392,24 +391,8 @@ function RentForm({ cars, active, now, go, reload }) {
             </Field>
           </div>
         )}
-      </section>
-
-      <section aria-labelledby="pick-car">
-        <header className={s.stepHead}>
-          <Step n={2} done={!!car} id="pick-car">{t('Choose the car')} <small>{t('{n} available', { n: free.length })}</small></Step>
-        </header>
-        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
-        {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
-        {out.length > 0 && (
-          <>
-            <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
-            <div className={s.pickGrid}>{out.map((c) => carTile(c, true))}</div>
-          </>
-        )}
-      </section>
-
-      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="ret">
-        <header className={s.stepHead}><Step n={3} done={step3} id="ret">{t('Return and price')}</Step></header>
+        <hr className={s.stepSep} />
+        <header className={s.stepHead}><Step n={2} done={ends - Date.now() > 30 * 60e3} id="ret">{t('Return and price')}</Step></header>
         <div className={s.fieldsRow}>
           <Field label={t('Return date')} id="wdate">
             <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
@@ -435,6 +418,20 @@ function RentForm({ cars, active, now, go, reload }) {
         <Field label={t('Note')} hint={t('(optional)')} id="wnote">
           <input id="wnote" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Deposit, ID kept, fuel level…')} />
         </Field>
+      </section>
+
+      <section aria-labelledby="pick-car">
+        <header className={s.stepHead}>
+          <Step n={3} done={!!car} id="pick-car">{t('Choose the car')} <small>{t('{n} available', { n: free.length })}</small></Step>
+        </header>
+        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+        {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
+        {out.length > 0 && (
+          <>
+            <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
+            <div className={s.pickGrid}>{out.map((c) => carTile(c, true))}</div>
+          </>
+        )}
       </section>
 
       <div className={s.actionBar}>

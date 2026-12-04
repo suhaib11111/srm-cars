@@ -279,3 +279,4 @@ button.kpi:active { transform: scale(0.98); }
 /* English names inside Kurdish / Arabic: cut at the end of the name, not the start */
 .pName b, .barText b, .barText small, .personText b { unicode-bidi: plaintext; }
 [dir='rtl'] .pName b, [dir='rtl'] .barText b, [dir='rtl'] .barText small, [dir='rtl'] .personText b { text-align: right; }
+.stepSep { height: 1px; margin: 4px 0; border: 0; background: var(--glass-border); }
