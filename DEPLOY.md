@@ -133,6 +133,18 @@ Each part takes about 10 minutes.
 - Setup: make yourself owner once (`update public.profiles set role = 'owner' where email = 'you@…';`), open the staff page,
   Settings → set the owner password. Give the office email the staff role (Owner tools → Staff & roles), sign in with it on the iPad.
 
+## Contracts (schema-13.sql)
+
+- Every rental gets a numbered contract (SRM-2026-0001, counted again from 0001 each year) as soon as it is confirmed.
+  It is "Awaiting signature" until the customer signs at hand-over, "Signed" while the car is out, "Closed" when it is back,
+  "Voided" when cancelled or voided by the manager/owner (with a reason). Nothing is deleted; signed PDFs are never overwritten.
+- Staff → Contracts: "Signed contracts" (search, filters, details, file name, Export list as CSV) and "Template & versions".
+- The contract template can be a PDF or a **Word file (.docx)** with blanks like `{customer_name}`, `{car}`, `{plate}`, `{pickup}`.
+  The app fills them at hand-over; any other blank (e.g. `{national_id}`) is typed by staff, and signing is blocked until none is empty.
+  The list of blanks is under "Blanks you can use in Word" on the upload panel.
+- Only the manager/owner uploads templates, voids contracts and renames closed ones. Files: private `contracts` bucket
+  (`templates/`, `signed/<booking id>/`), opened with short signed links.
+
 ## Phone notifications (Web Push)
 
 - Client: `public/sw.js` (shows notifications, opens the right screen), `src/lib/push.js`, `src/components/PushCard.jsx`

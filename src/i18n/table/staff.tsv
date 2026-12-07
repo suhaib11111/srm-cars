@@ -620,3 +620,144 @@ Zoom out	بچووککردن	تصغير
 Could not show the preview.	پێشبینین نیشان نەدرا.	تعذر عرض المعاينة.
 Could not load the contracts.	گرێبەستەکان نەهێنران.	تعذر تحميل العقود.
 Check the internet connection and try again.	هێڵی ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەوە.	تحقق من الاتصال بالإنترنت وحاول مرة أخرى.
+Nothing to export: no contracts match the filters.	هیچ شتێک نییە بۆ دەرهێنان: هیچ گرێبەستێک لەگەڵ فلتەرەکان ناگونجێت.	لا يوجد ما يُصدَّر: لا توجد عقود تطابق عوامل التصفية.
+1 contract exported	١ گرێبەست دەرهێنرا	تم تصدير عقد واحد
+{n} contracts exported	{n} گرێبەست دەرهێنران	تم تصدير {n} عقود
+Erbil time	کاتی هەولێر	بتوقيت أربيل
+{n} picking up today	{n} ئەمڕۆ وەردەگیرێن	{n} للاستلام اليوم
+None picking up today	هیچیان ئەمڕۆ وەرناگیرێن	لا استلام اليوم
+{n} due back within 7 days	{n} لە ماوەی ٧ ڕۆژدا دەگەڕێنەوە	{n} تعود خلال 7 أيام
+None due back this week	هیچیان ئەم هەفتەیە ناگەڕێنەوە	لا عودة هذا الأسبوع
+No contract uploaded yet	هێشتا هیچ گرێبەستێک بارنەکراوە	لم يُرفع أي عقد بعد
+Breadcrumb	ڕێڕەو	مسار التنقل
+Every signed rental agreement in one place: who signed, which car, when, and on which contract version.	هەموو گرێبەستە واژۆکراوەکانی کرێ لە یەک شوێندا: کێ واژۆی کرد، کام ئۆتۆمبێل، کەی، و بە کام وەشانی گرێبەست.	كل عقود الإيجار الموقّعة في مكان واحد: من وقّع، وأي سيارة، ومتى، وبأي نسخة من العقد.
+Export list	دەرهێنانی لیست	تصدير القائمة
+New contract for hand-over	گرێبەستی نوێ بۆ ڕادەستکردن	عقد جديد للتسليم
+Template v{v}	داڕێژەی v{v}	القالب v{v}
+Not signed yet	هێشتا واژۆ نەکراوە	لم يُوقَّع بعد
+Last page only	تەنها لاپەڕەی کۆتایی	الصفحة الأخيرة فقط
+Contract no., customer, ID, car or plate	ژمارەی گرێبەست، کڕیار، ناسنامە، ئۆتۆمبێل یان تابلۆ	رقم العقد، العميل، الرقم التعريفي، السيارة أو اللوحة
+Clear search	سڕینەوەی گەڕان	مسح البحث
+Date	بەروار	التاريخ
+All time	هەموو کاتێک	كل الأوقات
+This week	ئەم هەفتەیە	هذا الأسبوع
+Last 30 days	٣٠ ڕۆژی ڕابردوو	آخر 30 يومًا
+This year	ئەمساڵ	هذه السنة
+Custom	دیاریکراو	مخصص
+From	لە	من
+To	بۆ	إلى
+Status	دۆخ	الحالة
+Rental period	ماوەی کرێ	مدة الإيجار
+Signed	واژۆکراو	موقّع
+{a}–{b} of {n}	{a}–{b} لە {n}	{a}–{b} من {n}
+Contract details	وردەکاریی گرێبەست	تفاصيل العقد
+Choose a contract to see it here.	گرێبەستێک هەڵبژێرە بۆ ئەوەی لێرە ببینرێت.	اختر عقدًا لعرضه هنا.
+No contracts match “{q}”.	هیچ گرێبەستێک لەگەڵ “{q}” ناگونجێت.	لا توجد عقود تطابق “{q}”.
+Try a customer name, plate or contract number.	ناوی کڕیار، تابلۆ یان ژمارەی گرێبەست تاقی بکەوە.	جرّب اسم عميل أو لوحة أو رقم عقد.
+No contracts match these filters.	هیچ گرێبەستێک لەگەڵ ئەم فلتەرانە ناگونجێت.	لا توجد عقود تطابق عوامل التصفية هذه.
+Try another date, car or status.	بەروار، ئۆتۆمبێل یان دۆخێکی تر تاقی بکەوە.	جرّب تاريخًا أو سيارة أو حالة أخرى.
+No contracts yet	هێشتا هیچ گرێبەستێک نییە	لا توجد عقود بعد
+A contract is made for every rental and signed by the customer at hand-over.	بۆ هەر کرێیەک گرێبەستێک دروست دەکرێت و کڕیار لە کاتی ڕادەستکردندا واژۆی دەکات.	يُنشأ عقد لكل إيجار ويوقّعه العميل عند التسليم.
+Clear filters	سڕینەوەی فلتەرەکان	مسح عوامل التصفية
+Type a file name.	ناوی فایلێک بنووسە.	اكتب اسم ملف.
+File name saved	ناوی فایل پاشەکەوت کرا	تم حفظ اسم الملف
+PDF file name	ناوی فایلی PDF	اسم ملف PDF
+Only the manager or the owner can rename a closed contract.	تەنها بەڕێوەبەر یان خاوەن دەتوانێت ناوی گرێبەستی داخراو بگۆڕێت.	فقط المدير أو المالك يمكنه إعادة تسمية عقد مغلق.
+Letters, numbers, - _ and . only. Used when downloading.	تەنها پیت، ژمارە، - _ و . . لە کاتی داگرتندا بەکاردێت.	أحرف وأرقام و - _ . فقط. يُستخدم عند التنزيل.
+Handled by	لەلایەن	تولّاه
+Template	داڕێژە	القالب
+Print	چاپکردن	طباعة
+Sign now	ئێستا واژۆ بکە	وقّع الآن
+Activity	چالاکی	النشاط
+Paper contract scanned and saved	گرێبەستی کاغەز سکان و پاشەکەوت کرا	تم مسح العقد الورقي وحفظه
+Template {v}	داڕێژەی {v}	القالب {v}
+Waiting for the customer’s signature	چاوەڕێی واژۆی کڕیار	بانتظار توقيع العميل
+Car due back	کاتی گەڕانەوەی ئۆتۆمبێل	موعد عودة السيارة
+Could not load the activity.	چالاکییەکان نەهێنران.	تعذر تحميل النشاط.
+Void contract…	پووچەڵکردنەوەی گرێبەست…	إلغاء العقد…
+{no} is voided	{no} پووچەڵ کرایەوە	تم إلغاء {no}
+Write why the contract is voided.	بنووسە بۆچی گرێبەستەکە پووچەڵ دەکرێتەوە.	اكتب سبب إلغاء العقد.
+Void contract {no}?	گرێبەستی {no} پووچەڵ بکرێتەوە؟	إلغاء العقد {no}؟
+It stays in the archive, marked voided, and can’t be signed or used again.	لە ئەرشیفدا دەمێنێتەوە، وەک پووچەڵکراو نیشان دەدرێت، و ناتوانرێت دووبارە واژۆ بکرێت یان بەکاربهێنرێت.	يبقى في الأرشيف مُعلّمًا كملغى، ولا يمكن توقيعه أو استخدامه مرة أخرى.
+For example: wrong customer, rental cancelled	بۆ نموونە: کڕیاری هەڵە، کرێ هەڵوەشێنرایەوە	مثال: عميل خاطئ، تم إلغاء الإيجار
+Void contract	پووچەڵکردنەوەی گرێبەست	إلغاء العقد
+Only PDF, Word (.docx), JPG or PNG files.	تەنها فایلی PDF، Word (.docx)، JPG یان PNG.	ملفات PDF أو Word (.docx) أو JPG أو PNG فقط.
+A Word file is uploaded on its own. The other files were left out.	فایلی Word بە تەنها باردەکرێت. فایلەکانی تر لابران.	يُرفع ملف Word وحده. تم استبعاد الملفات الأخرى.
+Active template	داڕێژەی چالاک	القالب الفعّال
+Only one version is active. Contracts already signed always keep the exact version they were signed on.	تەنها یەک وەشان چالاکە. گرێبەستە واژۆکراوەکان هەمیشە ئەو وەشانەیان دەمێنێت کە پێی واژۆ کراون.	نسخة واحدة فقط فعّالة. العقود الموقّعة تحتفظ دائمًا بالنسخة نفسها التي وُقّعت بها.
+Upload a new version	وەشانێکی نوێ باربکە	رفع نسخة جديدة
+Drop the contract here	گرێبەستەکە لێرە دابنێ	أفلت العقد هنا
+PDF or Word (.docx) · photos too · max 10 MB	PDF یان Word (.docx) · وێنەش · زۆرترین ١٠ MB	PDF أو Word (.docx) · والصور أيضًا · 10 ميغابايت كحد أقصى
+Version name	ناوی وەشان	اسم النسخة
+What changed?	چی گۆڕا؟	ما الذي تغيّر؟
+For example: new deposit rules on page 2	بۆ نموونە: یاسای نوێی بارمتە لە لاپەڕە ٢	مثال: قواعد تأمين جديدة في الصفحة 2
+Make active for new hand-overs	بیکە بە چالاک بۆ ڕادەستکردنە نوێیەکان	اجعلها فعّالة لعمليات التسليم الجديدة
+Contracts signed from now on use this version.	گرێبەستەکانی لە ئێستاوە واژۆ دەکرێن ئەم وەشانە بەکاردەهێنن.	العقود الموقّعة من الآن تستخدم هذه النسخة.
+Upload version {n}	بارکردنی وەشانی {n}	رفع النسخة {n}
+No {blanks} found in this Word file. It will be signed exactly as it is.	هیچ {blanks}ێک لەم فایلی Wordـە نەدۆزرایەوە. وەک خۆی واژۆ دەکرێت.	لم يُعثر على {blanks} في ملف Word هذا. سيُوقَّع كما هو تمامًا.
+{n} blanks are filled in by the app	{n} بۆشایی ئەپەکە پڕیان دەکاتەوە	{n} فراغات يملؤها التطبيق
+{n} blanks are typed by the staff at hand-over	{n} بۆشایی ستاف لە کاتی ڕادەستکردندا دەینووسێت	{n} فراغات يكتبها الموظفون عند التسليم
+Blanks you can use in Word	ئەو بۆشاییانەی دەتوانیت لە Word بەکاریان بهێنیت	الفراغات التي يمكنك استخدامها في Word
+Type a blank in the Word file with curly brackets, like {customer_name}. Any other name, like {national_id}, is typed by the staff when the customer signs.	لە فایلی Word بۆشاییەک بە کەوانەی لوول بنووسە، وەک {customer_name}. هەر ناوێکی تر، وەک {national_id}، ستاف لە کاتی واژۆکردنی کڕیاردا دەینووسێت.	اكتب الفراغ في ملف Word بين أقواس معقوفة، مثل {customer_name}. أي اسم آخر، مثل {national_id}، يكتبه الموظفون عندما يوقّع العميل.
+Copy {blank}	کۆپیکردنی {blank}	نسخ {blank}
+Used since	بەکارهاتووە لە	مستخدم منذ
+Signed with it	پێی واژۆ کراوە	وُقّع بها
+Blanks	بۆشاییەکان	الفراغات
+Word file	فایلی Word	ملف Word
+1 contract signed	١ گرێبەست واژۆ کراوە	عقد واحد موقّع
+{n} contracts signed	{n} گرێبەست واژۆ کراون	{n} عقود موقّعة
+Retired	وازلێهێنراو	متقاعدة
+Download PDF	داگرتنی PDF	تنزيل PDF
+Download Word file	داگرتنی فایلی Word	تنزيل ملف Word
+Fill in: {list}	پڕی بکەوە: {list}	املأ: {list}
+Fill in the blanks	بۆشاییەکان پڕ بکەوە	املأ الفراغات
+The app doesn’t know these. The contract can’t be signed while one is empty.	ئەپەکە ئەمانە نازانێت. تا یەکێکیان بەتاڵ بێت گرێبەستەکە واژۆ ناکرێت.	التطبيق لا يعرف هذه. لا يمكن توقيع العقد ما دام أحدها فارغًا.
+Fill in the blanks first	سەرەتا بۆشاییەکان پڕ بکەوە	املأ الفراغات أولًا
+Signed contracts are locked. Signing again or adding a scan makes a new contract with a new number; the old one stays, marked voided.	گرێبەستە واژۆکراوەکان قوفڵ کراون. دووبارە واژۆکردن یان زیادکردنی سکان گرێبەستێکی نوێ بە ژمارەیەکی نوێ دروست دەکات؛ کۆنەکە دەمێنێتەوە و وەک پووچەڵکراو نیشان دەدرێت.	العقود الموقّعة مقفلة. التوقيع مجددًا أو إضافة نسخة ممسوحة يُنشئ عقدًا جديدًا برقم جديد؛ ويبقى القديم مُعلّمًا كملغى.
+Awaiting signature	چاوەڕێی واژۆ	بانتظار التوقيع
+Closed	داخراو	مغلق
+Voided	پووچەڵکراو	ملغى
+Contract created	گرێبەست دروست کرا	تم إنشاء العقد
+ID and licence verified	ناسنامە و مۆڵەتی شۆفێری پشتڕاست کرانەوە	تم التحقق من الهوية والرخصة
+Signed by the customer on the tablet	کڕیار لەسەر تابلێت واژۆی کرد	وقّعه العميل على الجهاز اللوحي
+Contract closed	گرێبەست داخرا	تم إغلاق العقد
+Contract voided	گرێبەست پووچەڵ کرایەوە	تم إلغاء العقد
+Signed this month	واژۆکراو ئەم مانگە	موقّعة هذا الشهر
+Cars out on contract	ئۆتۆمبێلی دەرەوە بە گرێبەست	سيارات خارجة بعقد
+Contract number	ژمارەی گرێبەست	رقم العقد
+Booking number	ژمارەی حیجز	رقم الحجز
+Date of signing	بەرواری واژۆکردن	تاريخ التوقيع
+Customer name	ناوی کڕیار	اسم العميل
+Customer phone	ژمارەی مۆبایلی کڕیار	هاتف العميل
+Customer ID (CUS-…)	ژمارەی کڕیار (CUS-…)	رقم العميل (CUS-…)
+Pick-up date and time	بەروار و کاتی وەرگرتن	تاريخ ووقت الاستلام
+Pick-up date	بەرواری وەرگرتن	تاريخ الاستلام
+Pick-up time	کاتی وەرگرتن	وقت الاستلام
+Return date and time	بەروار و کاتی گەڕاندنەوە	تاريخ ووقت الإرجاع
+Number of days	ژمارەی ڕۆژەکان	عدد الأيام
+Fuel when the car leaves	سووتەمەنی کاتێک ئۆتۆمبێل دەڕوات	الوقود عند خروج السيارة
+Km when the car leaves	کیلۆمەتر کاتێک ئۆتۆمبێل دەڕوات	الكيلومترات عند خروج السيارة
+Staff member	کارمەند	الموظف
+Contract no.	ژمارەی گرێبەست	رقم العقد
+Customer ID	ژمارەی کڕیار	رقم العميل
+Void reason	هۆی پووچەڵکردنەوە	سبب الإلغاء
+This Word file could not be read. Save it again in Word as .docx and try once more.	ئەم فایلی Wordـە نەخوێنرایەوە. لە Word دووبارە وەک .docx پاشەکەوتی بکە و جارێکی تر هەوڵ بدەوە.	تعذرت قراءة ملف Word هذا. احفظه مجددًا في Word بصيغة .docx وحاول مرة أخرى.
+This Word file could not be opened. Use a .docx file saved by Word.	ئەم فایلی Wordـە نەکرایەوە. فایلێکی .docx بەکاربهێنە کە Word پاشەکەوتی کردبێت.	تعذر فتح ملف Word هذا. استخدم ملف .docx محفوظًا من Word.
+This Word file could not be shown. Save it again in Word as .docx and try once more.	ئەم فایلی Wordـە نیشان نەدرا. لە Word دووبارە وەک .docx پاشەکەوتی بکە و جارێکی تر هەوڵ بدەوە.	تعذر عرض ملف Word هذا. احفظه مجددًا في Word بصيغة .docx وحاول مرة أخرى.
+This Word file has no pages.	ئەم فایلی Wordـە هیچ لاپەڕەیەکی نییە.	ملف Word هذا لا يحتوي على صفحات.
+Only the manager or the owner can change the contract.	تەنها بەڕێوەبەر یان خاوەن دەتوانێت گرێبەستەکە بگۆڕێت.	فقط المدير أو المالك يمكنه تغيير العقد.
+Contract not found.	گرێبەست نەدۆزرایەوە.	العقد غير موجود.
+The contract number and its rental cannot be changed.	ژمارەی گرێبەست و کرێکەی ناگۆڕدرێن.	لا يمكن تغيير رقم العقد ولا الإيجار المرتبط به.
+A voided contract stays voided.	گرێبەستی پووچەڵکراو هەر پووچەڵ دەمێنێتەوە.	العقد الملغى يبقى ملغى.
+A closed contract cannot be opened again.	گرێبەستی داخراو ناکرێتەوە.	لا يمكن إعادة فتح عقد مغلق.
+A signed contract cannot be changed. Sign again to make a new version.	گرێبەستی واژۆکراو ناگۆڕدرێت. دووبارە واژۆ بکە بۆ دروستکردنی وەشانێکی نوێ.	لا يمكن تغيير عقد موقّع. وقّع مجددًا لإنشاء نسخة جديدة.
+The file must be in the booking	فایلەکە دەبێت لە ناو حیجزەکەدا بێت	يجب أن يكون الملف ضمن الحجز
+Only staff can sign contracts.	تەنها ستاف دەتوانێت گرێبەست واژۆ بکات.	فقط الموظفون يمكنهم توقيع العقود.
+This contract is already signed or voided. Open the rental to sign again.	ئەم گرێبەستە پێشتر واژۆ کراوە یان پووچەڵ کراوەتەوە. کرێکە بکەرەوە بۆ دووبارە واژۆکردن.	هذا العقد موقّع أو ملغى بالفعل. افتح الإيجار للتوقيع مجددًا.
+Unknown kind of contract.	جۆری گرێبەست نەناسراوە.	نوع عقد غير معروف.
+The contract file was not saved. Try again.	فایلی گرێبەست پاشەکەوت نەکرا. دووبارە هەوڵ بدەوە.	لم يُحفظ ملف العقد. حاول مرة أخرى.
+Only the manager or the owner can void a contract.	تەنها بەڕێوەبەر یان خاوەن دەتوانێت گرێبەست پووچەڵ بکاتەوە.	فقط المدير أو المالك يمكنه إلغاء عقد.
+This contract is already voided.	ئەم گرێبەستە پێشتر پووچەڵ کراوەتەوە.	هذا العقد ملغى بالفعل.
+Only staff can rename contracts.	تەنها ستاف دەتوانێت ناوی گرێبەست بگۆڕێت.	فقط الموظفون يمكنهم إعادة تسمية العقود.
+Car returned before the contract was signed	ئۆتۆمبێل گەڕێندرایەوە پێش واژۆکردنی گرێبەست	أُعيدت السيارة قبل توقيع العقد
+since {date}	لە {date}ەوە	منذ {date}

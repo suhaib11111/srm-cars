@@ -10,6 +10,7 @@ import { bookingCode } from '../lib/pricing'
 import { useLoad } from '../state/App'
 
 export const contractName = (bookingId, version) => `SRM-CARS-${bookingCode(bookingId).replace('#', '')}-v${version}.pdf`
+const nameOf = (c, bookingId) => c.fileName || contractName(bookingId, c.version) // the name the office gave it (Contracts page)
 
 /** phone: who to send it to on WhatsApp (staff side); empty → WhatsApp asks who. refresh: change it to load again. */
 export default function ContractFiles({ bookingId, phone = '', refresh = 0, emptyText = null }) {
@@ -23,7 +24,7 @@ export default function ContractFiles({ bookingId, phone = '', refresh = 0, empt
 
   useEffect(() => {
     if (!latest || ready.current[latest.path]) return
-    api.contractFile(latest.path).then((b) => { ready.current[latest.path] = new File([b], contractName(bookingId, latest.version), { type: 'application/pdf' }) }).catch(() => {})
+    api.contractFile(latest.path).then((b) => { ready.current[latest.path] = new File([b], nameOf(latest, bookingId), { type: 'application/pdf' }) }).catch(() => {})
   }, [latest, bookingId])
 
   async function view(c) {
@@ -34,7 +35,7 @@ export default function ContractFiles({ bookingId, phone = '', refresh = 0, empt
   async function download(c) {
     setErr(''); setBusy('dl' + c.id)
     try {
-      const name = contractName(bookingId, c.version)
+      const name = nameOf(c, bookingId)
       const a = document.createElement('a')
       a.href = await api.contractLink(c.path, { download: name }); a.download = name; a.rel = 'noopener'
       document.body.appendChild(a); a.click(); a.remove()
@@ -44,7 +45,7 @@ export default function ContractFiles({ bookingId, phone = '', refresh = 0, empt
     setErr(''); setBusy('sh' + c.id)
     try {
       let file = ready.current[c.path]
-      if (!file) file = new File([await api.contractFile(c.path)], contractName(bookingId, c.version), { type: 'application/pdf' })
+      if (!file) file = new File([await api.contractFile(c.path)], nameOf(c, bookingId), { type: 'application/pdf' })
       if (navigator.canShare?.({ files: [file] })) {
         try { await navigator.share({ files: [file], title: t('SRM CARS rental contract') }); return } catch (x) { if (x.name === 'AbortError') return }
       }
@@ -62,7 +63,7 @@ export default function ContractFiles({ bookingId, phone = '', refresh = 0, empt
       <div className="row" style={{ alignItems: 'flex-start' }}>
         <span className="ico" style={{ flex: 'none' }}><FileSignature /></span>
         <span className="grow">
-          <b>{label(latest)} · v{latest.version}</b>
+          <b>{label(latest)} · {latest.no || `v${latest.version}`}</b>
           <small className="faint" style={{ display: 'block', fontSize: 12 }}>
             {t('Signed {time}', { time: dayTime(latest.signedAt) })}{latest.staffName ? ' · ' + t('by {name}', { name: latest.staffName }) : ''}
           </small>
@@ -79,7 +80,7 @@ export default function ContractFiles({ bookingId, phone = '', refresh = 0, empt
           <ul className="stack" style={{ gap: 6, marginTop: 8, listStyle: 'none', padding: 0 }}>
             {all.slice(1).map((c) => (
               <li key={c.id} className="between small">
-                <span>{label(c)} · v{c.version} · {dayTime(c.signedAt)}</span>
+                <span>{label(c)} · {c.no || `v${c.version}`} · {dayTime(c.signedAt)}</span>
                 <button type="button" className="link" onClick={() => view(c)}>{t('View')}</button>
               </li>
             ))}

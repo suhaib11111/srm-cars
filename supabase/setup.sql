@@ -1,7 +1,7 @@
 -- SRM CARS – the whole database in ONE file, for a NEW, empty Supabase project.
 -- Supabase → SQL Editor → New query → paste this whole file → Run. Run it once, on an empty project.
 --
--- It is schema.sql, schema-2.sql … schema-12.sql joined in the order they were applied to the live project.
+-- It is schema.sql, schema-2.sql … schema-13.sql joined in the order they were applied to the live project.
 -- The live project already has all of them: don't run this file there.
 -- When a new schema-N.sql is added, it is also appended at the end of this file.
 --
@@ -12,7 +12,7 @@
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 1 of 12: schema.sql
+-- PART 1 of 13: schema.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- Drivo car rental – Supabase database setup
@@ -185,7 +185,7 @@ create policy "read own documents or staff" on storage.objects for select
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 2 of 12: schema-2.sql
+-- PART 2 of 13: schema-2.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – database part 2. Run AFTER schema.sql (Supabase → SQL Editor → New query → Run).
@@ -526,7 +526,7 @@ grant execute on function public.set_role(uuid, text), public.set_blocked(uuid, 
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 3 of 12: schema-3.sql
+-- PART 3 of 13: schema-3.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – database part 3. Run after schema.sql and schema-2.sql (SQL Editor → New query → Run).
@@ -558,7 +558,7 @@ update public.cars c set specs = v.specs from (values
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 4 of 12: schema-4.sql
+-- PART 4 of 13: schema-4.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – schema 4: walk-in rentals from the staff desk + WhatsApp return reminders.
@@ -613,7 +613,7 @@ grant execute on function public.staff_rent_out(bigint, text, text, text, timest
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 5 of 12: schema-5.sql
+-- PART 5 of 13: schema-5.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – schema 5 (after schema-4.sql): desk rentals for signed-up customers + in-app messages from the office.
@@ -679,7 +679,7 @@ grant update (read_at) on public.notices to authenticated;
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 6 of 12: schema-6.sql
+-- PART 6 of 13: schema-6.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – schema 6 (after schema-5.sql): staff add cars to the menu + the owner password on the staff page.
@@ -808,7 +808,7 @@ grant execute on function public.owner_unlocked() to anon, authenticated;
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 7 of 12: schema-7.sql
+-- PART 7 of 13: schema-7.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – schema 7 (after schema-6.sql): notifications on the customer's phone.
@@ -865,7 +865,7 @@ $job$);
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 8 of 12: schema-8.sql
+-- PART 8 of 13: schema-8.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS: monthly prices + the 2025 Corolla Hybrid. Run once in the Supabase SQL Editor (safe to run again).
@@ -934,7 +934,7 @@ commit;
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 9 of 12: schema-9.sql
+-- PART 9 of 13: schema-9.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS: cars with a monthly price are rented by the month only (no daily price).
@@ -952,7 +952,7 @@ revoke all on function public.rent_price(numeric, jsonb, text, int) from public,
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 10 of 12: schema-10.sql
+-- PART 10 of 13: schema-10.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – database part 10: ID and licence checked by a person, and signed contracts.
@@ -1156,7 +1156,7 @@ grant execute on function public.review_documents(uuid, boolean, text, text[]), 
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 11 of 12: schema-11.sql
+-- PART 11 of 13: schema-11.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – database part 11. Run AFTER schema-10.sql (Supabase → SQL Editor → New query → Run). Safe to run more than once.
@@ -1185,7 +1185,7 @@ alter table public.notices add constraint notices_kind_check check (kind in ('re
 
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
--- PART 12 of 12: schema-12.sql
+-- PART 12 of 13: schema-12.sql
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════
 
 -- SRM CARS – database part 12: security. Run AFTER schema-11.sql, and AFTER the app update that comes with it is published
@@ -1246,3 +1246,399 @@ update storage.buckets set file_size_limit = 26214400, allowed_mime_types = arra
 
 -- ───────────── 5. ADVISOR: FIXED SEARCH PATH ─────────────
 alter function public.contract_locked() set search_path = '';
+
+
+-- ════════════════════════════════════════════════════════════════════════════════════════════════════
+-- PART 13 of 13: schema-13.sql
+-- ════════════════════════════════════════════════════════════════════════════════════════════════════
+
+-- SRM CARS – database part 13: the Contracts page (every customer contract in one place) and Word contract templates.
+-- Run AFTER schema-12.sql, straight after the app update that comes with it is published
+-- (Supabase → SQL Editor → New query → Run). Safe to run more than once.
+--
+--  1. contracts: one row per contract, numbered SRM-2026-0001 (numbering starts again each year), with a status:
+--     awaiting_signature → signed → closed (car returned), or voided (with a reason).
+--     The contract keeps its own copy of the customer, car, plate and dates, so later changes to the rental don't alter it.
+--  2. contract_events: the timeline (created, ID & licence verified, signed, returned, closed, voided).
+--  3. Rentals make their contract by themselves: an approved app booking or a desk rental → "awaiting signature";
+--     a cancelled booking → voided; the car returned → closed. Signing again makes a new contract; the old one is voided.
+--  4. Templates: a "What changed?" note, when a version became active, and Word templates (.docx) whose {blanks}
+--     the app fills in at hand-over.
+--  5. Customer numbers (CUS-0001), a search index, and signed files under signed/<booking id>/ in the contracts bucket.
+-- Signed contracts can't be changed or deleted; only the file name can be changed, and voiding needs the manager or owner.
+
+create extension if not exists pg_trgm with schema extensions;
+
+-- ───────────── 1. CUSTOMER NUMBERS (CUS-0001) ─────────────
+alter table public.profiles add column if not exists customer_no bigint generated by default as identity;
+create unique index if not exists profiles_customer_no on public.profiles (customer_no);
+
+-- ───────────── 2. TEMPLATES ─────────────
+alter table public.contract_templates
+  add column if not exists note         text,                          -- "What changed?"
+  add column if not exists source_path  text,                          -- the Word file (.docx), when the template was made in Word
+  add column if not exists fields       text[] not null default '{}',  -- its {blanks}
+  add column if not exists activated_at timestamptz;                   -- when it became the active version
+update public.contract_templates set activated_at = created_at where active and activated_at is null;
+
+create or replace function public.set_active_contract(p_id bigint) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_manager() then raise exception 'Only the manager or the owner can change the contract.'; end if;
+  if not exists (select 1 from public.contract_templates where id = p_id) then raise exception 'Contract not found.'; end if;
+  update public.contract_templates set active = false where active and id <> p_id;
+  update public.contract_templates set active = true, activated_at = now() where id = p_id and not active;
+end $$;
+
+-- ───────────── 3. CONTRACTS ─────────────
+alter table public.contracts alter column pdf_path drop not null;      -- empty until it is signed
+alter table public.contracts alter column signed_at drop not null;
+alter table public.contracts alter column signed_at drop default;
+alter table public.contracts
+  add column if not exists contract_no    text,
+  add column if not exists status         text not null default 'awaiting_signature',
+  add column if not exists template_id    bigint references public.contract_templates(id) on delete set null,
+  add column if not exists customer_id    uuid references public.profiles(id) on delete set null,
+  add column if not exists customer_no    text,
+  add column if not exists customer_name  text,
+  add column if not exists customer_phone text,
+  add column if not exists car_id         bigint references public.cars(id) on delete set null,
+  add column if not exists car_name       text,
+  add column if not exists plate          text,
+  add column if not exists pickup_at      timestamptz,
+  add column if not exists return_at      timestamptz,
+  add column if not exists closed_at      timestamptz,
+  add column if not exists voided_at      timestamptz,
+  add column if not exists void_reason    text,
+  add column if not exists voided_by      uuid references public.profiles(id) on delete set null,
+  add column if not exists file_name      text,
+  add column if not exists signature_path text,
+  add column if not exists fields         jsonb not null default '{}',   -- every {blank} as it was written on the contract
+  add column if not exists created_at     timestamptz not null default now();
+alter table public.contracts drop constraint if exists contracts_status_check;
+alter table public.contracts add constraint contracts_status_check check (status in ('awaiting_signature', 'signed', 'closed', 'voided'));
+alter table public.contracts add column if not exists search text generated always as (lower(
+  coalesce(contract_no, '') || ' ' || coalesce(customer_name, '') || ' ' || coalesce(customer_no, '') || ' ' ||
+  coalesce(customer_phone, '') || ' ' || coalesce(car_name, '') || ' ' || coalesce(plate, ''))) stored;
+
+create unique index if not exists contracts_no on public.contracts (contract_no);
+create index if not exists contracts_status on public.contracts (status);
+create index if not exists contracts_signed_at on public.contracts (signed_at desc);
+create index if not exists contracts_created on public.contracts (created_at desc);
+create index if not exists contracts_car on public.contracts (car_id);
+create index if not exists contracts_search on public.contracts using gin (search extensions.gin_trgm_ops);
+
+-- contract numbers: SRM-<year>-0001, counted per year (Erbil time)
+create table if not exists public.contract_numbers (year int primary key, last int not null default 0);
+alter table public.contract_numbers enable row level security;   -- no policies on purpose: only the database uses it
+
+create or replace function public.next_contract_no() returns text
+language plpgsql security definer set search_path = public as $$
+declare y int := extract(year from now() at time zone 'Asia/Baghdad'); n int;
+begin
+  insert into public.contract_numbers (year, last) values (y, 1)
+  on conflict (year) do update set last = public.contract_numbers.last + 1
+  returning last into n;
+  return 'SRM-' || y || '-' || lpad(n::text, 4, '0');
+end $$;
+
+-- SRM-2026-0148_Hawre-Aziz_Toyota-Land-Cruiser_5Dec.pdf (the same rule as autoFileName in src/lib/contractBlanks.js)
+create or replace function public.contract_file_name(p_no text, p_customer text, p_car text, p_pickup timestamptz) returns text
+language sql stable set search_path = '' as $$
+  select concat_ws('_', p_no,
+    nullif(regexp_replace(regexp_replace(trim(coalesce(p_customer, '')), '\s+', '-', 'g'), '[^[:alnum:]-]', '', 'g'), ''),
+    nullif(regexp_replace(regexp_replace(regexp_replace(trim(coalesce(p_car, '')), '\s+(19|20)[0-9]{2}$', ''), '\s+', '-', 'g'), '[^[:alnum:]-]', '', 'g'), ''),
+    to_char(p_pickup at time zone 'Asia/Baghdad', 'FMDDMon')) || '.pdf'
+$$;
+
+-- old rules: signing used to add rows straight from the app, and nothing could change afterwards
+drop trigger if exists contract_stamp on public.contracts;
+drop trigger if exists contract_locked on public.contracts;
+drop function if exists public.contract_stamp();
+drop function if exists public.contract_locked();
+
+-- numbers, the copy of the rental, and the lock: what was signed never changes
+create or replace function public.contract_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare r record; tpl public.contract_templates;
+begin
+  if tg_op = 'INSERT' then
+    new.contract_no := coalesce(new.contract_no, public.next_contract_no());
+    new.version := coalesce((select max(version) from public.contracts where booking_id = new.booking_id), 0) + 1;
+    new.created_at := now();
+  else
+    if (new.contract_no, new.booking_id, new.version, new.created_at) is distinct from (old.contract_no, old.booking_id, old.version, old.created_at) then
+      raise exception 'The contract number and its rental cannot be changed.';
+    end if;
+    if old.status = 'voided' and new.status <> 'voided' then raise exception 'A voided contract stays voided.'; end if;
+    if old.status = 'closed' and new.status not in ('closed', 'voided') then raise exception 'A closed contract cannot be opened again.'; end if;
+    if old.status = 'signed' and new.status = 'awaiting_signature' then raise exception 'A signed contract cannot be changed. Sign again to make a new version.'; end if;
+    if old.status <> 'awaiting_signature' and (
+         new.pdf_path, new.kind, new.template_id, new.template_version, new.signed_at, new.signed_by_staff, new.staff_name, new.fields,
+         new.signature_path, new.customer_id, new.customer_no, new.customer_name, new.customer_phone, new.car_id, new.car_name, new.plate,
+         new.pickup_at, new.return_at)
+       is distinct from (
+         old.pdf_path, old.kind, old.template_id, old.template_version, old.signed_at, old.signed_by_staff, old.staff_name, old.fields,
+         old.signature_path, old.customer_id, old.customer_no, old.customer_name, old.customer_phone, old.car_id, old.car_name, old.plate,
+         old.pickup_at, old.return_at) then
+      raise exception 'A signed contract cannot be changed. Sign again to make a new version.';
+    end if;
+  end if;
+
+  if new.pdf_path is not null and (split_part(new.pdf_path, '/', 1) <> 'signed' or split_part(new.pdf_path, '/', 2) <> new.booking_id::text) then
+    raise exception 'The file must be in the booking''s folder.';
+  end if;
+
+  -- until it is signed, the contract follows the rental (and the template that is active now)
+  if tg_op = 'INSERT' or old.status = 'awaiting_signature' then
+    select b.customer_id, b.car_id, b.starts_at, b.ends_at, coalesce(nullif(trim(b.walkin_name), ''), p.full_name, p.email) as name,
+           coalesce(nullif(trim(b.walkin_phone), ''), p.phone) as phone, p.customer_no, c.name as car, c.plate
+      into r
+      from public.bookings b left join public.profiles p on p.id = b.customer_id left join public.cars c on c.id = b.car_id
+     where b.id = new.booking_id;
+    if not found then raise exception 'Booking not found.'; end if;
+    new.customer_id := r.customer_id; new.customer_name := r.name; new.customer_phone := r.phone;
+    new.customer_no := case when r.customer_no is not null then 'CUS-' || lpad(r.customer_no::text, 4, '0') end;
+    new.car_id := r.car_id; new.car_name := r.car; new.plate := r.plate; new.pickup_at := r.starts_at; new.return_at := r.ends_at;
+    if new.status = 'awaiting_signature' then
+      select * into tpl from public.contract_templates where active;
+      new.template_id := tpl.id; new.template_version := tpl.version;
+    end if;
+  end if;
+
+  if new.status <> 'awaiting_signature' and new.file_name is null then
+    new.file_name := public.contract_file_name(new.contract_no, new.customer_name, new.car_name, new.pickup_at);
+  end if;
+  return new;
+end $$;
+drop trigger if exists contract_guard on public.contracts;
+create trigger contract_guard before insert or update on public.contracts for each row execute function public.contract_guard();
+
+-- ───────────── 4. TIMELINE ─────────────
+create table if not exists public.contract_events (
+  id          bigint generated always as identity primary key,
+  contract_id bigint not null references public.contracts(id) on delete cascade,
+  type        text not null check (type in ('created', 'id_verified', 'signed', 'returned', 'closed', 'voided')),
+  by_staff    uuid references public.profiles(id) on delete set null,
+  staff_name  text,
+  note        text,
+  created_at  timestamptz not null default now()
+);
+create index if not exists contract_events_contract on public.contract_events (contract_id, created_at);
+alter table public.contract_events enable row level security;
+drop policy if exists "desk reads contract events" on public.contract_events;
+create policy "desk reads contract events" on public.contract_events for select using (public.is_desk());
+-- no insert, update or delete rules: only the database writes the timeline
+
+create or replace function public.contract_log() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare who uuid := auth.uid(); nm text; d record;
+begin
+  select coalesce(nullif(full_name, ''), email) into nm from public.profiles where id = who;
+  if tg_op = 'INSERT' then
+    insert into public.contract_events (contract_id, type, by_staff, staff_name, note)
+    values (new.id, 'created', who, nm, case when new.template_version is not null then 'v' || new.template_version end);
+  end if;
+  if new.signed_at is not null and (tg_op = 'INSERT' or old.signed_at is null) then
+    -- ID and licence: when the office approved them (the customer's photos, or the ones taken at the desk for this rental)
+    select x.verified_at, x.verified_by, coalesce(nullif(p.full_name, ''), p.email) as name into d
+      from public.documents x left join public.profiles p on p.id = x.verified_by
+     where x.status = 'verified' and ((new.customer_id is not null and x.customer_id = new.customer_id) or x.booking_id = new.booking_id)
+     order by x.verified_at desc nulls last limit 1;
+    if found then
+      insert into public.contract_events (contract_id, type, by_staff, staff_name, created_at)
+      values (new.id, 'id_verified', d.verified_by, d.name, coalesce(least(d.verified_at, new.signed_at), new.signed_at));
+    end if;
+    insert into public.contract_events (contract_id, type, by_staff, staff_name, note, created_at)
+    values (new.id, 'signed', who, nm, case when new.kind = 'scan' then 'scan' end, new.signed_at);
+  end if;
+  if new.status = 'closed' and (tg_op = 'INSERT' or old.status <> 'closed') then
+    insert into public.contract_events (contract_id, type, by_staff, staff_name, created_at)
+    values (new.id, 'returned', who, nm, coalesce(new.closed_at, now())), (new.id, 'closed', who, nm, coalesce(new.closed_at, now()));
+  end if;
+  if new.status = 'voided' and (tg_op = 'INSERT' or old.status <> 'voided') then
+    insert into public.contract_events (contract_id, type, by_staff, staff_name, note, created_at)
+    values (new.id, 'voided', coalesce(new.voided_by, who), (select coalesce(nullif(full_name, ''), email) from public.profiles where id = coalesce(new.voided_by, who)),
+            new.void_reason, coalesce(new.voided_at, now()));
+  end if;
+  return null;
+end $$;
+drop trigger if exists contract_log on public.contracts;
+create trigger contract_log after insert or update on public.contracts for each row execute function public.contract_log();
+
+-- ───────────── 5. RENTALS MAKE THEIR CONTRACT ─────────────
+create or replace function public.booking_contract_sync() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.status in ('confirmed', 'active') and new.status is distinct from old.status
+     and not exists (select 1 from public.contracts where booking_id = new.id and status <> 'voided') then
+    insert into public.contracts (booking_id) values (new.id);
+  end if;
+  if new.status = 'cancelled' and old.status <> 'cancelled' then
+    update public.contracts set status = 'voided', voided_at = now(), voided_by = auth.uid(), void_reason = 'Booking cancelled'
+     where booking_id = new.id and status = 'awaiting_signature';
+  end if;
+  if new.status = 'completed' and old.status <> 'completed' then
+    update public.contracts set status = 'closed', closed_at = coalesce(new.returned_at, now()) where booking_id = new.id and status = 'signed';
+    update public.contracts set status = 'voided', voided_at = now(), voided_by = auth.uid(), void_reason = 'Car returned before the contract was signed'
+     where booking_id = new.id and status = 'awaiting_signature';
+  end if;
+  -- new dates or another car: a contract that is not signed yet follows (contract_guard copies them)
+  if (new.starts_at, new.ends_at, new.car_id, new.walkin_name, new.walkin_phone) is distinct from (old.starts_at, old.ends_at, old.car_id, old.walkin_name, old.walkin_phone) then
+    update public.contracts set status = status where booking_id = new.id and status = 'awaiting_signature';
+  end if;
+  return null;
+end $$;
+drop trigger if exists booking_contract_sync on public.bookings;
+create trigger booking_contract_sync after update on public.bookings for each row execute function public.booking_contract_sync();
+
+-- rentals that are already approved or out get their contract now
+insert into public.contracts (booking_id)
+select b.id from public.bookings b
+ where b.status in ('confirmed', 'active') and not exists (select 1 from public.contracts c where c.booking_id = b.id and c.status <> 'voided');
+
+-- ───────────── 6. WHAT THE STAFF PAGE CALLS ─────────────
+-- The contract to sign for a rental: the one waiting for a signature, or a new one (signing again)
+create or replace function public.contract_prepare(p_booking bigint) returns public.contracts
+language plpgsql security definer set search_path = public as $$
+declare c public.contracts;
+begin
+  if not public.is_desk() then raise exception 'Only staff can sign contracts.'; end if;
+  if not exists (select 1 from public.bookings where id = p_booking) then raise exception 'Booking not found.'; end if;
+  select * into c from public.contracts where booking_id = p_booking and status = 'awaiting_signature' order by id desc limit 1 for update;
+  if found then
+    update public.contracts set status = status where id = c.id returning * into c;   -- copy the rental again
+  else
+    insert into public.contracts (booking_id) values (p_booking) returning * into c;
+  end if;
+  return c;
+end $$;
+
+-- Signed (on the iPad) or a scanned paper contract: the file is saved first, then this locks the contract.
+-- The rental's earlier contract is voided: "Replaced by SRM-…".
+create or replace function public.contract_sign(p_id bigint, p_path text, p_kind text default 'signed', p_template bigint default null,
+                                                p_fields jsonb default '{}', p_signature text default null)
+returns public.contracts
+language plpgsql security definer set search_path = public as $$
+declare c public.contracts; t public.contract_templates; done boolean;
+begin
+  if not public.is_desk() then raise exception 'Only staff can sign contracts.'; end if;
+  select * into c from public.contracts where id = p_id for update;
+  if not found then raise exception 'Contract not found.'; end if;
+  if c.status <> 'awaiting_signature' then raise exception 'This contract is already signed or voided. Open the rental to sign again.'; end if;
+  if coalesce(p_kind, '') not in ('signed', 'scan') then raise exception 'Unknown kind of contract.'; end if;
+  if split_part(coalesce(p_path, ''), '/', 1) <> 'signed' or split_part(p_path, '/', 2) <> c.booking_id::text then
+    raise exception 'The file must be in the booking''s folder.';
+  end if;
+  if not exists (select 1 from storage.objects where bucket_id = 'contracts' and name = p_path) then
+    raise exception 'The contract file was not saved. Try again.';
+  end if;
+  if p_signature is not null and (split_part(p_signature, '/', 1) <> 'signed' or split_part(p_signature, '/', 2) <> c.booking_id::text) then
+    raise exception 'The file must be in the booking''s folder.';
+  end if;
+  if p_template is not null then select * into t from public.contract_templates where id = p_template; end if;
+  select status = 'completed' into done from public.bookings where id = c.booking_id;
+
+  update public.contracts
+     set status = case when done then 'closed' else 'signed' end, closed_at = case when done then now() end,
+         kind = p_kind, pdf_path = p_path, signature_path = p_signature, fields = coalesce(p_fields, '{}'),
+         template_id = t.id, template_version = t.version, signed_at = now(), signed_by_staff = auth.uid(),
+         staff_name = (select coalesce(nullif(full_name, ''), email) from public.profiles where id = auth.uid())
+   where id = p_id returning * into c;
+
+  update public.contracts set status = 'voided', voided_at = now(), voided_by = auth.uid(), void_reason = 'Replaced by ' || c.contract_no
+   where booking_id = c.booking_id and id <> c.id and status in ('signed', 'closed');
+  return c;
+end $$;
+
+-- Void: the manager or the owner, with a reason. The contract stays in the archive.
+create or replace function public.contract_void(p_id bigint, p_reason text) returns public.contracts
+language plpgsql security definer set search_path = public as $$
+declare c public.contracts;
+begin
+  if not public.is_manager() then raise exception 'Only the manager or the owner can void a contract.'; end if;
+  if coalesce(trim(p_reason), '') = '' then raise exception 'Write why the contract is voided.'; end if;
+  update public.contracts set status = 'voided', voided_at = now(), voided_by = auth.uid(), void_reason = left(trim(p_reason), 500)
+   where id = p_id and status <> 'voided' returning * into c;
+  if not found then raise exception 'This contract is already voided.'; end if;
+  return c;
+end $$;
+
+-- The PDF's file name: letters, digits, - _ . and it ends in .pdf. A closed or voided contract: the manager or the owner.
+create or replace function public.contract_rename(p_id bigint, p_name text) returns public.contracts
+language plpgsql security definer set search_path = public as $$
+declare c public.contracts; v text;
+begin
+  if not public.is_desk() then raise exception 'Only staff can rename contracts.'; end if;
+  v := regexp_replace(regexp_replace(trim(coalesce(p_name, '')), '\s+', '-', 'g'), '[^[:alnum:]_.-]', '', 'g');
+  v := regexp_replace(v, '(\.pdf)+$', '', 'i');
+  if v = '' then raise exception 'Type a file name.'; end if;
+  v := left(v, 116) || '.pdf';
+  select * into c from public.contracts where id = p_id for update;
+  if not found then raise exception 'Contract not found.'; end if;
+  if c.status in ('closed', 'voided') and not public.is_manager() then
+    raise exception 'Only the manager or the owner can rename a closed contract.';
+  end if;
+  update public.contracts set file_name = v where id = p_id returning * into c;
+  return c;
+end $$;
+
+-- Counts for the filter chips (same filters as the list)
+create or replace function public.contract_counts(p_q text default null, p_from timestamptz default null, p_to timestamptz default null, p_car bigint default null)
+returns jsonb language sql stable set search_path = public as $$
+  select jsonb_build_object(
+    'all', count(*),
+    'awaiting_signature', count(*) filter (where status = 'awaiting_signature'),
+    'signed', count(*) filter (where status = 'signed'),
+    'closed', count(*) filter (where status = 'closed'),
+    'voided', count(*) filter (where status = 'voided'))
+  from public.contracts
+  where (coalesce(trim(p_q), '') = '' or search like '%' || replace(replace(replace(lower(trim(p_q)), '\', '\\'), '%', '\%'), '_', '\_') || '%')
+    and (p_from is null or created_at >= p_from) and (p_to is null or created_at < p_to)
+    and (p_car is null or car_id = p_car)
+$$;
+
+-- The four cards at the top
+create or replace function public.contract_stats() returns jsonb
+language sql stable set search_path = public as $$
+  with k as (select date_trunc('month', now() at time zone 'Asia/Baghdad') at time zone 'Asia/Baghdad' as month,
+                    date_trunc('day', now() at time zone 'Asia/Baghdad') at time zone 'Asia/Baghdad' as today)
+  select jsonb_build_object(
+    'signed_month', count(*) filter (where signed_at >= k.month and status <> 'voided'),
+    'awaiting', count(*) filter (where status = 'awaiting_signature'),
+    'awaiting_today', count(*) filter (where status = 'awaiting_signature' and pickup_at >= k.today and pickup_at < k.today + interval '1 day'),
+    'out', count(*) filter (where status = 'signed'),
+    'due_week', count(*) filter (where status = 'signed' and return_at < now() + interval '7 days'))
+  from public.contracts, k
+$$;
+
+-- How many contracts were signed with each template version
+create or replace function public.contract_template_usage() returns table (template_version int, signed bigint)
+language sql stable set search_path = public as $$
+  select template_version, count(*) from public.contracts where signed_at is not null and template_version is not null group by 1
+$$;
+
+-- ───────────── 7. WHO SEES WHAT ─────────────
+-- the desk (staff, managers, owner) reads every contract; a customer reads their own once it is signed.
+-- Contracts are made only by the functions above: no insert, update or delete rules for the app.
+drop policy if exists "read own contracts or desk" on public.contracts;
+create policy "read own contracts or desk" on public.contracts for select
+  using (public.is_desk() or (pdf_path is not null and exists (select 1 from public.bookings b where b.id = booking_id and b.customer_id = auth.uid())));
+drop policy if exists "desk saves contracts" on public.contracts;
+
+-- files: signed contracts and signatures under signed/<booking id>/; Word templates (.docx) next to the PDFs
+drop policy if exists "contracts: desk adds booking files" on storage.objects;
+drop policy if exists "contracts: desk adds signed files" on storage.objects;
+create policy "contracts: desk adds signed files" on storage.objects for insert
+  with check (bucket_id = 'contracts' and (storage.foldername(name))[1] = 'signed' and (storage.foldername(name))[2] ~ '^[0-9]+$' and public.is_desk());
+update storage.buckets set allowed_mime_types = array['application/pdf', 'image/png',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'] where id = 'contracts';
+
+revoke execute on function public.contract_guard(), public.contract_log(), public.booking_contract_sync(), public.next_contract_no()
+  from public, anon, authenticated;
+revoke execute on function public.contract_prepare(bigint), public.contract_sign(bigint, text, text, bigint, jsonb, text),
+  public.contract_void(bigint, text), public.contract_rename(bigint, text), public.contract_counts(text, timestamptz, timestamptz, bigint),
+  public.contract_stats(), public.contract_template_usage(), public.contract_file_name(text, text, text, timestamptz) from public, anon;
+grant execute on function public.contract_prepare(bigint), public.contract_sign(bigint, text, text, bigint, jsonb, text),
+  public.contract_void(bigint, text), public.contract_rename(bigint, text), public.contract_counts(text, timestamptz, timestamptz, bigint),
+  public.contract_stats(), public.contract_template_usage(), public.contract_file_name(text, text, text, timestamptz) to authenticated;

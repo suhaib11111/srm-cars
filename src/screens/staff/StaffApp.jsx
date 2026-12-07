@@ -34,7 +34,7 @@ const OFFICE = [
   { to: '/staff?tab=app', tab: 'app', label: 'App bookings', icon: CalendarCheck },
   { to: '/staff/verify', label: 'Verifications', icon: IdCard, desk: true },
   { to: '/admin/cars', label: 'Edit the car menu', icon: PencilLine },
-  { to: '/admin/contracts', label: 'Contracts', icon: FileSignature, managers: true },
+  { to: '/admin/contracts', label: 'Contracts', icon: FileSignature, desk: true },
 ]
 const DESK_ROLES = ['staff', 'manager', 'owner'] // check ID photos and sign contracts (not drivers)
 const isManagerRole = (p) => ['manager', 'owner'].includes(p?.role)
@@ -116,7 +116,7 @@ function Shell() {
           <Route path="/staff/return/:id" element={<ReturnCheck />} />
           <Route path="/staff/rental/:id" element={<Rental />} />
           <Route path="/staff/verify" element={<Verifications />} />
-          <Route path="/admin/contracts" element={isManagerRole(profile) ? <Contracts /> : <Navigate to="/staff" replace />} />
+          <Route path="/admin/contracts" element={DESK_ROLES.includes(profile.role) ? <Contracts /> : <Navigate to="/staff" replace />} />
           <Route path="/admin/cars" element={<Cars />} />
           <Route element={<OwnerOnly />}>
             <Route path="/admin" element={<Dashboard />} />

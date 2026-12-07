@@ -365,7 +365,7 @@ export async function deskSaveDocs({ customerId = null, bookingId = null, photos
   return wait(true)
 }
 
-// ── Contracts: the PDFs live in this browser (IndexedDB), the list in the demo data ──
+// ── Contracts: the files live in this browser (IndexedDB), the lists in the demo data. Same rules as schema-13.sql. ──
 function idb() {
   return new Promise((ok, no) => {
     const r = indexedDB.open('srm-demo-files', 1)
@@ -373,35 +373,198 @@ function idb() {
     r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error)
   })
 }
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+const typeOf = (key) => (/\.docx$/.test(key) ? DOCX : /\.png$/.test(key) ? 'image/png' : 'application/pdf')
 // stored as plain bytes: some browsers can't keep a Blob in IndexedDB
 async function filePut(key, blob) { const bytes = await blob.arrayBuffer(); const x = await idb(); await new Promise((ok, no) => { const tx = x.transaction('files', 'readwrite'); tx.objectStore('files').put(bytes, key); tx.oncomplete = ok; tx.onerror = () => no(tx.error) }) }
-async function fileGet(key) { const x = await idb(); return new Promise((ok, no) => { const r = x.transaction('files').objectStore('files').get(key); r.onsuccess = () => ok(r.result ? new Blob([r.result], { type: 'application/pdf' }) : null); r.onerror = () => no(r.error) }) }
-const lists = () => { const d = load(); d.templates ||= []; d.contracts ||= []; return d }
-const tplOut = (x) => x && ({ id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at })
-const contractOut = (x) => ({ id: x.id, bookingId: x.booking_id, version: x.version, kind: x.kind, templateVersion: x.template_version, path: x.pdf_path, signedAt: x.signed_at, staffName: x.staff_name })
-export async function contractTemplates() { return wait(lists().templates.slice().sort((a, z) => z.version - a.version).map(tplOut)) }
+async function fileGet(key) { const x = await idb(); return new Promise((ok, no) => { const r = x.transaction('files').objectStore('files').get(key); r.onsuccess = () => ok(r.result ? new Blob([r.result], { type: typeOf(key) }) : null); r.onerror = () => no(r.error) }) }
+const lists = () => { const d = load(); d.templates ||= []; d.contracts ||= []; d.contractEvents ||= []; d.contractNumbers ||= {}; return d }
+const nextId = (rows) => Math.max(0, ...rows.map((x) => x.id)) + 1
+const nowIso = () => new Date().toISOString()
+const erbil = (d) => new Date(new Date(d).getTime() + 3 * 3600e3) // Erbil is UTC+3 all year
+const staffName = (id) => { const p = load().profiles.find((x) => x.id === id); return p ? p.full_name || p.email || '' : '' }
+const isManagerDemo = () => ['manager', 'owner'].includes(load().profiles.find((x) => x.id === me())?.role)
+const tplOut = (x) => x && ({
+  id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at,
+  note: x.note || '', sourcePath: x.source_path || null, word: !!x.source_path, fields: x.fields || [], activatedAt: x.activated_at || null,
+})
+function contractOut(x) {
+  const b = load().bookings.find((y) => y.id === x.booking_id)
+  return {
+    id: x.id, no: x.contract_no || '', status: x.status || 'signed', bookingId: x.booking_id, version: x.version, kind: x.kind,
+    templateId: x.template_id ?? null, templateVersion: x.template_version ?? null, path: x.pdf_path || null, signedAt: x.signed_at || null,
+    staffName: x.staff_name || '', customerId: x.customer_id || null, customerNo: x.customer_no || '', customerName: x.customer_name || '',
+    customerPhone: x.customer_phone || '', carId: x.car_id ?? null, carName: x.car_name || '', plate: x.plate || '',
+    pickupAt: x.pickup_at || null, returnAt: x.return_at || null, closedAt: x.closed_at || null, voidedAt: x.voided_at || null,
+    voidReason: x.void_reason || '', fileName: x.file_name || '', signaturePath: x.signature_path || null, fields: x.fields || {},
+    createdAt: x.created_at || x.signed_at, bookingStatus: b?.status || null,
+  }
+}
+function fileNameOf(c) {
+  const clean = (v) => String(v || '').trim().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}-]/gu, '')
+  const day = c.pickup_at ? `${erbil(c.pickup_at).getUTCDate()}${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][erbil(c.pickup_at).getUTCMonth()]}` : ''
+  return [c.contract_no, clean(c.customer_name), clean(String(c.car_name || '').replace(/\s+(19|20)\d\d$/, '')), day].filter(Boolean).join('_') + '.pdf'
+}
+// the copy of the rental on the contract (kept up to date until it is signed)
+function copyRental(d, c) {
+  const b = d.bookings.find((x) => x.id === c.booking_id); if (!b) return
+  const p = d.profiles.find((x) => x.id === b.customer_id), car = d.cars.find((x) => x.id === b.car_id)
+  const n = p ? d.profiles.indexOf(p) + 1 : null
+  Object.assign(c, {
+    customer_id: b.customer_id || null, customer_no: n ? `CUS-${String(n).padStart(4, '0')}` : null,
+    customer_name: (b.walkin_name || '').trim() || p?.full_name || p?.email || '', customer_phone: (b.walkin_phone || '').trim() || p?.phone || '',
+    car_id: b.car_id, car_name: car?.name || '', plate: car?.plate || '', pickup_at: b.starts_at, return_at: b.ends_at,
+  })
+  if (c.status === 'awaiting_signature') { const t = d.templates.find((x) => x.active); c.template_id = t?.id ?? null; c.template_version = t?.version ?? null }
+}
+function logEvent(d, c, type, { by = me(), note = null, at = nowIso() } = {}) {
+  d.contractEvents.push({ id: nextId(d.contractEvents), contract_id: c.id, type, by_staff: by, staff_name: staffName(by), note, created_at: at })
+}
+function newContract(d, bookingId) {
+  const y = erbil(Date.now()).getUTCFullYear()
+  d.contractNumbers[y] = (d.contractNumbers[y] || 0) + 1
+  const c = {
+    id: nextId(d.contracts), booking_id: bookingId, contract_no: `SRM-${y}-${String(d.contractNumbers[y]).padStart(4, '0')}`, status: 'awaiting_signature',
+    kind: 'signed', version: Math.max(0, ...d.contracts.filter((x) => x.booking_id === bookingId).map((x) => x.version)) + 1, fields: {}, created_at: nowIso(),
+  }
+  copyRental(d, c); d.contracts.push(c)
+  logEvent(d, c, 'created', { note: c.template_version ? `v${c.template_version}` : null })
+  return c
+}
+function closeContract(d, c, at) { c.status = 'closed'; c.closed_at = at || nowIso(); logEvent(d, c, 'returned', { at: c.closed_at }); logEvent(d, c, 'closed', { at: c.closed_at }) }
+function voidIt(d, c, reason) { c.status = 'voided'; c.voided_at = nowIso(); c.voided_by = me(); c.void_reason = reason; logEvent(d, c, 'voided', { note: reason }) }
+// what the database's triggers do when a rental changes, done when the contracts are read
+function syncContracts() {
+  const d = lists()
+  for (const c of d.contracts.filter((x) => !x.contract_no)) { // saved before contracts had numbers
+    const y = erbil(c.signed_at || Date.now()).getUTCFullYear()
+    d.contractNumbers[y] = (d.contractNumbers[y] || 0) + 1
+    Object.assign(c, { contract_no: `SRM-${y}-${String(d.contractNumbers[y]).padStart(4, '0')}`, status: 'signed', created_at: c.signed_at || nowIso(), fields: {} })
+    copyRental(d, c); c.file_name = fileNameOf(c)
+  }
+  for (const b of d.bookings) {
+    const mine = d.contracts.filter((c) => c.booking_id === b.id)
+    if (['confirmed', 'active'].includes(b.status) && !mine.some((c) => c.status !== 'voided')) newContract(d, b.id)
+    if (b.status === 'cancelled') mine.filter((c) => c.status === 'awaiting_signature').forEach((c) => voidIt(d, c, 'Booking cancelled'))
+    if (b.status === 'completed') {
+      mine.filter((c) => c.status === 'signed').forEach((c) => closeContract(d, c, b.returned_at))
+      mine.filter((c) => c.status === 'awaiting_signature').forEach((c) => voidIt(d, c, 'Car returned before the contract was signed'))
+    }
+    mine.filter((c) => c.status === 'awaiting_signature').forEach((c) => copyRental(d, c))
+  }
+  save()
+  return d
+}
+
+export async function contractTemplates() {
+  const d = lists()
+  const used = {}
+  d.contracts.forEach((c) => { if (c.signed_at && c.template_version) used[c.template_version] = (used[c.template_version] || 0) + 1 })
+  return wait(d.templates.slice().sort((a, z) => z.version - a.version).map((x) => ({ ...tplOut(x), uploadedBy: staffName(x.uploaded_by), signed: used[x.version] || 0 })))
+}
 export async function activeContract() { return wait(tplOut(lists().templates.find((x) => x.active) || null)) }
-export async function addContractTemplate({ title, bytes, pages, makeActive }) {
-  const d = lists(), path = `templates/${Date.now()}.pdf`
-  await filePut(path, new Blob([bytes], { type: 'application/pdf' }))
-  const row = { id: Math.max(0, ...d.templates.map((x) => x.id)) + 1, version: Math.max(0, ...d.templates.map((x) => x.version)) + 1, title, path, pages, active: false, created_at: new Date().toISOString() }
+export async function addContractTemplate({ title, note = '', bytes, pages, makeActive, word = null, fields = [] }) {
+  const d = lists(), base = `templates/${Date.now()}`
+  await filePut(`${base}.pdf`, new Blob([bytes], { type: 'application/pdf' }))
+  if (word) await filePut(`${base}.docx`, new Blob([word], { type: DOCX }))
+  const row = {
+    id: nextId(d.templates), version: Math.max(0, ...d.templates.map((x) => x.version)) + 1, title, note: note.trim() || null, path: `${base}.pdf`, pages,
+    source_path: word ? `${base}.docx` : null, fields: word ? fields : [], active: false, uploaded_by: me(), created_at: nowIso(),
+  }
   d.templates.push(row); save()
   if (makeActive) await setActiveContract(row.id)
   return tplOut(row)
 }
-export async function setActiveContract(id) { lists().templates.forEach((x) => { x.active = x.id === id }); save(); return wait(true) }
-export async function bookingContracts(bookingId) { return wait(lists().contracts.filter((x) => x.booking_id === +bookingId).sort((a, z) => z.version - a.version).map(contractOut)) }
-export async function saveContract(bookingId, bytes, { kind = 'signed', templateVersion = null } = {}) {
-  const d = lists(), path = `${bookingId}/${kind}-${Date.now()}.pdf`
-  await filePut(path, new Blob([bytes], { type: 'application/pdf' }))
-  const p = d.profiles.find((x) => x.id === me())
-  const row = {
-    id: Math.max(0, ...d.contracts.map((x) => x.id)) + 1, booking_id: +bookingId, kind, template_version: templateVersion, pdf_path: path,
-    version: Math.max(0, ...d.contracts.filter((x) => x.booking_id === +bookingId).map((x) => x.version)) + 1,
-    signed_at: new Date().toISOString(), signed_by_staff: me(), staff_name: p?.full_name || p?.email || '',
-  }
-  d.contracts.push(row); save()
-  return contractOut(row)
+export async function setActiveContract(id) {
+  if (!isManagerDemo()) throw new Error('Only the manager or the owner can change the contract.')
+  lists().templates.forEach((x) => { if (x.id === id && !x.active) x.activated_at = nowIso(); x.active = x.id === id }); save(); return wait(true)
+}
+export async function bookingContracts(bookingId) {
+  return wait(syncContracts().contracts.filter((x) => x.booking_id === +bookingId && x.pdf_path).sort((a, z) => z.version - a.version).map(contractOut))
+}
+export async function prepareContract(bookingId) {
+  const d = syncContracts()
+  if (!d.bookings.some((b) => b.id === +bookingId)) throw new Error('Booking not found.')
+  let c = d.contracts.filter((x) => x.booking_id === +bookingId && x.status === 'awaiting_signature').sort((a, z) => z.id - a.id)[0]
+  if (c) copyRental(d, c); else c = newContract(d, +bookingId)
+  save()
+  return wait(contractOut(c))
+}
+export async function saveContract(contract, bytes, { kind = 'signed', templateId = null, fields = {}, signature = null } = {}) {
+  const d = lists(), c = d.contracts.find((x) => x.id === contract.id)
+  if (!c) throw new Error('Contract not found.')
+  if (c.status !== 'awaiting_signature') throw new Error('This contract is already signed or voided. Open the rental to sign again.')
+  const base = `signed/${c.booking_id}/${c.contract_no}-${Date.now()}`
+  await filePut(`${base}.pdf`, new Blob([bytes], { type: 'application/pdf' }))
+  if (signature) await filePut(`${base}-signature.png`, signature)
+  const t = d.templates.find((x) => x.id === templateId)
+  const done = d.bookings.find((b) => b.id === c.booking_id)?.status === 'completed'
+  copyRental(d, c)
+  Object.assign(c, {
+    kind, pdf_path: `${base}.pdf`, signature_path: signature ? `${base}-signature.png` : null, fields, template_id: t?.id ?? null,
+    template_version: t?.version ?? null, signed_at: nowIso(), signed_by_staff: me(), staff_name: staffName(me()), status: 'signed',
+  })
+  c.file_name ||= fileNameOf(c)
+  const docs = d.documents.filter((x) => x.status === 'verified' && ((c.customer_id && x.customer_id === c.customer_id) || x.booking_id === c.booking_id))
+    .sort((a, z) => String(z.verified_at || '').localeCompare(String(a.verified_at || '')))
+  if (docs[0]) logEvent(d, c, 'id_verified', { by: docs[0].verified_by || null, at: docs[0].verified_at || c.signed_at })
+  logEvent(d, c, 'signed', { note: kind === 'scan' ? 'scan' : null, at: c.signed_at })
+  if (done) closeContract(d, c)
+  d.contracts.filter((x) => x.booking_id === c.booking_id && x.id !== c.id && ['signed', 'closed'].includes(x.status)).forEach((x) => voidIt(d, x, `Replaced by ${c.contract_no}`))
+  save()
+  return contractOut(c)
+}
+
+const matches = (c, { search = '', status = 'all', from = null, to = null, carId = null }, withStatus = true) => {
+  const q = search.trim().toLowerCase()
+  const hay = [c.contract_no, c.customer_name, c.customer_no, c.customer_phone, c.car_name, c.plate].join(' ').toLowerCase()
+  return (!q || hay.includes(q)) && (!withStatus || !status || status === 'all' || c.status === status) &&
+    (!from || c.created_at >= from) && (!to || c.created_at < to) && (!carId || c.car_id === +carId)
+}
+const newest = (a, z) => z.created_at.localeCompare(a.created_at) || z.id - a.id
+export async function contractsList({ page = 0, size = 25, ...f } = {}) {
+  const all = syncContracts().contracts.filter((c) => matches(c, f)).sort(newest)
+  return wait({ rows: all.slice(page * size, page * size + size).map(contractOut), total: all.length })
+}
+export async function contractsAll(f = {}) { return wait(syncContracts().contracts.filter((c) => matches(c, f)).sort(newest).map(contractOut)) }
+export async function contractCounts(f = {}) {
+  const rows = syncContracts().contracts.filter((c) => matches(c, f, false))
+  const n = (st) => rows.filter((c) => c.status === st).length
+  return wait({ all: rows.length, awaiting_signature: n('awaiting_signature'), signed: n('signed'), closed: n('closed'), voided: n('voided') })
+}
+export async function contractStats() {
+  const rows = syncContracts().contracts, now = erbil(Date.now())
+  const month = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1) - 3 * 3600e3).toISOString()
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - 3 * 3600e3)
+  const tomorrow = new Date(today.getTime() + 86400e3).toISOString(), week = new Date(Date.now() + 7 * 86400e3).toISOString()
+  return wait({
+    signed_month: rows.filter((c) => c.signed_at && c.signed_at >= month && c.status !== 'voided').length,
+    awaiting: rows.filter((c) => c.status === 'awaiting_signature').length,
+    awaiting_today: rows.filter((c) => c.status === 'awaiting_signature' && c.pickup_at >= today.toISOString() && c.pickup_at < tomorrow).length,
+    out: rows.filter((c) => c.status === 'signed').length,
+    due_week: rows.filter((c) => c.status === 'signed' && c.return_at < week).length,
+  })
+}
+export async function contractEvents(id) {
+  return wait(lists().contractEvents.filter((e) => e.contract_id === id).sort((a, z) => a.created_at.localeCompare(z.created_at) || a.id - z.id)
+    .map((x) => ({ id: x.id, type: x.type, by: x.staff_name || '', note: x.note || '', at: x.created_at })))
+}
+export async function voidContract(id, reason) {
+  if (!isManagerDemo()) throw new Error('Only the manager or the owner can void a contract.')
+  if (!String(reason || '').trim()) throw new Error('Write why the contract is voided.')
+  const d = lists(), c = d.contracts.find((x) => x.id === id)
+  if (!c || c.status === 'voided') throw new Error('This contract is already voided.')
+  voidIt(d, c, String(reason).trim().slice(0, 500)); save()
+  return wait(contractOut(c))
+}
+export async function renameContract(id, name) {
+  const d = lists(), c = d.contracts.find((x) => x.id === id)
+  if (!c) throw new Error('Contract not found.')
+  const v = String(name || '').trim().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}_.-]/gu, '').replace(/(\.pdf)+$/i, '')
+  if (!v) throw new Error('Type a file name.')
+  if (['closed', 'voided'].includes(c.status) && !isManagerDemo()) throw new Error('Only the manager or the owner can rename a closed contract.')
+  c.file_name = v.slice(0, 116) + '.pdf'; save()
+  return wait(contractOut(c))
 }
 export async function contractFile(path) { const b = await fileGet(path); if (!b) throw new Error('This file is not in this browser (demo).'); return b }
 export async function contractLink(path) { return URL.createObjectURL(await contractFile(path)) }
@@ -420,7 +583,8 @@ export async function setStatus(id, status, extra = {}) {
   const car = load().cars.find((c) => c.id === b.car_id)
   if (status === 'active') car.status = 'rented'
   if (status === 'completed' && car.status === 'rented') car.status = 'available'
-  save(); return wait(bookingOut(b))
+  save(); syncContracts() // the contract follows (like the database's booking_contract_sync)
+  return wait(bookingOut(b))
 }
 // Walk-in rental from the staff desk (same rules as the database: no double booking)
 export async function rentOut({ carId, customerId, name, phone, lang, endsAt, total, note }) {
@@ -440,7 +604,7 @@ export async function rentOut({ carId, customerId, name, phone, lang, endsAt, to
     handed_over_at: now.toISOString(), returned_at: null, fuel_out: null, km_out: null, fuel_in: null, km_in: null, damage_notes: note || '', extra_charges: 0,
     source: 'walkin', walkin_name: name.trim(), walkin_phone: phone.trim(), walkin_lang: lang || 'ku', reminded_at: null,
   }
-  d.bookings.push(b); car.status = 'rented'; save()
+  d.bookings.push(b); car.status = 'rented'; save(); syncContracts()
   return wait(bookingOut(b))
 }
 export async function markReminded(id) { load().bookings.find((x) => x.id === +id).reminded_at = new Date().toISOString(); save(); return wait(true) }

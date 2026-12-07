@@ -45,10 +45,29 @@ export async function filesToPdf(files) {
   return { bytes: await out.save(), pages: out.getPageCount() }
 }
 
-/** One PDF: the company's contract pages, then the filled and signed last page (JPEG from contractPage.js) */
-export async function buildContract({ templateBytes, pageJpeg, title }) {
+async function addPictures(out, pages) {
+  for (const p of pages) {
+    const img = await embedImage(out, p.jpeg)
+    out.addPage([p.w, p.h]).drawImage(img, { x: 0, y: 0, width: p.w, height: p.h })
+  }
+}
+
+/** Page pictures (a Word template, from wordContract.js) → one PDF: the preview of a Word template */
+export async function picturesToPdf(pages, title = 'SRM CARS contract') {
   const out = await PDFDocument.create()
-  if (templateBytes) {
+  await addPictures(out, pages)
+  out.setTitle(title); out.setAuthor('SRM CARS'); out.setProducer('SRM CARS')
+  return { bytes: await out.save(), pages: out.getPageCount() }
+}
+
+/**
+ * One PDF: the company's contract pages, then the filled and signed last page (JPEG from contractPage.js).
+ * The contract pages come from a PDF template (templateBytes) or a filled-in Word template (wordPages: page pictures).
+ */
+export async function buildContract({ templateBytes, wordPages, pageJpeg, title }) {
+  const out = await PDFDocument.create()
+  if (wordPages?.length) await addPictures(out, wordPages)
+  else if (templateBytes) {
     const src = await PDFDocument.load(templateBytes, { ignoreEncryption: true })
     ;(await out.copyPages(src, src.getPageIndices())).forEach((p) => out.addPage(p))
   }

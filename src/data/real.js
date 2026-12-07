@@ -239,34 +239,106 @@ export async function deskSaveDocs({ customerId = null, bookingId = null, photos
   return true
 }
 
-// ── Contracts (schema-10.sql): the company's contract (templates) and one signed PDF per hand-over ──
-const tplOut = (x) => x && ({ id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at })
-const contractOut = (x) => ({ id: x.id, bookingId: x.booking_id, version: x.version, kind: x.kind, templateVersion: x.template_version, path: x.pdf_path, signedAt: x.signed_at, staffName: x.staff_name || '' })
+// ── Contracts (schema-10.sql + schema-13.sql): the company's contract (templates, PDF or Word) and the numbered contracts ──
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+const tplOut = (x) => x && ({
+  id: x.id, version: x.version, title: x.title, path: x.path, pages: x.pages, active: x.active, createdAt: x.created_at,
+  note: x.note || '', sourcePath: x.source_path || null, word: !!x.source_path, fields: x.fields || [], activatedAt: x.activated_at || null,
+})
+const contractOut = (x) => x && ({
+  id: x.id, no: x.contract_no || '', status: x.status || 'signed', bookingId: x.booking_id, version: x.version, kind: x.kind,
+  templateId: x.template_id ?? null, templateVersion: x.template_version ?? null, path: x.pdf_path || null, signedAt: x.signed_at || null,
+  staffName: x.staff_name || '', customerId: x.customer_id || null, customerNo: x.customer_no || '', customerName: x.customer_name || '',
+  customerPhone: x.customer_phone || '', carId: x.car_id ?? null, carName: x.car_name || '', plate: x.plate || '',
+  pickupAt: x.pickup_at || null, returnAt: x.return_at || null, closedAt: x.closed_at || null, voidedAt: x.voided_at || null,
+  voidReason: x.void_reason || '', fileName: x.file_name || '', signaturePath: x.signature_path || null, fields: x.fields || {},
+  createdAt: x.created_at || x.signed_at, bookingStatus: one(x.bookings)?.status || null,
+})
+const eventOut = (x) => ({ id: x.id, type: x.type, by: x.staff_name || '', note: x.note || '', at: x.created_at })
+
 export async function contractTemplates() {
-  const rows = must(await sb.from('contract_templates').select('*').order('version', { ascending: false }))
-  const ids = [...new Set(rows.map((x) => x.uploaded_by).filter(Boolean))]
+  const [rows, usage] = await Promise.all([
+    sb.from('contract_templates').select('*').order('version', { ascending: false }),
+    sb.rpc('contract_template_usage'), // before schema-13.sql: no counts, the list still shows
+  ])
+  const list = must(rows)
+  const used = Object.fromEntries((usage.data || []).map((u) => [u.template_version, +u.signed]))
+  const ids = [...new Set(list.map((x) => x.uploaded_by).filter(Boolean))]
   const names = {}
   if (ids.length) { const { data } = await sb.from('profiles').select('id, full_name, email').in('id', ids); (data || []).forEach((p) => { names[p.id] = p.full_name || p.email || '' }) }
-  return rows.map((x) => ({ ...tplOut(x), uploadedBy: names[x.uploaded_by] || '' }))
+  return list.map((x) => ({ ...tplOut(x), uploadedBy: names[x.uploaded_by] || '', signed: used[x.version] || 0 }))
 }
 export async function activeContract() { return tplOut(must(await sb.from('contract_templates').select('*').eq('active', true).maybeSingle())) }
-export async function addContractTemplate({ title, bytes, pages, makeActive }) {
-  const path = `templates/${Date.now()}.pdf`
-  must(await sb.storage.from('contracts').upload(path, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
-  const row = must(await sb.from('contract_templates').insert({ title, path, pages, version: 0 }).select().single())
+/** bytes: the PDF everyone sees (for a Word template: its pages with the blanks showing). word: the .docx itself, fields: its blanks */
+export async function addContractTemplate({ title, note = '', bytes, pages, makeActive, word = null, fields = [] }) {
+  const base = `templates/${Date.now()}`
+  must(await sb.storage.from('contracts').upload(`${base}.pdf`, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
+  if (word) must(await sb.storage.from('contracts').upload(`${base}.docx`, new Blob([word], { type: DOCX }), { contentType: DOCX }))
+  const row = must(await sb.from('contract_templates').insert({
+    title, path: `${base}.pdf`, pages, version: 0, ...(note.trim() ? { note: note.trim() } : {}), ...(word ? { source_path: `${base}.docx`, fields } : {}),
+  }).select().single())
   if (makeActive) await setActiveContract(row.id)
   return tplOut(row)
 }
 export async function setActiveContract(id) { must(await sb.rpc('set_active_contract', { p_id: id })); return true }
+
+/** A rental's contracts, newest first (only the ones with a signed file) */
 export async function bookingContracts(bookingId) {
-  return must(await sb.from('contracts').select('*').eq('booking_id', bookingId).order('version', { ascending: false })).map(contractOut)
+  return must(await sb.from('contracts').select('*').eq('booking_id', bookingId).not('pdf_path', 'is', null).order('version', { ascending: false })).map(contractOut)
 }
-/** A new, locked version: kind 'signed' (signed on the iPad) or 'scan' (paper contract uploaded as a backup) */
-export async function saveContract(bookingId, bytes, { kind = 'signed', templateVersion = null } = {}) {
-  const path = `${bookingId}/${kind}-${Date.now()}.pdf`
-  must(await sb.storage.from('contracts').upload(path, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
-  return contractOut(must(await sb.from('contracts').insert({ booking_id: +bookingId, pdf_path: path, kind, template_version: templateVersion, version: 0 }).select().single()))
+/** The contract to sign for a rental: the one waiting for a signature, or a new one when signing again. It has its number. */
+export async function prepareContract(bookingId) { return contractOut(must(await sb.rpc('contract_prepare', { p_booking: +bookingId }))) }
+/**
+ * Save the signed PDF (kind 'signed') or a scanned paper contract (kind 'scan') and lock the contract.
+ * signature: the customer's signature as a PNG Blob. fields: every {blank} as it was written.
+ */
+export async function saveContract(contract, bytes, { kind = 'signed', templateId = null, fields = {}, signature = null } = {}) {
+  const base = `signed/${contract.bookingId}/${contract.no}-${Date.now()}`
+  must(await sb.storage.from('contracts').upload(`${base}.pdf`, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf' }))
+  if (signature) must(await sb.storage.from('contracts').upload(`${base}-signature.png`, signature, { contentType: 'image/png' }))
+  return contractOut(must(await sb.rpc('contract_sign', {
+    p_id: contract.id, p_path: `${base}.pdf`, p_kind: kind, p_template: templateId, p_fields: fields, p_signature: signature ? `${base}-signature.png` : null,
+  })))
 }
+
+// The Contracts page: search, filters, pages of 25, newest first
+const likeSafe = (q) => q.replace(/[\\%_]/g, (c) => '\\' + c)
+function contractFilter(q, { search = '', status = 'all', from = null, to = null, carId = null } = {}) {
+  if (search.trim()) q = q.like('search', `%${likeSafe(search.trim().toLowerCase())}%`)
+  if (status && status !== 'all') q = q.eq('status', status)
+  if (from) q = q.gte('created_at', from)
+  if (to) q = q.lt('created_at', to)
+  if (carId) q = q.eq('car_id', carId)
+  return q
+}
+export async function contractsList({ page = 0, size = 25, ...filters } = {}) {
+  const { data, count, error } = await contractFilter(sb.from('contracts').select('*, bookings(status)', { count: 'exact' }), filters)
+    .order('created_at', { ascending: false }).order('id', { ascending: false }).range(page * size, page * size + size - 1)
+  if (error) throw friendly(error)
+  return { rows: data.map(contractOut), total: count || 0 }
+}
+/** Every contract that matches (for Export list), 1000 at a time */
+export async function contractsAll(filters = {}) {
+  const out = []
+  for (let i = 0; i < 20; i++) {
+    const rows = must(await contractFilter(sb.from('contracts').select('*'), filters).order('created_at', { ascending: false }).order('id', { ascending: false }).range(i * 1000, i * 1000 + 999))
+    out.push(...rows.map(contractOut))
+    if (rows.length < 1000) break
+  }
+  return out
+}
+export async function contractCounts({ search = '', from = null, to = null, carId = null } = {}) {
+  return must(await sb.rpc('contract_counts', { p_q: search.trim() || null, p_from: from, p_to: to, p_car: carId || null }))
+}
+export async function contractStats() { return must(await sb.rpc('contract_stats')) }
+export async function contractEvents(id) {
+  return must(await sb.from('contract_events').select('*').eq('contract_id', id).order('created_at').order('id')).map(eventOut)
+}
+/** The manager or the owner, with a reason. The contract stays in the list, marked voided. */
+export async function voidContract(id, reason) { return contractOut(must(await sb.rpc('contract_void', { p_id: id, p_reason: reason }))) }
+/** The PDF's file name (cleaned by the database too) */
+export async function renameContract(id, name) { return contractOut(must(await sb.rpc('contract_rename', { p_id: id, p_name: name }))) }
+
 /** A private file for a while: to view, to download (name), or to send on WhatsApp */
 export async function contractLink(path, { seconds = 600, download } = {}) {
   return must(await sb.storage.from('contracts').createSignedUrl(path, seconds, download ? { download } : undefined)).signedUrl

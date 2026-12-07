@@ -1,5 +1,5 @@
 // One rental on the staff page: who, which car, dates, the ID photos and the contract
-// (View / Download / Share, sign again = a new version, or add a scanned paper contract as a backup).
+// (View / Download / Share, sign again = a new contract, or add a scanned paper contract as a backup).
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { FilePlus2, FileSignature, Phone } from 'lucide-react'
@@ -37,7 +37,7 @@ export default function Rental() {
     try {
       const { filesToPdf } = await import('../../lib/contractPdf')
       const { bytes } = await filesToPdf(files)
-      await api.saveContract(b.id, bytes, { kind: 'scan' })
+      await api.saveContract(await api.prepareContract(b.id), bytes, { kind: 'scan' })
       setN((x) => x + 1)
     } catch (x) { setErr(t(x.message || 'Could not save. Try again.')) } finally { setBusy(false) }
   }
@@ -84,7 +84,7 @@ export default function Rental() {
             <input type="file" accept="application/pdf,image/*" multiple onChange={scan} disabled={busy} />
           </label>
         </div>
-        <p className={s.faint} style={{ marginTop: 10 }}>{t('Signed contracts are locked. Signing again or adding a scan makes a new version; the old ones stay.')}</p>
+        <p className={s.faint} style={{ marginTop: 10 }}>{t('Signed contracts are locked. Signing again or adding a scan makes a new contract with a new number; the old one stays, marked voided.')}</p>
         {err && <p className={s.err} role="alert">{err}</p>}
       </section>
 

@@ -33,7 +33,7 @@ function text(ctx, s, x, y, { size = 26, weight = 600, color = NAVY, align = 'le
 }
 
 /**
- * info: { code, customerName, customerPhone, car, plate, startsAt, endsAt, price, deposit, addons, fuelOut, kmOut,
+ * info: { contractNo, code, customerName, customerPhone, car, plate, startsAt, endsAt, price, deposit, addons, fuelOut, kmOut,
  *         staffName, signedAt, templateVersion }
  * signature: a PNG data URL, or null for the preview before signing
  */
@@ -51,7 +51,7 @@ export async function drawContractPage(info, signature = null) {
   text(ctx, 'Car rental contract – last page', W - 80, 82, { size: 28, weight: 700, color: '#fff', align: 'right' })
   text(ctx, 'گرێبەستی بەکرێگرتنی ئۆتۆمبێل – لاپەڕەی کۆتایی', W - 80, 128, { size: 24, weight: 600, color: '#C3CAD6', align: 'right' })
 
-  text(ctx, `Booking ${info.code || '—'}`, 80, 236, { size: 30, weight: 800, color: BLUE })
+  text(ctx, info.contractNo ? `Contract ${info.contractNo}` : `Booking ${info.code || '—'}`, 80, 236, { size: 30, weight: 800, color: BLUE })
   text(ctx, `Date: ${pageDate(info.signedAt || new Date())}`, W - 80, 236, { size: 24, weight: 600, color: GREY, align: 'right' })
 
   const rows = [
@@ -106,7 +106,7 @@ export async function drawContractPage(info, signature = null) {
 
   // footer
   ctx.fillStyle = LINE; ctx.fillRect(60, H - 110, W - 120, 2)
-  const foot = [`Booking ${info.code || '—'}`, info.templateVersion ? `Contract v${info.templateVersion}` : 'No company contract attached', 'SRM CARS · Erbil'].join('   ·   ')
+  const foot = [info.contractNo, `Booking ${info.code || '—'}`, info.templateVersion ? `Template v${info.templateVersion}` : 'No company contract attached', 'SRM CARS · Erbil'].filter(Boolean).join('   ·   ')
   text(ctx, foot, W / 2, H - 60, { size: 20, weight: 600, color: '#8a93a6', align: 'center' })
   return c
 }
