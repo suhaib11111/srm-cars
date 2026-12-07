@@ -126,6 +126,8 @@ Each part takes about 10 minutes.
 - Live: https://suhaib11111.github.io/srm-cars/staff.html · Demo: …/srm-cars/demo/staff.html (owner password `123456`).
 - The car menu (index.html) and the staff page are two pages of one Vite build (`vite.config.js` → `build.rollupOptions.input`).
   Same data, same sign-in. Old `/staff` and `/admin` links forward to the staff page.
+- Installs as its own app ("SRM CARS Staff", `public/staff.webmanifest`): Edge/Chrome → the install icon in the address bar.
+  It opens in its own window, with its own icon on the desktop, Start menu and taskbar.
 - Run `supabase/schema-6.sql`: staff can add/edit cars (and photos); owner password (bcrypt, unreadable table, 5 tries → 15 min block);
   typing it on a staff account opens the owner tools for 4 hours (`is_manager()` is true while unlocked) or until Lock.
 - Setup: make yourself owner once (`update public.profiles set role = 'owner' where email = 'you@…';`), open the staff page,
