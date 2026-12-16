@@ -471,7 +471,9 @@ export async function signInWithPassword(email, password) {
   if (error) throw new Error(/invalid login|invalid credentials/i.test(error.message) ? 'Wrong email or password.' : friendly(error).message)
   return true
 }
-export async function setMyPassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw friendly(error); return true }
+export async function setMyPassword(password) {
+  if ((password || '').length < 8) throw new Error('Use at least 8 characters.') // the same rule as Supabase → Authentication
+  const { error } = await sb.auth.updateUser({ password }); if (error) throw friendly(error); return true }
 export async function ownerStatus() {
   const { data, error } = await sb.rpc('owner_status')
   return error ? { hasPassword: false, until: null, missing: true } : { hasPassword: !!data?.hasPassword, until: data?.until || null }

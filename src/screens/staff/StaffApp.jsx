@@ -26,26 +26,27 @@ import Verifications from './Verifications'
 import s from './StaffApp.module.css'
 
 const STAFF_LANGS = ['en', 'ku', 'ar'] // the staff page is translated into these (src/i18n/table/staff.tsv)
+// Office = only what is needed to rent out a car. Everything else is in the owner part.
 const OFFICE = [
   { to: '/staff?tab=cars', tab: 'cars', label: 'Cars', icon: Car },
   { to: '/staff?tab=rent', tab: 'rent', label: 'New rental', icon: KeyRound },
-  { to: '/staff?tab=returns', tab: 'returns', label: 'Returns & reminders', icon: BellRing },
-  { to: '/staff?tab=people', tab: 'people', label: 'Customers', icon: Users },
-  { to: '/staff?tab=app', tab: 'app', label: 'App bookings', icon: CalendarCheck },
   { to: '/staff/verify', label: 'Verifications', icon: IdCard, desk: true },
-  { to: '/admin/cars', label: 'Edit the car menu', icon: PencilLine },
   { to: '/admin/contracts', label: 'Contracts', icon: FileSignature, desk: true },
 ]
 const DESK_ROLES = ['staff', 'manager', 'owner'] // check ID photos and sign contracts (not drivers)
 const isManagerRole = (p) => ['manager', 'owner'].includes(p?.role)
 const OWNER = [
   { to: '/admin', end: true, label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/staff?tab=sales', tab: 'sales', label: 'Monthly sales', icon: ChartColumn },
-  { to: '/admin/bookings', label: 'All bookings', icon: ListChecks },
+  { to: '/staff?tab=returns', tab: 'returns', label: 'Returns & reminders', icon: BellRing },
   { to: '/admin/calendar', label: 'Calendar', icon: CalendarDays },
+  { to: '/admin/bookings', label: 'All bookings', icon: ListChecks },
+  { to: '/staff?tab=app', tab: 'app', label: 'App bookings', icon: CalendarCheck },
+  { to: '/staff?tab=people', tab: 'people', label: 'Customers', icon: Users },
   { to: '/admin/customers', label: 'Customer accounts', icon: Users },
-  { to: '/admin/staff', label: 'Staff & roles', icon: UserCog },
+  { to: '/staff?tab=sales', tab: 'sales', label: 'Monthly sales', icon: ChartColumn },
+  { to: '/admin/cars', label: 'Edit the car menu', icon: PencilLine },
   { to: '/admin/promos', label: 'Extras & reviews', icon: Tag },
+  { to: '/admin/staff', label: 'Staff & roles', icon: UserCog },
 ]
 
 export default function StaffApp() {
@@ -117,8 +118,8 @@ function Shell() {
           <Route path="/staff/rental/:id" element={<Rental />} />
           <Route path="/staff/verify" element={<Verifications />} />
           <Route path="/admin/contracts" element={DESK_ROLES.includes(profile.role) ? <Contracts /> : <Navigate to="/staff" replace />} />
-          <Route path="/admin/cars" element={<Cars />} />
           <Route element={<OwnerOnly />}>
+            <Route path="/admin/cars" element={<Cars />} />
             <Route path="/admin" element={<Dashboard />} />
             <Route path="/admin/bookings" element={<AdminBookings />} />
             <Route path="/admin/calendar" element={<AdminCalendar />} />
@@ -181,10 +182,10 @@ function SettingsDialog({ onClose }) {
       </div>
       <form className={s.form} onSubmit={saveMine}>
         <h3>{t('My password')}</h3>
-        <p className={s.muted}>{t('Sign in on this page with your email and password. At least 6 characters.')}</p>
+        <p className={s.muted}>{t('Sign in on this page with your email and password. At least 8 characters.')}</p>
         <input className="input" type="password" autoComplete="new-password" aria-label={t('New password')} placeholder={t('New password')} value={mine} onChange={(e) => setMine(e.target.value)} />
         {mineMsg && <p className={s.note} role="status">{mineMsg}</p>}
-        <Button type="submit" size="md" variant="glass" loading={busy === 'mine'} disabled={mine.length < 6}>{t('Save my password')}</Button>
+        <Button type="submit" size="md" variant="glass" loading={busy === 'mine'} disabled={mine.length < 8}>{t('Save my password')}</Button>
       </form>
       <Button variant="glass" full icon={<ExternalLink />} onClick={() => window.open(carMenu(), '_blank', 'noopener')}>{t('Open the car menu')}</Button>
       <Button variant="glass" full icon={<LogOut />} onClick={() => api.signOut()}>{t('Sign out')}</Button>
@@ -232,7 +233,7 @@ function StaffLogin() {
             <input id="scode" className="input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} dir="ltr" value={code} onChange={(e) => { setCode(e.target.value.replace(/\D/g, '')); setErr('') }} />
           </Field>
         )}
-        {isDemo && <p className={s.hint}>{t('Demo: any email and any password of 6+ letters. Sign in as ahmed@example.com to see the owner sections.')}</p>}
+        {isDemo && <p className={s.hint}>{t('Demo: any email and any password of 8+ letters. Sign in as ahmed@example.com to see the owner sections.')}</p>}
         {err && <p className={s.err} role="alert">{err}</p>}
         <Button type="submit" full loading={busy}>{mode === 'password' ? t('Sign in') : sent ? t('Sign in') : t('Email me a code')}</Button>
         <div className={s.or}>{t('First time here?')}</div>

@@ -163,10 +163,6 @@ button.kpi:active { transform: scale(0.98); }
 
 /* ---------- customer step + customers list ---------- */
 [dir='rtl'] .personText small[dir='ltr'] { text-align: right; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(var(--fg-rgb), 0.06); }
-.modes button { height: 40px; border: 0; border-radius: 11px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.modes button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-.modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .finder { display: flex; flex-direction: column; gap: 8px; }
 .finder .search { width: 100%; }
 .results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
@@ -194,26 +190,90 @@ button.kpi:active { transform: scale(0.98); }
 .docsBox { padding: 12px; border-radius: 16px; background: rgba(var(--fg-rgb), 0.04); }
 .roleTag { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(var(--fg-rgb), 0.08); color: var(--text-2); font-size: 11px; font-weight: 700; text-transform: capitalize; vertical-align: 2px; }
 
-/* ---------- new rental: 1 customer, 2 car, 3 return and price, then the bar with the button ---------- */
-.rentFlow { display: flex; flex-direction: column; gap: 26px; }
-.stepCard { display: flex; flex-direction: column; gap: 16px; }
+/* ---------- new rental: five steps, one on the screen at a time, and the bar with Back / Continue ---------- */
+.rentFlow { display: flex; flex-direction: column; gap: 26px; --step-ease: cubic-bezier(0.22, 1, 0.36, 1); --flip: 1; }
+.rentFlow:dir(rtl) { --flip: -1; }
+/* Each step slides in from the side you are moving to (--dir is 1 going forward, -1 going back) */
+.stepCard { display: flex; flex-direction: column; gap: 16px; animation: stepIn 420ms var(--step-ease); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * var(--flip) * 32px)); } }
 .stepHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .rentFlow > section:not(.stepCard) > .stepHead { margin-bottom: 14px; }
-.stepTitle { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+.stepTitle { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 20px; font-weight: 800; outline: none; }
 .stepTitle small { font-size: 13px; font-weight: 600; color: var(--text-3); }
-.stepNo {
-  width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(var(--fg-rgb), 0.08); color: var(--text-2); font-size: 14px; font-weight: 800; transition: background-color var(--fast), color var(--fast);
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.steps li { position: relative; animation: stepRise 520ms var(--step-ease) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes stepRise { from { opacity: 0; transform: translateY(10px); } }
+/* The line from the step before: a grey track, and a coloured fill that grows across when you reach the step */
+.steps li + li::before,
+.steps li + li::after {
+  content: ''; position: absolute; top: 21px; inset-inline-start: calc(-50% + 25px); width: calc(100% - 50px); height: 3px; margin-top: -1px; border-radius: 3px;
 }
-.stepNo svg { width: 16px; height: 16px; stroke-width: 3; }
-.stepDone { background: var(--success); color: #fff; }
-.stepHead .modes { width: min(100%, 380px); }
+.steps li + li::before { background: rgba(var(--fg-rgb), 0.1); }
+.steps li + li::after {
+  background: var(--success); transform: scaleX(0); transform-origin: left center; transition: transform 560ms var(--step-ease);
+}
+.steps li + li:dir(rtl)::after { transform-origin: right center; }
+.steps li.stepReached::after { transform: scaleX(1); }
+.steps li.stepHere::after { background: linear-gradient(90deg, var(--success), var(--lime)); }
+.steps li.stepHere:dir(rtl)::after { background: linear-gradient(270deg, var(--success), var(--lime)); }
+.steps button {
+  position: relative; z-index: 1; width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 2px;
+  border: 0; border-radius: 14px; background: none; color: var(--text-2); font: inherit; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.steps button:disabled { cursor: default; color: var(--text-3); }
+.steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stepNo {
+  position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface, transparent); box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb), 0.14);
+  color: inherit; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;
+  transition: background-color 320ms var(--step-ease), color 320ms var(--step-ease), box-shadow 320ms var(--step-ease), transform 220ms var(--step-ease);
+}
+.stepNo svg { width: 17px; height: 17px; stroke-width: 3; }
+.stepLabel { font-size: 13px; font-weight: 700; line-height: 1.3; transition: color 320ms var(--step-ease); }
+/* Steps you can go back to lift a little under the pointer */
+@media (hover: hover) {
+  .steps li:not(.stepHere) button:not(:disabled):hover .stepNo { transform: translateY(-2px); box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb), 0.24), 0 6px 14px -6px rgba(var(--fg-rgb), 0.35); }
+  .steps li.stepOk button:hover .stepNo { box-shadow: 0 6px 14px -6px rgba(76, 195, 138, 0.8); }
+}
+.steps li:not(.stepHere) button:not(:disabled):active .stepNo { transform: scale(0.92); }
+/* The step you are on: blue, pops in, with a soft ring that keeps pulsing out */
+.stepHere button { color: var(--text); cursor: default; }
+.stepHere .stepLabel { font-weight: 800; }
+.stepHere .stepNo {
+  background: var(--lime); color: var(--on-accent);
+  box-shadow: 0 0 0 5px rgba(var(--lime-rgb), 0.16), 0 8px 18px -6px rgba(var(--lime-rgb), 0.7);
+  animation: stepPop 560ms var(--step-ease) both;
+}
+.stepHere .stepNo::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(var(--lime-rgb), 0.5); opacity: 0; pointer-events: none;
+  animation: stepPulse 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) 700ms infinite;
+}
+/* A finished step: turns green and the tick draws itself */
+.stepOk .stepNo { background: var(--success); color: #fff; box-shadow: none; animation: stepDone 480ms var(--step-ease) both; }
+.stepOk .stepNo svg > * { stroke-dasharray: 24; stroke-dashoffset: 24; animation: stepDraw 420ms 140ms ease-out forwards; }
+@keyframes stepPop { 0% { transform: scale(0.72); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes stepDone { 0% { transform: scale(0.72); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes stepPulse { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes stepDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .stepHere .stepNo::after { display: none; }
+  .stepOk .stepNo svg > * { stroke-dasharray: none; }
+}
+@media (max-width: 600px) { .stepLabel { font-size: 11px; } }
+.askRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.askRow b { font-size: 16px; }
+.askHint { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.review { list-style: none; margin: 0; padding: 0; }
+.review li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-top: 1px solid var(--glass-border); }
+.review li:last-child { padding-bottom: 0; }
+.review .act { flex: none; min-width: 76px; }
+.reviewText { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.reviewText small { font-size: 12px; font-weight: 700; color: var(--text-3); }
+.reviewText b { font-size: 16px; font-weight: 800; }
+.reviewText > span { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; font-weight: 600; color: var(--text-2); }
 .fieldsRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
 .personDocs { display: flex; flex-direction: column; gap: 8px; }
-@media (min-width: 900px) {
-  .person { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr; gap: 10px 28px; align-items: start; padding: 16px; }
-  .personDocs { grid-column: 2; grid-row: 1 / span 2; }
-}
 /* wide screens: the 4 ID and licence photos in one row */
 @media (min-width: 1100px) { .personDocs :global(.grid-2), .pcardOpen :global(.grid-2) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .subHead { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 12px; font-size: 14px; font-weight: 800; color: var(--text-2); }
@@ -237,7 +297,8 @@ button.kpi:active { transform: scale(0.98); }
 .barTotal { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
 .barTotal small { font-size: 11px; font-weight: 700; color: var(--text-3); }
 .barTotal b { font-size: 22px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
-@media (max-width: 600px) { .actionBar { flex-wrap: wrap; } .actionBar > button { width: 100%; } .barCar { display: none; } }
+.barBtns { flex: none; display: flex; gap: 8px; }
+@media (max-width: 600px) { .actionBar { flex-wrap: wrap; } .barBtns { width: 100%; } .barBtns > * { flex: 1 1 auto; min-width: 0; padding-inline: 16px; font-size: 13px; letter-spacing: 0.02em; } .barCar { display: none; } }
 
 /* soft round initials for people (the colour stays the same for each name) */
 .avatar {
@@ -280,4 +341,3 @@ button.kpi:active { transform: scale(0.98); }
 /* English names inside Kurdish / Arabic: cut at the end of the name, not the start */
 .pName b, .barText b, .barText small, .personText b { unicode-bidi: plaintext; }
 [dir='rtl'] .pName b, [dir='rtl'] .barText b, [dir='rtl'] .barText small, [dir='rtl'] .personText b { text-align: right; }
-.stepSep { height: 1px; margin: 4px 0; border: 0; background: var(--glass-border); }

@@ -108,7 +108,7 @@ export function StaffToday() {
 }
 
 /** A customer's ID + licence photos: status, the photos, Approve / Reject. onState(state) tells the page (the hand-over lock). */
-export function DocsCheck({ customerId, startOpen = false, onState, refresh = 0 }) {
+export function DocsCheck({ customerId, startOpen = false, wide = false, onState, refresh = 0 }) {
   const { t } = useI18n()
   const docs = useLoad(() => api.customerDocs(customerId), [customerId, refresh])
   const [open, setOpen] = useState(startOpen)
@@ -124,7 +124,7 @@ export function DocsCheck({ customerId, startOpen = false, onState, refresh = 0 
         {all.length > 0 && <button type="button" className="link" onClick={() => setOpen((o) => !o)}><FileText size={14} style={{ display: 'inline', verticalAlign: -2 }} /> {open ? t('Hide photos') : t('See photos')}</button>}
       </div>
       {why && <p className="small danger-text">{t('Rejected: {reason}', { reason: why.reason })}</p>}
-      {open && all.length > 0 && <DocGrid docs={all} />}
+      {open && all.length > 0 && <DocGrid docs={all} wide={wide} />}
       {open && <ReviewActions customerId={customerId} docs={all} onDone={docs.reload} />}
     </div>
   )

@@ -1,6 +1,6 @@
-// Who sees the owner sections on the staff page (Dashboard, Monthly sales, All bookings, Calendar,
-// Customer accounts, Staff & roles, Extras & reviews): only the owner, signed in with their own account.
-// Staff accounts see the office sections only: Cars, New rental, Returns, Customers, App bookings, Edit the car menu.
+// Staff accounts see only what is needed to rent out a car: Cars, New rental, Verifications, Contracts.
+// Every other section (Dashboard, Returns, Calendar, bookings, Customers, sales, the car menu, Staff & roles…)
+// is in the owner part: only the owner, signed in with their own account.
 import { createContext, useContext } from 'react'
 import { useApp } from '../../state/App'
 

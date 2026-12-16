@@ -174,7 +174,7 @@ In the garage (change it in Edit the car menu)	لە گەراجە (لە «دەس�
 In-app reminders on	بیرخستنەوەی ناو ئەپ چالاکە	تذكيرات التطبيق مفعّلة
 Is the car back?	ئایا ئۆتۆمبێلەکە گەڕایەوە؟	هل عادت السيارة؟
 It shows as RENTED in the app and in their bookings. Reminders arrive in their app from a week before the return.	لە ئەپەکە و لە حیجزەکانی کڕیارەکەدا وەک «بەکرێدراوە» دەردەکەوێت. لە هەفتەیەک پێش گەڕاندنەوەوە، بیرخستنەوەکان دەگەنە ئەپەکەی.	تظهر كـ«مؤجَّرة» في التطبيق وفي حجوزات العميل. تصله التذكيرات في التطبيق ابتداءً من أسبوع قبل الإرجاع.
-It shows as RENTED in the app. WhatsApp reminders start a week before the return (Returns & reminders).	لە ئەپەکەدا وەک «بەکرێدراوە» دەردەکەوێت. بیرخستنەوەکانی واتسئاپ هەفتەیەک پێش گەڕاندنەوە دەست پێدەکەن (گەڕاندنەوە و بیرخستنەوە).	تظهر كـ«مؤجَّرة» في التطبيق. تبدأ تذكيرات واتساب قبل أسبوع من الإرجاع (الإرجاع والتذكيرات).
+It shows as RENTED in the app. WhatsApp reminders start a week before the return.	لە ئەپەکەدا وەک «بەکرێدراوە» دەردەکەوێت. بیرخستنەوەکانی واتسئاپ هەفتەیەک پێش گەڕاندنەوە دەست پێدەکەن.	تظهر كـ«مؤجَّرة» في التطبيق. تبدأ تذكيرات واتساب قبل أسبوع من الإرجاع.
 Last 6 months	6 مانگی ڕابردوو	آخر 6 أشهر
 Last reminder {time} – send the next one	دوا بیرخستنەوە {time} – ئەوەی داهاتوو بنێرە	آخر تذكير {time} – أرسل التالي
 Late	دواکەوتوو	متأخر
@@ -423,7 +423,7 @@ Right side	لای ڕاست	الجهة اليمنى
 6-digit code from the email	کۆدی 6 ژمارەیی ناو ئیمەیڵەکە	الرمز المكون من 6 أرقام من البريد الإلكتروني
 Change the owner password	گۆڕینی وشەی نهێنیی خاوەن	تغيير كلمة مرور المالك
 Current owner password	وشەی نهێنیی ئێستای خاوەن	كلمة مرور المالك الحالية
-Demo: any email and any password of 6+ letters. Sign in as ahmed@example.com to see the owner sections.	نموونە: هەر ئیمەیڵێک و هەر وشەیەکی نهێنی کە 6 پیت یان زیاتر بێت. بۆ بینینی بەشەکانی خاوەن بە ahmed@example.com بچۆ ژوورەوە.	تجريبي: أي بريد إلكتروني وأي كلمة مرور من 6 أحرف أو أكثر. سجّل الدخول بـ ahmed@example.com لرؤية أقسام المالك.
+Demo: any email and any password of 8+ letters. Sign in as ahmed@example.com to see the owner sections.	نموونە: هەر ئیمەیڵێک و هەر وشەیەکی نهێنی کە 8 پیت یان زیاتر بێت. بۆ بینینی بەشەکانی خاوەن بە ahmed@example.com بچۆ ژوورەوە.	تجريبي: أي بريد إلكتروني وأي كلمة مرور من 8 أحرف أو أكثر. سجّل الدخول بـ ahmed@example.com لرؤية أقسام المالك.
 Demo: the owner password is 123456	نموونە: وشەی نهێنیی خاوەن: 123456	تجريبي: كلمة مرور المالك: 123456
 Email me a code	کۆدێکم بە ئیمەیڵ بۆ بنێرە	أرسل لي رمزًا بالبريد الإلكتروني
 First time here?	یەکەم جارتە لێرە؟	أول مرة هنا؟
@@ -446,7 +446,7 @@ Set it	دایبنێ	تعيين
 Set the owner password	دانانی وشەی نهێنیی خاوەن	تعيين كلمة مرور المالك
 Set the owner password, so the office iPad can open the owner tools.	وشەی نهێنیی خاوەن دابنێ، بۆ ئەوەی ئایپادی نووسینگە بتوانێت ئامرازەکانی خاوەن بکاتەوە.	عيّن كلمة مرور المالك حتى يتمكن آيباد المكتب من فتح أدوات المالك.
 Settings	ڕێکخستنەکان	الإعدادات
-Sign in on this page with your email and password. At least 6 characters.	لەم پەڕەیەدا بە ئیمەیڵ و وشەی نهێنی بچۆ ژوورەوە. لانیکەم 6 پیت.	سجّل الدخول في هذه الصفحة ببريدك وكلمة المرور. 6 أحرف على الأقل.
+Sign in on this page with your email and password. At least 8 characters.	لەم پەڕەیەدا بە ئیمەیڵ و وشەی نهێنی بچۆ ژوورەوە. لانیکەم 8 پیت.	سجّل الدخول في هذه الصفحة ببريدك وكلمة المرور. 8 أحرف على الأقل.
 Sign in with a password instead	لەجیاتی ئەوە بە وشەی نهێنی بچۆ ژوورەوە	الدخول بكلمة المرور بدلًا من ذلك
 Sign in with an email code instead	لەجیاتی ئەوە بە کۆدی ئیمەیڵ بچۆ ژوورەوە	الدخول برمز البريد الإلكتروني بدلًا من ذلك
 Sign in with the office account or your own.	بە هەژماری نووسینگە یان هەژماری خۆت بچۆ ژوورەوە.	سجّل الدخول بحساب المكتب أو بحسابك.
@@ -476,7 +476,7 @@ Sign in with a staff account first.	سەرەتا بە هەژماری ستاف ب
 Sign in first.	سەرەتا بچۆ ژوورەوە.	سجّل الدخول أولًا.
 That customer was not found.	ئەو کڕیارە نەدۆزرایەوە.	لم يتم العثور على هذا العميل.
 This request was already handled.	ئەم داواکارییە پێشتر وەڵام دراوەتەوە.	تمت معالجة هذا الطلب مسبقًا.
-Use at least 6 characters.	لانیکەم 6 پیت بەکاربهێنە.	استخدم 6 أحرف على الأقل.
+Use at least 8 characters.	لانیکەم 8 پیت بەکاربهێنە.	استخدم 8 أحرف على الأقل.
 You cannot change your own role.	ناتوانیت ڕۆڵی خۆت بگۆڕیت.	لا يمكنك تغيير دورك.
 Package	پاکێج	الباقة
 Package price	نرخی پاکێج	سعر الباقة
@@ -761,3 +761,10 @@ This contract is already voided.	ئەم گرێبەستە پێشتر پووچەڵ
 Only staff can rename contracts.	تەنها ستاف دەتوانێت ناوی گرێبەست بگۆڕێت.	فقط الموظفون يمكنهم إعادة تسمية العقود.
 Car returned before the contract was signed	ئۆتۆمبێل گەڕێندرایەوە پێش واژۆکردنی گرێبەست	أُعيدت السيارة قبل توقيع العقد
 since {date}	لە {date}ەوە	منذ {date}
+Does the customer have the app?	کڕیارەکە ئەپەکەی هەیە؟	هل لدى العميل التطبيق؟
+Find them by name or phone	بە ناو یان ژمارەی مۆبایل بیدۆزەرەوە	ابحث عنه بالاسم أو رقم الهاتف
+Type their name and phone	ناو و ژمارەی مۆبایلەکەی بنووسە	اكتب اسمه ورقم هاتفه
+Choose if the customer has the app or not.	هەڵبژێرە کڕیارەکە ئەپی هەیە یان نا.	اختر هل لدى العميل التطبيق أم لا.
+Check and sign	پشکنین و واژۆ	المراجعة والتوقيع
+Check everything with the customer, then sign the contract.	هەموو شتێک لەگەڵ کڕیارەکە بپشکنە، پاشان گرێبەستەکە واژۆ بکەن.	راجع كل شيء مع العميل، ثم وقّعا العقد.
+Step {n} of {m}	هەنگاوی {n} لە {m}	الخطوة {n} من {m}

@@ -1,14 +1,15 @@
 // Staff desk – the office screen for an iPad or a laptop (it still works on a phone).
 //   Cars          every car and its state; rented cars keep their photo under a RENTED sticker, with who has them and when they come back
-//   New rental    a signed-up customer (search) or a walk-in (name + phone), the car, the return time → rented straight away
+//   New rental    step by step: 1 customer (has the app / walk-in) → 2 car → 3 return and price → 4 ID and licence → 5 check and sign
 //   Returns       rentals coming back; reminders every 3 hours in the last week: in the app for app customers
 //                 (automatic, WhatsApp optional), on WhatsApp for walk-ins (staff tap Send)
 //   Customers     everyone who signed up, with their ID and licence photos
 //   App bookings  pick-ups and returns booked in the app (hand-over / return checks)
-//   Monthly sales owner and managers only
+//   Monthly sales
+// Cars and New rental are for all staff; the other sections are for the owner (see owner.jsx).
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileSignature, FileText, IdCard, KeyRound, Lock, Mail, Phone, RefreshCw, Search, Users, X } from 'lucide-react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileSignature, FileText, IdCard, KeyRound, Lock, Mail, Phone, RefreshCw, Search, Smartphone, UserPlus, Users, X } from 'lucide-react'
 import ContractFiles from '../../components/ContractFiles'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
@@ -34,9 +35,9 @@ const FUELS = ['¼', '½', '¾', 'Full']
 const SECTIONS = [
   { key: 'cars', label: 'Cars', icon: Car },
   { key: 'rent', label: 'New rental', icon: KeyRound },
-  { key: 'returns', label: 'Returns & reminders', icon: BellRing },
-  { key: 'people', label: 'Customers', icon: Users },
-  { key: 'app', label: 'App bookings', icon: CalendarCheck },
+  { key: 'returns', label: 'Returns & reminders', icon: BellRing, owner: true },
+  { key: 'people', label: 'Customers', icon: Users, owner: true },
+  { key: 'app', label: 'App bookings', icon: CalendarCheck, owner: true },
   { key: 'sales', label: 'Monthly sales', icon: ChartColumn, owner: true },
 ]
 
@@ -97,6 +98,7 @@ export default function Desk() {
 /* ───────── Cars ───────── */
 function Fleet({ cars, active, now, go, reload }) {
   const { t } = useI18n()
+  const { owner } = useOwner()
   const [f, setF] = useState('all')
   const [q, setQ] = useState('')
   const rentalOf = (id) => active.find((b) => b.carId === id)
@@ -112,7 +114,7 @@ function Fleet({ cars, active, now, go, reload }) {
       <div className={s.kpis}>
         <button type="button" className={s.kpi} onClick={() => setF('free')}><small>{t('Available')}</small><b>{count('free')}</b></button>
         <button type="button" className={s.kpi} onClick={() => setF('rented')}><small>{t('Rented out')}</small><b>{count('rented')}</b></button>
-        <button type="button" className={s.kpi} onClick={() => go('returns')}><small>{t('Back within 7 days')}</small><b>{soon}</b></button>
+        <button type="button" className={s.kpi} onClick={() => (owner ? go('returns') : setF('rented'))}><small>{t('Back within 7 days')}</small><b>{soon}</b></button>
         <div className={s.kpi}><small>{t('In the garage')}</small><b>{count('garage')}</b></div>
       </div>
       <div className={s.tools}>
@@ -138,6 +140,7 @@ function Fleet({ cars, active, now, go, reload }) {
 
 function CarTile({ car, rental, state, now, go, reload }) {
   const { t, money } = useI18n()
+  const { owner } = useOwner()
   const src = car.photos?.[0]
   return (
     <article className={`${s.tile}${state === 'garage' ? ' ' + s.off : ''}`}>
@@ -152,7 +155,7 @@ function CarTile({ car, rental, state, now, go, reload }) {
           <span className={s.ppd}>{money(priceOf(car).amount)}<small>{t(priceOf(car).unit)}</small></span>
         </div>
         {state === 'free' && <p className={s.stateLine}><i className={s.dotFree} />{t('Available now')}</p>}
-        {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{t('In the garage (change it in Edit the car menu)')}</p>}
+        {state === 'garage' && <p className={s.stateLine}><i className={s.dotOff} />{owner ? t('In the garage (change it in Edit the car menu)') : t('In the garage')}</p>}
         {rental && <Renter b={rental} now={now} go={go} />}
         <div className={s.actions}>
           {state === 'free' && <Button size="md" full icon={<KeyRound />} onClick={() => go('rent', { car: String(car.id) })}>{t('Rent out')}</Button>}
@@ -166,12 +169,14 @@ function CarTile({ car, rental, state, now, go, reload }) {
 
 function Renter({ b, now, go }) {
   const { t, dayTime } = useI18n()
+  const { owner } = useOwner()
+  const nav = useNavigate()
   const left = new Date(b.endsAt) - now
   return (
     <div className={s.renter}>
       <p className={s.who}>
         <b>{b.customer?.name || t('Customer')}</b><span className={s.src}>{b.hasApp ? t('Has the app') : t('Walk-in')}</span>
-        {b.hasApp && go && <button type="button" className={s.docLink} onClick={() => go('people', { q: b.customer?.name || '' })}><FileText aria-hidden="true" />{t('ID & licence')}</button>}
+        {b.hasApp && go && <button type="button" className={s.docLink} onClick={() => (owner ? go('people', { q: b.customer?.name || '' }) : nav(`/staff/rental/${b.id}`))}><FileText aria-hidden="true" />{t('ID & licence')}</button>}
         <Link className={s.docLink} to={`/staff/rental/${b.id}`}><FileSignature aria-hidden="true" />{t('Contract')}</Link>
       </p>
       {b.customer?.phone && <a href={telLink(b.customer.phone)} className={s.phone} dir="ltr"><Phone aria-hidden="true" />{b.customer.phone}</a>}
@@ -244,10 +249,12 @@ function WaButton({ b, reload, full = true, optional = false }) {
   )
 }
 
-/* ───────── New rental (walk-in) ───────── */
+/* ───────── New rental: one step at a time ───────── */
+const STEPS = ['Customer', 'Car', 'Return and price', 'ID and licence', 'Check and sign']
+
 function RentForm({ cars, active, now, go, reload }) {
   const { t, money, dayTime } = useI18n()
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const busyIds = new Set(active.map((b) => b.carId))
   const free = cars.filter((c) => c.status !== 'maintenance' && !busyIds.has(c.id))
   const out = cars.filter((c) => busyIds.has(c.id)) // shown after the free ones with the sticker; can't be picked
@@ -256,7 +263,7 @@ function RentForm({ cars, active, now, go, reload }) {
   const people = useLoad(() => api.people(), [], 10e3)
   const customers = (people.data || []).filter((p) => !p.blocked) // anyone with an account (staff can rent too)
   const [who, setWho] = useState(null)
-  const [mode, setMode] = useState('app')
+  const [mode, setMode] = useState(() => (params.get('cust') ? 'app' : null)) // null = not asked yet
   const [find, setFind] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -297,16 +304,46 @@ function RentForm({ cars, active, now, go, reload }) {
   const kmOut = km.replace(/\D/g, '') ? +km.replace(/\D/g, '') : null
   const price = total !== '' ? +total : auto
 
-  function submit(e) {
+  /** What is still missing in a step ('' = the step is done) */
+  function problem(n) {
+    if (n === 1) {
+      if (!mode) return 'Choose if the customer has the app or not.'
+      if (app && !who) return 'Search and pick the customer, or choose New walk-in.'
+      if (!app && !name.trim()) return 'Add the customer’s name.'
+      if ((app ? who.phone || '' : phone).replace(/\D/g, '').length < 9) return app ? 'This customer has no phone number in the app yet.' : 'Add a phone number, like 0750 123 4567.'
+    }
+    if (n === 2 && !car) return 'Choose the car first.'
+    if (n === 3 && !(ends - Date.now() > 30 * 60e3)) return 'Pick a return time later than now.'
+    if (n === 4 && !docsOk) return 'The ID and licence must be verified first.'
+    if (n === 4 && !cardOk) return 'Tick that the real card matches the photos.'
+    return ''
+  }
+
+  // The step is in the address, so the browser's Back goes one step back. Never past a step that isn't done.
+  const [far, setFar] = useState(1) // the furthest step opened so far
+  const firstOpen = [1, 2, 3, 4].find((n) => problem(n)) || STEPS.length
+  const asked = +params.get('step') || 1
+  const step = Math.max(1, Math.min(asked, far, firstOpen))
+  const heading = useRef(null)
+  const lastStep = useRef(step)
+  const moveDir = useRef(1) // 1 = going forward, -1 = going back (the next step card slides in from that side)
+  if (lastStep.current !== step) moveDir.current = step > lastStep.current ? 1 : -1
+  function goStep(n, replace = false) {
+    setErr(''); setFar((f) => Math.max(f, n))
+    setParams((p) => { const q = new URLSearchParams(p); q.set('step', String(n)); return q }, { replace })
+  }
+  useEffect(() => { if (!done && asked !== step) goStep(step, true) }, [asked, step, done]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (lastStep.current === step) return
+    lastStep.current = step; setErr('')
+    window.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true })
+  }, [step])
+
+  function next(e) {
     e.preventDefault()
-    const digits = (app ? who?.phone || '' : phone).replace(/\D/g, '')
-    if (!car) return setErr(t('Choose the car first.'))
-    if (app && !who) return setErr(t('Search and pick the customer, or choose New walk-in.'))
-    if (!app && !name.trim()) return setErr(t('Add the customer’s name.'))
-    if (digits.length < 9) return setErr(app ? t('This customer has no phone number in the app yet.') : t('Add a phone number, like 0750 123 4567.'))
-    if (!(ends - Date.now() > 30 * 60e3)) return setErr(t('Pick a return time later than now.'))
-    if (!docsOk) return setErr(t('The ID and licence must be verified first.'))
-    if (!cardOk) return setErr(t('Tick that the real card matches the photos.'))
+    const p = problem(step)
+    if (p) return setErr(t(p))
+    if (step < STEPS.length) return goStep(step + 1)
     setErr(''); setSigning(true)
   }
 
@@ -326,7 +363,7 @@ function RentForm({ cars, active, now, go, reload }) {
     }
     return { ...m.b, fuelOut: fuel || m.b.fuelOut, kmOut: kmOut ?? m.b.kmOut }
   }
-  const draftInfo = car && {
+  const draftInfo = car && days > 0 && {
     customerName: app ? who?.fullName : name.trim(), customerPhone: app ? who?.phone : phone.trim(),
     car: car.model || car.name, plate: car.plate || '', startsAt: new Date(now).toISOString(), endsAt: ends.toISOString(),
     price, deposit: DEPOSIT, addons: '', fuelOut: fuel ? t(fuel) : '', kmOut,
@@ -340,7 +377,7 @@ function RentForm({ cars, active, now, go, reload }) {
         <p>{t('{name} · back {time}', { name: done.customer?.name, time: dayTime(done.endsAt) })}</p>
         <p className="faint small">{done.hasApp
           ? t('It shows as RENTED in the app and in their bookings. Reminders arrive in their app from a week before the return.')
-          : t('It shows as RENTED in the app. WhatsApp reminders start a week before the return (Returns & reminders).')}</p>
+          : t('It shows as RENTED in the app. WhatsApp reminders start a week before the return.')}</p>
         <div style={{ width: '100%' }}><ContractFiles bookingId={done.id} phone={done.customer?.phone} emptyText={t('The contract is not signed yet. Open the rental to sign it.')} /></div>
         <div className={s.row}>
           <Button size="md" variant="glass" icon={<FileSignature />} to={`/staff/rental/${done.id}`}>{t('Open the rental')}</Button>
@@ -351,8 +388,7 @@ function RentForm({ cars, active, now, go, reload }) {
     )
   }
 
-  const step1 = mode === 'app' ? !!who : !!name.trim() && phone.replace(/\D/g, '').length >= 9
-  const pickedName = mode === 'app' ? who?.fullName : name.trim()
+  const pickedName = app ? who?.fullName : name.trim()
   const shown = (find.trim().length < 2 ? [...customers].sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt))) : matches).slice(0, 6)
   const carTile = (c, isOut) => (
     <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} disabled={isOut}
@@ -368,149 +404,181 @@ function RentForm({ cars, active, now, go, reload }) {
     </button>
   )
 
+  const title = (text, extra) => <h2 ref={heading} tabIndex={-1} className={s.stepTitle}>{text}{extra}</h2>
+  const review = [
+    { n: 1, label: 'Customer', main: pickedName, sub: [app ? who?.phone : phone.trim(), app ? t('Has the app') : t('Walk-in')] },
+    { n: 2, label: 'Car', main: car?.model || car?.name, sub: [car?.year, car?.plate] },
+    { n: 3, label: 'Return and price', main: days > 0 ? dayTime(ends) : '', sub: [t('{n} days', { n: days }), `${t('Total')} ${money(price)}`, `${t('Deposit')} ${money(DEPOSIT)}`, fuel && `${t('Fuel')} ${t(fuel)}`, kmOut !== null && `${kmOut} km`, note.trim()] },
+    { n: 4, label: 'ID and licence', main: app && docState === 'verified' ? t('Verified') : t('Photographed at the desk'), sub: [t('I checked the real card matches the photos')] },
+  ]
+
   return (
-    <form className={s.rentFlow} onSubmit={submit} noValidate>
-      <section className={`${s.card} ${s.stepCard}`} aria-labelledby="who ret">
-        <header className={s.stepHead}>
-          <Step n={1} done={step1} id="who">{t('Customer')}</Step>
-          <div className={s.modes} role="radiogroup" aria-label={t('Customer')}>
-            {[['app', 'Has the app'], ['walkin', 'New walk-in']].map(([v, l]) => (
-              <button key={v} type="button" role="radio" aria-checked={mode === v} className={mode === v ? s.on : ''} onClick={() => { setMode(v); setErr('') }}>{t(l)}</button>
+    <form className={s.rentFlow} style={{ '--dir': moveDir.current }} onSubmit={next} noValidate>
+      <RentSteps step={step} reach={Math.min(far, firstOpen)} isDone={(n) => n < far && n < STEPS.length && !problem(n)} onPick={goStep} />
+
+      {step === 1 && (
+        <section className={`${s.card} ${s.stepCard}`}>
+          {title(t('Does the customer have the app?'))}
+          <div className={s.askRow} role="radiogroup" aria-label={t('Does the customer have the app?')}>
+            {[['app', 'Has the app', 'Find them by name or phone', Smartphone], ['walkin', 'New walk-in', 'Type their name and phone', UserPlus]].map(([v, l, hint, Icon]) => (
+              <button key={v} type="button" role="radio" aria-checked={mode === v} className={`choice${mode === v ? ' on' : ''}`} onClick={() => { setMode(v); setErr('') }}>
+                <span className="ico"><Icon aria-hidden="true" /></span>
+                <span className="grow"><b>{t(l)}</b><small className={s.askHint}>{t(hint)}</small></span>
+                <span className={`check${mode === v ? ' on' : ''}`}><Check aria-hidden="true" /></span>
+              </button>
             ))}
           </div>
-        </header>
-        {mode === 'app' ? (who ? (
-          <div className={s.person}>
-            <div className={s.personHead}>
-              <Avatar name={who.fullName} />
-              <span className={s.personText}><b>{who.fullName || t('No name yet')}</b><small dir="ltr">{who.phone || t('No phone')}{who.email ? ' · ' + who.email : ''}</small></span>
-              <button type="button" className={s.clear} aria-label={t('Pick someone else')} title={t('Pick someone else')} onClick={() => setWho(null)}><X aria-hidden="true" /></button>
+          {mode === 'app' && (who ? (
+            <div className={s.person}>
+              <div className={s.personHead}>
+                <Avatar name={who.fullName} />
+                <span className={s.personText}><b>{who.fullName || t('No name yet')}</b><small dir="ltr">{who.phone || t('No phone')}{who.email ? ' · ' + who.email : ''}</small></span>
+                <button type="button" className={s.clear} aria-label={t('Pick someone else')} title={t('Pick someone else')} onClick={() => setWho(null)}><X aria-hidden="true" /></button>
+              </div>
+              <p className={s.appNote}><Bell aria-hidden="true" />{t('Reminders go to their app automatically. WhatsApp is optional.')}</p>
             </div>
-            <p className={s.appNote}><Bell aria-hidden="true" />{t('Reminders go to their app automatically. WhatsApp is optional.')}</p>
-            <div className={s.personDocs}>
-              <p className={s.docsTitle}>{t('ID and licence')}</p>
-              <DocsCheck customerId={who.id} startOpen onState={setDocState} />
-              {docState !== 'verified' && (
-                <div className={cs.gate}>
-                  <p className="small">{t('Not verified yet. Check them in Verifications, or photograph the real cards here.')}</p>
-                  <DeskPhotos photos={desk} setPhotos={setDesk} />
-                </div>
+          ) : (
+            <div className={s.finder}>
+              <label className={s.search}>
+                <Search aria-hidden="true" />
+                <span className="sr-only">{t('Find a customer')}</span>
+                <input value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('Name, phone or email')} autoComplete="off" />
+              </label>
+              {people.loading && !people.data ? <p className={s.faint}>{t('Loading customers…')}</p> : (
+                <>
+                  <p className={s.faint}>{find.trim().length < 2 ? t('{n} people have an account. Type 2 letters to search.', { n: customers.length }) : !matches.length ? t('No one found. Choose New walk-in to type their details.') : null}</p>
+                  {shown.length > 0 && (
+                    <ul className={s.results}>
+                      {shown.map((p) => (
+                        <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
+                          <Avatar name={p.fullName} />
+                          <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
+                        </button></li>
+                      ))}
+                    </ul>
+                  )}
+                </>
               )}
-              <CardMatch on={cardOk && docsOk} disabled={!docsOk} onChange={setCardOk} />
             </div>
-          </div>
-        ) : (
-          <div className={s.finder}>
-            <label className={s.search}>
-              <Search aria-hidden="true" />
-              <span className="sr-only">{t('Find a customer')}</span>
-              <input value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('Name, phone or email')} autoComplete="off" />
-            </label>
-            {people.loading && !people.data ? <p className={s.faint}>{t('Loading customers…')}</p> : (
-              <>
-                <p className={s.faint}>{find.trim().length < 2 ? t('{n} people have an account. Type 2 letters to search.', { n: customers.length }) : !matches.length ? t('No one found. Choose New walk-in to type their details.') : null}</p>
-                {shown.length > 0 && (
-                  <ul className={s.results}>
-                    {shown.map((p) => (
-                      <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
-                        <Avatar name={p.fullName} />
-                        <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
-                      </button></li>
-                    ))}
-                  </ul>
-                )}
-              </>
-            )}
-          </div>
-        )) : (
-          <div className={s.fieldsRow}>
-            <Field label={t('Full name')} id="wname">
-              <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
-            </Field>
-            <Field label={t('Phone (WhatsApp)')} id="wphone">
-              <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
-            </Field>
-            <Field label={t('Reminder language')} id="wlang">
-              <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
-                {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
-              </select>
-            </Field>
-          </div>
-        )}
-        {mode === 'walkin' && (
-          <div className={s.personDocs}>
-            <p className={s.docsTitle}>{t('ID and licence')}</p>
-            <div className={cs.gate}>
-              <p className="small">{t('Photograph the front and back of the national ID and the driving licence.')}</p>
-              <DeskPhotos photos={desk} setPhotos={setDesk} />
+          ))}
+          {mode === 'walkin' && (
+            <div className={s.fieldsRow}>
+              <Field label={t('Full name')} id="wname">
+                <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
+              </Field>
+              <Field label={t('Phone (WhatsApp)')} id="wphone">
+                <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
+              </Field>
+              <Field label={t('Reminder language')} id="wlang">
+                <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
+                  {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+                </select>
+              </Field>
             </div>
-            <CardMatch on={cardOk && docsOk} disabled={!docsOk} onChange={setCardOk} />
-          </div>
-        )}
-        <hr className={s.stepSep} />
-        <header className={s.stepHead}><Step n={2} done={ends - Date.now() > 30 * 60e3} id="ret">{t('Return and price')}</Step></header>
-        <div className={s.fieldsRow}>
-          <Field label={t('Return date')} id="wdate">
-            <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
-          </Field>
-          <Field label={t('Return time')} id="whour">
-            <input id="whour" className="input" type="time" step="900" value={hour} onChange={(e) => { setHour(e.target.value); setErr('') }} />
-          </Field>
-          {monthly && (
-            <Field label={t('Monthly price')} id="warea">
-              <select id="warea" className="input" value={area} onChange={(e) => setArea(e.target.value)}>
-                <option value="city">{t('Inside the city')}</option>
-                <option value="outside">{t('Outside the city')}</option>
-              </select>
-            </Field>
           )}
-          <Field label={monthly ? t('Extra day after the month ($)') : t('Price per day ($)')} id="wppd">
-            <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />
-          </Field>
-          <Field label={t('Total ($)')} hint={days ? t('{n} days', { n: days }) : ''} id="wtotal">
-            <input id="wtotal" className="input" type="number" inputMode="decimal" min="0" value={total} placeholder={String(auto)} onChange={(e) => setTotal(e.target.value)} />
-          </Field>
-        </div>
-        <div className={s.fieldsRow}>
-          <Field label={t('Fuel when it leaves')} id="wfuel">
-            <select id="wfuel" className="input" value={fuel} onChange={(e) => setFuel(e.target.value)}>
-              <option value="">—</option>
-              {FUELS.map((f) => <option key={f} value={f}>{t(f)}</option>)}
-            </select>
-          </Field>
-          <Field label={t('Km when it leaves')} id="wkm">
-            <input id="wkm" className="input" inputMode="numeric" dir="ltr" value={km} onChange={(e) => setKm(e.target.value)} placeholder={t('e.g. 24310')} />
-          </Field>
-        </div>
-        <Field label={t('Note')} hint={t('(optional)')} id="wnote">
-          <input id="wnote" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Deposit, ID kept, fuel level…')} />
-        </Field>
-      </section>
+        </section>
+      )}
 
-      <section aria-labelledby="pick-car">
-        <header className={s.stepHead}>
-          <Step n={3} done={!!car} id="pick-car">{t('Choose the car')} <small>{t('{n} available', { n: free.length })}</small></Step>
-        </header>
-        {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
-        {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
-        {out.length > 0 && (
-          <>
-            <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
-            <div className={s.pickGrid}>{out.map((c) => carTile(c, true))}</div>
-          </>
-        )}
-      </section>
+      {step === 2 && (
+        <section>
+          <header className={s.stepHead}>{title(t('Choose the car'), <small>{t('{n} available', { n: free.length })}</small>)}</header>
+          {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
+          {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
+          {out.length > 0 && (
+            <>
+              <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
+              <div className={s.pickGrid}>{out.map((c) => carTile(c, true))}</div>
+            </>
+          )}
+        </section>
+      )}
+
+      {step === 3 && (
+        <section className={`${s.card} ${s.stepCard}`}>
+          {title(t('Return and price'))}
+          <div className={s.fieldsRow}>
+            <Field label={t('Return date')} id="wdate">
+              <input id="wdate" className="input" type="date" min={ymd(new Date())} value={date} onChange={(e) => { setDate(e.target.value); setErr('') }} />
+            </Field>
+            <Field label={t('Return time')} id="whour">
+              <input id="whour" className="input" type="time" step="900" value={hour} onChange={(e) => { setHour(e.target.value); setErr('') }} />
+            </Field>
+            {monthly && (
+              <Field label={t('Monthly price')} id="warea">
+                <select id="warea" className="input" value={area} onChange={(e) => setArea(e.target.value)}>
+                  <option value="city">{t('Inside the city')}</option>
+                  <option value="outside">{t('Outside the city')}</option>
+                </select>
+              </Field>
+            )}
+            <Field label={monthly ? t('Extra day after the month ($)') : t('Price per day ($)')} id="wppd">
+              <input id="wppd" className="input" type="number" inputMode="decimal" min="0" value={ppd} onChange={(e) => setPpd(e.target.value)} />
+            </Field>
+            <Field label={t('Total ($)')} hint={days ? t('{n} days', { n: days }) : ''} id="wtotal">
+              <input id="wtotal" className="input" type="number" inputMode="decimal" min="0" value={total} placeholder={String(auto)} onChange={(e) => setTotal(e.target.value)} />
+            </Field>
+          </div>
+          <div className={s.fieldsRow}>
+            <Field label={t('Fuel when it leaves')} id="wfuel">
+              <select id="wfuel" className="input" value={fuel} onChange={(e) => setFuel(e.target.value)}>
+                <option value="">—</option>
+                {FUELS.map((f) => <option key={f} value={f}>{t(f)}</option>)}
+              </select>
+            </Field>
+            <Field label={t('Km when it leaves')} id="wkm">
+              <input id="wkm" className="input" inputMode="numeric" dir="ltr" value={km} onChange={(e) => setKm(e.target.value)} placeholder={t('e.g. 24310')} />
+            </Field>
+          </div>
+          <Field label={t('Note')} hint={t('(optional)')} id="wnote">
+            <input id="wnote" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Deposit, ID kept, fuel level…')} />
+          </Field>
+        </section>
+      )}
+
+      {step === 4 && (
+        <section className={`${s.card} ${s.stepCard}`}>
+          {title(t('ID and licence'), <small>{pickedName}</small>)}
+          <div className={s.personDocs}>
+            {app && <DocsCheck customerId={who.id} startOpen wide onState={setDocState} />}
+            {!(app && docState === 'verified') && (
+              <div className={cs.gate}>
+                <p className="small">{app ? t('Not verified yet. Check them in Verifications, or photograph the real cards here.') : t('Photograph the front and back of the national ID and the driving licence.')}</p>
+                <DeskPhotos photos={desk} setPhotos={setDesk} />
+              </div>
+            )}
+            <CardMatch on={cardOk && docsOk} disabled={!docsOk} onChange={(on) => { setCardOk(on); setErr('') }} />
+          </div>
+        </section>
+      )}
+
+      {step === 5 && (
+        <section className={`${s.card} ${s.stepCard}`}>
+          {title(t('Check and sign'))}
+          <p className={s.faint}>{t('Check everything with the customer, then sign the contract.')}</p>
+          <ul className={s.review}>
+            {review.map((r) => (
+              <li key={r.n}>
+                <span className={s.reviewText}><small>{t(r.label)}</small><b>{r.main}</b><span>{r.sub.filter(Boolean).map((x, i) => <bdi key={i}>{x}</bdi>)}</span></span>
+                <button type="button" className={s.act} onClick={() => goStep(r.n)} aria-label={`${t('Edit')}: ${t(r.label)}`}>{t('Edit')}</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className={s.actionBar}>
         <span className={s.barCar}>{car?.photos?.[0] ? <img {...imgProps(car.photos[0], '120px')} alt="" /> : <Car aria-hidden="true" />}</span>
         <span className={s.barText}>
-          <b>{car ? car.model || car.name : t('Choose the car first.')}</b>
-          <small>{[pickedName, car && days ? t('until {time}', { time: dayTime(ends) }) : null].filter(Boolean).join(' · ') || t('Pick the car and the return time.')}</small>
+          <b>{car ? car.model || car.name : pickedName || t('New rental')}</b>
           {err ? <em className={s.err} role="alert">{err}</em>
-            : step1 && (!docsOk || !cardOk) && <em className={cs.locked}><Lock aria-hidden="true" />{!docsOk ? t('Locked until the ID and licence are verified') : t('Locked until you tick that the real card matches')}</em>}
+            : step === 4 && problem(4) ? <span className={cs.locked}><Lock aria-hidden="true" />{!docsOk ? t('Locked until the ID and licence are verified') : t('Locked until you tick that the real card matches')}</span>
+              : <small>{[car && pickedName, car && days > 0 && step > 2 && t('until {time}', { time: dayTime(ends) })].filter(Boolean).join(' · ') || t('Step {n} of {m}', { n: step, m: STEPS.length })}</small>}
         </span>
-        {car && days > 0 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(price)}</b></span>}
-        <Button type="submit" icon={docsOk && cardOk ? <KeyRound /> : <Lock />} disabled={step1 && (!docsOk || !cardOk)}>{t('Rent out')}</Button>
+        {car && days > 0 && step > 2 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(price)}</b></span>}
+        <span className={s.barBtns}>
+          {step > 1 && <Button variant="glass" onClick={() => goStep(step - 1, true)}>{t('Back')}</Button>}
+          <Button type="submit" icon={step === STEPS.length ? <FileSignature /> : undefined}>{step === STEPS.length ? t('Contract and signature') : t('Continue')}</Button>
+        </span>
       </div>
       {signing && draftInfo && (
         <ContractSign info={draftInfo} prepare={prepare} action={t('Sign and rent out')}
@@ -521,9 +589,24 @@ function RentForm({ cars, active, now, go, reload }) {
   )
 }
 
-/** Numbered step heading; the number turns into a tick when the step is done */
-function Step({ n, done, id, children }) {
-  return <h2 id={id} className={s.stepTitle}><span className={`${s.stepNo}${done ? ' ' + s.stepDone : ''}`} aria-hidden="true">{done ? <Check /> : n}</span>{children}</h2>
+/** The five steps on top: a tick when done; a step that was opened before can be tapped to go back to it */
+function RentSteps({ step, reach, isDone, onPick }) {
+  const { t } = useI18n()
+  return (
+    <ol className={s.steps}>
+      {STEPS.map((label, i) => {
+        const n = i + 1, here = n === step, ok = !here && isDone(n)
+        return (
+          <li key={label} style={{ '--i': i }} className={`${here ? s.stepHere : ''}${ok ? ' ' + s.stepOk : ''}${n <= step ? ' ' + s.stepReached : ''}`}>
+            <button type="button" disabled={!here && n > reach} aria-current={here ? 'step' : undefined} onClick={() => !here && onPick(n)}>
+              <span className={s.stepNo} aria-hidden="true">{ok ? <Check /> : n}</span>
+              <span className={s.stepLabel}>{t(label)}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ol>
+  )
 }
 
 /** Round photo stand-in: the first letters of the name on a soft colour that stays the same for each person */

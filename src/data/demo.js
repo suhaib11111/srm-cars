@@ -674,9 +674,9 @@ export async function logReminder(bookingId, kind) { const d = load(); if (!d.re
 
 export function resetDemo() { localStorage.removeItem(KEY); db = null; load() }
 
-// ── Staff page sign-in + owner password (demo: any email + any 6+ letter password; the owner password is 123456) ──
+// ── Staff page sign-in + owner password (demo: any email + any 8+ letter password; the owner password is 123456) ──
 export async function signInWithPassword(email, password) {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email?.trim() || '') || (password || '').length < 6) throw new Error('Wrong email or password.')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email?.trim() || '') || (password || '').length < 8) throw new Error('Wrong email or password.')
   const d = load()
   let p = d.profiles.find((x) => x.email && x.email.toLowerCase() === email.trim().toLowerCase())
   if (!p) { // a new email on the staff page is an office (staff) account
@@ -686,7 +686,7 @@ export async function signInWithPassword(email, password) {
   localStorage.setItem(SESSION, JSON.stringify({ user: { id: p.id, email: email.trim() } })); emit()
   return wait(true)
 }
-export async function setMyPassword(password) { if ((password || '').length < 6) throw new Error('Use at least 6 characters.'); return wait(true) }
+export async function setMyPassword(password) { if ((password || '').length < 8) throw new Error('Use at least 8 characters.'); return wait(true) }
 const ownerPw = () => load().settings.ownerPw || '123456'
 export async function ownerStatus() {
   const u = (load().settings.ownerUnlocks || {})[me()]
@@ -700,7 +700,7 @@ export async function ownerUnlock(password) {
   return wait(until)
 }
 export async function ownerLock() { const d = load(); if (d.settings.ownerUnlocks) delete d.settings.ownerUnlocks[me()]; save(); return wait(true) }
-export async function setOwnerPassword(next) { if ((next || '').length < 6) throw new Error('Use at least 6 characters.'); load().settings.ownerPw = next; save(); return wait(true) }
+export async function setOwnerPassword(next) { if ((next || '').length < 8) throw new Error('Use at least 8 characters.'); load().settings.ownerPw = next; save(); return wait(true) }
 
 // ── Phone notifications: the demo has no server, so a test is shown by the phone itself ──
 export const savePush = () => wait(true)
