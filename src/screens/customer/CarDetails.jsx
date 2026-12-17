@@ -1,8 +1,7 @@
-import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { lazy, Suspense, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { CalendarDays, Check, ChevronRight, Clock, Fuel, Gauge, Heart, Rotate3d, Share2, ShieldCheck, Users, Zap, Cog } from 'lucide-react'
 import { Button, IconButton } from '../../components'
-import Spin360 from '../../components/Spin360'
 import { BottomBar, CarImage, Empty, ErrorNote, Loading, Screen, Segmented, Stars, TopBar } from '../../components/ui'
 import api from '../../data/api'
 import { useI18n } from '../../i18n/I18n'
@@ -10,6 +9,10 @@ import { DEPOSIT, DEPOSIT_INSURED, priceOf } from '../../lib/pricing'
 import { useApp, useLoad } from '../../state/App'
 import s from './CarDetails.module.css'
 import { asset } from '../../lib/asset'
+import { imgProps } from '../../lib/brands'
+import { backFromCar, PHOTO_NAME } from '../../lib/motion'
+
+const Spin360 = lazy(() => import('../../components/Spin360')) // downloads only when 360° is opened
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { askWhatsApp } from '../../lib/config'
 
@@ -26,16 +29,19 @@ export default function CarDetails() {
   const nav = useNavigate()
   const { t, money, fmt } = useI18n()
   const { user, saved, toggleSaved } = useApp()
-  const car = useLoad(() => api.getCar(id), [id], 60e3)
+  const car = useLoad(() => api.getCar(id), [id], 60e3, 'car')
+  // the card that was tapped passes its car along, so this page (and its photo) is there at once
+  const passed = useLocation().state?.car
+  const early = passed && String(passed.id) === String(id) ? passed : null
   const reviews = useLoad(() => api.carReviews(id), [id])
   const [tab, setTab] = useState('about')
   const [shot, setShot] = useState(0)
   const [spin, setSpin] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  if (car.loading && !car.data) return <Screen><TopBar title={t('Car details')} /><Loading rows={3} height={160} /></Screen>
-  if (!car.data) return <Screen><TopBar title={t('Car details')} /><ErrorNote error={car.error || new Error('This car is not available.')} /></Screen>
-  const c = car.data
+  if (car.loading && !car.data && !early) return <Screen><TopBar title={t('Car details')} /><Loading rows={3} height={160} /></Screen>
+  if (!car.data && !early) return <Screen><TopBar title={t('Car details')} /><ErrorNote error={car.error || new Error('This car is not available.')} /></Screen>
+  const c = car.data || early
   const photos = c.photos || []
   const frames = c.spin || []
   const isSaved = saved.includes(c.id)
@@ -62,6 +68,7 @@ export default function CarDetails() {
   return (
     <Screen bar glow="none">
       <TopBar
+        onBack={() => backFromCar(nav, c.id, () => (window.history.length > 1 ? nav(-1) : nav('/home')))}
         right={<>
           <IconButton label={copied ? t('Link copied') : t('Share')} icon={copied ? <Check /> : <Share2 />} onClick={share} />
           <IconButton label={isSaved ? t('Remove from saved') : t('Save car')} icon={<Heart fill={isSaved ? 'currentColor' : 'none'} />} active={isSaved} onClick={user ? () => toggleSaved(c.id) : () => nav('/login')} />
@@ -75,7 +82,13 @@ export default function CarDetails() {
       </div>
 
       <div className={s.stage}>
-        {photos.length ? <img src={asset(photos[shot])} alt={c.name} draggable="false" className={s.mainPhoto} /> : <CarImage car={c} className={s.placeholder} />}
+        {photos.length ? (
+          // the small photo (already loaded on the card) shows at once; the big one fades in over it
+          <span className={s.photoWrap} style={shot === 0 ? { viewTransitionName: PHOTO_NAME } : undefined}>
+            <img src={imgProps(photos[shot]).src} alt="" aria-hidden="true" draggable="false" className={s.mainPhoto} />
+            <img key={photos[shot]} src={asset(photos[shot])} alt={c.name} draggable="false" className={s.mainPhoto} data-fade="" />
+          </span>
+        ) : <CarImage car={c} className={s.placeholder} />}
         {c.back && <span className={s.sticker} aria-hidden="true">{t('RENTED')}</span>}
       </div>
 
@@ -163,7 +176,7 @@ export default function CarDetails() {
         <Button onClick={askWhatsApp} icon={<WhatsAppIcon />}>{t('Book on WhatsApp')}</Button>
       </BottomBar>
 
-      {spin && <Spin360 frames={frames} title={c.name} onClose={() => setSpin(false)} />}
+      {spin && <Suspense fallback={null}><Spin360 frames={frames} title={c.name} onClose={() => setSpin(false)} /></Suspense>}
     </Screen>
   )
 }

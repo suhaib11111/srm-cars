@@ -21,7 +21,7 @@ export function imgProps(url, sizes = '(max-width: 480px) 62vw, 300px') {
   if (!url) return null
   if (url.startsWith('/cars/') && url.endsWith('.webp')) {
     const big = asset(url), sm = big.replace(/\.webp$/, '-sm.webp')
-    return { src: sm, srcSet: `${sm} 640w, ${big} 1200w`, sizes }
+    return { src: sm, srcSet: `${sm} 640w, ${big} 1200w`, sizes, 'data-fade': '', decoding: 'async' }
   }
-  return { src: asset(url) }
+  return { src: asset(url), 'data-fade': '', decoding: 'async' }
 }

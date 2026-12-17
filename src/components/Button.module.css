@@ -109,3 +109,9 @@
     transform: rotate(360deg);
   }
 }
+
+/* a mouse over a button lifts it 1px (phones skip this); pressing still squeezes it */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:hover:active:not(:disabled) { transform: scale(0.97); }
+}

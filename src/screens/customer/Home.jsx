@@ -10,6 +10,9 @@ import { OFFICE } from '../../lib/config'
 import { OCCASIONS, PathIcon } from '../../lib/occasions'
 import { useApp, useLoad } from '../../state/App'
 import HomeMap from './HomeMap'
+import { AnimatePresence, m } from 'motion/react'
+import { useBackNav } from '../../components/MotionRoot'
+import { DUR, enter, exit, SPRING, stagger } from '../../lib/motion'
 import s from './Home.module.css'
 import { imgProps } from '../../lib/brands'
 import { monthCost } from '../../lib/pricing'
@@ -28,7 +31,7 @@ export default function Home() {
   const [fuel, setFuel] = useState('All')
   const [dark, setDark] = useState(resolved() === 'dark')
   // quiet refresh: a car rented out at the office gets its sticker here too
-  const cars = useLoad(() => api.listCars(), [], 60e3)
+  const cars = useLoad(() => api.listCars(), [], 60e3, 'cars')
   const mine = useLoad(() => (user ? api.myBookings() : []), [user?.id])
   const notices = useLoad(() => (user ? api.myNotices() : []), [user?.id])
   const newNote = unseenReminder(mine.data || []) || (notices.data || []).some((n) => !n.read_at)
@@ -46,6 +49,8 @@ export default function Home() {
     .filter((c) => (type === 'All' || c.type === type) && (fuel === 'All' || c.fuel === fuel))
     .sort((a, b) => (sort === 'low' ? monthCost(a) - monthCost(b) : (popular.has(b.id) - popular.has(a.id)) || (b.rating || 0) - (a.rating || 0) || b.pricePerDay - a.pricePerDay))
 
+  const order = list.map((c) => c.id).join()
+  const back = useBackNav()
   return (
     <Screen nav wide glow="none" className={s.home}>
       <HomeMap available={cars.data ? all.filter((c) => !c.back).length : null} />
@@ -112,25 +117,30 @@ export default function Home() {
         </div>
       </div>
       <div className="row" role="group" aria-label={t('Sort')} style={{ marginTop: -6, flexWrap: 'wrap' }}>
-        <Chip tone="lime" selected={sort === 'rec'} icon={<Flame />} onClick={() => setSort('rec')}>{t('Recommended')}</Chip>
-        <Chip tone="lime" selected={sort === 'low'} onClick={() => setSort('low')}>{t('Price: low to high')}</Chip>
+        <Chip tone="lime" group="sort" selected={sort === 'rec'} icon={<Flame />} onClick={() => setSort('rec')}>{t('Recommended')}</Chip>
+        <Chip tone="lime" group="sort" selected={sort === 'low'} onClick={() => setSort('low')}>{t('Price: low to high')}</Chip>
         <Chip tone="lime" selected={fuel !== 'All'} onClick={() => setFuel(fuels[(fuels.indexOf(fuel) + 1) % fuels.length])}>
           {fuel === 'All' ? t('Fuel type') : t(fuel)} ▾
         </Chip>
       </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={1} height={280} /> : list.length ? (
-        <div className="stack grid-cards" style={{ gap: 16 }}>
-          {list.map((c) => (
-            <CarCard
-              key={c.id}
-              car={c}
-              to={`/cars/${c.id}`}
-              saved={saved.includes(c.id)}
-              onToggleSave={user ? () => toggleSaved(c.id) : () => nav('/login')}
-              rented={!!c.back}
-            />
-          ))}
+        <div className="stack grid-cards" style={{ gap: 16, position: 'relative' }}>
+          {/* first 6 cars come in one after another; a new sort or type moves them to their new place */}
+          <AnimatePresence initial={!back} mode="popLayout">
+            {list.map((c, i) => (
+              <m.div key={c.id} className="motion-item" layout layoutDependency={order} transition={{ layout: SPRING }}
+                initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: enter(DUR.slow, 0.12 + stagger(i)) }} exit={{ opacity: 0, scale: 0.96, transition: exit() }}>
+                <CarCard
+                  car={c}
+                  to={`/cars/${c.id}`}
+                  saved={saved.includes(c.id)}
+                  onToggleSave={user ? () => toggleSaved(c.id) : () => nav('/login')}
+                  rented={!!c.back}
+                />
+              </m.div>
+            ))}
+          </AnimatePresence>
         </div>
       ) : <Empty title={t('No cars here yet')} text={t('Try another brand.')} />}
     </Screen>

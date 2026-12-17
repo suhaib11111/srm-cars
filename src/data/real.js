@@ -5,7 +5,7 @@ import {
   supabase as sb, signInWithGoogle as googleLogin, sendEmailCode as sendCode, verifyEmailCode as verifyCode,
   signOut as logOut, uploadDocument as upload, documentUrl, sendPhoneCode as sendSms, verifyPhoneCode as verifySms, phoneLoginOn as smsOn,
 } from '../lib/supabase'
-import imageCompression from 'browser-image-compression'
+const imageCompression = (...a) => import('browser-image-compression').then((m) => m.default(...a)) // downloaded only when a photo is sent
 import { splitName } from '../lib/brands'
 
 const friendly = (e) => {

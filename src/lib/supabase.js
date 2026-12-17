@@ -1,6 +1,6 @@
 // src/lib/supabase.js – one place for every call the app makes to Supabase
 import { createClient } from '@supabase/supabase-js'
-import imageCompression from 'browser-image-compression'
+const imageCompression = (...a) => import('browser-image-compression').then((m) => m.default(...a)) // downloaded only when a photo is sent
 import { appUrl } from './asset'
 
 // These two values come from Supabase → Project Settings → API.

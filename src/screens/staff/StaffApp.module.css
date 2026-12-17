@@ -1,6 +1,7 @@
 /* Staff page shell. ≥ 900px: dark sidebar on the left. Smaller: logo + tabs across the top. */
 .shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pageWait { padding: 32px 24px; }
 .center { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
 
 .side {

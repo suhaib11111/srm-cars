@@ -104,6 +104,51 @@ svg {
   display: none;
 }
 
+/* ---------- motion (timings in theme.css and src/lib/motion.js) ----------
+   Only transform and opacity ever move. Fill mode "backwards" so nothing keeps a transform once it has arrived
+   (a transform left on a page would break the fixed bars inside it). */
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes page-back { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes show-anyway { to { opacity: 1; } }
+
+/* A new page: its content rises 12px and fades in; Back comes down instead. The navbar never moves.
+   Customer app: children of .screen · staff page: [data-pages] holds the page · [data-swap]: a part keyed to change */
+.screen > :not(.screen-glow):not(.bottom-bar),
+[data-pages] > *,
+[data-swap] { animation: page-in var(--dur-slow) var(--ease-enter) var(--enter-delay, 0ms) backwards; }
+html[data-nav='back'] .screen > :not(.screen-glow):not(.bottom-bar),
+html[data-nav='back'] [data-pages] > * { animation-name: page-back; }
+/* the browser is already moving the whole page (car photo morph): no second animation inside it */
+html.vt[data-nav] .screen > :not(.screen-glow):not(.bottom-bar), html.vt .bottom-bar,
+html[data-nav='none'] .screen > :not(.screen-glow):not(.bottom-bar), html[data-nav='none'] .bottom-bar { animation: none; }
+/* the car photo morph (lib/motion.js openCar): photo glides, the rest of the page cross-fades quickly */
+::view-transition-group(car-photo) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-enter); }
+/* the new page fades in over the old one (no grey dip halfway) */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: fade-in var(--dur-base) var(--ease-enter) both; } /* the browser is already moving the whole page (car photo grows into the car page) */
+.bottom-bar { animation: bar-in var(--dur-slow) var(--ease-enter) 60ms backwards; }
+@keyframes bar-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+
+/* Lists that appear: up to 6 items one after another (40ms), the rest together */
+.stagger > * { animation: rise-in var(--dur-slow) var(--ease-enter) backwards; }
+.stagger > :nth-child(2) { animation-delay: 40ms; }
+.stagger > :nth-child(3) { animation-delay: 80ms; }
+.stagger > :nth-child(4) { animation-delay: 120ms; }
+.stagger > :nth-child(5) { animation-delay: 160ms; }
+.stagger > :nth-child(n + 6) { animation-delay: 200ms; }
+
+/* Photos fade in once loaded (main.jsx marks them data-loaded); the box keeps its size, so nothing jumps.
+   If a photo never reports back it shows anyway after 2.5 s. */
+img[data-fade] { transition: opacity var(--dur-base) var(--ease-enter); }
+img[data-fade]:not([data-loaded]) { opacity: 0; animation: show-anyway 0s 2.5s forwards; }
+
+/* Something is wrong: the field shakes once (6px) and the message fades in */
+[aria-invalid='true'] { animation: shake 360ms var(--ease-enter); }
+[role='alert'] { animation: fade-in var(--dur-base) var(--ease-enter); }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -113,4 +158,12 @@ svg {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* less motion: things still fade in, but nothing slides */
+  .screen > :not(.screen-glow):not(.bottom-bar),
+  [data-pages] > *,
+  [data-swap],
+  .stagger > *,
+  .bottom-bar,
+  [role='alert'] { animation: fade-in 200ms linear backwards !important; }
+  img[data-fade] { transition-duration: 200ms !important; }
 }

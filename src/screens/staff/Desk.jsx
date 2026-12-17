@@ -11,12 +11,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Bell, BellRing, CalendarCheck, Car, ChartColumn, Check, FileSignature, FileText, IdCard, KeyRound, Lock, Mail, Phone, RefreshCw, Search, Smartphone, UserPlus, Users, X } from 'lucide-react'
 import ContractFiles from '../../components/ContractFiles'
+import CountUp from '../../components/CountUp'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Field, Loading } from '../../components/ui'
 import api from '../../data/api'
 import { LANGUAGES, useI18n } from '../../i18n/I18n'
 import { imgProps } from '../../lib/brands'
+import { play } from '../../lib/sound'
 import { telLink, waLink } from '../../lib/config'
 import { DOC_KINDS } from '../../lib/cardPhoto'
 import { DAY, DEPOSIT, isMonthly, priceOf, rentalDays, rentFor } from '../../lib/pricing'
@@ -82,14 +84,14 @@ export default function Desk() {
       </header>
       <ErrorNote error={cars.error || bookings.error} onRetry={reload} />
       {loading ? <Loading rows={3} height={170} /> : (
-        <>
+        <div key={tab} data-swap className={s.swap}>
           {tab === 'cars' && <Fleet {...data} />}
           {tab === 'rent' && <RentForm key={`${params.get('car') || ''}-${params.get('cust') || ''}-${params.get('n') || ''}`} {...data} />}
           {tab === 'returns' && <Returns {...data} />}
           {tab === 'people' && <People key={params.get('q') || ''} {...data} />}
           {tab === 'app' && <AppJobs {...data} />}
           {tab === 'sales' && <Sales {...data} />}
-        </>
+        </div>
       )}
     </div>
   )
@@ -112,15 +114,15 @@ function Fleet({ cars, active, now, go, reload }) {
   return (
     <>
       <div className={s.kpis}>
-        <button type="button" className={s.kpi} onClick={() => setF('free')}><small>{t('Available')}</small><b>{count('free')}</b></button>
-        <button type="button" className={s.kpi} onClick={() => setF('rented')}><small>{t('Rented out')}</small><b>{count('rented')}</b></button>
-        <button type="button" className={s.kpi} onClick={() => (owner ? go('returns') : setF('rented'))}><small>{t('Back within 7 days')}</small><b>{soon}</b></button>
-        <div className={s.kpi}><small>{t('In the garage')}</small><b>{count('garage')}</b></div>
+        <button type="button" className={s.kpi} onClick={() => setF('free')}><small>{t('Available')}</small><b><CountUp value={count('free')} /></b></button>
+        <button type="button" className={s.kpi} onClick={() => setF('rented')}><small>{t('Rented out')}</small><b><CountUp value={count('rented')} /></b></button>
+        <button type="button" className={s.kpi} onClick={() => (owner ? go('returns') : setF('rented'))}><small>{t('Back within 7 days')}</small><b><CountUp value={soon} /></b></button>
+        <div className={s.kpi}><small>{t('In the garage')}</small><b><CountUp value={count('garage')} /></b></div>
       </div>
       <div className={s.tools}>
         <div className={s.chips} role="group" aria-label={t('Show')}>
           {[['all', 'All'], ['free', 'Available'], ['rented', 'Rented'], ['garage', 'Garage']].map(([v, l]) => (
-            <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>
+            <Chip key={v} tone="lime" group="fleet" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>
           ))}
         </div>
         <label className={s.search}>
@@ -130,7 +132,7 @@ function Fleet({ cars, active, now, go, reload }) {
         </label>
       </div>
       {shown.length ? (
-        <div className={s.grid}>
+        <div className={`${s.grid} stagger`}>
           {shown.map((c) => <CarTile key={c.id} car={c} rental={rentalOf(c.id)} state={stateOf(c)} now={now} go={go} reload={reload} />)}
         </div>
       ) : <Empty title={t('No cars here')} text={t('Try another filter.')} />}
@@ -279,6 +281,7 @@ function RentForm({ cars, active, now, go, reload }) {
   const [area, setArea] = useState('city')
   const [note, setNote] = useState('')
   const [err, setErr] = useState('')
+  const [tried, setTried] = useState(0) // each failed Continue: the wrong field shakes again
   const [done, setDone] = useState(null)
   // hand-over lock: the ID and licence verified (or photographed here now) + staff tick that the real card matches
   const [docState, setDocState] = useState('none')
@@ -342,7 +345,8 @@ function RentForm({ cars, active, now, go, reload }) {
   function next(e) {
     e.preventDefault()
     const p = problem(step)
-    if (p) return setErr(t(p))
+    if (p) { play('error'); setTried((x) => x + 1); return setErr(t(p)) }
+    play('next')
     if (step < STEPS.length) return goStep(step + 1)
     setErr(''); setSigning(true)
   }
@@ -371,8 +375,8 @@ function RentForm({ cars, active, now, go, reload }) {
 
   if (done) {
     return (
-      <section className={`${s.card} ${s.doneCard}`} aria-live="polite">
-        <span className={s.doneIcon}><Check aria-hidden="true" /></span>
+      <section className={`${s.card} ${s.doneCard} stagger`} aria-live="polite">
+        <DoneMark />
         <h2>{t('{car} is rented out', { car: done.car?.model || done.car?.name })}</h2>
         <p>{t('{name} · back {time}', { name: done.customer?.name, time: dayTime(done.endsAt) })}</p>
         <p className="faint small">{done.hasApp
@@ -392,7 +396,7 @@ function RentForm({ cars, active, now, go, reload }) {
   const shown = (find.trim().length < 2 ? [...customers].sort((a, z) => String(z.createdAt).localeCompare(String(a.createdAt))) : matches).slice(0, 6)
   const carTile = (c, isOut) => (
     <button key={c.id} type="button" role="radio" aria-checked={carId === c.id} disabled={isOut}
-      className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}${isOut ? ' ' + s.pickOut : ''}`} onClick={() => { setCarId(c.id); setErr('') }}>
+      className={`${s.pickTile}${carId === c.id ? ' ' + s.picked : ''}${isOut ? ' ' + s.pickOut : ''}`} data-sound="select" onClick={() => { setCarId(c.id); setErr('') }}>
       <span className={s.pickPhoto}>
         {c.photos?.[0] && <img {...imgProps(c.photos[0], '200px')} alt="" loading="lazy" />}
         {isOut && <span className={s.sticker}>{t('RENTED')}</span>}
@@ -419,7 +423,7 @@ function RentForm({ cars, active, now, go, reload }) {
       {step === 1 && (
         <section className={`${s.card} ${s.stepCard}`}>
           {title(t('Does the customer have the app?'))}
-          <div className={s.askRow} role="radiogroup" aria-label={t('Does the customer have the app?')}>
+          <div className={`${s.askRow} stagger`} role="radiogroup" aria-label={t('Does the customer have the app?')}>
             {[['app', 'Has the app', 'Find them by name or phone', Smartphone], ['walkin', 'New walk-in', 'Type their name and phone', UserPlus]].map(([v, l, hint, Icon]) => (
               <button key={v} type="button" role="radio" aria-checked={mode === v} className={`choice${mode === v ? ' on' : ''}`} onClick={() => { setMode(v); setErr('') }}>
                 <span className="ico"><Icon aria-hidden="true" /></span>
@@ -450,7 +454,7 @@ function RentForm({ cars, active, now, go, reload }) {
                   {shown.length > 0 && (
                     <ul className={s.results}>
                       {shown.map((p) => (
-                        <li key={p.id}><button type="button" onClick={() => { setWho(p); setErr('') }}>
+                        <li key={p.id}><button type="button" data-sound="select" onClick={() => { setWho(p); setErr('') }}>
                           <Avatar name={p.fullName} />
                           <span className={s.personText}><b>{p.fullName || t('No name yet')}</b><small dir="ltr">{p.phone || p.email}</small></span>
                         </button></li>
@@ -464,10 +468,10 @@ function RentForm({ cars, active, now, go, reload }) {
           {mode === 'walkin' && (
             <div className={s.fieldsRow}>
               <Field label={t('Full name')} id="wname">
-                <input id="wname" className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
+                <input id="wname" className="input" aria-invalid={!!err && step === 1 && !name.trim()} key={`n${tried}`} value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" placeholder="Ahmed Karim" />
               </Field>
               <Field label={t('Phone (WhatsApp)')} id="wphone">
-                <input id="wphone" className="input" type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
+                <input id="wphone" className="input" aria-invalid={!!err && step === 1 && !!name.trim() && phone.replace(/\D/g, '').length < 9} key={`p${tried}`} type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => { setPhone(e.target.value); setErr('') }} autoComplete="off" placeholder="0750 123 4567" />
               </Field>
               <Field label={t('Reminder language')} id="wlang">
                 <select id="wlang" className="input" value={lang} onChange={(e) => setLang(e.target.value)}>
@@ -483,7 +487,7 @@ function RentForm({ cars, active, now, go, reload }) {
         <section>
           <header className={s.stepHead}>{title(t('Choose the car'), <small>{t('{n} available', { n: free.length })}</small>)}</header>
           {!free.length && <Empty title={t('Every car is out')} text={t('Mark a car as returned first.')} />}
-          {free.length > 0 && <div className={s.pickGrid} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
+          {free.length > 0 && <div className={`${s.pickGrid} stagger`} role="radiogroup" aria-label={t('Car')}>{free.map((c) => carTile(c, false))}</div>}
           {out.length > 0 && (
             <>
               <h3 className={s.subHead}>{t('Rented out')} <small>{out.length}</small></h3>
@@ -555,7 +559,7 @@ function RentForm({ cars, active, now, go, reload }) {
         <section className={`${s.card} ${s.stepCard}`}>
           {title(t('Check and sign'))}
           <p className={s.faint}>{t('Check everything with the customer, then sign the contract.')}</p>
-          <ul className={s.review}>
+          <ul className={`${s.review} stagger`}>
             {review.map((r) => (
               <li key={r.n}>
                 <span className={s.reviewText}><small>{t(r.label)}</small><b>{r.main}</b><span>{r.sub.filter(Boolean).map((x, i) => <bdi key={i}>{x}</bdi>)}</span></span>
@@ -570,14 +574,14 @@ function RentForm({ cars, active, now, go, reload }) {
         <span className={s.barCar}>{car?.photos?.[0] ? <img {...imgProps(car.photos[0], '120px')} alt="" /> : <Car aria-hidden="true" />}</span>
         <span className={s.barText}>
           <b>{car ? car.model || car.name : pickedName || t('New rental')}</b>
-          {err ? <em className={s.err} role="alert">{err}</em>
+          {err ? <em key={tried} className={s.err} role="alert">{err}</em>
             : step === 4 && problem(4) ? <span className={cs.locked}><Lock aria-hidden="true" />{!docsOk ? t('Locked until the ID and licence are verified') : t('Locked until you tick that the real card matches')}</span>
               : <small>{[car && pickedName, car && days > 0 && step > 2 && t('until {time}', { time: dayTime(ends) })].filter(Boolean).join(' · ') || t('Step {n} of {m}', { n: step, m: STEPS.length })}</small>}
         </span>
-        {car && days > 0 && step > 2 && <span className={s.barTotal}><small>{t('Total')}</small><b>{money(price)}</b></span>}
+        {car && days > 0 && step > 2 && <span className={s.barTotal}><small>{t('Total')}</small><b key={price}>{money(price)}</b></span>}
         <span className={s.barBtns}>
-          {step > 1 && <Button variant="glass" onClick={() => goStep(step - 1, true)}>{t('Back')}</Button>}
-          <Button type="submit" icon={step === STEPS.length ? <FileSignature /> : undefined}>{step === STEPS.length ? t('Contract and signature') : t('Continue')}</Button>
+          {step > 1 && <Button variant="glass" data-sound="back" onClick={() => goStep(step - 1, true)}>{t('Back')}</Button>}
+          <Button type="submit" data-sound="none" icon={step === STEPS.length ? <FileSignature /> : undefined}>{step === STEPS.length ? t('Contract and signature') : t('Continue')}</Button>
         </span>
       </div>
       {signing && draftInfo && (
@@ -589,6 +593,12 @@ function RentForm({ cars, active, now, go, reload }) {
   )
 }
 
+/** Big green tick when the car is rented out: pops in, draws itself, a ring spreads out; with the success sound */
+function DoneMark() {
+  useEffect(() => { play('success') }, [])
+  return <span className={s.doneIcon}><Check aria-hidden="true" /></span>
+}
+
 /** The five steps on top: a tick when done; a step that was opened before can be tapped to go back to it */
 function RentSteps({ step, reach, isDone, onPick }) {
   const { t } = useI18n()
@@ -598,7 +608,7 @@ function RentSteps({ step, reach, isDone, onPick }) {
         const n = i + 1, here = n === step, ok = !here && isDone(n)
         return (
           <li key={label} style={{ '--i': i }} className={`${here ? s.stepHere : ''}${ok ? ' ' + s.stepOk : ''}${n <= step ? ' ' + s.stepReached : ''}`}>
-            <button type="button" disabled={!here && n > reach} aria-current={here ? 'step' : undefined} onClick={() => !here && onPick(n)}>
+            <button type="button" data-sound="back" disabled={!here && n > reach} aria-current={here ? 'step' : undefined} onClick={() => !here && onPick(n)}>
               <span className={s.stepNo} aria-hidden="true">{ok ? <Check /> : n}</span>
               <span className={s.stepLabel}>{t(label)}</span>
             </button>
@@ -691,7 +701,7 @@ function People({ all, go, refreshed }) {
     <>
       <div className={s.tools}>
         <div className={s.chips} role="group" aria-label={t('Show')}>
-          {[['all', 'Everyone'], ['check', 'Photos to check'], ['ok', 'Verified']].map(([v, l]) => <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>)}
+          {[['all', 'Everyone'], ['check', 'Photos to check'], ['ok', 'Verified']].map(([v, l]) => <Chip key={v} tone="lime" group="people" selected={f === v} onClick={() => setF(v)}>{t(l)}</Chip>)}
         </div>
         <label className={s.search}>
           <Search aria-hidden="true" />
@@ -748,10 +758,10 @@ function AppJobs({ all }) {
   return (
     <>
       <div className={s.chips} role="group" aria-label={t('Day')}>
-        {[['today', 'Today'], ['tomorrow', 'Tomorrow']].map(([v, l]) => <Chip key={v} tone="lime" selected={when === v} onClick={() => setWhen(v)}>{t(l)}</Chip>)}
+        {[['today', 'Today'], ['tomorrow', 'Tomorrow']].map(([v, l]) => <Chip key={v} tone="lime" group="when" selected={when === v} onClick={() => setWhen(v)}>{t(l)}</Chip>)}
       </div>
       {jobs.length ? (
-        <div className={s.grid}>
+        <div className={`${s.grid} stagger`}>
           {jobs.map(({ b, kind, at, doneAt, late }) => (
             <article key={b.id + kind} className={`${s.card} ${s.job}${doneAt ? ' ' + s.jobDone : ''}${late && !doneAt ? ' ' + s.dueEdge : ''}`}>
               <p className={s.jobHead}>
@@ -806,11 +816,11 @@ function Sales({ all }) {
       <div className={s.kpis}>
         <div className={`${s.kpi} ${s.hero}`}>
           <small>{t('Sales in {month}', { month: fmt(months[m], { month: 'long' }) })}</small>
-          <b>{money(total)}</b>
+          <b><CountUp key={m} value={total} format={money} /></b>
           {change !== null && <span className={change >= 0 ? s.up : s.down}>{change >= 0 ? '▲' : '▼'} {Math.abs(change)}% {t('vs last month')}</span>}
         </div>
-        <div className={s.kpi}><small>{t('Rentals')}</small><b>{rows.length}</b></div>
-        <div className={s.kpi}><small>{t('Days rented')}</small><b>{daysN}</b></div>
+        <div className={s.kpi}><small>{t('Rentals')}</small><b><CountUp key={m} value={rows.length} /></b></div>
+        <div className={s.kpi}><small>{t('Days rented')}</small><b><CountUp key={m} value={daysN} /></b></div>
         <div className={s.kpi}><small>{t('Average per day')}</small><b>{money(daysN ? total / daysN : 0)}</b></div>
       </div>
       <div className={s.salesCols}>
@@ -820,7 +830,7 @@ function Sales({ all }) {
             {trend.map(({ d, v }, i) => (
               <div key={i} className={`${s.bar}${i === trend.length - 1 ? ' ' + s.barOn : ''}`}>
                 <span className={s.barVal}>{money(v)}</span>
-                <i style={{ height: `${Math.max(4, (v / top) * 100)}%` }} aria-hidden="true" />
+                <i style={{ height: `${Math.max(4, (v / top) * 100)}%`, '--i': i }} aria-hidden="true" />
                 <small>{fmt(d, { month: 'short' })}</small>
               </div>
             ))}

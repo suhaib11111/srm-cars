@@ -23,11 +23,13 @@ import '@fontsource/noto-sans-arabic/800.css'
 import './styles/theme.css'
 import './styles/global.css'
 import './styles/screens.css'
+import './lib/imageFade'
 
-import { I18nProvider } from './i18n/I18n'
+import { I18nProvider, loadLang, savedLang } from './i18n/I18n'
 import { AppProvider } from './state/App'
 import App from './App'
 import { applyTheme } from './lib/theme'
+import MotionRoot from './components/MotionRoot'
 
 applyTheme()
 
@@ -40,14 +42,15 @@ function hideSplash() {
 }
 requestAnimationFrame(() => requestAnimationFrame(hideSplash))
 
-createRoot(document.getElementById('root')).render(
+// Only the language this device uses is downloaded; the app starts once its words are here
+loadLang(savedLang()).catch(() => {}).then(() => createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={BASE || undefined}>
       <I18nProvider>
         <AppProvider>
-          <App />
+          <MotionRoot><App /></MotionRoot>
         </AppProvider>
       </I18nProvider>
     </BrowserRouter>
   </StrictMode>
-)
+))

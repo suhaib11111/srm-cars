@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarDays, Cog, Flame, Fuel, Heart, ShieldCheck, Users, Zap } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
 import CarSilhouette from './CarSilhouette'
@@ -7,6 +8,7 @@ import { useI18n } from '../i18n/I18n'
 import { imgProps, splitName } from '../lib/brands'
 import { askWhatsApp, waLink } from '../lib/config'
 import { priceOf } from '../lib/pricing'
+import { openCar } from '../lib/motion'
 import styles from './CarCard.module.css'
 
 /**
@@ -27,6 +29,15 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   const price = money(amount)
   const src = car.photo || car.photos?.[0]
   const sticker = rented && <span className={styles.sticker}>{t('RENTED')}</span>
+  // Tapping the card: its photo grows into the car page's photo (browsers that can); the car page shows at once
+  const nav = useNavigate()
+  const photo = useRef(null)
+  const go = (e) => {
+    if (!to || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    openCar(nav, to, photo.current, { car })
+  }
+  const pic = (sizes) => <img ref={photo} data-car-photo={car.id} {...imgProps(src, sizes)} alt="" loading="lazy" />
   const label = unit === '/month' ? `${car.name}, ${price} ${t('/month')}` : t('{car}, {price} per day', { car: car.name, price })
 
   const heart = onToggleSave && (
@@ -46,7 +57,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     return (
       <article className={`${styles.tile}${rented ? ' ' + styles.isRented : ''} ${className}`}>
         <div className={styles.tilePhoto}>
-          {src ? <img {...imgProps(src, '300px')} alt="" loading="lazy" /> : <CarSilhouette />}
+          {src ? pic('300px') : <CarSilhouette />}
           {sticker}
           {popular && <span className={styles.popular}><Flame aria-hidden="true" />{t('Popular')}</span>}
         </div>
@@ -58,7 +69,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
             <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t(unit)}</span></bdi></p>
           </div>
         </div>
-        {to && <Link to={to} className={styles.cover} aria-label={label}><span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span></Link>}
+        {to && <Link to={to} onClick={go} className={styles.cover} aria-label={label}><span className={`${styles.go} flip-rtl`} aria-hidden="true"><ArrowUpRight /></span></Link>}
         {heart}
       </article>
     )
@@ -67,14 +78,14 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
   if (variant === 'row') {
     return (
       <article className={`${styles.row}${rented ? ' ' + styles.isRented : ''} ${className}`}>
-        <div className={styles.thumb}>{src ? <img {...imgProps(src, '120px')} alt="" loading="lazy" /> : <CarSilhouette />}{sticker}</div>
+        <div className={styles.thumb}>{src ? pic('120px') : <CarSilhouette />}{sticker}</div>
         <div className={styles.rowBody}>
           <span className={styles.rowBrand}>{brand}</span>
           <h3 className={styles.rowName}>{model}</h3>
           <p className={styles.rowSub}>{specs}</p>
           <p className={styles.rowPrice}><bdi><b>{price}</b><span>{t(unit)}</span></bdi></p>
         </div>
-        {to && <Link to={to} className={styles.cover} aria-label={label} />}
+        {to && <Link to={to} onClick={go} className={styles.cover} aria-label={label} />}
       </article>
     )
   }
@@ -92,8 +103,8 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
     <article className={`${styles.offer}${rented ? ' ' + styles.isRented : ''} ${className}`}>
       <div className={styles.photo} data-part="photo">
         {sticker}
-        {src ? <img {...imgProps(src, '(max-width: 480px) 92vw, 440px')} alt="" loading="lazy" /> : <CarSilhouette />}
-        {to && <Link to={to} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
+        {src ? pic('(max-width: 480px) 92vw, 440px') : <CarSilhouette />}
+        {to && <Link to={to} onClick={go} className={styles.photoLink} tabIndex={-1} aria-hidden="true" />}
         {car.type && <span className={styles.badge} data-part="type"><ShieldCheck aria-hidden="true" />{t(car.type)}</span>}
         <span className={styles.logo}><BrandLogo brand={brand} color size={26} /></span>
         {heart}
@@ -112,7 +123,7 @@ export default function CarCard({ car, variant = 'featured', to, saved = false, 
           {facts.map(({ icon: Icon, v }, i) => <li key={i}><Icon aria-hidden="true" /><bdi>{v}</bdi></li>)}
         </ul>
         <div className={styles.actions}>
-          {to && <Link to={to} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
+          {to && <Link to={to} onClick={go} className={styles.details} aria-label={label}>{t('View details')}<ArrowRight className="flip-rtl" aria-hidden="true" /></Link>}
           <a className={styles.wa} href={waLink()} onClick={askWhatsApp} target="_blank" rel="noreferrer" aria-label={`${t('WhatsApp')}: ${full}`} title={t('WhatsApp')}>
             <WhatsAppIcon />
           </a>

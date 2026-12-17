@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import PullToRefresh from '../../components/PullToRefresh'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Camera, Check, FileText, Phone } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
@@ -60,6 +61,7 @@ export function StaffToday() {
 
   return (
     <Screen glow="top">
+      <PullToRefresh onRefresh={list.reload} busy={list.loading} />
       <header className="between">
         <div>
           <p className="eyebrow">{t('STAFF · SRM CARS OFFICE')}</p>

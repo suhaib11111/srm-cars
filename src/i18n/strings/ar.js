@@ -1435,5 +1435,7 @@ export default {
  "Choose if the customer has the app or not.": "اختر هل لدى العميل التطبيق أم لا.",
  "Check and sign": "المراجعة والتوقيع",
  "Check everything with the customer, then sign the contract.": "راجع كل شيء مع العميل، ثم وقّعا العقد.",
- "Step {n} of {m}": "الخطوة {n} من {m}"
+ "Step {n} of {m}": "الخطوة {n} من {m}",
+ "Sounds on": "الصوت يعمل",
+ "Sounds off": "بدون صوت"
 }

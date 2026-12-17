@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PullToRefresh from '../../components/PullToRefresh'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Check, MapPin, MoreHorizontal, Navigation, Phone, Star, Timer } from 'lucide-react'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
@@ -32,6 +33,7 @@ export default function MyBookings() {
 
   return (
     <Screen nav wide glow="top">
+      <PullToRefresh onRefresh={list.reload} busy={list.loading} />
       <h1 className="title">{t('My bookings')}</h1>
       <Segmented
         label={t('Bookings')}

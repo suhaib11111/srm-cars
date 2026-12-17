@@ -37,8 +37,9 @@ export default function Spin360({ frames, title, onClose }) {
         if (auto.current && !reduce) {
           const step = (n / 5200) * dt; turned += step; setPos((p) => (p + step) % n)
           if (turned >= n) auto.current = false
-        } else if (Math.abs(vel.current) > 0.0005) {
-          setPos((p) => (((p + vel.current * dt) % n) + n) % n); vel.current *= 0.94
+        } else if (!reduce && Math.abs(vel.current) > 0.0004) {
+          // inertia: keeps turning after a flick and slows down smoothly (the same on 60 Hz and 120 Hz screens)
+          setPos((p) => (((p + vel.current * dt) % n) + n) % n); vel.current *= Math.pow(0.95, dt / 16.7)
         }
       }
       raf.current = requestAnimationFrame(tick)
@@ -64,10 +65,13 @@ export default function Spin360({ frames, title, onClose }) {
     const dx = e.clientX - drag.current.x, now = performance.now()
     const d = -dx * perPx()
     setPos((p) => (((p + d) % n) + n) % n)
-    vel.current = d / Math.max(8, now - drag.current.t)
+    // smoothed speed of the finger, so one jumpy move doesn't fling the car
+    const v = d / Math.max(8, now - drag.current.t)
+    vel.current = vel.current * 0.4 + v * 0.6
     drag.current = { x: e.clientX, t: now }
   }
-  const up = () => { drag.current = null }
+  // a finger that stopped before letting go should not throw the car
+  const up = () => { if (drag.current && performance.now() - drag.current.t > 90) vel.current = 0; drag.current = null }
 
   const a = Math.floor(pos) % n, b = (a + 1) % n, mix = pos - Math.floor(pos)
 
@@ -90,7 +94,7 @@ export default function Spin360({ frames, title, onClose }) {
             <img src={asset(frames[b])} alt="" draggable="false" style={{ opacity: mix }} aria-hidden="true" />
           </>
         ) : (
-          <div className={styles.loading}><span style={{ width: `${(loaded / n) * 100}%` }} />{t('Loading 360° view… {a}/{b}', { a: loaded, b: n })}</div>
+          <div className={styles.loading}><span style={{ transform: `scaleX(${loaded / n})` }} />{t('Loading 360° view… {a}/{b}', { a: loaded, b: n })}</div>
         )}
       </div>
       <label className={styles.slider}>

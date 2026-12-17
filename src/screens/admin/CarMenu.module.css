@@ -132,6 +132,7 @@
 @media (min-width: 1240px) { .editor { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; } }
 
 /* ---------- message after a change ---------- */
-.toastWrap { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 14px; max-width: 520px; padding: 12px 18px; border-radius: 16px; background: #121826; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(10, 13, 20, 0.28); pointer-events: auto; }
+.toastWrap { position: fixed; z-index: 30; left: 16px; right: 16px; top: calc(16px + env(safe-area-inset-top)); display: flex; justify-content: center; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 14px; max-width: 520px; padding: 12px 18px; border-radius: 16px; background: #121826; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 12px 32px rgba(10, 13, 20, 0.28); pointer-events: auto; animation: toast-down var(--dur-base) var(--ease-enter); }
+@keyframes toast-down { from { opacity: 0; transform: translateY(-24px); } }
 .toast button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.14); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }

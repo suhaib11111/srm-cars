@@ -1,6 +1,7 @@
 // Verifications: every customer's ID and licence photos, checked by a person. Approve, or Reject with a reason the customer sees.
 // Nothing is verified automatically (schema-10.sql). The pieces below are also used on New rental, Customers and the hand-over.
 import { useState } from 'react'
+import { AnimatePresence, m } from 'motion/react'
 import { Check, CircleAlert, Clock, ShieldCheck, X } from 'lucide-react'
 import { Button, Chip } from '../../components'
 import { Empty, ErrorNote, Loading } from '../../components/ui'
@@ -9,6 +10,7 @@ import { useI18n } from '../../i18n/I18n'
 import { DOC_KINDS } from '../../lib/cardPhoto'
 import { telLink } from '../../lib/config'
 import { useLoad } from '../../state/App'
+import { DUR, enter, exit, SPRING, stagger } from '../../lib/motion'
 import d from './Desk.module.css'
 import s from './Contracts.module.css'
 
@@ -118,6 +120,7 @@ export default function Verifications() {
   const count = (st) => groups.filter((g) => (st === 'verified' ? g.state === 'verified' : g.state === st)).length
   const shown = groups.filter((g) => f === 'all' || g.state === f)
 
+  const order = shown.map((g) => g.id).join()
   return (
     <div className={d.page}>
       <header className={d.top}>
@@ -128,14 +131,18 @@ export default function Verifications() {
       </header>
       <div className={d.chips} role="group" aria-label={t('Show')}>
         {[['pending', 'To check'], ['rejected', 'Rejected'], ['verified', 'Verified'], ['all', 'Everyone']].map(([v, l]) => (
-          <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)}{v !== 'all' ? ` · ${count(v)}` : ''}</Chip>
+          <Chip key={v} tone="lime" group="verify" selected={f === v} onClick={() => setF(v)}>{t(l)}{v !== 'all' ? ` · ${count(v)}` : ''}</Chip>
         ))}
       </div>
       <ErrorNote error={q.error} onRetry={q.reload} />
       {q.loading && !q.data ? <Loading rows={3} height={200} /> : shown.length ? (
-        <div className={s.list}>
-          {shown.map((g) => (
-            <article key={g.id} className={`${d.card} ${s.person}`}>
+        <div className={s.list} style={{ position: 'relative' }}>
+          {/* approved / rejected: the card shrinks away and the ones below slide up into its place */}
+          <AnimatePresence initial mode="popLayout">
+          {shown.map((g, i) => (
+            <m.article key={g.id} className={`${d.card} ${s.person}`} layout layoutDependency={order} transition={{ layout: SPRING }}
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: enter(DUR.slow, stagger(i)) }}
+              exit={{ opacity: 0, scale: 0.94, transition: exit(DUR.base) }}>
               <div className={s.who}>
                 <span>
                   <b>{g.person.fullName || t('No name yet')}</b>
@@ -147,8 +154,9 @@ export default function Verifications() {
               <DocGrid docs={g.docs} />
               {g.docs.filter((x) => x.status === 'rejected' && x.reason).slice(0, 1).map((x) => <p key="r" className={s.reason}>{t('Rejected: {reason}', { reason: x.reason })}</p>)}
               <ReviewActions customerId={g.id} docs={g.docs} onDone={q.reload} />
-            </article>
+            </m.article>
           ))}
+          </AnimatePresence>
         </div>
       ) : <Empty title={f === 'pending' ? t('Nothing to check') : t('No one here')} text={f === 'pending' ? t('New ID and licence photos from customers show up here.') : t('Try another filter.')} />}
     </div>

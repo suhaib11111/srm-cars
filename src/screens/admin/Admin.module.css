@@ -41,7 +41,8 @@
 
 .chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; direction: ltr; }
 .chart button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; background: none; border: 0; padding: 0; color: var(--text-3); font-size: 10px; font-weight: 700; }
-.chart i { width: 100%; max-width: 30px; border-radius: 6px 6px 3px 3px; background: rgba(var(--lime-rgb), 0.28); transition: height var(--medium) var(--ease-out); }
+.chart i { width: 100%; max-width: 30px; border-radius: 6px 6px 3px 3px; background: rgba(var(--lime-rgb), 0.28); transform-origin: bottom; animation: bar-grow 700ms var(--ease-enter) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes bar-grow { from { transform: scaleY(0); } }
 .chart button.on i { background: var(--lime); box-shadow: 0 0 14px rgba(var(--lime-rgb), 0.5); }
 .chart button.on { color: var(--accent); }
 

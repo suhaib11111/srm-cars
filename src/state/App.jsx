@@ -76,14 +76,18 @@ export const useApp = () => useContext(Ctx)
 
 /** Load data for a screen: const { data, loading, error, reload } = useLoad(() => api.getCar(id), [id])
  *  every: also refresh quietly every so many ms while the page is on screen, and when someone comes back to it */
-export function useLoad(fn, deps = [], every = 0) {
-  const [state, setState] = useState({ data: undefined, loading: true, error: null })
+// keep: a name to remember the last answer by (e.g. 'cars'). Coming back to that screen then shows it at once
+// (no loading boxes, nothing jumps) while a fresh copy loads quietly.
+const remembered = new Map()
+export function useLoad(fn, deps = [], every = 0, keep = '') {
+  const key = keep && keep + JSON.stringify(deps)
+  const [state, setState] = useState(() => ({ data: key ? remembered.get(key) : undefined, loading: true, error: null }))
   const [n, setN] = useState(0)
   useEffect(() => {
     let alive = true
-    setState((s) => ({ ...s, loading: true, error: null }))
+    setState((s) => ({ ...s, data: key && remembered.has(key) ? remembered.get(key) : s.data, loading: true, error: null }))
     Promise.resolve().then(fn).then(
-      (data) => alive && setState({ data, loading: false, error: null }),
+      (data) => { if (key) remembered.set(key, data); if (alive) setState({ data, loading: false, error: null }) },
       (error) => alive && setState({ data: undefined, loading: false, error }),
     )
     return () => { alive = false }
@@ -93,7 +97,7 @@ export function useLoad(fn, deps = [], every = 0) {
     if (!every) return
     let alive = true
     // a failed quiet refresh keeps what is on screen; the next one tries again
-    const tick = () => { if (!document.hidden) Promise.resolve().then(fn).then((data) => alive && setState({ data, loading: false, error: null }), () => {}) }
+    const tick = () => { if (!document.hidden) Promise.resolve().then(fn).then((data) => { if (key) remembered.set(key, data); if (alive) setState({ data, loading: false, error: null }) }, () => {}) }
     const id = setInterval(tick, every)
     document.addEventListener('visibilitychange', tick)
     return () => { alive = false; clearInterval(id); document.removeEventListener('visibilitychange', tick) }

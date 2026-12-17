@@ -83,9 +83,10 @@ button.kpi:active { transform: scale(0.98); }
 .pickTile {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 8px 12px; border-radius: 18px; text-align: start;
   background: var(--surface); border: 2px solid var(--glass-border); color: var(--text); font: inherit; cursor: pointer;
-  transition: border-color var(--fast), transform var(--fast) var(--ease-out);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-base) var(--ease-enter), transform var(--dur-base) var(--ease-enter);
 }
 .pickTile:hover { border-color: rgba(var(--lime-rgb), 0.5); }
+@media (hover: hover) and (pointer: fine) { .pickTile:not(.pickOut):hover { transform: translateY(-3px); box-shadow: 0 14px 26px -16px rgba(10, 13, 20, 0.45); } }
 .pickTile:active { transform: scale(0.98); }
 .pickTile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pickTile b { font-size: 14px; padding: 0 4px; }
@@ -97,12 +98,23 @@ button.kpi:active { transform: scale(0.98); }
 .pickPhoto .sticker { padding: 5px 12px; font-size: 12px; }
 .pickPhoto { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; background: var(--studio); margin-bottom: 6px; overflow: hidden; }
 .pickPhoto img { width: 100%; height: 100%; object-fit: contain; }
-.tick { position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); }
+.tick { animation: tick-pop 420ms var(--ease-enter) backwards; position: absolute; top: 12px; inset-inline-end: 12px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-accent); }
 .tick svg { width: 16px; height: 16px; stroke-width: 3; }
 .doneCard { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 560px; }
 .doneCard h2 { font-size: 22px; font-weight: 800; }
 .doneIcon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(76, 195, 138, 0.16); color: var(--success); }
 .doneIcon svg { width: 26px; height: 26px; stroke-width: 3; }
+/* rented out: the tick pops in, draws itself, a ring spreads out and a soft green glow stays */
+.doneCard .doneIcon { position: relative; isolation: isolate; animation: done-pop 640ms var(--ease-enter) backwards; }
+.doneIcon::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--success); pointer-events: none; animation: done-ring 900ms var(--ease-enter) 220ms both; }
+.doneIcon::after { content: ''; position: absolute; inset: -14px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(76, 195, 138, 0.35), transparent 70%); pointer-events: none; animation: done-glow 1.4s ease-out 150ms both; }
+.doneIcon svg > * { stroke-dasharray: 24; stroke-dashoffset: 24; animation: stepDraw 480ms 260ms ease-out forwards; }
+@keyframes done-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes done-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } }
+@keyframes done-glow { 0% { opacity: 0; transform: scale(0.6); } 40% { opacity: 1; } 100% { opacity: 0.55; transform: scale(1); } }
+@keyframes tick-pop { 0% { opacity: 0; transform: scale(0.3); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+/* a section of the page (Cars, New rental, …) swaps in */
+.swap { display: flex; flex-direction: column; gap: inherit; min-width: 0; }
 
 /* ---------- returns ---------- */
 .note { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--lime-soft); color: var(--text); font-size: 14px; line-height: 1.45; }
@@ -146,7 +158,8 @@ button.kpi:active { transform: scale(0.98); }
 @media (min-width: 1000px) { .salesCols { grid-template-columns: 1.4fr 1fr; } }
 .bars { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding-top: 22px; }
 .bar { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
-.bar i { width: 100%; max-width: 46px; border-radius: 10px 10px 4px 4px; background: rgba(var(--lime-rgb), 0.28); }
+.bar i { width: 100%; max-width: 46px; border-radius: 10px 10px 4px 4px; background: rgba(var(--lime-rgb), 0.28); transform-origin: bottom; animation: bar-grow 700ms var(--ease-enter) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes bar-grow { from { transform: scaleY(0); } }
 .barOn i { background: var(--lime); }
 .bar small { font-size: 12px; color: var(--text-3); }
 .barVal { font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
@@ -257,7 +270,7 @@ button.kpi:active { transform: scale(0.98); }
 @keyframes stepPulse { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
 @keyframes stepDraw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .stepHere .stepNo::after { display: none; }
+  .stepHere .stepNo::after, .doneIcon::before { display: none; }
   .stepOk .stepNo svg > * { stroke-dasharray: none; }
 }
 @media (max-width: 600px) { .stepLabel { font-size: 11px; } }
@@ -296,7 +309,8 @@ button.kpi:active { transform: scale(0.98); }
 .barText .err { font-style: normal; }
 .barTotal { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
 .barTotal small { font-size: 11px; font-weight: 700; color: var(--text-3); }
-.barTotal b { font-size: 22px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.barTotal b { font-size: 22px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; animation: total-pop 360ms var(--ease-enter); }
+@keyframes total-pop { from { opacity: 0.4; transform: scale(0.88); } }
 .barBtns { flex: none; display: flex; gap: 8px; }
 @media (max-width: 600px) { .actionBar { flex-wrap: wrap; } .barBtns { width: 100%; } .barBtns > * { flex: 1 1 auto; min-width: 0; padding-inline: 16px; font-size: 13px; letter-spacing: 0.02em; } .barCar { display: none; } }
 

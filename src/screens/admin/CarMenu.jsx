@@ -75,7 +75,7 @@ function List({ cars, bookings, loading, error, reload, open, say }) {
     >
       <div className={s.tools}>
         <div className={s.filters} role="group" aria-label={t('Show')}>
-          {filters.map(([v, l]) => <Chip key={v} tone="lime" selected={f === v} onClick={() => setF(v)}>{t(l)} {count(v)}</Chip>)}
+          {filters.map(([v, l]) => <Chip key={v} tone="lime" group="carmenu" selected={f === v} onClick={() => setF(v)}>{t(l)} {count(v)}</Chip>)}
         </div>
         <label className={s.search}>
           <Search aria-hidden="true" />

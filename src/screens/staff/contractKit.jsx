@@ -1,6 +1,8 @@
 // Pieces both Contracts tabs use: page pictures of a PDF, the preview window, dialogs, the status pill, toasts, files.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, m } from 'motion/react'
+import { DUR, EASE, SPRING } from '../../lib/motion'
 import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, Download, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { Button } from '../../components'
 import api from '../../data/api'
@@ -55,12 +57,19 @@ export function useToast() {
   const [toast, setToast] = useState(null) // { text, bad }
   useEffect(() => {
     if (!toast) return undefined
-    const id = setTimeout(() => setToast(null), toast.bad ? 6000 : 4000)
+    const id = setTimeout(() => setToast(null), toast.bad ? 5000 : 3000) // problems stay a little longer to read
     return () => clearTimeout(id)
   }, [toast])
   const view = createPortal(
     <div className={s.toastWrap} role="status" aria-live="polite">
-      {toast && <div className={`${s.toast}${toast.bad ? ` ${s.toastBad}` : ''}`}>{toast.bad ? <AlertCircle aria-hidden="true" /> : <CheckCircle2 aria-hidden="true" />}<span>{toast.text}</span></div>}
+      <AnimatePresence>
+        {toast && (
+          <m.div key={toast.at} className={`${s.toast}${toast.bad ? ` ${s.toastBad}` : ''}`}
+            initial={{ opacity: 0, y: -24 }} animate={{ opacity: 1, y: 0, transition: SPRING }} exit={{ opacity: 0, y: -16, transition: { duration: DUR.fast, ease: EASE.exit } }}>
+            {toast.bad ? <AlertCircle aria-hidden="true" /> : <CheckCircle2 aria-hidden="true" />}<span>{toast.text}</span>
+          </m.div>
+        )}
+      </AnimatePresence>
     </div>,
     document.body,
   )

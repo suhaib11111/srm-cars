@@ -1,12 +1,16 @@
 // Small shared pieces used by many screens.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, m } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check, Globe, Minus, Plus, Star } from 'lucide-react'
 import IconButton from './IconButton'
 import CarSilhouette from './CarSilhouette'
 import { LANGUAGES, useI18n } from '../i18n/I18n'
 import { imgProps } from '../lib/brands'
+import { SPRING } from '../lib/motion'
+import useWide from '../lib/useWide'
+import { backdrop, panel } from './sheetMotion'
 
 /** Page wrapper. glow: 'top' | 'bottom' | 'none'. nav: leave room for the floating navbar. */
 /** wide: a list screen that may use the full width on iPads and laptops (others stay a centred column) */
@@ -44,6 +48,7 @@ export function SectionHead({ title, action }) {
 
 /** Pill tabs: About / Gallery / Reviews, Upcoming / Active / Past */
 export function Segmented({ options, value, onChange, label }) {
+  const pill = useId() // the coloured pill slides to the tab you pick
   return (
     <div className="seg" role="tablist" aria-label={label}>
       {options.map((o) => (
@@ -55,6 +60,7 @@ export function Segmented({ options, value, onChange, label }) {
           className={`seg-btn${value === o.value ? ' on' : ''}`}
           onClick={() => onChange(o.value)}
         >
+          {value === o.value && <m.span layoutId={pill} className="seg-pill" style={{ borderRadius: 999 }} transition={SPRING} aria-hidden="true" />}
           {o.label}
           {o.badge ? <span className="seg-badge">{o.badge}</span> : null}
         </button>
@@ -159,6 +165,10 @@ export function LanguageMenu({ codes }) {
   const ref = useRef(null)
   const list = useRef(null)
   const open = !!at
+  const wide = useWide() // phones: the list is a sheet from the bottom; wider screens: a small menu by the button
+  const lastAt = useRef(null)
+  if (at) lastAt.current = at
+  const pos = at || lastAt.current || {}
   const langs = codes ? LANGUAGES.filter((l) => codes.includes(l.code)) : LANGUAGES
   const close = () => { setAt(null); ref.current?.querySelector('button')?.focus() }
 
@@ -193,9 +203,16 @@ export function LanguageMenu({ codes }) {
         aria-haspopup="listbox"
         onClick={toggle}
       />
-      {open && createPortal(
-        <div className={`lang-layer${at.dark ? ' dark-zone' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-          <div ref={list} className="lang-menu" role="listbox" aria-label={t('Language')} style={{ top: at.top, bottom: at.bottom, left: at.left }}>
+      {createPortal(
+        <AnimatePresence>
+        {open && (
+        <m.div key="lang" className={`lang-layer${pos.dark ? ' dark-zone' : ''}${wide ? '' : ' as-sheet'}`} {...(wide ? {} : backdrop)} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+          <m.div ref={list} className={`lang-menu${wide ? '' : ' as-sheet'}`} role="listbox" aria-label={t('Language')}
+            style={wide ? { top: pos.top, bottom: pos.bottom, left: pos.left } : undefined}
+            {...(wide
+              ? { initial: { opacity: 0, scale: 0.96, y: -4 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.97, transition: { duration: 0.15 } } }
+              : panel(false, close))}>
+            {!wide && <span className="sheet-grip" aria-hidden="true" />}
             <div className="lang-head">{t('LANGUAGE')}</div>
             {langs.map((l) => (
               <button
@@ -214,8 +231,10 @@ export function LanguageMenu({ codes }) {
                 {lang === l.code && <Check className="lang-check" aria-hidden="true" />}
               </button>
             ))}
-          </div>
-        </div>,
+          </m.div>
+        </m.div>
+        )}
+        </AnimatePresence>,
         document.body,
       )}
     </div>

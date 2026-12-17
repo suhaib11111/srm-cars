@@ -1,3 +1,5 @@
+import CountUp from '../../components/CountUp'
+import PullToRefresh from '../../components/PullToRefresh'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useSearchParams } from 'react-router-dom'
 import {
@@ -114,10 +116,10 @@ export function Dashboard() {
       {bookings.loading && !bookings.data ? <Loading rows={2} /> : (
         <>
           <div className={s.kpis}>
-            <div className={`${s.kpi} ${s.hero}`}><small>{t('Sales this month')}</small><b>{money(sales)}</b><span className={delta == null ? '' : delta >= 0 ? s.up : s.down}>{delta == null ? t('First month') : t('{d}% vs {m}', { d: (delta >= 0 ? '+' : '') + delta, m: fmt(prev, { month: 'short' }) })}</span></div>
-            <div className={s.kpi}><small>{t('Cars out now')}</small><b>{out.length} / {fleet.length}</b><span>{t('{f} free · {g} garage', { f: Math.max(0, fleet.length - out.length - garage), g: garage })}</span></div>
-            <div className={s.kpi}><small>{t('Pick-ups today')}</small><b>{pickups.length}</b><span>{pickups[0] ? t('next {time}', { time: time(pickups[0].startsAt) }) : t('none left')}</span></div>
-            <div className={s.kpi}><small>{t('Returns today')}</small><b>{returns.length}</b><span className={lateN ? s.down : ''}>{lateN ? t('{n} running late', { n: lateN }) : t('all on time')}</span></div>
+            <div className={`${s.kpi} ${s.hero}`}><small>{t('Sales this month')}</small><b><CountUp value={sales} format={money} /></b><span className={delta == null ? '' : delta >= 0 ? s.up : s.down}>{delta == null ? t('First month') : t('{d}% vs {m}', { d: (delta >= 0 ? '+' : '') + delta, m: fmt(prev, { month: 'short' }) })}</span></div>
+            <div className={s.kpi}><small>{t('Cars out now')}</small><b><CountUp value={out.length} /> / {fleet.length}</b><span>{t('{f} free · {g} garage', { f: Math.max(0, fleet.length - out.length - garage), g: garage })}</span></div>
+            <div className={s.kpi}><small>{t('Pick-ups today')}</small><b><CountUp value={pickups.length} /></b><span>{pickups[0] ? t('next {time}', { time: time(pickups[0].startsAt) }) : t('none left')}</span></div>
+            <div className={s.kpi}><small>{t('Returns today')}</small><b><CountUp value={returns.length} /></b><span className={lateN ? s.down : ''}>{lateN ? t('{n} running late', { n: lateN }) : t('all on time')}</span></div>
           </div>
 
           <div className={s.cols}>
@@ -127,7 +129,7 @@ export function Dashboard() {
               <div className={s.chart}>
                 {year.map((m, i) => (
                   <button key={m.key} type="button" className={sel === i ? s.on : ''} aria-label={`${fmt(m.d, { month: 'long' })}: ${money(m.v)}`} onClick={() => setSel(i)}>
-                    <i style={{ height: Math.max(3, (m.v / max) * 90) }} />{fmt(m.d, { month: 'narrow' })}
+                    <i style={{ height: Math.max(3, (m.v / max) * 90), '--i': i }} />{fmt(m.d, { month: 'narrow' })}
                   </button>
                 ))}
               </div>
@@ -178,8 +180,9 @@ export function AdminBookings() {
 
   return (
     <Page title={t('Bookings')} sub={t('{n} bookings', { n: all.length })}>
+      <PullToRefresh onRefresh={reload} busy={bookings.loading} />
       <div className="hscroll" style={{ marginInline: 0, padding: 0 }}>
-        {FILTERS.map((x) => <Chip key={x} tone="lime" selected={f === x} onClick={() => setParams(x === 'all' ? {} : { f: x }, { replace: true })}>{t(x === 'all' ? 'All' : x[0].toUpperCase() + x.slice(1))} {x === 'all' ? all.length : all.filter((b) => b.status === x).length}</Chip>)}
+        {FILTERS.map((x) => <Chip key={x} tone="lime" group="bookings" selected={f === x} onClick={() => setParams(x === 'all' ? {} : { f: x }, { replace: true })}>{t(x === 'all' ? 'All' : x[0].toUpperCase() + x.slice(1))} {x === 'all' ? all.length : all.filter((b) => b.status === x).length}</Chip>)}
       </div>
       <label className="row card" style={{ padding: '0 16px', height: 52 }}>
         <Search size={18} aria-hidden="true" /><span className="sr-only">{t('Search bookings')}</span>
@@ -286,9 +289,9 @@ export function AdminSales() {
       {bookings.loading && !bookings.data ? <Loading rows={2} /> : (
         <>
           <div className={s.kpis}>
-            <div className={`${s.kpi} ${s.hero}`}><small>{t('Total sales · {m}', { m: fmt(months[m], { month: 'long' }) })}</small><b>{money(total)}</b><span className={total >= prevTotal ? s.up : s.down}>{prevTotal ? t('{d}% vs last month', { d: (total >= prevTotal ? '+' : '') + Math.round(((total - prevTotal) / prevTotal) * 100) }) : '—'}</span></div>
-            <div className={s.kpi}><small>{t('Rentals')}</small><b>{rows.length}</b></div>
-            <div className={s.kpi}><small>{t('Days rented')}</small><b>{daysN}</b></div>
+            <div className={`${s.kpi} ${s.hero}`}><small>{t('Total sales · {m}', { m: fmt(months[m], { month: 'long' }) })}</small><b><CountUp key={m} value={total} format={money} /></b><span className={total >= prevTotal ? s.up : s.down}>{prevTotal ? t('{d}% vs last month', { d: (total >= prevTotal ? '+' : '') + Math.round(((total - prevTotal) / prevTotal) * 100) }) : '—'}</span></div>
+            <div className={s.kpi}><small>{t('Rentals')}</small><b><CountUp key={m} value={rows.length} /></b></div>
+            <div className={s.kpi}><small>{t('Days rented')}</small><b><CountUp key={m} value={daysN} /></b></div>
             <div className={s.kpi}><small>{t('Average per rental')}</small><b>{money(rows.length ? total / rows.length : 0)}</b></div>
           </div>
           <section className="card stack">

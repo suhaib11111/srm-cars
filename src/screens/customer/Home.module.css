@@ -110,3 +110,11 @@
 @media (min-width: 1100px) {
   .occ { width: 360px; height: 230px; }
 }
+
+/* Home opens with its parts one after another (40ms apart, up to the 6th) */
+.home > :nth-child(2) { --enter-delay: 40ms; }
+.home > :nth-child(3) { --enter-delay: 80ms; }
+.home > :nth-child(4) { --enter-delay: 120ms; }
+.home > :nth-child(5) { --enter-delay: 160ms; }
+.home > :nth-child(6) { --enter-delay: 200ms; }
+.home > :nth-child(n + 7) { --enter-delay: 240ms; }

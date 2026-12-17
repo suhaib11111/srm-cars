@@ -1,10 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import ku from './strings/ku'
-import ar from './strings/ar'
-import tr from './strings/tr'
-import fa from './strings/fa'
-import de from './strings/de'
-import fr from './strings/fr'
 
 export const LANGUAGES = [
   { code: 'en', native: 'English', en: 'English', dir: 'ltr', locale: 'en-GB' },
@@ -15,8 +9,26 @@ export const LANGUAGES = [
   { code: 'de', native: 'Deutsch', en: 'German', dir: 'ltr', locale: 'de-DE' },
   { code: 'fr', native: 'Français', en: 'French', dir: 'ltr', locale: 'fr-FR' },
 ]
-const DICT = { ku, ar, tr, fa, de, fr }
+// Each language downloads only when it is used (English is built in), so the app opens faster.
+const LOADERS = {
+  ku: () => import('./strings/ku'), ar: () => import('./strings/ar'), tr: () => import('./strings/tr'),
+  fa: () => import('./strings/fa'), de: () => import('./strings/de'), fr: () => import('./strings/fr'),
+}
+const DICT = {}
 const KEY = 'srm-lang'
+
+/** Download one language's words (does nothing for English or one already here) */
+export function loadLang(code) {
+  if (DICT[code] || !LOADERS[code]) return Promise.resolve()
+  return LOADERS[code]().then((m) => { DICT[code] = m.default })
+}
+/** Every language (the staff page writes WhatsApp messages in each customer's own language) */
+export const loadAllLangs = () => Promise.all(Object.keys(LOADERS).map((c) => loadLang(c).catch(() => {})))
+/** The language this device used last time */
+export function savedLang() {
+  try { const s = localStorage.getItem(KEY); if (LANGUAGES.some((l) => l.code === s)) return s } catch { /* private mode */ }
+  return 'en'
+}
 
 // Gregorian calendar and 0-9 digits in every language (so prices and dates read the same for staff and customers)
 function intlLocale(locale) {
@@ -47,6 +59,7 @@ function arForm(s, n) {
 
 function translator(code) {
   const info = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0]
+  if (!DICT[info.code]) loadLang(info.code).catch(() => {}) // not here yet: English for now
   const dict = DICT[info.code] || {}
   const loc = intlLocale(info.locale)
   const t = (key, vars) => {
@@ -70,10 +83,7 @@ function translator(code) {
 const I18nContext = createContext(null)
 
 export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(() => {
-    try { const s = localStorage.getItem(KEY); if (LANGUAGES.some((l) => l.code === s)) return s } catch { /* private mode */ }
-    return 'en'
-  })
+  const [lang, setLangState] = useState(savedLang)
   const info = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0]
 
   useEffect(() => {
@@ -82,8 +92,9 @@ export function I18nProvider({ children }) {
   }, [info])
 
   const setLang = useCallback((code) => {
-    setLangState(code)
     try { localStorage.setItem(KEY, code) } catch { /* ignore */ }
+    // switch once the words are here, so the screen never shows half English
+    loadLang(code).then(() => setLangState(code), () => setLangState(code))
   }, [])
 
   const value = useMemo(() => ({

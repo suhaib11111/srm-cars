@@ -1,10 +1,10 @@
 // The staff page (staff.html) – one page for all staff and the owner, on the office iPad or a laptop.
 // Staff accounts see the office sections; the owner, signed in with their own account, also sees the owner sections (see owner.jsx).
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import {
   BellRing, CalendarCheck, CalendarDays, Car, ChartColumn, ExternalLink, FileSignature, IdCard, KeyRound, LayoutDashboard, ListChecks,
-  LogOut, PencilLine, Settings, Tag, UserCog, Users, X,
+  LogOut, PencilLine, Settings, Tag, UserCog, Users, Volume2, VolumeX, X,
 } from 'lucide-react'
 import { BrandMark, Button, GoogleIcon } from '../../components'
 import { Field, LanguageMenu, Loading, Toggle } from '../../components/ui'
@@ -13,17 +13,25 @@ import { useI18n } from '../../i18n/I18n'
 import { carMenu } from '../../lib/asset'
 import { staffReminder } from '../../lib/reminders'
 import { STAFF_ROLES, useApp, useLoad } from '../../state/App'
-import { AdminBookings, Dashboard } from '../admin/Admin'
-import AdminCalendar from '../admin/Calendar'
-import { Cars } from '../admin/CarMenu'
-import { Customers, Promos, Staff as StaffRoles } from '../admin/Manage'
+import { useRouteMotion } from '../../components/MotionRoot'
+import { listenForTaps, setSoundOn, soundOn } from '../../lib/sound'
 import Desk from './Desk'
 import { OwnerProvider, useOwner } from './owner'
-import Contracts from './Contracts'
 import Rental from './Rental'
 import { Handover, ReturnCheck, StaffToday } from './Staff'
 import Verifications from './Verifications'
 import s from './StaffApp.module.css'
+
+// Renting out a car loads with the page; the owner's pages and Contracts download the first time they are opened
+const part = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+const Contracts = lazy(() => import('./Contracts'))
+const Dashboard = part(() => import('../admin/Admin'), 'Dashboard')
+const AdminBookings = part(() => import('../admin/Admin'), 'AdminBookings')
+const AdminCalendar = lazy(() => import('../admin/Calendar'))
+const Cars = part(() => import('../admin/CarMenu'), 'Cars')
+const Customers = part(() => import('../admin/Manage'), 'Customers')
+const Promos = part(() => import('../admin/Manage'), 'Promos')
+const StaffRoles = part(() => import('../admin/Manage'), 'Staff')
 
 const STAFF_LANGS = ['en', 'ku', 'ar'] // the staff page is translated into these (src/i18n/table/staff.tsv)
 // Office = only what is needed to rent out a car. Everything else is in the owner part.
@@ -65,6 +73,8 @@ function Shell() {
   const loc = useLocation()
   const tab = new URLSearchParams(loc.search).get('tab') || 'cars'
   const [dialog, setDialog] = useState(null) // 'settings'
+  useRouteMotion(loc.pathname + '|' + tab)
+  useEffect(() => listenForTaps(), []) // soft click sounds (Settings can turn them off)
   const bookings = useLoad(() => api.allBookings(), [loc.pathname, tab])
   const due = (bookings.data || []).filter((b) => b.status === 'active' && staffReminder(b).due).length
   const docs = useLoad(() => api.allDocuments(), [loc.pathname], 30e3)
@@ -108,7 +118,8 @@ function Shell() {
         </div>
       </aside>
 
-      <div className={s.main}>
+      <div className={s.main} data-pages>
+        <Suspense fallback={<div className={s.pageWait}><Loading rows={3} height={120} /></div>}>
         <Routes>
           <Route path="/" element={<Navigate to="/staff" replace />} />
           <Route path="/staff" element={<Desk />} />
@@ -130,6 +141,7 @@ function Shell() {
           </Route>
           <Route path="*" element={<Navigate to="/staff" replace />} />
         </Routes>
+        </Suspense>
       </div>
 
       {dialog === 'settings' && <SettingsDialog onClose={() => setDialog(null)} />}
@@ -170,6 +182,7 @@ function SettingsDialog({ onClose }) {
   const [mine, setMine] = useState('')
   const [mineMsg, setMineMsg] = useState('')
   const [busy, setBusy] = useState('')
+  const [sound, setSound] = useState(soundOn)
   async function saveMine(e) {
     e.preventDefault(); setBusy('mine'); setMineMsg('')
     try { await api.setMyPassword(mine); setMine(''); setMineMsg(t('Saved. Next time sign in with your email and this password.')) } catch (x) { setMineMsg(t(x.message)) } finally { setBusy('') }
@@ -187,6 +200,7 @@ function SettingsDialog({ onClose }) {
         {mineMsg && <p className={s.note} role="status">{mineMsg}</p>}
         <Button type="submit" size="md" variant="glass" loading={busy === 'mine'} disabled={mine.length < 8}>{t('Save my password')}</Button>
       </form>
+      <Button variant="glass" full icon={sound ? <Volume2 /> : <VolumeX />} aria-pressed={sound} data-sound="none" onClick={() => { setSoundOn(!sound); setSound(!sound) }}>{sound ? t('Sounds on') : t('Sounds off')}</Button>
       <Button variant="glass" full icon={<ExternalLink />} onClick={() => window.open(carMenu(), '_blank', 'noopener')}>{t('Open the car menu')}</Button>
       <Button variant="glass" full icon={<LogOut />} onClick={() => api.signOut()}>{t('Sign out')}</Button>
     </Dialog>

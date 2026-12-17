@@ -1435,5 +1435,7 @@ export default {
  "Choose if the customer has the app or not.": "هەڵبژێرە کڕیارەکە ئەپی هەیە یان نا.",
  "Check and sign": "پشکنین و واژۆ",
  "Check everything with the customer, then sign the contract.": "هەموو شتێک لەگەڵ کڕیارەکە بپشکنە، پاشان گرێبەستەکە واژۆ بکەن.",
- "Step {n} of {m}": "هەنگاوی {n} لە {m}"
+ "Step {n} of {m}": "هەنگاوی {n} لە {m}",
+ "Sounds on": "دەنگ هەیە",
+ "Sounds off": "بێدەنگ"
 }

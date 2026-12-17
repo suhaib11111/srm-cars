@@ -7,19 +7,25 @@ import WhatsAppSheet from './components/WhatsAppSheet'
 import { useI18n } from './i18n/I18n'
 import { useApp } from './state/App'
 
+import { useRouteMotion } from './components/MotionRoot'
 import Welcome from './screens/auth/Welcome'
-import Login from './screens/auth/Login'
-import Verify from './screens/auth/Verify'
-import AboutYou from './screens/auth/AboutYou'
 import Home from './screens/customer/Home'
 import Search from './screens/customer/Search'
 import CarDetails from './screens/customer/CarDetails'
-import { OccasionDetail, OccasionsHub } from './screens/customer/Occasions'
-import { MyDocuments } from './screens/booking/Documents'
-import MyBookings, { BookingDetails } from './screens/account/Bookings'
-import { Extend, Notifications, Rewards, Review, Saved } from './screens/account/More'
-import Profile from './screens/account/Profile'
 import { staffPage } from './lib/asset'
+
+// The car menu itself (Home, Search, a car) loads with the app; everything else downloads when it is first opened.
+const Login = lazy(() => import('./screens/auth/Login'))
+const Verify = lazy(() => import('./screens/auth/Verify'))
+const AboutYou = lazy(() => import('./screens/auth/AboutYou'))
+const OccasionsHub = lazy(() => import('./screens/customer/Occasions').then((m) => ({ default: m.OccasionsHub })))
+const OccasionDetail = lazy(() => import('./screens/customer/Occasions').then((m) => ({ default: m.OccasionDetail })))
+const MyDocuments = lazy(() => import('./screens/booking/Documents').then((m) => ({ default: m.MyDocuments })))
+const MyBookings = lazy(() => import('./screens/account/Bookings'))
+const BookingDetails = lazy(() => import('./screens/account/Bookings').then((m) => ({ default: m.BookingDetails })))
+const More = (name) => lazy(() => import('./screens/account/More').then((m) => ({ default: m[name] })))
+const Extend = More('Extend'), Notifications = More('Notifications'), Rewards = More('Rewards'), Review = More('Review'), Saved = More('Saved')
+const Profile = lazy(() => import('./screens/account/Profile'))
 
 const ComponentsPreview = lazy(() => import('./dev/ComponentsPreview'))
 
@@ -63,7 +69,8 @@ function TabsLayout() {
   ]
   return (
     <>
-      <Outlet />
+      {/* the navbar stays put while a tab's page downloads */}
+      <Suspense fallback={<div className="screen screen-nav"><Loading /></div>}><Outlet /></Suspense>
       <GlassNavbar tabs={tabs} label={t('Main')} />
     </>
   )
@@ -71,6 +78,7 @@ function TabsLayout() {
 
 export default function App() {
   const wide = useLocation().pathname === '/' // the Welcome screen fills iPads and laptops
+  useRouteMotion()
   return (
     <div className={`app-shell${wide ? ' wide' : ''}`}>
       <ProfileGate />

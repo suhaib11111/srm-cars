@@ -1,4 +1,6 @@
 import { useMemo } from 'react'
+import { AnimatePresence, m } from 'motion/react'
+import { useBackNav } from '../../components/MotionRoot'
 import { useSearchParams } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { CarCard, Chip } from '../../components'
@@ -9,6 +11,7 @@ import { OCCASION_TAGS } from '../../lib/occasions'
 import { isMonthly, monthCost } from '../../lib/pricing'
 import { useLoad } from '../../state/App'
 import { carSub } from './Home'
+import { DUR, enter, exit, SPRING, stagger } from '../../lib/motion'
 import s from './Search.module.css'
 
 const STEP = 100 // one bar of the little chart
@@ -19,7 +22,7 @@ export default function Search() {
   const { t, money } = useI18n()
   const [params, setParams] = useSearchParams()
   // quiet refresh: a car rented out at the office gets its sticker here too
-  const cars = useLoad(() => api.listCars(), [], 60e3)
+  const cars = useLoad(() => api.listCars(), [], 60e3, 'cars')
   const all = cars.data || []
   const top = Math.max(DEF.max, Math.ceil(Math.max(0, ...all.map(monthCost)) / STEP) * STEP)
 
@@ -42,6 +45,8 @@ export default function Search() {
     (!q || c.name.toLowerCase().includes(q) || c.type?.toLowerCase().includes(q)))
     .sort((a, b) => monthCost(a) - monthCost(b))
 
+  const order = results.map((c) => c.id).join()
+  const back = useBackNav()
   // Little bar chart of how many cars sit at each price
   const bars = useMemo(() => {
     const n = Math.max(1, top / STEP)
@@ -68,7 +73,7 @@ export default function Search() {
       <SectionHead title={t('Rent for')} />
       <div className="hscroll" style={{ marginTop: -6 }}>
         {['Any', ...OCCASION_TAGS].map((o) => (
-          <Chip key={o} tone="lime" selected={occ === o} onClick={() => set({ occasion: o })}>{t(o)}</Chip>
+          <Chip key={o} tone="lime" group="occasion" selected={occ === o} onClick={() => set({ occasion: o })}>{t(o)}</Chip>
         ))}
       </div>
 
@@ -98,7 +103,7 @@ export default function Search() {
       <SectionHead title={t('Gearbox')} />
       <div className="row" style={{ marginTop: -6 }}>
         {['Any', 'Automatic', 'Manual'].map((g) => (
-          <Chip key={g} tone="lime" selected={gear === g} onClick={() => set({ gear: g })}>{t(g)}</Chip>
+          <Chip key={g} tone="lime" group="gear" selected={gear === g} onClick={() => set({ gear: g })}>{t(g)}</Chip>
         ))}
       </div>
 
@@ -108,10 +113,16 @@ export default function Search() {
       </div>
       <ErrorNote error={cars.error} onRetry={cars.reload} />
       {cars.loading && !cars.data ? <Loading rows={4} height={100} /> : (
-        <div className="stack grid-cards">
-          {results.map((c) => (
-            <CarCard key={c.id} variant="row" car={{ ...c, subtitle: `${t(c.type || '')} · ${carSub(c, t)}` }} to={`/cars/${c.id}`} rented={!!c.back} />
-          ))}
+        <div className="stack grid-cards" style={{ position: 'relative' }}>
+          {/* cars slide to their new place when the budget or a filter changes; cars that drop out fade away */}
+          <AnimatePresence initial={!back} mode="popLayout">
+            {results.map((c, i) => (
+              <m.div key={c.id} className="motion-item" layout layoutDependency={order} transition={{ layout: SPRING }}
+                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: enter(DUR.slow, stagger(i)) }} exit={{ opacity: 0, scale: 0.96, transition: exit() }}>
+                <CarCard variant="row" car={{ ...c, subtitle: `${t(c.type || '')} · ${carSub(c, t)}` }} to={`/cars/${c.id}`} rented={!!c.back} />
+              </m.div>
+            ))}
+          </AnimatePresence>
           {!results.length && (
             <Empty
               title={t('No cars between {a} and {b}.', { a: money(min), b: money(max) })}

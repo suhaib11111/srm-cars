@@ -14,22 +14,28 @@ import '@fontsource/noto-sans-arabic/800.css'
 import './styles/theme.css'
 import './styles/global.css'
 import './styles/screens.css'
+import './lib/imageFade'
 
-import { I18nProvider } from './i18n/I18n'
+import { I18nProvider, loadAllLangs, loadLang, savedLang } from './i18n/I18n'
 import { AppProvider } from './state/App'
 import { applyTheme } from './lib/theme'
+import MotionRoot from './components/MotionRoot'
 import StaffApp from './screens/staff/StaffApp'
 
 applyTheme()
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <HashRouter>
-      <I18nProvider>
-        <AppProvider>
-          <StaffApp />
-        </AppProvider>
-      </I18nProvider>
-    </HashRouter>
-  </StrictMode>
-)
+// The staff's own language first; the others follow quietly (WhatsApp messages use each customer's language)
+loadLang(savedLang()).catch(() => {}).then(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <HashRouter>
+        <I18nProvider>
+          <AppProvider>
+            <MotionRoot><StaffApp /></MotionRoot>
+          </AppProvider>
+        </I18nProvider>
+      </HashRouter>
+    </StrictMode>
+  )
+  loadAllLangs()
+})

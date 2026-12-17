@@ -68,13 +68,20 @@ h1.title-md { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; line-h
   transition: background-color var(--fast), color var(--fast);
 }
 .seg-btn.on { background: var(--lime); color: var(--on-accent); font-weight: 700; }
+.seg-btn { position: relative; isolation: isolate; }
+.seg-btn.on:has(> .seg-pill) { background: none; }
+.seg-pill { position: absolute; inset: 0; z-index: -1; background: var(--lime); }
 .seg-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--ink); color: var(--accent); font-size: 11px; display: grid; place-items: center; }
 
 /* Switch */
 .switch { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; background: rgba(var(--fg-rgb), 0.15); transition: background-color var(--fast); }
-.switch span { position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: inset-inline-start var(--medium) var(--ease-out), background-color var(--fast); }
+.switch span { position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform var(--dur-base) var(--ease-enter), background-color var(--fast); }
 .switch.on { background: var(--lime); }
-.switch.on span { inset-inline-start: 21px; background: var(--ink); }
+.switch.on span { transform: translateX(18px); background: var(--ink); }
+[dir='rtl'] .switch.on span { transform: translateX(-18px); }
+.switch:active span { transform: scaleX(1.15); }
+.switch.on:active span { transform: translateX(18px) scaleX(1.15); }
+[dir='rtl'] .switch.on:active span { transform: translateX(-18px) scaleX(1.15); }
 .switch.danger.on { background: #e5767a; }
 .switch.danger.on span { background: #fff; }
 
@@ -169,7 +176,6 @@ select.input { appearance: none; }
 .lang-menu {
   position: absolute; width: 250px; max-height: calc(100dvh - 24px); overflow-y: auto; padding: 8px; color: var(--text);
   border-radius: 24px; background: var(--menu-bg); border: 1px solid var(--glass-border); box-shadow: 0 16px 40px rgba(10, 13, 20, 0.18);
-  animation: pop var(--medium) var(--ease-out);
   transform-origin: top right;
 }
 [dir='rtl'] .lang-menu { transform-origin: top left; }
@@ -192,7 +198,7 @@ select.input { appearance: none; }
 .steps span.on { background: var(--lime); }
 
 /* Choice cards (At the office / Deliver to me, packages, add-ons) */
-.choice { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: 20px; text-align: start; color: var(--text); background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow); transition: background-color var(--fast), border-color var(--fast); }
+.choice { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: 20px; text-align: start; color: var(--text); background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--shadow); transition: background-color var(--fast), border-color var(--fast), transform var(--dur-base) var(--ease-enter); }
 .choice.on { background: var(--lime-soft); border-color: #244bb0; }
 .choice .ico { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: rgba(var(--lime-rgb), 0.12); color: var(--accent); flex: none; }
 .choice.on .ico { background: var(--lime); color: var(--on-accent); }
@@ -229,3 +235,29 @@ select.input { appearance: none; }
 @media (max-height: 500px) and (orientation: landscape) {
   .screen { padding-top: calc(10px + env(safe-area-inset-top)); gap: 14px; }
 }
+
+/* choice cards: press squeezes, a mouse lifts, the picked one's icon and tick pop */
+.choice:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .choice:hover { transform: translateY(-2px); } .choice:hover:active { transform: scale(0.98); } }
+.choice.on .ico { animation: ico-pop 460ms var(--ease-enter); }
+.on > .check svg, .check.on svg { animation: check-in 300ms var(--ease-enter); }
+@keyframes ico-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes check-in { from { opacity: 0; transform: scale(0.4); } }
+
+/* phones: the language list is a sheet from the bottom (drag down to close) */
+.lang-layer.as-sheet { background: rgba(10, 13, 20, 0.45); }
+.lang-menu.as-sheet { left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-height: 86dvh; border-radius: 26px 26px 0 0; padding: 10px 10px calc(12px + env(safe-area-inset-bottom)); touch-action: none; }
+.sheet-grip { display: block; width: 40px; height: 5px; margin: 0 auto 6px; border-radius: 3px; background: rgba(var(--fg-rgb), 0.18); }
+
+/* a card inside an animated list (Home, Search) still fills its grid cell */
+.motion-item { display: flex; flex-direction: column; min-width: 0; }
+/* cars far below the screen are not drawn until you scroll near them (faster first paint on phones) */
+.motion-item { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+.motion-item > * { flex: 1; }
+
+/* pull to refresh (components/PullToRefresh.jsx) */
+.ptr { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top)); left: 50%; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); color: var(--accent); box-shadow: 0 6px 18px rgba(10, 13, 20, 0.18); opacity: 0; transform: translate(-50%, -56px); pointer-events: none; }
+.ptr svg { width: 20px; height: 20px; }
+.ptr.ptr-spin svg { animation: ptr-turn 700ms linear infinite; }
+@keyframes ptr-turn { to { transform: rotate(360deg); } }

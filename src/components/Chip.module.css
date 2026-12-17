@@ -53,3 +53,13 @@
   width: 14px;
   height: 14px;
 }
+
+/* In a group (Chip group="…") the coloured pill is one layer that slides to the chip you pick */
+.grouped { isolation: isolate; }
+.grouped.white, .grouped.lime { background: none; border-color: transparent; }
+.pill { position: absolute; inset: -1px; z-index: -1; border-radius: var(--r-pill); }
+.pillwhite { background: var(--ink); }
+[data-theme='dark'] .pillwhite { background: #ffffff; }
+.pilllime { background: var(--lime); }
+.chip:active { transform: scale(0.95); }
+.chip { transition: background-color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out), transform var(--dur-fast) var(--ease-enter); }

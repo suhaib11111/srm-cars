@@ -2,10 +2,13 @@
 // list to pick one. Buttons call askWhatsApp(e) or askCall(e) from lib/config.js. Mounted once in App.jsx.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, m } from 'motion/react'
 import { Phone, X } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
 import { useI18n } from '../i18n/I18n'
 import { OFFICE, telLink, waLink } from '../lib/config'
+import useWide from '../lib/useWide'
+import { backdrop, panel } from './sheetMotion'
 import s from './WhatsAppSheet.module.css'
 
 export default function WhatsAppSheet() {
@@ -14,6 +17,9 @@ export default function WhatsAppSheet() {
   const box = useRef(null)
   const from = useRef(null) // the button that opened it
   const close = () => setOpen(null)
+  const wide = useWide()
+  const last = useRef('whatsapp') // what the sheet showed, kept while it slides away
+  if (open) last.current = open
 
   useEffect(() => {
     const ask = (mode) => () => { from.current = document.activeElement; setOpen(mode) }
@@ -36,11 +42,13 @@ export default function WhatsAppSheet() {
     return () => { document.removeEventListener('keydown', onKey); from.current?.focus?.({ preventScroll: true }) }
   }, [open])
 
-  if (!open) return null
-  const call = open === 'call'
+  const call = last.current === 'call'
   return createPortal(
-    <div className={s.layer} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
-      <section ref={box} tabIndex={-1} className={s.sheet} role="dialog" aria-modal="true" aria-labelledby="wa-title">
+    <AnimatePresence>
+      {open && (
+    <m.div key="wa" className={s.layer} {...backdrop} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+      <m.section ref={box} tabIndex={-1} className={s.sheet} role="dialog" aria-modal="true" aria-labelledby="wa-title" {...panel(wide, close)}>
+        <span className={s.grip} aria-hidden="true" />
         <header>
           <h2 id="wa-title">{call ? t('Choose a number to call') : t('Choose a WhatsApp number')}</h2>
           <button type="button" className={s.close} onClick={close} aria-label={t('Close')}><X aria-hidden="true" /></button>
@@ -51,8 +59,10 @@ export default function WhatsAppSheet() {
             <bdi dir="ltr">{p}</bdi>
           </a>
         ))}
-      </section>
-    </div>,
+      </m.section>
+    </m.div>
+      )}
+    </AnimatePresence>,
     document.body,
   )
 }
